@@ -1,0 +1,57 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import Lenis from 'lenis'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+
+/**
+ * Smooth scroll provider using Lenis with GSAP ScrollTrigger sync
+ */
+export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+  const lenisRef = useRef<Lenis | null>(null)
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    // Skip smooth scroll if reduced motion is preferred
+    if (reducedMotion) return
+
+    // Initialize Lenis
+    const lenis = new Lenis({
+      // 0.9 rather than 1.2: the longer settle read as sluggish once
+      // scroll-driven sections were scrubbing against it.
+      duration: 0.9,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1.15,
+      touchMultiplier: 2,
+    })
+
+    lenisRef.current = lenis
+
+    // Sync with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update)
+
+    // GSAP ticker for smooth animation frame
+    const raf = (time: number) => {
+      lenis.raf(time * 1000)
+    }
+    gsap.ticker.add(raf)
+
+    // Prevent lag smoothing
+    gsap.ticker.lagSmoothing(0)
+
+    return () => {
+      lenis.destroy()
+      gsap.ticker.remove(raf)
+    }
+  }, [reducedMotion])
+
+  return <>{children}</>
+}
+
+export default SmoothScrollProvider

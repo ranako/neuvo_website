@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1303.28" height="964.132" viewBox="0 0 1303.28 964.132" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Rectangle 41">
+<rect width="1303.28" height="964.132" fill="url(#pattern0_0_86)"/>
+<rect width="1303.28" height="964.132" fill="url(#paint0_radial_0_86)" fill-opacity="0.2"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_86" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(651.639 482.066) rotate(90) scale(482.066 651.639)">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<pattern id="pattern0_0_86" patternUnits="userSpaceOnUse" patternTransform="matrix(7.1188 0 0 7.1188 0 0)" preserveAspectRatio="none" viewBox="0 0 9.36684 9.36684" width="1" height="1">
+<g id="pattern0_0_86_inner">
+<circle id="Ellipse 43" cx="1.91943" cy="1.91943" r="1.91943" fill="#FF0000"/>
+</g>
+</pattern></defs>
+</svg>

@@ -1,0 +1,3524 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui CSS Variables */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+
+    /* Brand Colors (from Figma) */
+    --color-primary: #0a0a0a;
+    --color-secondary: #1a1a2e;
+    --color-accent: #e94560;
+
+    /* Neuvo palette — Figma `Home Page` (0:81) */
+    --neuvo-ink: #0c0c0c;
+    --neuvo-red: #ff0707;
+    --neuvo-green: #34c759; /* Figma variable Accents/Green */
+    --neuvo-green-soft: #e1ffd8;
+    --neuvo-green-line: #00d207;
+    --neuvo-dot: rgba(12, 12, 12, 0.13);
+
+    /*
+     * The ground the page's closing sections sit on.
+     *
+     * Rounded corners need something to be rounded AGAINST: on the white body
+     * the footer's radius and Recent Events' bottom corners would both be
+     * invisible. Ink at roughly 8% over white — quiet enough that it reads as
+     * paper rather than as a new colour in the palette.
+     *
+     * Scoped to `.footer-reveal`, NOT to `body`. Every section paints its own
+     * background, but tinting the body would put this behind any that turns
+     * out to be transparent, anywhere on the site.
+     */
+    --neuvo-ground: #ebebeb;
+    /* Recent Events' two bottom corners, and all four of the footer's. */
+    --neuvo-shell-radius: clamp(1.25rem, 2.6vw, 2.25rem);
+    /* The float between Recent Events' bottom edge and the footer card. */
+    --footer-gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    /*
+     * Accessible red. White 16px text on Figma's pure red measures ~4.0:1,
+     * below AA for body copy; on this it is 5.3:1. Used wherever red carries
+     * small white text (the System service pills). Display type stays on
+     * --neuvo-red, which passes AA at large sizes.
+     */
+    --neuvo-red-aa: #d40000;
+
+    /* Our System (0:310) — dotted rings and axis, red on white */
+    /* Tuned for the white ground, and deliberately assertive: at 0.5/0.34 with
+       a 1px hairline the orbits read as a faint smudge rather than as the
+       structure the nodes are arranged on. */
+    --system-ring: rgba(255, 7, 7, 0.72);
+
+    /* Semantic Colors */
+    --color-success: 142 76% 36%;
+    --color-warning: 38 92% 50%;
+    --color-error: 0 84% 60%;
+
+    /* Spacing */
+    --spacing-section: 6rem;
+    --spacing-container: 1280px;
+
+    /* Easing Curves */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Z-Index Scale */
+    --z-base: 0;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Focus Styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer utilities {
+  /*
+   * Glass panel for the Works cards.
+   *
+   * The client's foundation CSS, retuned for a black ground: the structure is
+   * kept exactly — translucent white surface, backdrop blur, white top/left
+   * edge highlight, inner reflection, soft outer shadow — but the white values
+   * are scaled down. On black, the original 0.25 surface and 0.8 inner glow
+   * read as milky grey and wash out the project image; these keep the same
+   * glass reading while staying ~85% dark.
+   */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(7px) saturate(125%);
+    -webkit-backdrop-filter: blur(7px) saturate(125%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 16px 8px rgba(255, 255, 255, 0.05);
+    transition:
+      background-color 500ms var(--ease-out),
+      border-color 500ms var(--ease-out),
+      box-shadow 500ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 18px 9px rgba(255, 255, 255, 0.07),
+        /* Environmental red picked up off the glass, not a glow. */
+        inset 0 0 60px 10px rgba(255, 26, 26, 0.05);
+    }
+  }
+
+  /*
+   * Slow drift for the Works background light sources. CSS keyframes rather
+   * than a JS loop: they run off the main thread and never contend with the
+   * scroll-driven work.
+   */
+  @keyframes works-drift-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(4%, -3%, 0) scale(1.06);
+    }
+  }
+
+  @keyframes works-drift-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-3%, 4%, 0) scale(1.08);
+    }
+  }
+
+  /*
+   * Hides the native cursor across the Works section. It has to reach every
+   * descendant: links carry their own `cursor: pointer` and text carries
+   * `cursor: text`, both of which are set on the element and so beat a value
+   * inherited from the section.
+   */
+  .cursor-hidden,
+  .cursor-hidden * {
+    cursor: none !important;
+  }
+
+  /*
+   * Hero dot grid — Figma `Mask group` (0:82). Recreated in CSS rather than
+   * shipped as the exported SVG: the source is a 7.12px tile with a ~2.9px
+   * dot, so a background-image plus a radial mask is both exact and
+   * resolution-independent.
+   */
+  .hero-dot-grid {
+    background-image: radial-gradient(var(--neuvo-dot) 1.46px, transparent 1.47px);
+    background-size: 7.1188px 7.1188px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 37% 37% at 50% 50%,
+      #000 0%,
+      rgba(0, 0, 0, 0.85) 55%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 37% 37% at 50% 50%,
+      #000 0%,
+      rgba(0, 0, 0, 0.85) 55%,
+      transparent 100%
+    );
+  }
+
+  /*
+   * Intro loader.
+   *
+   * The overlay itself has NO background. The black comes from the curtain
+   * columns, which are the thing that retracts — a background here would
+   * survive the retraction and keep the page hidden.
+   */
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    /* Its own layer, so the page underneath is never repainted by the
+       retraction. Not `strict` — that adds size containment, and this
+       element takes its size from its inset edges. */
+    contain: layout paint style;
+  }
+
+  .loading-curtain {
+    position: absolute;
+    inset: 0;
+  }
+
+  /*
+   * Seven equal columns, the reference's own division of the frame. Each
+   * retracts upward on `scaleY` — transform only, so the whole reveal stays on
+   * the compositor and never touches layout or paint.
+   */
+  .loading-curtain-col {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background: #000;
+    transform-origin: top center;
+    will-change: transform;
+  }
+
+  /*
+   * `contain` below square, `cover` above it. The reference is a 16:9
+   * composition with centred typography: cover would crop most of it away on a
+   * phone held upright, and the letterbox is invisible because the video's
+   * ground and the curtain behind it are the same black.
+   */
+  .loading-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+  @media (min-aspect-ratio: 1 / 1) {
+    .loading-video {
+      object-fit: cover;
+    }
+  }
+
+  /* The video is swapped for the curtain the instant it ends. Its last frames
+     are pure #000000, so this is not visible — it just stops the finished
+     frame from covering the columns that are about to move. */
+  .loading-screen[data-phase='revealing'] .loading-video {
+    visibility: hidden;
+  }
+
+  /*
+   * Shown only when the browser refused an unmuted autoplay.
+   *
+   * The button is the WHOLE overlay, so any instinctive click lands on it —
+   * a chip in one corner made people hunt for a target that did not need to be
+   * a target. The chip inside is the hint, not the hit area.
+   */
+  .loading-sound {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: max(1rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-right));
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .loading-sound-chip {
+    padding: 0.5rem 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-family: var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    transition: border-color 200ms ease;
+  }
+
+  .loading-sound:hover .loading-sound-chip,
+  .loading-sound:focus-visible .loading-sound-chip {
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+
+  /*
+   * Our System — the service field.
+   *
+   * Mobile-first, and the two layouts are genuinely different rather than one
+   * scaled down:
+   *
+   *  - below 1024px the radial field is abandoned. The pill label bottoms out
+   *    at its clamp floor while the box keeps shrinking, so pills grow relative
+   *    to the field and collide. The rings, the axis, the Venn, the pole labels
+   *    and the hover interaction are all dropped, and the nodes become a
+   *    centred stack under visible Brand / Product / Adjacent headings.
+   *  - from 1024px up it is the field: a 1440x700 canvas with every node on its
+   *    measured coordinate.
+   *
+   * Both are the same DOM. Nodes publish their position as --nx/--ny custom
+   * properties and this decides whether to use them, which an inline `left`
+   * could not — a media query cannot undo an inline style.
+   */
+  .system-graph {
+    position: relative;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1560px;
+    /*
+     * The field is its own query container, so node type is sized in `cqw` —
+     * a fixed fraction of the graph's own width rather than of the viewport.
+     * With vw units the box and the labels scaled at different rates, so pills
+     * grew relative to the field as the viewport narrowed and eventually
+     * collided. In cqw the proportion is identical at every width.
+     */
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  /* Dropped below 1024px — see above. */
+  .system-field,
+  .system-venn,
+  .system-axis-label,
+  .system-mastery,
+  .pill-arrow,
+  .system-cards {
+    display: none;
+  }
+
+  .system-group {
+    width: 100%;
+  }
+
+  .system-group-label {
+    margin-bottom: clamp(0.625rem, 2.5vw, 0.875rem);
+    text-align: center;
+    font-size: clamp(1rem, 4.2vw, 1.375rem);
+    line-height: 1;
+  }
+
+  .system-group[data-side='brand'] .system-group-label {
+    color: var(--neuvo-ink);
+  }
+  .system-group[data-side='product'] .system-group-label {
+    color: var(--neuvo-red);
+  }
+  .system-group[data-side='context'] .system-group-label {
+    color: rgba(12, 12, 12, 0.45);
+  }
+
+  /* Stacked layout: cqw would track the full-width column rather than a field,
+     so type goes back to viewport units here. */
+  .system-pill {
+    padding: 10px clamp(0.875rem, 3.2vw, 1.125rem);
+    font-size: clamp(0.8125rem, 3.4vw, 1rem);
+  }
+
+  .system-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+    list-style: none;
+  }
+
+  /* --- the pill face ----------------------------------------------------- */
+
+  .system-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 9999px;
+    /* The hover slides the pill's contents sideways; without this the icon
+       would simply hang outside the pill instead of clearing its edge. */
+    overflow: hidden;
+    font-family: var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+    line-height: 1;
+    transition:
+      background-color var(--pill-hover-dur) var(--pill-hover-ease),
+      box-shadow var(--pill-hover-dur) var(--pill-hover-ease),
+      transform var(--pill-hover-dur) var(--pill-hover-ease);
+  }
+
+  /*
+   * Figma's split, on white: solid ink on the brand side, red on the product
+   * side, both carrying white text. The inner top highlight is what keeps them
+   * reading as glass rather than as flat fills.
+   */
+  .system-node[data-tier='core'] .system-pill {
+    color: #ffffff;
+    border: 1px solid transparent;
+    box-shadow:
+      0 4px 14px rgba(12, 12, 12, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .system-node[data-tier='core'][data-side='brand'] .system-pill {
+    background-color: var(--neuvo-ink);
+  }
+
+  .system-node[data-tier='core'][data-side='product'] .system-pill {
+    /* --neuvo-red-aa, not Figma's pure red: white text on pure red is ~4.0:1
+       and under AA at this size. */
+    background-color: var(--neuvo-red-aa);
+  }
+
+  /* Context: an outline rather than a fill, so it recedes without vanishing.
+     Text at ~4.7:1, where the reference's #ccc-on-#fafafa is ~1.6:1. */
+  .system-node[data-tier='context'] .system-pill {
+    color: rgba(12, 12, 12, 0.52);
+    background-color: rgba(12, 12, 12, 0.02);
+    border: 1px solid rgba(12, 12, 12, 0.16);
+    box-shadow: none;
+    font-weight: 400;
+  }
+
+  /* --- pill internals: icon, label, arrow -------------------------------- */
+
+  /*
+   * Hover motion tokens.
+   *
+   * 180ms on `ease`, not 320ms on --ease-out. --ease-out is
+   * cubic-bezier(0.23, 1, 0.32, 1) — a strong entrance curve that dumps most of
+   * its distance in the first ~60ms and then crawls. On a 48px hover slide that
+   * reads as a snap followed by a drag, which is exactly how it felt. A hover
+   * is feedback, not an entrance: gentler start, shorter, done.
+   */
+  .system-pill {
+    --pill-hover-dur: 180ms;
+    --pill-hover-ease: ease;
+  }
+
+  .pill-track {
+    display: flex;
+    align-items: center;
+    gap: var(--pill-gap, 0.5em);
+  }
+
+  .pill-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--pill-icon, 1.05em);
+    height: var(--pill-icon, 1.05em);
+  }
+
+  .pill-icon svg {
+    width: 100%;
+    height: 100%;
+    /* Subordinate to the label, never competing with it. */
+    opacity: 0.72;
+    transition:
+      opacity var(--pill-hover-dur) var(--pill-hover-ease),
+      transform var(--pill-hover-dur) var(--pill-hover-ease);
+  }
+
+  /*
+   * The label carries the hover's movement now. The icon stays exactly where it
+   * is and stays visible: sliding it out of the pill meant the node lost its
+   * only glyph at the moment the reader was looking straight at it, and the
+   * clipped edge was the roughest part of the motion.
+   */
+  .pill-label {
+    transition: transform var(--pill-hover-dur) var(--pill-hover-ease);
+  }
+
+  /*
+   * The entrance expands the label out of the icon chip. A grid column from
+   * `0fr` to `1fr` clips the text cleanly and needs no hardcoded width, so it
+   * works for "Branding" and "Web Design / Development" alike.
+   */
+  .pill-reveal {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    transition-property: grid-template-columns;
+    transition-timing-function: var(--ease-out);
+  }
+
+  /*
+   * The clip exists only to hide the label while the chip expands. Once the
+   * entrance has settled it has no job left — and it was clipping the first
+   * 5px of the label when the hover nudged it left, which ate the leading
+   * glyph.
+   */
+  .system-graph[data-settled] .pill-reveal {
+    overflow: visible;
+  }
+
+  .pill-label {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  /* `display` is deliberately absent here — the mobile-first block above hides
+     the arrow, and the field breakpoint turns it back on. Declaring it in this
+     rule would override that and leak the arrow onto touch layouts. */
+  /*
+   * The arrow shares the slide's curve and duration exactly, so the two read as
+   * one motion rather than two things happening near each other.
+   */
+  .pill-arrow {
+    position: absolute;
+    top: 50%;
+    right: 0.75em;
+    width: 1.05em;
+    height: 1.05em;
+    align-items: center;
+    justify-content: center;
+    /* Parked to the right of its resting spot, invisible, until hover. */
+    transform: translate(0.9em, -50%);
+    opacity: 0;
+    transition:
+      transform var(--pill-hover-dur) var(--pill-hover-ease),
+      opacity var(--pill-hover-dur) var(--pill-hover-ease);
+  }
+
+  .pill-arrow svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /*
+   * While `data-entry` is set, the GSAP entry timeline owns every animated
+   * element. The CSS entrance below is suspended so the two cannot both write
+   * the same properties.
+   *
+   * The CSS entrance is NOT dead code: it is the reduced-motion path, where no
+   * timeline is ever built and the resting state has to be the first paint.
+   */
+  .system-graph[data-entry] [data-anim],
+  .system-graph[data-entry] .system-venn-shape,
+  .system-graph[data-entry] .pill-reveal {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* --- reveal: the shared from/to states --------------------------------- */
+
+  .system-glow,
+  .system-ring,
+  .system-axis,
+  .system-axis-cap,
+  .system-axis-label,
+  .system-mastery,
+  .system-node-reveal {
+    opacity: 0;
+    transition-property: opacity, transform;
+  }
+
+  .system-graph[data-revealed] .system-glow,
+  .system-graph[data-revealed] .system-ring,
+  .system-graph[data-revealed] .system-axis,
+  .system-graph[data-revealed] .system-axis-cap,
+  .system-graph[data-revealed] .system-axis-label,
+  .system-graph[data-revealed] .system-mastery,
+  .system-graph[data-revealed] .system-node-reveal {
+    opacity: 1;
+  }
+
+  /* SVG shapes transform about their own centre, not the viewBox origin. */
+  .system-ring,
+  .system-axis,
+  .system-axis-cap,
+  .system-glow,
+  .system-venn-shape {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .system-glow {
+    transform: scale(0.9);
+  }
+  .system-ring--outer {
+    transform: scale(0.97);
+  }
+  .system-ring--mid {
+    transform: rotate(-90deg);
+  }
+  .system-axis {
+    transform: scaleX(0);
+  }
+  .system-axis-cap {
+    transform: scale(0);
+  }
+
+  .system-graph[data-revealed] .system-glow,
+  .system-graph[data-revealed] .system-ring--outer {
+    transform: scale(1);
+  }
+  .system-graph[data-revealed] .system-ring--mid {
+    transform: rotate(0deg);
+  }
+  .system-graph[data-revealed] .system-axis {
+    transform: scaleX(1);
+  }
+  .system-graph[data-revealed] .system-axis-cap {
+    transform: scale(1);
+  }
+
+  /* Stacked layout: pills scale open in place, with no centring translate to
+     compose with, and no chip-to-pill expansion (there is no field to expand
+     into). */
+  .system-node-reveal {
+    display: block;
+    transform: scale(0.6);
+  }
+  .system-graph[data-revealed] .system-node-reveal {
+    transform: scale(1);
+  }
+
+  /*
+   * Below the field breakpoint the GSAP entry timeline never runs (there is no
+   * Venn, axis or ring to take apart), so the CSS entrance is the only path.
+   * Its per-node delays are tuned for that timeline and would leave the stacked
+   * list blank for ~3s, so they are dropped here — the stack simply fades up.
+   */
+  @media (max-width: 1023px) {
+    .system-graph [data-anim] {
+      transition-delay: 0ms !important;
+      transition-duration: 420ms !important;
+    }
+  }
+
+  /* --- the radial field, 1024px and up ---------------------------------- */
+  @media (min-width: 1024px) {
+    .system-graph {
+      display: block;
+      aspect-ratio: 1440 / 700;
+    }
+
+    /* Preview cards are a desktop-only interaction — they exist only here. */
+    .system-cards {
+      display: block;
+    }
+
+    .system-field,
+    .system-venn {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* The Venn sits under the rings but over the glow. */
+    .system-venn {
+      z-index: 1;
+    }
+
+    /* The group becomes a transparent overlay so its list's absolutely placed
+       nodes resolve against the same box the SVG does. Transparent to the
+       pointer, so three stacked overlays cannot swallow each other's hovers —
+       only the pills themselves are hoverable. */
+    .system-group,
+    .system-list {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .system-group-label {
+      display: none;
+    }
+
+    .system-node {
+      position: absolute;
+      left: var(--nx);
+      top: var(--ny);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .system-axis-label,
+    .system-mastery {
+      display: block;
+      position: absolute;
+      z-index: 2;
+    }
+
+    .system-axis-label {
+      left: var(--lx);
+      top: var(--ly);
+    }
+
+    /*
+     * Rises from the Venn's lens to the crown of the field. `top` is animated
+     * rather than a transform: the travel is 45% of the graph's HEIGHT, and a
+     * translateY percentage resolves against the element's own height, not its
+     * parent's. For a single element on a one-shot entrance the layout cost is
+     * nothing, and this way the distance is exact at every viewport.
+     */
+    .system-mastery {
+      left: var(--mx);
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: var(--neuvo-ink);
+      font-size: clamp(0.75rem, 1.05cqw, 1rem);
+      line-height: 1.25;
+      transition-property: opacity, top;
+    }
+
+    .system-graph[data-revealed] .system-mastery {
+      top: var(--my);
+    }
+
+    /* Node type and padding scale with the FIELD, not the viewport. */
+    .system-pill {
+      --pill-icon: 1.05em;
+      /* 0.62em, not 0.5: the label nudges 5px left on hover, and at a 0.5em gap
+         that closed onto the icon and read as a clipped first glyph. */
+      --pill-gap: 0.62em;
+      --pill-pad-x: 1.32cqw;
+      padding: 0.8cqw var(--pill-pad-x);
+      /* 19px against a 1367-wide field @ 1440. */
+      font-size: clamp(0.8125rem, 1.39cqw, 1.25rem);
+    }
+
+    /* Core pills leave room on the right for the arrow to arrive into. */
+    .system-node[data-tier='core'] .system-pill {
+      padding-right: 2.35em;
+    }
+
+    .pill-arrow {
+      display: flex;
+    }
+
+    /* Every node is centred on its coordinate, so the centring translate has
+       to compose with the reveal transform on the same element. */
+    .system-node-reveal {
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    .system-graph[data-revealed] .system-node-reveal {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /*
+     * Core nodes do not scale open — they start as an icon-sized chip and
+     * expand. The chip is the pill with its label column collapsed to 0fr.
+     */
+    .system-node[data-tier='core'] .system-node-reveal {
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+    .system-graph[data-revealed] .system-node[data-tier='core'] .system-node-reveal {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .system-node[data-tier='core'] .pill-reveal {
+      grid-template-columns: 0fr;
+    }
+    .system-graph[data-revealed] .system-node[data-tier='core'] .pill-reveal {
+      grid-template-columns: 1fr;
+    }
+
+    /* While collapsed the pill is a circle, so the icon is not lopsided. */
+    .system-node[data-tier='core'] .system-pill {
+      transition:
+        background-color 260ms var(--ease-out),
+        box-shadow 260ms var(--ease-out),
+        transform 260ms var(--ease-out),
+        padding-right 420ms var(--ease-out);
+      padding-right: var(--pill-pad-x);
+    }
+    .system-graph[data-revealed] .system-node[data-tier='core'] .system-pill {
+      padding-right: 2.35em;
+    }
+
+    /* Context nodes arrive translating inward, the reference's move. */
+    .system-node[data-tier='context'][data-side='brand'] .system-node-reveal {
+      transform: translate(-50%, -50%) translateX(46px) scale(0.9);
+    }
+    .system-node[data-tier='context'][data-side='product'] .system-node-reveal {
+      transform: translate(-50%, -50%) translateX(-46px) scale(0.9);
+    }
+    .system-graph[data-revealed]
+      .system-node[data-tier='context']
+      .system-node-reveal {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* The pole labels fade in where they rest — the travel outward is carried
+       by the Venn circles handing over to them. */
+    .system-axis-label {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+    .system-graph[data-revealed] .system-axis-label {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  /* --- the opening Venn -------------------------------------------------- */
+
+  /*
+   * MEASURED from the supplied screenshot: 239px circles, centres 99px apart,
+   * `#242424` with a near-black lens. The lens is `multiply` rather than a
+   * computed intersection path, so it narrows and vanishes on its own as the
+   * circles separate.
+   */
+  /*
+   * The lens used to be `mix-blend-mode: multiply` between two overlapping
+   * shapes. It is a real path now (`lensPath` in lib/system.ts): multiplying
+   * the reference body colour by itself lands near #121212, but the reference
+   * lens is #262626 — the two tones are a designed pair, not a blend result.
+   * A path also lets the lens fade on its own the instant the circles merge,
+   * which is exactly what the reference does.
+   */
+  .system-venn-shape {
+    shape-rendering: geometricPrecision;
+  }
+
+  /*
+   * The Venn's motion now lives in the GSAP entry timeline (useSystemEntry),
+   * because the reference morphs one connected silhouette rather than moving
+   * two circles — a shape change CSS cannot express. The keyframes that used to
+   * live here have been removed rather than left to rot.
+   *
+   * Under reduced motion the shapes simply never appear: the timeline is not
+   * built, and the resting state has no Venn in it.
+   */
+  .system-graph:not([data-entry]) .system-venn {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 23px against a r120 circle. Measured off the reference's cap height in
+     animation_match_loop_pack/reference_100ms: at 26px our labels came out
+     about 18% larger than the reference's. */
+  .system-venn-label {
+    fill: #ffffff;
+    font-family: var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+
+  /*
+   * Opacity here belongs to the entry timeline alone — Brand and Product fade
+   * out as the circles merge, and Mastery Area a beat later. The CSS reveal
+   * that used to drive this has been removed rather than left to race it.
+   */
+  .system-venn-labels {
+    opacity: 0;
+  }
+
+
+  /*
+   * Client Reviews — Figma `Home Page` (0:81), band y6141-7100.
+   *
+   * The section is ONE VIEWPORT with its contents centred in it: heading at the
+   * top of that box, the composition filling the rest. The stage height is
+   * therefore derived from the viewport rather than from its contents, and the
+   * card lattice scales to whatever is left after the heading.
+   *
+   * Mobile-first, and the two compositions are genuinely different: stacked
+   * below 1024, and the Figma arrangement above it — lattice left, testimonial
+   * right.
+   *
+   * Everything that moves during a transition moves on `transform` and
+   * `opacity`. No layout property is animated.
+   */
+
+  .review-section {
+    /* Card radius as a share of the card, from Figma's 38 on 233. */
+    --review-radius: 16.3%;
+    --review-ink: #0c0c0c;
+  }
+
+  /*
+   * The wash. Figma draws it as three large ellipse vectors tinted off the
+   * brand red (`0:116`, `0:128`, `0:130`); two radial gradients carry the same
+   * reading with no geometry and no extra paint layers.
+   */
+  .review-wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        58% 48% at 24% 60%,
+        rgba(255, 7, 7, 0.05) 0%,
+        rgba(255, 7, 7, 0.018) 45%,
+        transparent 72%
+      ),
+      radial-gradient(
+        46% 40% at 84% 26%,
+        rgba(255, 7, 7, 0.03) 0%,
+        transparent 70%
+      );
+  }
+
+  /*
+   * Figma bleaches the right of the band with a large ellipse (`0:116`) so the
+   * testimonial sits on clean white rather than on the card field. Same job as
+   * a gradient: over the lattice, under the content.
+   */
+  .review-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(
+      58% 70% at 78% 52%,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.9) 40%,
+      rgba(255, 255, 255, 0) 76%
+    );
+  }
+
+  /* --- layout ------------------------------------------------------------- */
+
+  /*
+   * Above the stage, with a white fade behind it.
+   *
+   * The lattice reaches a card-height above the active portrait, which put a
+   * pale box straight behind "Straight Up". Figma solves the same problem with
+   * a large bleaching ellipse; this is that, scoped to the heading, and it also
+   * gives the field something to disappear into rather than stopping dead.
+   */
+  .review-head {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+  }
+
+  .review-head::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -50vh 0 -2.5rem 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #ffffff 88%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  /*
+   * What is left of the viewport once the heading has had its share. The
+   * lattice is sized off this, so the composition shrinks to fit rather than
+   * pushing the controls off screen.
+   */
+  .review-stage {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    /* Tight against the heading. The composition is the section's subject and
+       the earlier 2rem gap left the band feeling half empty. */
+    margin-top: clamp(0.5rem, 1.2vw, 1rem);
+  }
+
+  .review-carousel {
+    width: 100%;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    /* The gesture surface. Vertical panning stays with the page — the swipe
+       handler only claims horizontal intent. */
+    touch-action: pan-y;
+  }
+
+  /* The carousel takes focus for arrow-key navigation, so it needs a ring of
+     its own rather than the browser default on a div. */
+  .review-carousel:focus-visible {
+    outline: 2px solid var(--neuvo-red);
+    outline-offset: 6px;
+    border-radius: 8px;
+  }
+
+  .review-carousel-body {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 1.8vw, 1.5rem);
+  }
+
+  /* Arrows, then pagination beneath them — one control block under the
+     attribution rather than a mark tucked under the portrait. */
+  .review-carousel-arrows {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 1.4vw, 1.125rem);
+    align-items: flex-start;
+  }
+
+  .review-carousel-figure {
+    margin: 0;
+  }
+
+  /* --- the lattice -------------------------------------------------------- */
+
+  /*
+   * The box the lattice is positioned inside. Its width is the ACTIVE card's
+   * size — every slot is that size and `scale` sets how big each card looks —
+   * so the whole field is driven by one number and stays in proportion at any
+   * viewport.
+   *
+   * Cards reach well outside this box on purpose: the field bleeds past the
+   * composition on both sides, as it does in the design. The section clips it.
+   */
+  .review-stack {
+    position: relative;
+    /*
+     * Sized off viewport HEIGHT, not width: the section is one viewport and
+     * the lattice is three rows deep, so height is what constrains it. 21vh
+     * keeps three rows plus the pagination inside the stage at 900px without
+     * the outer rows being cut through the middle.
+     */
+    width: clamp(8rem, 21vh, 13rem);
+    aspect-ratio: 1;
+    /* Optically centred in its column: the lattice is denser to the left of
+       the active card than to the right. */
+    margin-left: 32%;
+  }
+
+  .review-stack-slot {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--review-radius);
+    will-change: transform, opacity;
+  }
+
+  /* Boxes the carousel never walks through — the parts of the columns the
+     reviews do not occupy. */
+  .review-stack-slot--decor {
+    background: linear-gradient(
+      158deg,
+      rgba(255, 7, 7, 0.075) 0%,
+      rgba(12, 12, 12, 0.045) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(12, 12, 12, 0.05);
+  }
+
+  .review-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--review-radius);
+    /*
+     * Figma's fill is rgba(255,255,255,0.01) because its cards are windows for
+     * portraits that were never placed. Rendered literally on white they
+     * vanish, so this is the same warm neutral at a weight that survives an
+     * empty card — and a portrait covers it completely.
+     */
+    background: linear-gradient(
+      158deg,
+      rgba(255, 7, 7, 0.075) 0%,
+      rgba(12, 12, 12, 0.05) 62%,
+      rgba(12, 12, 12, 0.065) 100%
+    );
+    display: grid;
+    place-items: center;
+  }
+
+  /* An empty card needs an edge to read as a card at all. One holding a
+     picture does not, and the picture covers this anyway. */
+  .review-card:has(.review-card-monogram) {
+    box-shadow: inset 0 0 0 1px rgba(12, 12, 12, 0.05);
+  }
+
+  /*
+   * The active portrait carries no frame — no white ring, no hairline edge. It
+   * is separated from the field by depth alone, so the picture meets the page
+   * directly and nothing outlines it.
+   */
+  .review-card--active {
+    /*
+     * Kept tight. A 64px blur spilled across the cards either side of it and
+     * read as the lattice overlapping itself, when the boxes actually clear
+     * each other by a few pixels.
+     */
+    box-shadow:
+      0 16px 36px -18px rgba(12, 12, 12, 0.22),
+      0 2px 8px -4px rgba(12, 12, 12, 0.08);
+  }
+
+  /*
+   * The field goes neutral so the active picture is the only colour in the
+   * composition. With eight full-colour images the lattice read as a collage
+   * competing with the quote; desaturated, the depth cue does its job and the
+   * one card that matters carries the eye.
+   */
+  .review-card--behind {
+    box-shadow: none;
+  }
+
+  .review-card--behind .review-card-image {
+    filter: grayscale(1) contrast(0.9);
+  }
+
+  .review-card-image {
+    object-fit: cover;
+    user-select: none;
+  }
+
+  /*
+   * The no-portrait state. Eight reviews and no files on disk is where this
+   * section starts, so a label on the tinted panel is the resting case, not an
+   * error state — and a src that 404s at runtime lands here too.
+   */
+  .review-card-monogram {
+    font-size: clamp(1.25rem, 3.2vh, 2.5rem);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(12, 12, 12, 0.22);
+    user-select: none;
+  }
+
+  /* --- testimonial -------------------------------------------------------- */
+
+  .review-content {
+    /*
+     * Reserves the tallest review's height so a shorter one does not pull the
+     * controls up mid-transition. Measured with the reservation removed: the
+     * longest review renders 202px at 1024, the narrowest desktop column and
+     * so the worst case. Re-measure if the copy changes.
+     */
+    min-height: 13rem;
+  }
+
+  /* Figma `0:119` — 45x54 at ~72px, grey, sitting above the quote. */
+  .review-mark {
+    display: block;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.7;
+    color: rgba(12, 12, 12, 0.22);
+    /* The glyph carries its own left side bearing; this pulls it back onto the
+       text column's edge. */
+    margin-left: -0.06em;
+  }
+
+  .review-quote {
+    margin: clamp(0.5rem, 1vw, 0.875rem) 0 0;
+    /*
+     * Figma's text node is 632px wide at a 1280 frame. Widened here because
+     * the type went up a size: at 40rem the larger quote ran to five lines and
+     * left the column bottom-heavy.
+     */
+    max-width: 46rem;
+    text-wrap: pretty;
+  }
+
+  .review-attribution {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: clamp(1rem, 1.8vw, 1.5rem);
+  }
+
+  .review-role {
+    color: rgba(12, 12, 12, 0.55);
+  }
+
+  /* --- arrows ------------------------------------------------------------- */
+
+  /* Figma `0:122`/`0:123` — 59px circles, 13px apart. */
+  .review-arrows {
+    display: flex;
+    gap: clamp(0.5rem, 1vw, 0.8125rem);
+    /* Hugs its two buttons rather than stretching the flex column. */
+    width: fit-content;
+  }
+
+  .review-arrow {
+    display: grid;
+    place-items: center;
+    width: clamp(2.75rem, 4.2vw, 3.6875rem);
+    aspect-ratio: 1;
+    border-radius: 999px;
+    border: 1px solid rgba(12, 12, 12, 0.14);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--review-ink);
+    cursor: pointer;
+    /* The section's fill colour. Without this the fill inherits nothing and
+       renders transparent, which is exactly what it did on the first pass. */
+    --hv-fill: var(--review-ink);
+    /* Only the press response transitions here. The hover is the centre fill
+       from `.hv`, whose own transition lives inside :hover. */
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .review-arrow svg {
+    width: 45%;
+    height: 45%;
+  }
+
+  .review-arrow:focus-visible {
+    outline: 2px solid var(--neuvo-red);
+    outline-offset: 3px;
+  }
+
+  /*
+   * The old hover was a 1.06 lift with a firmer edge. It is now the section's
+   * centre fill instead — see `.hv--centre` — so the arrow fills with ink and
+   * its glyph turns white. The `:active` press below is kept: that is feedback,
+   * not decoration.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    .review-arrow:hover {
+      color: #ffffff;
+      border-color: var(--review-ink);
+      transition:
+        color var(--hv-dur) var(--hv-ease),
+        border-color var(--hv-dur) var(--hv-ease);
+    }
+  }
+
+  .review-arrow:focus-visible {
+    color: #ffffff;
+    border-color: var(--review-ink);
+  }
+
+  .review-arrow:active {
+    transform: scale(0.97);
+  }
+
+  /* --- pagination --------------------------------------------------------- */
+
+  /*
+   * Figma `0:134` — the active state is a 33x10 bar at radius 5, and the rest
+   * are 11px dots (`0:132`/`0:133`). A bar rather than a bigger dot is what
+   * keeps eight of these from competing with the arrows beside them.
+   */
+  .review-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .review-dot {
+    /* Visual is 11px; the button is padded to a usable target and the padding
+       is what separates the marks, not a margin. */
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .review-dot-mark {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(12, 12, 12, 0.2);
+    transition:
+      width 320ms var(--ease-out),
+      background-color 320ms var(--ease-out);
+  }
+
+  .review-dot--active {
+    /* The active mark is wider than the button's content box, so the button
+       grows with it rather than clipping. */
+    width: 2.25rem;
+  }
+
+  .review-dot--active .review-dot-mark {
+    width: 30px;
+    height: 9px;
+    border-radius: 5px;
+    background: var(--review-ink);
+  }
+
+  .review-dot:focus-visible {
+    outline: 2px solid var(--neuvo-red);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /*
+   * The dots belong to the same group as the arrows, so they fill from the
+   * centre too — a 9px mark cannot show a direction, but it can show the same
+   * growth on the same curve. The fill is a pseudo inside the mark rather than
+   * a colour change, so it is the section's motion and not just a tint.
+   *
+   * The active dot is already full ink and 30px wide, so it is left alone;
+   * filling something that is already filled would read as a glitch.
+   */
+  .review-dot-mark {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .review-dot-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--review-ink);
+    transform: scale(0);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .review-dot:not(.review-dot--active):hover .review-dot-mark::after {
+      transform: scale(1.02);
+      transition: transform var(--hv-dur) var(--hv-ease);
+    }
+  }
+
+  .review-dot:not(.review-dot--active):focus-visible .review-dot-mark::after {
+    transform: scale(1.02);
+    transition: transform var(--hv-dur) var(--hv-ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-dot:not(.review-dot--active):hover .review-dot-mark::after,
+    .review-dot:not(.review-dot--active):focus-visible .review-dot-mark::after {
+      transition: none;
+    }
+  }
+
+  /* --- the Figma two-column composition, 1024 and up ---------------------- */
+
+  @media (min-width: 1024px) {
+    /*
+     * Figma puts the testimonial block at x553 of a 1280 frame — 43% in — with
+     * the card field filling the left of the band and bleeding past both
+     * edges. Hence 44/56 rather than an even split.
+     */
+    .review-carousel {
+      grid-template-columns: 44fr 56fr;
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+  }
+
+  /* --- below 1024: a deliberate stack, not a squeezed desktop -------------- */
+
+  @media (max-width: 1023px) {
+    /*
+     * The section stops trying to be one viewport here. At 390 the lattice, a
+     * five-line quote and two rows of controls do not fit in 844px without
+     * shrinking the type below the site's floor, and cropping the controls
+     * would be worse than scrolling.
+     */
+    .review-section {
+      min-height: 0;
+      padding-block: clamp(3rem, 9vw, 4.5rem);
+    }
+
+    .review-carousel {
+      text-align: center;
+      row-gap: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    /*
+     * Columns must stay full width. `justify-items: center` collapsed the
+     * lattice: its children are absolutely positioned, so a max-content column
+     * resolved to zero width and the whole composition vanished below 1024.
+     */
+    .review-carousel-stack,
+    .review-carousel-body {
+      width: 100%;
+    }
+
+    .review-carousel-arrows {
+      align-items: center;
+    }
+
+    .review-stack {
+      /* Centred, and sized off the viewport's short edge so the lattice never
+         crowds out the words below it. */
+      width: min(11rem, 42vw);
+      margin-inline: auto;
+      margin-left: auto;
+    }
+
+    /* The lattice bleeds a long way sideways; below 1024 there is no room for
+       it, so only the active card and the pagination stay. */
+    .review-stack-slot:not(:has(.review-card--active)),
+    .review-stack-slot--decor {
+      display: none;
+    }
+
+    .review-content {
+      /* Measured with the reservation removed: 209px at 390, the worst case.
+         14.5rem left a visible dead gap above the arrows. */
+      min-height: 13.5rem;
+    }
+
+    .review-mark {
+      margin-left: 0;
+    }
+
+    .review-quote {
+      margin-inline: auto;
+    }
+
+    .review-attribution {
+      align-items: center;
+    }
+
+    .review-veil {
+      /* Nothing to bleach — the lattice is down to one card. */
+      display: none;
+    }
+  }
+
+  /*
+   * Reduced motion. The lattice rearrangement and the text crossfade are
+   * already cut to zero in the components; this covers the CSS-driven parts.
+   * The carousel stays fully operable — arrows, pagination, keys and swipe all
+   * still work, only the movement goes.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .review-arrow,
+    .review-dot-mark {
+      transition: none;
+    }
+
+    /* The press stays, it just does not ease. */
+    .review-arrow:active {
+      transform: none;
+    }
+  }
+
+  /*
+   * Recent Events / The Community Pulse — Figma `Home Page` (0:81), y7556-8643.
+   *
+   * One continuous dark band holding the header, the featured event card and
+   * the community CTAs. Figma is built the same way: the panel runs 200px past
+   * the CTA group, so the buttons were always inside it.
+   */
+
+  .ev-section {
+    /* Not flat #000. Figma layers a large ellipse inside the panel (`0:143`);
+       this is the base it sits on. */
+    background: #050505;
+    color: #ffffff;
+  }
+
+  /*
+   * The panel's depth. Two very low-contrast radials — one large and low, one
+   * small at the top right — so the band reads as lit rather than printed.
+   * No hue, no glow, nothing that could be called a colourful gradient.
+   */
+  .ev-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        72% 58% at 42% 74%,
+        rgba(255, 255, 255, 0.075) 0%,
+        rgba(255, 255, 255, 0.022) 46%,
+        transparent 74%
+      ),
+      radial-gradient(
+        38% 34% at 88% 6%,
+        rgba(255, 255, 255, 0.04) 0%,
+        transparent 72%
+      );
+  }
+
+  /*
+   * Glass needs something behind it. The band is near-black, so blurring it
+   * gives nothing away — this sits under the ticket and is what the blur
+   * actually picks up. Figma does the same job with its big ellipse (`0:143`).
+   *
+   * Behind the card in z, so the backdrop filter can see it.
+   */
+  .ev-aura {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        34% 46% at 24% 56%,
+        rgba(255, 255, 255, 0.11) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        26% 38% at 72% 62%,
+        rgba(255, 90, 90, 0.07) 0%,
+        transparent 72%
+      );
+  }
+
+  /*
+   * Background shapes. Behind the ticket in z so its backdrop filter can see
+   * them, and soft enough that they read as depth rather than as objects — the
+   * blur is what turns them into glass.
+   */
+  .ev-decor {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /*
+   * The drift.
+   *
+   * Three independent properties are in play at once and that is deliberate:
+   * `translate` holds the centring, `transform` holds the drift, and `scale`
+   * holds the breathe. CSS composes them in that order, so three animations
+   * can run on one element without any of them clobbering the others — which
+   * a single `transform` keyframe could not do.
+   *
+   * `alternate` with a symmetric ease means every leg eases out of one end and
+   * into the other, so no sphere ever changes direction abruptly and there is
+   * no seam where an iteration restarts.
+   */
+  /*
+   * A depth layer for the pointer parallax. No animation of its own — its
+   * `transform` belongs to useDecorParallax and to nothing else, which is the
+   * whole reason these wrappers exist.
+   */
+  .ev-par {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  .ev-sphere {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    /* Centred on its own coordinates, so a position in lib/events.ts is the
+       sphere's middle rather than its corner. */
+    translate: -50% -50%;
+    animation:
+      ev-drift var(--drift) var(--delay) infinite alternate
+        cubic-bezier(0.45, 0, 0.55, 1),
+      ev-breathe var(--breathe) var(--delay) infinite alternate
+        cubic-bezier(0.45, 0, 0.55, 1);
+    will-change: transform, scale;
+  }
+
+  @keyframes ev-drift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(var(--dx), var(--dy), 0);
+    }
+  }
+
+  @keyframes ev-breathe {
+    from {
+      scale: 0.94;
+    }
+    to {
+      scale: 1.07;
+    }
+  }
+
+  .ev-sphere[data-tone='light'] {
+    background: radial-gradient(
+      circle at 34% 30%,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.05) 46%,
+      transparent 72%
+    );
+  }
+
+  .ev-sphere[data-tone='warm'] {
+    background: radial-gradient(
+      circle at 36% 32%,
+      rgba(255, 92, 92, 0.2) 0%,
+      rgba(255, 60, 60, 0.06) 48%,
+      transparent 74%
+    );
+  }
+
+  /* Hairlines that fade at both ends, so they never stop dead mid-band. */
+  .ev-line {
+    position: absolute;
+    height: 1px;
+    transform-origin: left center;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 22%,
+      rgba(255, 255, 255, 0.22) 78%,
+      transparent 100%
+    );
+    /* Slower than the spheres — a line crossing the frame is far more legible
+       than a bloom, so the same speed would have made it the loudest thing in
+       the section. */
+    animation: ev-slide var(--drift) var(--delay) infinite alternate
+      cubic-bezier(0.45, 0, 0.55, 1);
+    will-change: transform;
+  }
+
+  /*
+   * The rotation has to be rebuilt inside the keyframes: a `transform` set on
+   * the element would simply be replaced by the animation. Rotating first and
+   * translating second means `--dy` moves the line ACROSS itself rather than
+   * down the viewport, which is the only direction the movement shows in.
+   */
+  @keyframes ev-slide {
+    from {
+      transform: rotate(var(--angle)) translate3d(0, 0, 0);
+    }
+    to {
+      transform: rotate(var(--angle)) translate3d(var(--dx), var(--dy), 0);
+    }
+  }
+
+  /*
+   * A light streak running the length of the line.
+   *
+   * A background image narrower than its box, moved by `background-position`
+   * — which for a 1px-tall strip is cheaper than it sounds and needs no extra
+   * element. Percentages there are relative to (box - image), so -25% to 125%
+   * carries the streak fully on and fully off at both ends.
+   */
+  .ev-line-streak {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.95) 50%,
+      transparent 100%
+    );
+    background-size: 22% 100%;
+    background-repeat: no-repeat;
+    animation: ev-streak var(--streak-dur) var(--streak-delay) linear infinite;
+  }
+
+  @keyframes ev-streak {
+    from {
+      background-position: -25% 0;
+    }
+    to {
+      background-position: 125% 0;
+    }
+  }
+
+  /*
+   * The ball that rides the line.
+   *
+   * `left` in percent, because the travel distance IS the line's width and
+   * only a percentage knows it — `translateX(100%)` would be 100% of the
+   * ball. On a handful of ~8px dots the paint cost is nil, and the ball
+   * inherits the line's rotation, so it tracks the line however it is angled.
+   */
+  .ev-line-ball {
+    position: absolute;
+    top: 50%;
+    width: var(--ball);
+    height: var(--ball);
+    margin-top: calc(var(--ball) / -2);
+    margin-left: calc(var(--ball) / -2);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.7) 42%,
+      rgba(255, 255, 255, 0) 72%
+    );
+    animation: ev-line-run var(--ball-dur) var(--ball-delay) linear infinite;
+  }
+
+  @keyframes ev-line-run {
+    from {
+      left: 0%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+
+  /* ---- balls on circular paths ---- */
+
+  .ev-orbit {
+    position: absolute;
+    width: 0;
+    height: 0;
+    animation: ev-spin var(--dur) var(--delay) linear infinite;
+  }
+
+  @keyframes ev-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .ev-orbit-ball {
+    position: absolute;
+    left: var(--r);
+    width: var(--size);
+    height: var(--size);
+    margin-top: calc(var(--size) / -2);
+    margin-left: calc(var(--size) / -2);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.55) 40%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    /*
+     * Cancels the wrapper's rotation so the ball itself never spins. Invisible
+     * on a round dot today, but it keeps the orbit correct if the ball ever
+     * gains a gradient or an edge.
+     */
+    animation: ev-spin var(--dur) var(--delay) linear infinite reverse;
+  }
+
+  /* --- header -------------------------------------------------------------- */
+
+  .ev-head {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.4vw, 1.75rem);
+  }
+
+  .ev-label {
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .ev-title {
+    margin-top: clamp(0.375rem, 0.8vw, 0.75rem);
+    text-wrap: balance;
+  }
+
+  /*
+   * Figma `0:186` fills "The Community" with a white-to-#999 gradient and
+   * leaves "Pulse" solid white. That contrast is what makes the first line
+   * recede and the second one land, so it is reproduced rather than flattened
+   * to one colour.
+   */
+  .ev-title-fade {
+    background: linear-gradient(96deg, #ffffff 0%, #999999 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ev-title-solid {
+    color: #ffffff;
+  }
+
+  /* Figma `0:187` — white pill, radius 66, generous horizontal padding, and
+     no shadow. */
+  .ev-head-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .ev-standfirst {
+    max-width: 30rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.55;
+  }
+
+  /* Holds the entrance transform; see the note in RecentEvents.tsx. */
+  .ev-past-slot {
+    align-self: flex-start;
+  }
+
+  .ev-past {
+    display: inline-flex;
+    align-items: center;
+    /* Inherited by `.ev-roll-face`, which is where the label and the arrow now
+       live — see `.ev-roll`. */
+    gap: clamp(0.5rem, 1vw, 0.75rem);
+    padding: clamp(0.5rem, 0.9vw, 0.8125rem) clamp(0.875rem, 1.35vw, 1.0625rem);
+    padding-left: clamp(1.25rem, 2vw, 1.75rem);
+    border-radius: 66px;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  /* Figma rotates its "Arrow down" vector -90deg rather than shipping a second
+     asset, so the same file is reused here the same way. */
+  .ev-past-arrow {
+    width: clamp(1.75rem, 3.2vw, 3rem);
+    height: auto;
+    transform: rotate(-90deg);
+  }
+
+  /* The wipe is this button's whole hover now — see `.ev-wipe`. The lift and
+     the grey tint it used to carry are gone: the reference does neither, and
+     both fought the inversion. */
+
+  .ev-past:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  /* --- the section cursors -------------------------------------------------- */
+
+  /*
+   * Two cursors, one controller — see components/cursor/NeuvoCursor.tsx.
+   * Scoped to #system and #client-reviews; Works and the Hero own their own
+   * effects and are not involved.
+   *
+   * Ink only. The System field's own stroke colour (`--system-ring`) is red,
+   * which is excluded, so both cursors take the sections' GEOMETRY and render
+   * it in `--neuvo-ink` — the colour both sections already use for type on
+   * their white grounds.
+   *
+   * `z-index: 60` is the same band `WorksCursor` uses. The two never coexist
+   * (different sections), and the loader at 9999 correctly stays above both.
+   */
+  .cur-root {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    /* Purely visual. Nothing here may ever take a click, a hover, a carousel
+       swipe or a System node interaction. */
+    pointer-events: none;
+  }
+
+  /*
+   * A layer is a zero-size POINT that GSAP moves with the pointer.
+   *
+   * Its child is centred with `translate`, deliberately not `transform`: GSAP
+   * owns the layer's `transform` for position and the child's `transform` for
+   * state (offset, scale, rotation). Centring via `transform` would put two
+   * authors on one property and the running tween would win.
+   */
+  .cur-layer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    will-change: transform;
+  }
+
+  .cur-layer > * {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+
+  .cur-sys-svg {
+    display: block;
+    overflow: visible;
+  }
+
+  /* The precision core. The smallest mark either cursor makes. */
+  .cur-sys-dot {
+    display: block;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: var(--neuvo-ink);
+  }
+
+  /*
+   * The Reviews pair. Filled, unstroked, unequal — the lattice separates its
+   * cards by opacity and scale and never outlines them, and neither does this.
+   *
+   * The radius is 16.3% of the shape, which is the section's own
+   * `--review-radius` rule (Figma's 38 on a 233 card), so it stays
+   * proportional as the shapes scale rather than going slack.
+   */
+  .cur-rev-shape {
+    display: block;
+    border-radius: 16.3%;
+    will-change: transform;
+  }
+
+  .cur-rev-shape--front {
+    width: 22px;
+    height: 22px;
+    background: rgba(12, 12, 12, 0.3);
+  }
+
+  .cur-rev-shape--rear {
+    width: 22px;
+    height: 22px;
+    background: rgba(12, 12, 12, 0.14);
+  }
+
+  /*
+   * The Hero cursor. A 40px ink ring and a 6px core — the BOLDEST of the four,
+   * where it used to be the smallest.
+   *
+   * It was a 26px arc stroked at 0.34 alpha, which read beautifully in a
+   * screenshot and was effectively invisible on the Hero's white ground. The
+   * Hero is the first thing anyone sees, and a cursor that cannot be found on
+   * an empty white screen is not a cursor. Weight, not colour, is the fix:
+   * full-strength ink, a closed ring, a real core.
+   */
+  .cur-hero-ring {
+    display: block;
+    width: 44px;
+    height: 44px;
+    will-change: transform;
+  }
+
+  .cur-hero-skew {
+    display: block;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+  }
+
+  .cur-hero-svg {
+    display: block;
+    overflow: visible;
+  }
+
+  /*
+   * The strokes stay 1.75px and 3.5px on screen at EVERY state, because
+   * `vector-effect` opts them out of the ancestor scale. Without it the ring
+   * would thicken to 3.5px as it doubles onto the CTA and read as a blob; with
+   * it, an 80px ring is the same confident hairline as a 40px one.
+   */
+  [data-cur='hero-halo'] {
+    stroke: rgba(255, 255, 255, 0.92);
+  }
+
+  [data-cur='hero-line'] {
+    stroke: var(--neuvo-ink);
+  }
+
+  [data-cur='hero-fill'] {
+    fill: var(--neuvo-ink);
+  }
+
+  .cur-hero-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--neuvo-ink);
+    /* The core's own halo, for the same reason as the ring's. */
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+  }
+
+  /*
+   * The CTA label. 9px, tracked out, uppercase — small enough to read as a
+   * mark on the disc rather than as a word the cursor is carrying around.
+   * Empty and at zero opacity until a button with a `data-cursor-label` is
+   * under the pointer.
+   */
+  /* A frame with a size of its own, so the centring cannot be lost. */
+  .cur-hero-label-box {
+    display: flex;
+    width: 88px;
+    height: 88px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cur-hero-label {
+    display: block;
+    font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /*
+   * Over the two Hero CTAs the ground is black or red for the whole of their
+   * hover, so the cursor inverts wholesale: white ring, white disc, ink label.
+   * Every one of these is a colour, never a geometry — the cursor keeps its
+   * shape and its states across the swap.
+   */
+  .cur-root[data-cur-tone='dark'] [data-cur='hero-halo'] {
+    stroke: rgba(12, 12, 12, 0.5);
+  }
+
+  .cur-root[data-cur-tone='dark'] [data-cur='hero-line'] {
+    stroke: #ffffff;
+  }
+
+  .cur-root[data-cur-tone='dark'] [data-cur='hero-fill'] {
+    fill: #ffffff;
+  }
+
+  .cur-root[data-cur-tone='dark'] .cur-hero-dot {
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(12, 12, 12, 0.5);
+  }
+
+  .cur-root[data-cur-tone='dark'] .cur-hero-label {
+    color: var(--neuvo-ink);
+  }
+
+  /*
+   * The Recent Events cursor. Light, because the band is #050505 — the only
+   * one of the three that is not ink, and the fastest way to tell them apart.
+   *
+   * Nothing here is a ticket miniature: no notch mask, no glass, no
+   * backdrop-filter, no radius borrowed from the card. The section lends its
+   * PERFORATION and its travelling marker, and nothing else.
+   */
+  .cur-ev-svg {
+    display: block;
+    overflow: visible;
+  }
+
+  /*
+   * The marker: a vertical tick across the horizontal axis. A dot would have
+   * read as a third variation of the other two cursors; a tick crossing a line
+   * reads as a position in time.
+   */
+  .cur-ev-core {
+    display: block;
+    width: 2px;
+    height: 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .cur-ev-trail {
+    display: block;
+    border-radius: 999px;
+  }
+
+  .cur-ev-trail--near {
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .cur-ev-trail--far {
+    width: 2.5px;
+    height: 2.5px;
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  /*
+   * Over the light shapes inside the dark band — the two CTAs fill white on
+   * hover, and the QR caption is a white pill — the whole cursor goes ink at
+   * matching weights. Same geometry, same motion, same states.
+   */
+  .cur-root[data-cur-tone='light'] .cur-ev-core {
+    background: rgba(12, 12, 12, 0.92);
+  }
+
+  .cur-root[data-cur-tone='light'] .cur-ev-trail--near {
+    background: rgba(12, 12, 12, 0.5);
+  }
+
+  .cur-root[data-cur-tone='light'] .cur-ev-trail--far {
+    background: rgba(12, 12, 12, 0.26);
+  }
+
+  .cur-root[data-cur-tone='light'] [data-cur='ev-perf'] {
+    stroke: rgba(12, 12, 12, 0.34);
+  }
+
+  /*
+   * ADAPTIVE TONE, not inversion.
+   *
+   * Both sections are white grounds, but each holds genuinely dark shapes: the
+   * System Venn is filled #434343 / #242424, the active review portrait is a
+   * dark photograph, and a review arrow fills with ink from its own hover. An
+   * ink cursor vanishes into all three — measured, not predicted.
+   *
+   * The geometry, the motion and the states are untouched; only the colour
+   * flips, at the same weights, so the cursor keeps its identity.
+   */
+  .cur-root {
+    transition: none;
+  }
+
+  .cur-root[data-cur-tone='dark'] .cur-sys-dot {
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .cur-root[data-cur-tone='dark'] [data-cur='sys-ring-dotted'] {
+    stroke: rgba(255, 255, 255, 0.46);
+  }
+
+  .cur-root[data-cur-tone='dark'] [data-cur='sys-ring-solid'] {
+    stroke: rgba(255, 255, 255, 0.62);
+  }
+
+  .cur-root[data-cur-tone='dark'] [data-cur='sys-mid'] circle {
+    stroke: rgba(255, 255, 255, 0.4);
+  }
+
+  .cur-root[data-cur-tone='dark'] [data-cur='sys-axis'] line,
+  .cur-root[data-cur-tone='dark'] [data-cur='sys-axis'] circle {
+    stroke: rgba(255, 255, 255, 0.52);
+    fill: rgba(255, 255, 255, 0.52);
+  }
+
+  .cur-root[data-cur-tone='dark'] .cur-rev-shape--front {
+    background: rgba(255, 255, 255, 0.42);
+  }
+
+  .cur-root[data-cur-tone='dark'] .cur-rev-shape--rear {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .cur-root[data-cur-tone='dark'][data-cur-rev='card'] .cur-rev-shape--front {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .cur-root[data-cur-tone='dark'][data-cur-rev='card'] .cur-rev-shape--rear {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  /* The colour itself eases, so crossing onto a dark shape is a fade rather
+     than a flick. 160ms — faster than any state change, since this is
+     legibility and not expression. */
+  .cur-sys-dot,
+  .cur-rev-shape,
+  .cur-ev-core,
+  .cur-ev-trail,
+  .cur-hero-dot,
+  .cur-hero-label,
+  .cur-hero-svg circle,
+  .cur-sys-svg circle,
+  .cur-sys-svg line,
+  .cur-ev-svg path {
+    transition:
+      background-color 160ms linear,
+      box-shadow 160ms linear,
+      color 160ms linear,
+      stroke 160ms linear,
+      fill 160ms linear;
+  }
+
+  /* Over a card the pair overlaps, so both weights lift a little to keep the
+     merged form from reading as one flat block. */
+  .cur-root[data-cur-rev='card'] .cur-rev-shape--front {
+    background: rgba(12, 12, 12, 0.38);
+  }
+
+  .cur-root[data-cur-rev='card'] .cur-rev-shape--rear {
+    background: rgba(12, 12, 12, 0.2);
+  }
+
+  /* --- button hover: one recipe, one direction per section ----------------- */
+
+  /*
+   * Every button on the page hovers by growing a fill across itself. What the
+   * sections share is the MOTION — 280ms on the curve fitted from the
+   * reference recording, and an INSTANT exit, because the transition is
+   * declared inside `:hover` and on leaving there is nothing left to
+   * interpolate it. What differs per section is the direction the fill grows
+   * and the colour it is:
+   *
+   *   Hero                     rises from the bottom edge
+   *   System + Client Reviews  grows out of the centre
+   *   Recent Events            sweeps left to right   (`.ev-wipe`, below)
+   *
+   * Showreel had a fourth — a fill dropping from the top edge — for its "All
+   * Work's" pill. That button is gone and the section now has no buttons, so
+   * the direction and the two rules that darkened its label and dropped its
+   * icon's blend mode went with it rather than sitting here unused.
+   *
+   * Recent Events keeps its own class because it does something the others
+   * cannot: `mix-blend-mode: difference` to invert the button. That only works
+   * on black and white — inverting Hero's red pill would turn it cyan — so
+   * everywhere else the fill is an explicit colour.
+   *
+   * `z-index: -1` is the load-bearing trick. A negative-z pseudo-element
+   * paints ABOVE its element's own background but BELOW the element's in-flow
+   * content, so the fill slides under the label without the label needing a
+   * wrapper to be lifted above it. That matters because "Say Hello" holds a
+   * bare text node, which cannot take a z-index at all.
+   *
+   * Two properties make that safe, and both were measured rather than assumed:
+   * `position: relative`, without which `inset: 0` resolves against the
+   * nearest positioned ancestor (the fill escaped across the whole header),
+   * and `isolation: isolate`, so a negative z cannot drop behind the button.
+   */
+  .hv {
+    --hv-dur: 280ms;
+    --hv-ease: cubic-bezier(0.25, 0.5, 0.35, 0.9);
+    position: relative;
+    isolation: isolate;
+    /* Clips the fill to the button's own radius, so the fill needs none. */
+    overflow: hidden;
+  }
+
+  .hv::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    background: var(--hv-fill);
+    pointer-events: none;
+  }
+
+  /* Hero — up from the bottom edge. */
+  .hv--rise::after {
+    inset: auto 0 0 0;
+    height: 0;
+  }
+
+  /*
+   * System + Client Reviews — out of the centre. These controls are circles,
+   * so the fill is a circle too; 1.02 rather than 1 so no antialiased ring of
+   * the old surface survives at the edge, and `overflow: hidden` trims the
+   * overshoot.
+   */
+  .hv--centre::after {
+    inset: 0;
+    border-radius: 999px;
+    transform: scale(0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hv--rise:hover::after {
+      height: 100%;
+      transition: height var(--hv-dur) var(--hv-ease);
+    }
+
+    .hv--centre:hover::after {
+      transform: scale(1.02);
+      transition: transform var(--hv-dur) var(--hv-ease);
+    }
+  }
+
+  /*
+   * Keyboard parity, outside the hover query so it works on every device.
+   * `.hv-host` covers the one case where the focusable element is not the
+   * painted one — the Hero CTA, whose anchor owns the entrance transform while
+   * the span inside it owns the pill.
+   */
+  .hv--rise:focus-visible::after,
+  .hv-host:focus-visible .hv--rise::after {
+    height: 100%;
+    transition: height var(--hv-dur) var(--hv-ease);
+  }
+
+  .hv--centre:focus-visible::after,
+  .hv-host:focus-visible .hv--centre::after {
+    transform: scale(1.02);
+    transition: transform var(--hv-dur) var(--hv-ease);
+  }
+
+  /*
+   * Reduced motion. The state still changes — the fill is the affordance, and
+   * removing it would leave these buttons with no hover at all — it simply
+   * arrives at once instead of growing.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .hv--rise:hover::after,
+    .hv--centre:hover::after,
+    .hv--rise:focus-visible::after,
+    .hv--centre:focus-visible::after {
+      transition: none;
+    }
+  }
+
+  /*
+   * Footer links. Not a section, and not pills — a growing fill is the wrong
+   * mechanism for a plain text link, so these keep a colour change and simply
+   * share the same duration and curve as every other hover on the page.
+   */
+  .footer-link {
+    transition: color var(--hv-dur, 280ms)
+      var(--hv-ease, cubic-bezier(0.25, 0.5, 0.35, 0.9));
+  }
+
+  /* --- the footer reveal ----------------------------------------------------
+   *
+   * Recent Events sits OVER the footer and uncovers it as the page bottoms
+   * out. That is the same hand-off Works/System and Reviews/Recent Events
+   * already make further up, so it reads as the last beat of a pattern the
+   * page has rather than as a new trick.
+   *
+   * The geometry:
+   *
+   *   .footer-reveal         margin-top: -H       pulls the box up BEHIND
+   *                                               Recent Events
+   *   .footer-reveal-track   height: H + gap      puts the footer back down at
+   *                                               exactly its own place, and is
+   *                                               the room it travels through
+   *   #footer                sticky, bottom: 0    holds it against the foot of
+   *                                               the viewport while the black
+   *                                               band rides up over it
+   *
+   * THE ROOM HAS TO BE A SIBLING, not padding on the wrapper. A sticky box is
+   * constrained to its containing block's CONTENT box, so `padding-top: H`
+   * here put the footer flush against the top of that box and left it with
+   * exactly zero travel — measured: the footer tracked the scroll 1:1 and
+   * never stuck at all. An empty track has the same effect on layout and gives
+   * the box somewhere to go. It is also the shape the two hand-offs in
+   * app/page.tsx already use.
+   *
+   * THE MARGIN AND THE TRACK CANCEL. The document is exactly as tall as it was
+   * before, and — because `calc(0px * -1)` and `calc(0px + gap)` sum the same
+   * as `-H` and `H + gap` — it is also exactly as tall BEFORE `--footer-h` is
+   * measured as after. Nothing reflows when the value lands: no layout shift,
+   * and no ScrollTrigger refresh.
+   *
+   * The travel is precisely `H + gap`, which is precisely what the
+   * furthest-covered position asks for. One pixel short and the footer would
+   * drift during the reveal instead of holding still.
+   *
+   * LAYERING IS RECENT EVENTS' OWN `z-40` AGAINST THIS `z-0`. `<main>` is
+   * deliberately left alone: it creates no stacking context today, so its
+   * positioned sections already sit in the root context above this one.
+   * Giving it `z-index: 1` would work too, but it would trap the cursor
+   * (`.cur-root`, z-60, mounted inside it) under the nav.
+   */
+  .footer-reveal {
+    position: relative;
+    z-index: 0;
+    margin-top: calc(var(--footer-h, 0px) * -1);
+    /* The card floats off the foot of the page as well as off Recent Events —
+       without this its lower corners land on the viewport edge and the radius
+       there is never seen. Padding, so it sits OUTSIDE the sticky containing
+       block and takes nothing away from the travel. */
+    padding-bottom: var(--footer-gap);
+    background: var(--neuvo-ground);
+  }
+
+  .footer-reveal-track {
+    height: calc(var(--footer-h, 0px) + var(--footer-gap));
+  }
+
+  /*
+   * `bottom` is the gap while the footer FITS the viewport: it holds one float
+   * clear of the foot and Recent Events uncovers it from the bottom edge up.
+   *
+   * It has to be the GAP and not zero. Held against the very bottom the footer
+   * would have to slide up by the gap at the last moment to reach its resting
+   * place, and a 20px lurch at the end of the reveal is exactly the jump this
+   * is supposed to avoid. Held one gap clear, the pinned position and the
+   * resting position are the same position, and nothing moves.
+   *
+   * When the footer is TALLER than the viewport — every phone, where it runs
+   * about 855px against an 844px screen — that offset would park its top
+   * permanently above the viewport and the logo and the headline could never
+   * be read at all. The offset goes negative there and pins the footer by its
+   * TOP instead, so it is uncovered downward and then simply scrolls once
+   * Recent Events has cleared. One expression, both cases, no breakpoint, and
+   * it eases between them for the footers that land in between.
+   *
+   * `svh` and not `dvh`: dvh changes as a mobile toolbar collapses, and a
+   * sticky offset that changes mid-scroll is a jump.
+   */
+  #footer {
+    position: sticky;
+    bottom: min(var(--footer-gap), calc(100svh - var(--footer-h, 0px)));
+  }
+
+  /*
+   * Reduced motion: the footer returns to the flow.
+   *
+   * Nothing here animates on a timer, but a surface that holds still while the
+   * page moves over it is parallax, and parallax is the thing 2.3.3 asks to be
+   * offered without. The corners, the ground and the float all stay — only the
+   * decoupling goes. The padding still adds up to the same document height.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .footer-reveal {
+      margin-top: 0;
+    }
+
+    .footer-reveal-track {
+      height: var(--footer-gap);
+    }
+
+    #footer {
+      position: static;
+    }
+  }
+
+  /* --- button hover: the invert wipe --------------------------------------- */
+
+  /*
+   * MEASURED off the reference recording, frame by frame at 30fps, across its
+   * three hover cycles:
+   *
+   *  - a fill enters from the LEFT and sweeps right, reaching the far end in
+   *    267ms, 267ms and 300ms respectively
+   *  - the leading edge is a rounded cap, not a straight line: early in the
+   *    sweep the shape is a tall lens, which is what a stadium narrower than
+   *    its own height looks like
+   *  - the label and the icon INVERT as the edge passes over them, per pixel,
+   *    so mid-sweep the first letters are already dark while the last are
+   *    still light
+   *  - leaving is INSTANT: one frame in all three cycles, never a reverse
+   *    sweep
+   *
+   * All four fall out of one pseudo-element.
+   *
+   * `mix-blend-mode: difference` against white IS inversion, so a white pill
+   * growing across the button inverts everything under it — background, label
+   * and icon alike — with no duplicate markup and no second palette to keep in
+   * sync. One rule therefore serves both polarities: the white pill goes black
+   * and the black pills go white, each with its contents flipped to match.
+   *
+   * `border-radius: 999px` gives the rounded cap for free. CSS scales radii
+   * down to fit the box, so a narrow fill is a lens and a full-width one is a
+   * pill matching the button — the exact shape sequence in the recording.
+   *
+   * The transition lives INSIDE `:hover`. On leaving, the rule stops applying
+   * and the width snaps back with nothing to interpolate it, which is how the
+   * reference behaves and not something a transition on the base rule can do.
+   */
+  .ev-wipe {
+    /*
+     * 280ms is the mean of the three measured cycles.
+     *
+     * The bezier is fitted to the measured edge positions and is NOT
+     * --ease-out: that token is cubic-bezier(0.23, 1, 0.32, 1), which has the
+     * edge 65% of the way across by a fifth of the duration where the
+     * reference is at 38%. It overshoots badly enough to read as a different
+     * move, so this one gets its own curve.
+     */
+    --wipe-in: width 280ms cubic-bezier(0.25, 0.5, 0.35, 0.9);
+    /* The roll runs on the wipe's clock, so the pair reads as one gesture. */
+    --roll-dur: 280ms;
+    --roll-ease: cubic-bezier(0.25, 0.5, 0.35, 0.9);
+    position: relative;
+    /* Confines the blend to this button. Without it the difference would
+       reach through to the section behind and invert the band itself. */
+    isolation: isolate;
+    /* Keeps the fill inside the button's own silhouette even where its radius
+       and the fill's disagree. */
+    overflow: hidden;
+  }
+
+  .ev-wipe::after {
+    content: '';
+    position: absolute;
+    /* Anchored left, which is what makes the sweep directional. */
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: 999px;
+    background: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ev-wipe:hover::after {
+      width: 100%;
+      transition: var(--wipe-in);
+    }
+  }
+
+  /* Outside the hover query on purpose: a keyboard gets the same wipe on every
+     device, where a pointer only gets it where hovering means something. */
+  .ev-wipe:focus-visible::after {
+    width: 100%;
+    transition: var(--wipe-in);
+  }
+
+  /* --- the label roll ------------------------------------------------------ */
+
+  /*
+   * On top of the invert wipe, every button in this section rolls its contents:
+   * what is there slides up and out while an identical copy rises into its
+   * place. Same 280ms and same curve as the wipe, so the two read as one
+   * gesture rather than two things happening at once, and the same instant
+   * exit — the transitions are declared inside `:hover`.
+   *
+   * TWO REAL COPIES, not a `content: attr()` pseudo. Generated content is
+   * exposed to some screen readers, which would have made the accessible name
+   * "Join Our CommunityJoin Our Community"; a real element can carry
+   * `aria-hidden` and be ignored.
+   *
+   * The roll sits UNDER the wipe's pseudo-element, so the inversion applies to
+   * whichever copy is currently showing, for free.
+   */
+  .ev-roll {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    /* Clips both copies to one line's box; without it the incoming copy is
+       visible below the button before it moves. */
+    overflow: hidden;
+  }
+
+  .ev-roll-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Inherited so a button with a gap between label and icon keeps it inside
+       the roll, where the contents now live. */
+    gap: inherit;
+    white-space: nowrap;
+  }
+
+  /*
+   * The incoming copy is taken out of flow so the outgoing one alone defines
+   * the roll's box — two in-flow copies would have made the button twice as
+   * tall.
+   */
+  .ev-roll-face--in {
+    position: absolute;
+    inset: 0;
+    transform: translateY(100%);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ev-wipe:hover .ev-roll-face {
+      transform: translateY(-100%);
+      transition: transform var(--roll-dur) var(--roll-ease);
+    }
+
+    .ev-wipe:hover .ev-roll-face--in {
+      transform: translateY(0);
+      transition: transform var(--roll-dur) var(--roll-ease);
+    }
+  }
+
+  .ev-wipe:focus-visible .ev-roll-face {
+    transform: translateY(-100%);
+    transition: transform var(--roll-dur) var(--roll-ease);
+  }
+
+  .ev-wipe:focus-visible .ev-roll-face--in {
+    transform: translateY(0);
+    transition: transform var(--roll-dur) var(--roll-ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /*
+     * No roll at all here, unlike the wipe. The wipe is the affordance and has
+     * to survive; the roll is decoration on top of it, and a label that jumps
+     * to a duplicate of itself communicates nothing.
+     */
+    .ev-wipe:hover .ev-roll-face,
+    .ev-wipe:hover .ev-roll-face--in,
+    .ev-wipe:focus-visible .ev-roll-face,
+    .ev-wipe:focus-visible .ev-roll-face--in {
+      transform: none;
+      transition: none;
+    }
+
+    .ev-roll-face--in {
+      /* Would otherwise sit exactly on top of the copy that is staying. */
+      display: none;
+    }
+  }
+
+  /* --- the featured card --------------------------------------------------- */
+
+  /*
+   * The notched boundary — Figma's boolean `0:192`.
+   *
+   * MEASURED off the subtracted ellipses: nine r15 circles centred exactly on
+   * each side edge at a pitch of height/9, the right column staggered a third
+   * of a pitch above the left, plus one r40 circle centred on the top edge and
+   * one on the bottom, both 73.2% across.
+   *
+   * A CSS mask rather than positioned divs: four layers instead of twenty-one
+   * nodes, and the notches are real holes, so the section shows through them
+   * and the boundary stays correct at any card size. `mask-composite: intersect`
+   * is what unions the holes — with the default `add` the layers would fill
+   * each other's holes back in.
+   */
+  .ev-card {
+    --notch-r: 15px;
+    --notch-cap: 40px;
+    --notch-pitch: calc(100% / 9);
+    position: relative;
+    /* Trimmed from 4.5rem: the section is one viewport now, and the header,
+       the card and the CTA group all have to fit inside it. */
+    /* Tight to the header. The ticket keeps growing and the extra has to come
+       from somewhere for the section to stay one viewport. */
+    margin-top: clamp(1rem, 1.5vw, 1.25rem);
+    /*
+     * The ticket runs WIDER than the text column it sits in. Figma insets it
+     * 31px inside the header frame; at that width the card was mostly empty
+     * through the middle, so it breaks out either side instead — the same
+     * relationship the System field has to its own heading.
+     */
+    /*
+     * INSET, not broken out. The ticket used to run wider than its text
+     * column; narrower and taller reads better here, and it is also what
+     * gives the drifting shapes either side of it room to be seen.
+     */
+    margin-inline: clamp(0rem, 3.4vw, 3.0625rem);
+    border-radius: clamp(1.25rem, 2vw, 1.75rem);
+
+    /*
+     * GLASS. Built on the project's own `.glass-card` recipe — translucent
+     * white surface, blur with a little saturation, and an inset top edge —
+     * but not that class: `.glass-card` carries a real `border`, and a border
+     * on a masked element gets sliced open at every notch. The edge is an
+     * inset shadow instead, which the mask cuts cleanly.
+     *
+     * Weaker than `.glass-card` (0.045 against 0.07) because that one sits on
+     * project photography and this sits on a near-black band, where the same
+     * value reads as milky grey rather than glass.
+     */
+    background: linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.028) 46%,
+      rgba(255, 255, 255, 0.055) 100%
+    );
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    box-shadow:
+      0 18px 50px -12px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+
+    /*
+     * A floor rather than a fixed height, so the card keeps its proportions
+     * when the copy is short but still grows if it is not. Every number in the
+     * section's vertical rhythm is trimmed against this one to keep the whole
+     * band inside a single viewport.
+     */
+    min-height: clamp(19rem, 34vw, 30.5rem);
+
+    --notch-side-l: radial-gradient(
+      circle var(--notch-r) at 0 50%,
+      transparent 99%,
+      #000 100%
+    );
+    --notch-side-r: radial-gradient(
+      circle var(--notch-r) at 100% 50%,
+      transparent 99%,
+      #000 100%
+    );
+    --notch-cap-t: radial-gradient(
+      circle var(--notch-cap) at 73.2% 0,
+      transparent 99%,
+      #000 100%
+    );
+    --notch-cap-b: radial-gradient(
+      circle var(--notch-cap) at 73.2% 100%,
+      transparent 99%,
+      #000 100%
+    );
+
+    -webkit-mask-image: var(--notch-side-l), var(--notch-side-r),
+      var(--notch-cap-t), var(--notch-cap-b);
+    mask-image: var(--notch-side-l), var(--notch-side-r), var(--notch-cap-t),
+      var(--notch-cap-b);
+    -webkit-mask-size: 100% var(--notch-pitch), 100% var(--notch-pitch),
+      100% 100%, 100% 100%;
+    mask-size: 100% var(--notch-pitch), 100% var(--notch-pitch), 100% 100%,
+      100% 100%;
+    /* The -0.35 pitch offset is the measured stagger between the two sides. */
+    -webkit-mask-position: 0 0, 0 calc(var(--notch-pitch) * -0.35), 0 0, 0 0;
+    mask-position: 0 0, 0 calc(var(--notch-pitch) * -0.35), 0 0, 0 0;
+    -webkit-mask-repeat: repeat-y, repeat-y, no-repeat, no-repeat;
+    mask-repeat: repeat-y, repeat-y, no-repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  /*
+   * Ticket hover.
+   *
+   * Gated on `data-events-settled`, which the entrance stamps only once it has
+   * finished and cleared its inline transforms. Without the gate the
+   * transition would interpolate every frame GSAP writes to the same property
+   * and the card would arrive late and damped — the bug the View Past Events
+   * pill hit earlier.
+   *
+   * A 4px lift and a brighter surface. The glass does most of the work: more
+   * light in the gradient reads as the card catching the shapes behind it.
+   */
+  .ev-section[data-events-settled] .ev-card {
+    transition:
+      transform 420ms var(--ease-out),
+      box-shadow 420ms var(--ease-out),
+      background 420ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ev-section[data-events-settled] .ev-card:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(
+        158deg,
+        rgba(255, 255, 255, 0.105) 0%,
+        rgba(255, 255, 255, 0.045) 46%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      box-shadow:
+        0 26px 64px -14px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+    }
+  }
+
+  /*
+   * Content sits in its own element so the card's mask cannot clip the text.
+   * A mask applies to descendants, and a notch crossing the QR panel would
+   * take a bite out of it.
+   */
+  .ev-card-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 7.9vw, 6.3125rem);
+    padding: clamp(1.5rem, 2.6vw, 2.25rem) clamp(1.5rem, 2.8vw, 2.25rem);
+    /* Fills the card's new minimum height rather than sitting in the middle
+       of it, so the three bands spread instead of clustering. */
+    min-height: inherit;
+  }
+
+  .ev-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    /* Figma `0:215` sets 60px between the headline block and the details row. */
+    gap: clamp(1.5rem, 3.6vw, 2.875rem);
+    /*
+     * CENTRED, not `space-between`.
+     *
+     * Figma anchors the headline to the top of the card and the details to the
+     * bottom, which works there because its description is four lines of lorem
+     * and fills the span between them. Ours is one sentence, so on a card this
+     * tall `space-between` opened a ~190px hole through the middle.
+     *
+     * Centred, the three tiers read as one block and sit level with the QR
+     * panel, which is centred too. WHEN THE REAL DESCRIPTION ARRIVES and runs
+     * to three or four lines, put `space-between` back and the card returns to
+     * the reference's top-and-bottom anchoring on its own.
+     */
+    justify-content: center;
+    min-width: 0;
+    align-self: stretch;
+  }
+
+  .ev-headline {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vw, 0.75rem);
+  }
+
+  .ev-blurb {
+    /* Widened twice with the copy: 30rem ran the longer paragraph to six
+       lines, 38rem to four. At 46rem it holds three, which is what keeps the
+       taller ticket inside a single viewport. */
+    max-width: 46rem;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  /* Figma `0:219` — the two metadata columns, 21px apart. */
+  .ev-details {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  }
+
+  .ev-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.5rem, 1.1vw, 0.875rem);
+  }
+
+  .ev-meta-text {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.25rem, 0.5vw, 0.375rem);
+  }
+
+  .ev-meta-icon {
+    width: clamp(1rem, 1.6vw, 1.375rem);
+    height: clamp(1rem, 1.6vw, 1.375rem);
+    flex: 0 0 auto;
+    margin-top: 0.35em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /*
+   * Figma `0:224` — a black pill with the arrow on its LEFT. Black on a
+   * charcoal card is the point: it reads as recessed into the surface rather
+   * than as a button sitting on top of it.
+   */
+  .ev-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    /*
+     * Kept from the narrow-ticket pass. It is a pill, and wrapping turned it
+     * into a four-line blob at 813px; nothing about the wider card makes that
+     * safe again, it just stops being reachable.
+     */
+    white-space: nowrap;
+    margin-top: clamp(0.375rem, 0.8vw, 0.625rem);
+    padding: clamp(0.5rem, 0.8vw, 0.625rem) clamp(0.875rem, 1.4vw, 1.125rem);
+    border-radius: 46px;
+    background: #000000;
+  }
+
+  .ev-time-arrow {
+    width: clamp(1.125rem, 2.1vw, 1.75rem);
+    height: auto;
+    flex: 0 0 auto;
+  }
+
+  .ev-contact {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vw, 0.8125rem);
+  }
+
+  /* --- QR panel ------------------------------------------------------------ */
+
+  /*
+   * Figma `0:234` is 222px wide. Enlarged from there: the panel is the second
+   * thing in the ticket and at 222px the code well was smaller than a phone
+   * camera wants. The gradient, the radius and the dashed inner block are
+   * Figma's, unchanged.
+   */
+  .ev-qr {
+    flex: 0 0 auto;
+    width: clamp(9rem, 21vw, 17.5rem);
+    padding: clamp(0.75rem, 1.3vw, 1rem) clamp(0.875rem, 1.3vw, 1.0625rem);
+    border-radius: 21px;
+    background: linear-gradient(
+      143.5deg,
+      rgba(93, 93, 93, 0.2) 3.6%,
+      rgba(195, 195, 195, 0.2) 96.4%
+    );
+  }
+
+  /* The dashed white border is Figma's, and it sits on the inner block. */
+  .ev-qr-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px dashed rgba(255, 255, 255, 0.85);
+    border-radius: 21px;
+    overflow: hidden;
+  }
+
+  .ev-qr-code {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 7%;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .ev-qr-code img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /*
+   * The scanner frame: four corner brackets, marking out where the code goes.
+   *
+   * Eight gradient layers on one element rather than eight boxes — two per
+   * corner, an arm each way, each sized and placed by `background-position`.
+   * `--len` is a percentage, so the brackets keep their proportion at every
+   * panel size, and the whole thing stays crisp because it is a solid fill and
+   * not a scaled image.
+   */
+  .ev-qr-frame {
+    position: absolute;
+    inset: 4%;
+    pointer-events: none;
+    --b: 2px;
+    --len: 20%;
+    --arm: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+    background-image: var(--arm), var(--arm), var(--arm), var(--arm),
+      var(--arm), var(--arm), var(--arm), var(--arm);
+    background-repeat: no-repeat;
+    background-size:
+      var(--len) var(--b),
+      var(--b) var(--len),
+      var(--len) var(--b),
+      var(--b) var(--len),
+      var(--len) var(--b),
+      var(--b) var(--len),
+      var(--len) var(--b),
+      var(--b) var(--len);
+    background-position:
+      left top,
+      left top,
+      right top,
+      right top,
+      left bottom,
+      left bottom,
+      right bottom,
+      right bottom;
+  }
+
+  /* Deliberately conspicuous: Figma's QR node exports empty, so there is no
+     code to show and inventing one would encode a destination nobody chose. */
+  .ev-qr-todo {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: clamp(0.625rem, 1vw, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .ev-qr-todo em {
+    font-size: 0.85em;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Figma `0:237` — a white pill filling the panel's bottom edge. */
+  .ev-qr-caption {
+    padding: clamp(0.375rem, 0.8vw, 0.625rem);
+    background: #ffffff;
+    color: #000000;
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(0.8125rem, 1.5625vw, 1.25rem);
+    line-height: 1.2;
+  }
+
+  /* --- community CTAs ----------------------------------------------------- */
+
+  /*
+   * Figma `0:246`. Inside this section, not below it — an 8px gap and one
+   * shared surface is what makes the pair read as a single CTA rather than a
+   * button with a social icon next to it.
+   */
+  .ev-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: clamp(1rem, 1.35vw, 1.25rem);
+  }
+
+  .ev-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(3.25rem, 6.2vw, 5rem);
+    padding: 0 clamp(1.75rem, 4vw, 3.25rem);
+    border-radius: 44px;
+    background: #000000;
+    color: #ffffff;
+    font-size: clamp(0.9375rem, 1.875vw, 1.5rem);
+    /* The pill is black on a near-black band, so it needs an edge to exist. */
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .ev-cta-discord {
+    display: grid;
+    place-items: center;
+    width: clamp(3.25rem, 6.2vw, 5rem);
+    height: clamp(3.25rem, 6.2vw, 5rem);
+    border-radius: 46px;
+    background: #000000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .ev-cta-discord-mark {
+    width: 46%;
+    height: auto;
+  }
+
+  /* Both CTAs hover through `.ev-wipe`. Their inset ring inverts with the rest
+     of the button, so the white hover state gets a dark hairline edge — which
+     is what the reference shows, and it comes for free. */
+
+  .ev-cta-primary:focus-visible,
+  .ev-cta-discord:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  /* --- desktop: the Figma composition, 1024 and up ------------------------- */
+
+  @media (min-width: 1024px) {
+    /*
+     * Figma `0:180` is `items-end` with a 72px gap — the title block and the
+     * pill share a baseline, which is why the pill sits level with "Pulse"
+     * rather than up beside the label.
+     */
+    .ev-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: clamp(2rem, 5.6vw, 4.5rem);
+    }
+
+    .ev-head-text {
+      /* Narrowed from `1 1 auto`: the title needs ~670px at 78px, and the rest
+         of the row is what the standfirst lives in. */
+      flex: 0 1 auto;
+      max-width: 46rem;
+      min-width: 0;
+    }
+
+    .ev-head-side {
+      flex: 1 1 auto;
+      align-items: flex-end;
+      text-align: right;
+      min-width: 0;
+    }
+
+    .ev-standfirst {
+      max-width: 26rem;
+    }
+
+    .ev-past-slot {
+      align-self: flex-end;
+      margin-bottom: clamp(0.25rem, 0.6vw, 0.5rem);
+    }
+  }
+
+  /* --- below 1024: stacked, in the brief's order --------------------------- */
+
+  @media (max-width: 1023px) {
+    /*
+     * The card stacks: heading, description, details, contact, QR. The notch
+     * mask is kept — it is a percentage pitch, so nine per side survives the
+     * change of shape.
+     */
+    /*
+     * Stops trying to be one viewport here. At 390 the header, a stacked card
+     * and two rows of controls do not fit 844px without shrinking the type
+     * below the site's floor, and cropping the CTA would be worse.
+     */
+    .ev-section {
+      min-height: 0;
+      padding-block: clamp(3rem, 9vw, 4.5rem);
+    }
+
+    .ev-card {
+      /* No breaking out sideways when the column is already the viewport, and
+         no minimum height — the stacked content is taller than it anyway. */
+      margin-inline: 0;
+      min-height: 0;
+    }
+
+
+    .ev-card-inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    .ev-details {
+      flex-direction: column;
+      gap: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    .ev-qr {
+      /* Follows the panel's new desktop size rather than staying at Figma's
+         222px — a stacked card has the width to spare, and the code well is
+         the one thing a phone actually points a camera at. */
+      width: min(17.5rem, 74vw);
+      margin-inline: auto;
+    }
+
+    /*
+     * The two large caps go. They sit 73.2% across the top and bottom edges,
+     * which is empty space on a 1063px card and straight through the event
+     * heading on a 345px one. A zero radius makes those two mask layers
+     * no-ops; the nine scallops per side stay, so the boundary still reads as
+     * the same shape.
+     */
+    .ev-card {
+      --notch-cap: 0px;
+    }
+
+    .ev-blurb {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    /* The CTA pair would overflow side by side at this width. Stacking keeps
+       them a group — same gap, same surface, still centred. */
+    .ev-cta {
+      flex-direction: column;
+    }
+
+    .ev-cta-primary {
+      width: 100%;
+      max-width: 22rem;
+    }
+  }
+
+  /*
+   * Reduced motion. The entrance is cut in the hook; this covers the hover
+   * transitions. Everything stays operable.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .ev-email {
+      transition: none;
+    }
+
+    .ev-section[data-events-settled] .ev-card:hover {
+      transform: none;
+    }
+
+    .ev-section[data-events-settled] .ev-card {
+      transition: none;
+    }
+
+    /* The background shapes hold still. They keep their positions and their
+       opacities, so the composition is unchanged — it simply stops moving. */
+    .ev-sphere,
+    .ev-line,
+    .ev-line-streak,
+    .ev-line-ball,
+    .ev-orbit,
+    .ev-orbit-ball {
+      animation: none;
+      will-change: auto;
+    }
+
+    /* The pointer parallax is switched off in the component, so the layers
+       never get a transform — this just drops the compositor hint. */
+    .ev-par {
+      will-change: auto;
+    }
+
+    /* Parked mid-line rather than at the left end, so a stopped line still
+       reads as a path with something on it. */
+    .ev-line-ball {
+      left: 50%;
+    }
+
+    /*
+     * The wipe becomes a state rather than a sweep: the button still inverts
+     * on hover, so the affordance survives, but it arrives at once instead of
+     * travelling across.
+     */
+    .ev-wipe:hover::after,
+    .ev-wipe:focus-visible::after {
+      transition: none;
+    }
+  }
+
+  /* --- hover: the preview cards ------------------------------------------ */
+
+  /*
+   * The fanned pair that rises out of the pill's top edge. Geometry MEASURED
+   * from the earlier recording: a 220x165 front card settling at -4deg and a
+   * 180x135 back card at +8deg.
+   *
+   * These are an entrance, so they keep the strong --ease-out curve — unlike the
+   * slide, which is feedback. They start at scale .82/.78 rather than near zero:
+   * nothing in the real world appears from nothing, and the fan still reads.
+   *
+   * `pointer-events: none` throughout, so the cards can never take the hover
+   * from the pill beneath them and flicker.
+   */
+  .system-cards {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    width: 220px;
+    height: 165px;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .system-card {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #ffffff;
+    border: 1px solid rgba(12, 12, 12, 0.1);
+    box-shadow:
+      0 18px 40px rgba(12, 12, 12, 0.26),
+      0 2px 6px rgba(12, 12, 12, 0.1);
+    opacity: 0;
+  }
+
+  /* A single light sweep across the top edge — the glass tell, toned for a
+     white ground. */
+  .system-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      transparent 38%
+    );
+  }
+
+  .system-card--front {
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    height: 165px;
+    z-index: 2;
+    transform: translate(-28px, 16px) scale(0.82) rotate(-16deg);
+    transition:
+      transform 260ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+
+  .system-card--back {
+    left: 104px;
+    bottom: 18px;
+    width: 180px;
+    height: 135px;
+    z-index: 1;
+    /* A flatter shadow than the front card, so the pair reads as stacked depth
+       rather than two cards at the same height. */
+    box-shadow: 0 10px 24px rgba(12, 12, 12, 0.2);
+    transform: translate(-16px, 16px) scale(0.78) rotate(-6deg);
+    /* 60ms behind the front card — the fan opens rather than snapping flat. */
+    transition:
+      transform 290ms var(--ease-out) 60ms,
+      opacity 240ms var(--ease-out) 60ms;
+  }
+
+  /* --- hover, and the will-change lifecycle ----------------------------- */
+
+  /* Compositor layers for the entrance only. `data-settled` is set once the
+     last transition has landed. */
+  .system-graph:not([data-settled]) [data-anim] {
+    will-change: opacity, transform;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /*
+     * Gated on [data-settled], not [data-revealed]: a pill must not be dragged
+     * into its hover state while it is still expanding, or the two would be
+     * writing the same transforms at once.
+     *
+     * Core tier only — context nodes are supporting, and get opacity alone.
+     */
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .system-pill {
+      transform: translateY(-2px);
+      background-color: #1c1c1f;
+      box-shadow:
+        0 10px 26px rgba(12, 12, 12, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .system-graph[data-settled]
+      .system-node[data-tier='core'][data-side='product']:hover
+      .system-pill {
+      background-color: var(--neuvo-red);
+      box-shadow:
+        0 10px 26px rgba(12, 12, 12, 0.28),
+        0 0 24px rgba(255, 7, 7, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /*
+     * The interaction: the icon brightens in place, the label makes a small move
+     * left, and the arrow arrives in the space the pill already reserves for it
+     * (padding-right). Nothing is clipped and nothing leaves the pill, so the
+     * node keeps its glyph and its label legible the whole way through.
+     *
+     * The pill's box never changes size, so neighbours cannot move.
+     */
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .pill-icon svg {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .pill-label {
+      transform: translateX(-5px);
+    }
+
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .pill-arrow {
+      transform: translate(0, -50%);
+      opacity: 1;
+    }
+
+    .system-graph[data-settled] .system-node[data-tier='core']:hover .system-card {
+      opacity: 1;
+    }
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .system-card--front {
+      transform: translate(0, 0) scale(1) rotate(-4deg);
+    }
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .system-card--back {
+      transform: translate(0, 0) scale(1) rotate(8deg);
+    }
+
+    /* The hovered node rises so its cards are never clipped behind a
+       neighbouring pill. */
+    .system-graph[data-settled] .system-node[data-tier='core']:hover {
+      z-index: 20;
+    }
+
+    /* Context nodes: the previously approved restrained response, no arrow. */
+    .system-graph[data-settled]
+      .system-node[data-tier='context']:hover
+      .system-pill {
+      background-color: rgba(12, 12, 12, 0.05);
+      border-color: rgba(12, 12, 12, 0.26);
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Keyboard parity: the pills are not links, so they are not focusable, but if
+     they ever become so the focus state must match the hover state. */
+  .system-node[data-tier='core']:focus-within .pill-label {
+    transform: translateX(-5px);
+  }
+  .system-node[data-tier='core']:focus-within .pill-icon svg {
+    opacity: 1;
+  }
+  .system-node[data-tier='core']:focus-within .pill-arrow {
+    transform: translate(0, -50%);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* State changes are feedback, so they stay. Movement is decoration, so it
+       goes — the same split Works.tsx makes for its cursor. */
+    .system-pill,
+    .pill-label,
+    .pill-icon svg,
+    .pill-arrow,
+    .pill-reveal,
+    .system-card,
+    .system-venn-shape,
+    .system-venn-labels {
+      transition: none;
+    }
+
+    /* The cards still appear — they carry information. They just do not fly. */
+    .system-card--front {
+      transform: rotate(-4deg);
+    }
+    .system-card--back {
+      transform: rotate(8deg);
+    }
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .system-card--front {
+      transform: rotate(-4deg);
+    }
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .system-card--back {
+      transform: rotate(8deg);
+    }
+
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .system-pill,
+    .system-graph[data-settled]
+      .system-node[data-tier='context']:hover
+      .system-pill,
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .pill-label,
+    .system-graph[data-settled]
+      .system-node[data-tier='core']:hover
+      .pill-icon svg {
+      transform: none;
+    }
+
+
+    /* The arrow still appears, it just does not travel. */
+    .pill-arrow {
+      transform: translate(0, -50%);
+    }
+  }
+
+  /* Scrollbar Styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Reduced motion, Our System.
+ *
+ * The global block above collapses transition *duration* but not
+ * transition-delay, so a node carrying `transition-delay: 990ms` would still
+ * sit invisible for a second before snapping in. This zeroes the delays too.
+ * It has to come after that block to win the !important tie.
+ *
+ * `SystemGraph` also starts in its revealed state when reduced motion is set,
+ * so the final state is the first paint and there is no reveal to suppress.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-anim] {
+    transition-delay: 0ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Custom Utilities */
+.container {
+  width: 100%;
+  max-width: var(--spacing-container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.section {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}

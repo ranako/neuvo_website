@@ -1,0 +1,247 @@
+- generic [ref=f9e1]:
+  - status "Loading" [ref=f9e2]
+  - main [ref=f9e12]:
+    - region "Neuvo — we design what hasn't been seen" [ref=f9e13]:
+      - generic [ref=f9e14]:
+        - link "Neuvo — home" [ref=f9e15] [cursor=pointer]:
+          - /url: /
+          - img "Neuvo" [ref=f9e16]
+        - link "Say Hello" [ref=f9e17] [cursor=pointer]:
+          - /url: "#contact"
+      - generic [ref=f9e19]:
+        - paragraph [ref=f9e20]: from visitor to loyal customer
+        - heading "We Design What Hasn’t been Seen" [level=1] [ref=f9e22]:
+          - generic [ref=f9e24]:
+            - generic [ref=f9e25]: We
+            - generic [ref=f9e27]: Design
+            - generic [ref=f9e29]: What
+            - generic [ref=f9e31]: Hasn’t
+            - generic [ref=f9e33]: been
+            - generic [ref=f9e35]: Seen
+        - link "Start your project now" [ref=f9e37] [cursor=pointer]:
+          - /url: "#contact"
+    - region [ref=f9e39]:
+      - heading "Selected work" [level=2] [ref=f9e40]
+    - region [ref=f9e45]:
+      - generic [ref=f9e46]:
+        - paragraph [ref=f9e47]:
+          - generic [ref=f9e48]: "01"
+          - generic [ref=f9e49]: Selected work
+        - heading "A field guide of recent obsessions" [level=2] [ref=f9e50]
+        - generic [ref=f9e51]:
+          - generic [ref=f9e52]:
+            - generic [ref=f9e53]:
+              - link [ref=f9e54] [cursor=pointer]:
+                - /url: /work/meridian
+                - generic [ref=f9e55]:
+                  - img "Meridian" [ref=f9e58]
+                  - generic [ref=f9e59]:
+                    - paragraph [ref=f9e60]: Meridian
+                    - paragraph [ref=f9e61]: Meridian Foundry - Identity ,Type
+              - link [ref=f9e62] [cursor=pointer]:
+                - /url: /work/olan-25
+                - generic [ref=f9e63]:
+                  - img "Olan/25" [ref=f9e66]
+                  - generic [ref=f9e67]:
+                    - paragraph [ref=f9e68]: Olan/25
+                    - paragraph [ref=f9e69]: Meridian Foundry - Identity ,Type
+            - link [ref=f9e70] [cursor=pointer]:
+              - /url: /work/olan-25-editorial
+              - generic [ref=f9e71]:
+                - img "Olan/25" [ref=f9e74]
+                - generic [ref=f9e75]:
+                  - paragraph [ref=f9e76]: Olan/25
+                  - paragraph [ref=f9e77]: Meridian Foundry - Identity ,Type
+          - generic [ref=f9e78]:
+            - link [ref=f9e79] [cursor=pointer]:
+              - /url: /work/olan-25-motion
+              - generic [ref=f9e80]:
+                - img "Olan/25" [ref=f9e83]
+                - generic [ref=f9e84]:
+                  - paragraph [ref=f9e85]: Olan/25
+                  - paragraph [ref=f9e86]: Meridian Foundry - Identity ,Type
+            - link [ref=f9e87] [cursor=pointer]:
+              - /url: /work/olan-25-print
+              - generic [ref=f9e88]:
+                - img "Olan/25" [ref=f9e91]
+                - generic [ref=f9e92]:
+                  - paragraph [ref=f9e93]: Olan/25
+                  - paragraph [ref=f9e94]: Meridian Foundry - Identity ,Type
+    - region [ref=f9e96]:
+      - generic [ref=f9e97]:
+        - paragraph [ref=f9e98]: 02 Our System
+        - generic [ref=f9e99]:
+          - heading "At the Intersection of Product and Brand" [level=2] [ref=f9e100]: At the Intersection ofProduct and Brand
+          - paragraph [ref=f9e101]: With over 15 years of experience in the industry, our offerings have evolved into a set of services that complement each other and allow us to design, develop, implement, maintain, and extend a consistent experience across all touchpoints
+      - generic [ref=f9e103]:
+        - img:
+          - generic:
+            - generic: Brand
+            - generic: Product
+            - generic:
+              - generic: Mastery
+              - generic: Area
+        - paragraph [ref=f9e104]: Brand
+        - paragraph [ref=f9e105]: Product
+        - paragraph [ref=f9e106]: Mastery Area
+        - heading "Our services" [level=3] [ref=f9e107]
+        - generic:
+          - list "Brand":
+            - listitem [ref=f9e108]:
+              - generic [ref=f9e109]: Branding
+            - listitem [ref=f9e125]:
+              - generic [ref=f9e126]: Web Design / Development
+            - listitem [ref=f9e135]:
+              - generic [ref=f9e136]: Logo Design
+            - listitem [ref=f9e147]:
+              - generic [ref=f9e148]: Graphic & Motion Design
+        - generic:
+          - list "Product":
+            - listitem [ref=f9e157]:
+              - generic [ref=f9e158]: UI/UX Design
+            - listitem [ref=f9e169]:
+              - generic [ref=f9e170]: App Design / Development
+        - generic:
+          - list "Adjacent work":
+            - listitem [ref=f9e179]:
+              - generic [ref=f9e180]: Context 01
+            - listitem [ref=f9e183]:
+              - generic [ref=f9e184]: Context 02
+            - listitem [ref=f9e187]:
+              - generic [ref=f9e188]: Context 03
+            - listitem [ref=f9e191]:
+              - generic [ref=f9e192]: Context 04
+            - listitem [ref=f9e195]:
+              - generic [ref=f9e196]: Context 05
+            - listitem [ref=f9e199]:
+              - generic [ref=f9e200]: Context 06
+            - listitem [ref=f9e203]:
+              - generic [ref=f9e204]: Context 07
+            - listitem [ref=f9e207]:
+              - generic [ref=f9e208]: Context 08
+    - region [ref=f9e212]:
+      - generic [ref=f9e213]:
+        - paragraph [ref=f9e214]: 03 Client Reviews
+        - heading "Proof that we Deliver, Straight Up" [level=2] [ref=f9e215]: Proof that we Deliver,Straight Up
+      - group "Client reviews" [ref=f9e217]:
+        - generic [ref=f9e239]:
+          - figure [ref=f9e240]:
+            - generic [ref=f9e242]:
+              - generic [ref=f9e243]: “
+              - blockquote [ref=f9e244]: The Neuvo team is highly creative, responsive and collaborative. Over the years they have become an extension of our Product Design and Research team. Thank you for consistently delivering high quality Design under tight deadlines
+              - generic [ref=f9e245]:
+                - generic [ref=f9e246]: Malini Leveque
+                - generic [ref=f9e247]: Vice President, Product Design and Research at Citrix
+          - generic [ref=f9e248]:
+            - generic [ref=f9e249]:
+              - button "Previous testimonial" [ref=f9e250] [cursor=pointer]
+              - button "Next testimonial" [ref=f9e253] [cursor=pointer]
+            - tablist "Choose a testimonial" [ref=f9e256]:
+              - tab "Testimonial 1 of 8" [selected] [ref=f9e257] [cursor=pointer]
+              - tab "Testimonial 2 of 8" [ref=f9e259] [cursor=pointer]
+              - tab "Testimonial 3 of 8" [ref=f9e261] [cursor=pointer]
+              - tab "Testimonial 4 of 8" [ref=f9e263] [cursor=pointer]
+              - tab "Testimonial 5 of 8" [ref=f9e265] [cursor=pointer]
+              - tab "Testimonial 6 of 8" [ref=f9e267] [cursor=pointer]
+              - tab "Testimonial 7 of 8" [ref=f9e269] [cursor=pointer]
+              - tab "Testimonial 8 of 8" [ref=f9e271] [cursor=pointer]
+        - paragraph [ref=f9e273]: Testimonial 1 of 8
+    - region [ref=f9e275]:
+      - generic [ref=f9e277]:
+        - generic [ref=f9e278]:
+          - generic [ref=f9e279]:
+            - paragraph [ref=f9e280]: 03 — Recent Events
+            - heading "The Community Pulse" [level=2] [ref=f9e281]: The CommunityPulse
+          - generic [ref=f9e282]:
+            - paragraph [ref=f9e283]: A recurring gathering for the people who build — short talks, live teardowns and working sessions, hosted by Neuvo and open to the community.
+            - link "View Past Events" [ref=f9e285] [cursor=pointer]:
+              - /url: "#recent-events"
+              - generic [ref=f9e286]:
+                - generic [ref=f9e287]: View Past Events
+                - generic [ref=f9e289]: View Past Events
+        - generic [ref=f9e292]:
+          - generic [ref=f9e293]:
+            - generic [ref=f9e294]:
+              - heading "Discover AI Design" [level=3] [ref=f9e295]
+              - paragraph [ref=f9e296]: Explore how artificial intelligence is reshaping the way we think, design, and build digital experiences.
+            - generic [ref=f9e297]:
+              - generic [ref=f9e299]:
+                - paragraph [ref=f9e300]: Seminar Hall CB
+                - paragraph [ref=f9e301]: 10th March 2026
+                - paragraph [ref=f9e302]:
+                  - generic [ref=f9e303]: Time 10:00 PM Onwards
+              - generic [ref=f9e308]:
+                - paragraph [ref=f9e309]: +91 9408349922
+                - link "neuvocommunity@gmail.com" [ref=f9e310] [cursor=pointer]:
+                  - /url: mailto:neuvocommunity@gmail.com
+          - generic [ref=f9e312]:
+            - generic [ref=f9e314]:
+              - text: TODO
+              - emphasis [ref=f9e315]: QR asset pending
+            - paragraph [ref=f9e316]: Scan this QR
+        - generic [ref=f9e317]:
+          - link "Join Our Community" [ref=f9e318] [cursor=pointer]:
+            - /url: https://discord.gg/
+            - generic [ref=f9e319]:
+              - generic [ref=f9e320]: Join Our Community
+              - generic [ref=f9e321]: Join Our Community
+          - link "Join the Neuvo community on Discord" [ref=f9e322] [cursor=pointer]:
+            - /url: https://discord.gg/
+  - contentinfo [ref=f9e325]:
+    - generic [ref=f9e326]:
+      - generic [ref=f9e327]:
+        - generic [ref=f9e328]:
+          - link "Neuvo — home" [ref=f9e329] [cursor=pointer]:
+            - /url: /
+            - img "Neuvo" [ref=f9e330]
+          - heading "Let’s make something quiet but unforgettable" [level=2] [ref=f9e331]
+          - link "neuvohaus@gmail.com" [ref=f9e332] [cursor=pointer]:
+            - /url: mailto:neuvohaus@gmail.com
+          - list [ref=f9e333]:
+            - listitem [ref=f9e334]:
+              - link "Instagram" [ref=f9e335] [cursor=pointer]:
+                - /url: https://instagram.com
+            - listitem [ref=f9e339]:
+              - link "Linked In" [ref=f9e340] [cursor=pointer]:
+                - /url: https://linkedin.com
+            - listitem [ref=f9e345]:
+              - link "Twitter" [ref=f9e346] [cursor=pointer]:
+                - /url: https://twitter.com
+        - navigation "Footer" [ref=f9e349]:
+          - generic [ref=f9e350]:
+            - heading "Menu" [level=3] [ref=f9e351]
+            - list [ref=f9e352]:
+              - listitem [ref=f9e353]:
+                - link "Home" [ref=f9e354] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=f9e355]:
+                - link "About Us" [ref=f9e356] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=f9e357]:
+                - link "Work’s" [ref=f9e358] [cursor=pointer]:
+                  - /url: /work
+              - listitem [ref=f9e359]:
+                - link "Pricing" [ref=f9e360] [cursor=pointer]:
+                  - /url: /pricing
+          - generic [ref=f9e361]:
+            - heading "More" [level=3] [ref=f9e362]
+            - list [ref=f9e363]:
+              - listitem [ref=f9e364]:
+                - link "Blog" [ref=f9e365] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=f9e366]:
+                - link "Event’s" [ref=f9e367] [cursor=pointer]:
+                  - /url: /events
+              - listitem [ref=f9e368]:
+                - link "Contact" [ref=f9e369] [cursor=pointer]:
+                  - /url: /contact
+      - generic [ref=f9e370]:
+        - paragraph [ref=f9e371]: © 2025 NEUVO. All Rights Reserved
+        - generic [ref=f9e372]:
+          - generic [ref=f9e373]: India / Remote
+          - link "Term’s And Condition" [ref=f9e374] [cursor=pointer]:
+            - /url: /terms
+          - link "Privacy" [ref=f9e375] [cursor=pointer]:
+            - /url: /privacy
+    - generic: NEUVO
+  - button "Open menu" [ref=f9e376] [cursor=pointer]
