@@ -69,7 +69,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
     heading: 'Menu',
     links: [
       { label: 'Home', href: '/' },
-      { label: 'About Us', href: '/about' },
+      { label: 'Our Story', href: '/our-story' },
       { label: 'Work’s', href: '/work' },
       { label: 'Pricing', href: '/pricing' },
     ],

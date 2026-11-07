@@ -46,7 +46,8 @@ const ORIGIN = '97.9% 50%'
 
 const MENU = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/about' },
+  { label: 'Our Story', href: '/our-story' },
+  { label: 'Why Us', href: '/why-us' },
   { label: 'Work’s', href: '/work' },
   { label: 'Event’s', href: '/events' },
   { label: 'Contact', href: '/contact' },

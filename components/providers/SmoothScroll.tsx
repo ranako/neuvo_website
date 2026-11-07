@@ -32,6 +32,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     })
 
     lenisRef.current = lenis
+    const setScrollLock = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail) lenis.stop()
+      else lenis.start()
+    }
+    window.addEventListener('neuvo:scroll-lock', setScrollLock)
 
     // Sync with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update)
@@ -46,6 +51,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     gsap.ticker.lagSmoothing(0)
 
     return () => {
+      window.removeEventListener('neuvo:scroll-lock', setScrollLock)
       lenis.destroy()
       gsap.ticker.remove(raf)
     }

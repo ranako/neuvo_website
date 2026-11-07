@@ -13,6 +13,9 @@ export type Project = {
   title: string
   subtitle: string
   image: string
+  githubUrl?: string
+  behanceUrl?: string
+  liveUrl?: string
   /** Image aspect ratio, width / height, from the Figma card. */
   ratio: number
   /** Whether the card spans the full grid width. */

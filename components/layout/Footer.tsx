@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { FooterNightBackground } from '@/components/why-us/FooterNightBackground'
+import './footer-night.css'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'motion/react'
@@ -11,7 +13,6 @@ import {
   FOOTER_HEADLINE,
   FOOTER_META,
   FOOTER_SOCIALS,
-  FOOTER_WORDMARK,
   type FooterLink,
 } from '@/lib/footer'
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
@@ -158,7 +159,7 @@ export function Footer() {
       id="footer"
       aria-labelledby="footer-heading"
       className={cn(
-        'relative bg-white',
+        'relative footer-night-host',
         /*
           A FLOATING CARD, rounded on all four corners, which is what the
           reference asks for and what the reveal needs — the top corners are
@@ -179,6 +180,7 @@ export function Footer() {
         'pt-[clamp(3rem,6vw,5.5rem)]'
       )}
     >
+      <FooterNightBackground />
       {/*
         The card. White on white, so a hairline is the only thing separating
         it from the page — the reference does the same, and a heavier border or
@@ -203,8 +205,8 @@ export function Footer() {
         <div
           className={cn(
             'flex flex-col gap-[clamp(2.5rem,5vw,4.5rem)]',
-            'lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start',
-            'lg:gap-x-[clamp(2rem,5vw,5rem)]'
+            'md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-start',
+            'md:gap-x-[clamp(2rem,5vw,5rem)]'
           )}
         >
           {/* Brand block: mark, headline, address, socials. */}
@@ -366,35 +368,6 @@ export function Footer() {
         </div>
       </motion.div>
 
-      {/*
-        The closing wordmark. Decorative, so it is out of the a11y tree and out
-        of flow — a fixed band height holds the space and `overflow-hidden` on
-        the footer cuts the letterforms off at the page's edge, which is what
-        makes it read as a watermark rather than as a very large word.
-      */}
-      <div
-        aria-hidden
-        className="pointer-events-none relative mt-[clamp(2rem,4vw,3.5rem)] h-[clamp(3rem,11.5vw,11.5rem)] select-none"
-      >
-        {/*
-          Sized so the word spans about 80% of the content width and the band
-          shows roughly two thirds of the cap height. At 25vw in a 9vw band it
-          was 88% wide with only its top half visible, which read as abstract
-          shapes rather than as a wordmark — the reference keeps its word plainly
-          legible and clips only the foot.
-        */}
-        <span
-          className={cn(
-            'font-grotesk absolute inset-x-0 top-0 block text-center font-bold',
-            // 22vw, down from 23: the card is inset now, and at 390 the word
-            // measured 312px against a 312px measure — exactly on the clip.
-            'text-[clamp(4.5rem,22vw,20rem)] leading-[0.76] tracking-[-0.035em]',
-            'text-[rgba(12,12,12,0.05)]'
-          )}
-        >
-          {FOOTER_WORDMARK}
-        </span>
-      </div>
     </footer>
   )
 }

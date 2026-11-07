@@ -21,7 +21,7 @@ export function Header() {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           <NavLink href="/">Home</NavLink>
-          <NavLink href="/about">About</NavLink>
+          <NavLink href="/our-story">Our Story</NavLink>
           <NavLink href="/work">Work</NavLink>
           <NavLink href="/contact">Contact</NavLink>
         </div>
@@ -50,8 +50,8 @@ export function Header() {
               <MobileNavLink href="/" onClick={closeMenu}>
                 Home
               </MobileNavLink>
-              <MobileNavLink href="/about" onClick={closeMenu}>
-                About
+              <MobileNavLink href="/our-story" onClick={closeMenu}>
+                Our Story
               </MobileNavLink>
               <MobileNavLink href="/work" onClick={closeMenu}>
                 Work

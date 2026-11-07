@@ -12,41 +12,9 @@ export default function Home() {
       <Hero />
       <Showreel />
 
-      {/*
-        Works pins on its last screenful while System rides up over it.
-
-        The wrapper owns two things Works used to carry itself, because
-        `position: sticky` cannot also be `relative` and a negative margin on a
-        sticky element fights its own offset:
-
-         - `-mt-[100svh]`, the pull-up into the tail of Showreel's track
-         - `z-10`, so the whole group paints over the Showreel card
-
-        The track below Works is what Works stays stuck through, and it is
-        exactly the span System covers with its own negative margin — so Works
-        holds still for precisely as long as System takes to cover it.
-      */}
+      {/* Works owns its horizontal pin and the handoff into System. */}
       <div className="relative z-10 -mt-[100svh]">
         <Works />
-        {/*
-          The track Works stays stuck through, and exactly the span System
-          covers with its own negative margin.
-
-          A FULL VIEWPORT, which is the whole point. The pin has to last
-          exactly as long as the cover: System needs 100svh of scrolling to
-          climb from the viewport's bottom edge to its top, so at 85svh Works
-          came unstuck with 15svh still to go and visibly slid up out from
-          under it. Showreel already gets this right above — see its `TRACK`.
-
-          System carries `lg:min-h-[100svh]` so it is never shorter than the
-          overlap; without it, a narrow desktop window left System at 855px
-          against a 900px viewport and it never finished covering.
-
-          Desktop only: with no track the wrapper is exactly as tall as Works,
-          so sticky has zero travel and the pin disables itself below `lg`,
-          where the field is stacked and the section is short anyway.
-        */}
-        <div aria-hidden className="hidden lg:block lg:h-[100svh]" />
       </div>
 
       <System />
@@ -61,7 +29,7 @@ export default function Home() {
         document as its bounds and stay stuck to the foot of the page instead
         of releasing once Recent Events has covered it.
       */}
-      <div className="relative z-30">
+      <div className="relative z-30 overflow-clip rounded-b-[var(--neuvo-shell-radius)]">
         <ClientReviews />
         {/*
           The track Reviews stays stuck through, and exactly the span Recent

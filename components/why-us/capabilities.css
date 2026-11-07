@@ -1,0 +1,52 @@
+.ys-page .capability-flex { position: relative; background: #fff; color: #0a0a0a; }
+.ys-page .capability-flex__stage { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100svh; min-height: 660px; padding-block: 24px; overflow: hidden; background: #fff; }
+.ys-page .capability-flex__heading { width: min(1320px, calc(100% - 80px)); margin-inline: auto; flex-shrink: 0; }
+.ys-page .capability-flex__heading h2 { font-size: clamp(36px, 4vw, 56px); font-weight: 600; line-height: 1.04; letter-spacing: -.055em; }
+.ys-page .capability-flex__heading h2 span { color: var(--red); }
+.ys-page .capability-flex__heading > p { max-width: 560px; margin-top: 16px; font-size: 16px; line-height: 1.45; color: #606060; text-wrap: pretty; }
+.ys-page .capability-flex__canvas { position: relative; flex-shrink: 0; width: 100%; height: min(560px, calc(100svh - 280px)); min-height: 320px; }
+.ys-page .capability-flex__renderer { font-family: var(--font-display); overscroll-behavior: auto; }
+.ys-page .capability-flex__bottom { display: grid; grid-template-columns: 44px minmax(0, 600px) 44px; gap: 24px; align-items: center; justify-content: center; width: min(900px, calc(100% - 48px)); margin: 0 auto; flex-shrink: 0; }
+.ys-page .capability-flex__bottom p { min-height: 44px; font-size: 14px; line-height: 1.5; text-align: center; color: #606060; }
+.ys-page .capability-flex__bottom button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #dededc; border-radius: 50%; background: #fff; color: #171717; transition: transform 160ms cubic-bezier(.23,1,.32,1), background 160ms cubic-bezier(.23,1,.32,1), color 160ms cubic-bezier(.23,1,.32,1); }
+.ys-page .capability-flex__bottom button:active { transform: scale(.97); }
+.ys-page .capability-flex__loading { position: absolute; inset: 20% 16%; background: #f4f4f2; }
+.ys-page .capability-flex[data-fallback="true"] .capability-flex__stage { height: auto; min-height: 0; padding-block: 64px; }
+.ys-page .capability-flex__fallback { display: grid; gap: 24px; width: min(1100px, calc(100% - 48px)); margin: 40px auto 0; }
+.ys-page .capability-flex__fallback article { display: grid; grid-template-columns: 1fr 1fr; background: #f6f6f5; border-radius: 16px; overflow: hidden; }
+.ys-page .capability-flex__fallback img { width: 100%; height: 300px; object-fit: cover; }
+.ys-page .capability-flex__fallback article > div { padding: 32px; align-self: center; }
+.ys-page .capability-flex__fallback h3 { font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
+.ys-page .capability-flex__fallback p { margin-top: 16px; font-size: 16px; line-height: 1.5; color: #606060; }
+@media (hover: hover) and (pointer: fine) {
+  .ys-page .capability-flex__bottom button:hover { background: #171717; color: #fff; }
+}
+@media (max-width: 767px) {
+  .ys-page .capability-flex__stage { min-height: 620px; padding-block: 20px; }
+  .ys-page .capability-flex__heading { width: calc(100% - 32px); }
+  .ys-page .capability-flex__heading h2 { font-size: 34px; }
+  .ys-page .capability-flex__heading > p { font-size: 14px; margin-top: 12px; }
+  .ys-page .capability-flex__bottom { width: calc(100% - 32px); gap: 10px; }
+  .ys-page .capability-flex__bottom p { font-size: 12px; }
+  .ys-page .capability-flex__fallback article { grid-template-columns: 1fr; }
+  .ys-page .capability-flex__fallback article > div { padding: 24px; }
+  .ys-page .capability-flex__fallback img { height: 230px; }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .ys-page .capability-flex__stage { min-height: 0; padding-block: 12px; }
+  .ys-page .capability-flex__heading h2 { font-size: 24px; }
+  .ys-page .capability-flex__heading > p { display: none; }
+  .ys-page .capability-flex__canvas { height: calc(100svh - 130px); min-height: 0; }
+  .ys-page .capability-flex__bottom p { font-size: 11px; min-height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ys-page .capability-flex__bottom button { transition: none; }
+}
+
+@media (max-width: 767px) and (min-height: 601px) {
+  .ys-page .capability-flex__renderer .flex-carousel-captions { transform: translateY(32px); }
+}
+
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .ys-page .capability-flex__renderer .flex-carousel-captions { top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 4px); }
+}
