@@ -6,7 +6,6 @@ import { Cta } from "./Cta"
 import { Hero } from "./Hero"
 import { Process } from "./Process"
 import { Ribbon } from "./Ribbon"
-import { Reviews } from "./Reviews"
 import { Works } from "./Works"
 
 export default function App() {
@@ -17,7 +16,6 @@ export default function App() {
       <Process />
       <CapabilitiesSlides />
       <Works />
-      <Reviews />
       <Faq />
       <Cta />
     </div>

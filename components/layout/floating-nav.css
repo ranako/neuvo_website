@@ -1,0 +1,13 @@
+.floating-nav { position: fixed; z-index: 50; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: 760px; display: flex; justify-content: center; pointer-events: none; max-width: calc(100vw - 32px); font-family: var(--font-grotesk), sans-serif; }
+.floating-nav__pill > span:first-child { width: 112px; }
+.floating-nav__pill > span:first-child a > span { width: 86px; height: 28px; transition: transform 220ms cubic-bezier(.22,1,.36,1); }
+.floating-nav__pill > span:first-child a:hover > span { transform: scale(1.04); }
+.floating-nav__pill a:active { transform: scale(.97); }
+.floating-nav__pill[data-collapsed] { width: min(320px, calc(100vw - 32px)); }
+.floating-nav__pill { pointer-events: auto; }
+.footer-reveal { padding-bottom: 104px; }
+@media (max-width: 767px) {
+ .floating-nav { bottom: max(16px, env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
+}
+@media (prefers-reduced-transparency: reduce) { .floating-nav__pill { --pn-blur: none !important; --pn-surface: #141519 !important; } }
+@media (prefers-reduced-motion: reduce) { .floating-nav a, .floating-nav__pill > span:first-child a > span { transition: none; } }

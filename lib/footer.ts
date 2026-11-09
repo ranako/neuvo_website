@@ -80,7 +80,6 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
       // The one destination NavOverlay does not define. `/blog` follows the
       // same label-to-slug rule as every other entry.
       { label: 'Blog', href: '/blog' },
-      { label: 'Event’s', href: '/events' },
       { label: 'Contact', href: '/contact' },
     ],
   },
@@ -88,9 +87,8 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
 
 /** Rendered as icons rather than labels, so the names are the accessible ones. */
 export const FOOTER_SOCIALS: readonly FooterLink[] = [
-  { label: 'Instagram', href: 'https://instagram.com', external: true },
-  { label: 'Linked In', href: 'https://linkedin.com', external: true },
-  { label: 'Twitter', href: 'https://twitter.com', external: true },
+  { label: 'Instagram', href: 'https://www.instagram.com/neuvohaus/', external: true },
+  { label: 'Linked In', href: 'https://www.linkedin.com/company/neuvohaus/', external: true },
 ]
 
 /**

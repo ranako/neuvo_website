@@ -87,7 +87,7 @@ export const viewport: Viewport = {
 import { SmoothScrollProvider } from '@/components/providers/SmoothScroll'
 import { LoadingScreen } from '@/components/loading/LoadingScreen'
 import { Footer } from '@/components/layout/Footer'
-import { NavOverlay } from '@/components/layout/NavOverlay'
+import { FloatingNav } from '@/components/layout/FloatingNav'
 
 export default function RootLayout({
   children,
@@ -114,7 +114,7 @@ export default function RootLayout({
             <div aria-hidden className="footer-reveal-track" />
             <Footer />
           </div>
-          <NavOverlay />
+          <FloatingNav />
         </SmoothScrollProvider>
       </body>
     </html>

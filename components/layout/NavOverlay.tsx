@@ -49,15 +49,13 @@ const MENU = [
   { label: 'Our Story', href: '/our-story' },
   { label: 'Why Us', href: '/why-us' },
   { label: 'Work’s', href: '/work' },
-  { label: 'Event’s', href: '/events' },
   { label: 'Contact', href: '/contact' },
   { label: 'Pricing', href: '/pricing' },
 ] as const
 
 const SOCIALS = [
-  { label: 'Instagram', href: 'https://instagram.com' },
-  { label: 'Linked In', href: 'https://linkedin.com' },
-  { label: 'Twitter', href: 'https://twitter.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/neuvohaus/' },
+  { label: 'Linked In', href: 'https://www.linkedin.com/company/neuvohaus/' },
 ] as const
 
 function SocialLinks({ className }: { className?: string }) {
