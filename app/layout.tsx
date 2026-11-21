@@ -88,6 +88,7 @@ import { SmoothScrollProvider } from '@/components/providers/SmoothScroll'
 import { LoadingScreen } from '@/components/loading/LoadingScreen'
 import { Footer } from '@/components/layout/Footer'
 import { FloatingNav } from '@/components/layout/FloatingNav'
+import { PageTransitions } from '@/components/layout/PageTransitions'
 
 export default function RootLayout({
   children,
@@ -101,6 +102,7 @@ export default function RootLayout({
       <body className="antialiased" suppressHydrationWarning>
         <LoadingScreen />
         <SmoothScrollProvider>
+          <PageTransitions />
           <main>{children}</main>
           {/*
             The footer sits BEHIND Recent Events and is uncovered as the page
