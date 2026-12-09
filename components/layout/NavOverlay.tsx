@@ -158,17 +158,17 @@ export function NavOverlay() {
                 {/* Column rules (0:51, 0:35, 0:36) */}
                 <span
                   aria-hidden
-                  className="absolute bottom-[13.46%] top-[12.26%] z-[15] w-px bg-white/50 max-md:hidden"
+                  className="absolute bottom-[13.46%] top-[12.26%] z-[15] w-px bg-[var(--neuvo-paper)]/50 max-md:hidden"
                   style={{ left: COL_GUTTER }}
                 />
                 <span
                   aria-hidden
-                  className="absolute bottom-[0.4%] top-[3.5%] z-[15] w-px bg-white/50 max-md:hidden"
+                  className="absolute bottom-[0.4%] top-[3.5%] z-[15] w-px bg-[var(--neuvo-paper)]/50 max-md:hidden"
                   style={{ left: COL_VISUAL }}
                 />
                 <span
                   aria-hidden
-                  className="absolute bottom-[0.4%] top-[3.5%] z-[15] w-px bg-white/50 max-md:hidden"
+                  className="absolute bottom-[0.4%] top-[3.5%] z-[15] w-px bg-[var(--neuvo-paper)]/50 max-md:hidden"
                   style={{ left: COL_RIGHT }}
                 />
 
@@ -213,7 +213,7 @@ export function NavOverlay() {
                         animate="visible"
                         custom={0.1 + i * 0.025}
                         className={cn(
-                          'absolute inset-x-0 z-10 h-px bg-white/50',
+                          'absolute inset-x-0 z-10 h-px bg-[var(--neuvo-paper)]/50',
                           i === 6 && 'bottom-0'
                         )}
                         style={i === 6 ? undefined : { top: `${(i * 100) / 6}%` }}

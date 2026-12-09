@@ -47,7 +47,7 @@ export function StoryCursor() {
       const card = hit?.closest('.story-expertise-card')
       const portrait = hit?.closest('figure')
       let label = ''
-      if (mode === 'founders') label = portrait ? (portrait.querySelector('figcaption')?.textContent?.trim().split('Co-founder')[0] || 'Profiles') : action?.matches('summary') ? (expanded ? 'Less' : 'Their story') : ''
+      if (mode === 'founders') label = portrait ? (portrait.getAttribute('data-role') || 'Profiles') : action?.matches('summary') ? (expanded ? 'Less' : 'Their story') : ''
       if (mode === 'expertise') label = card?.querySelector('h3')?.textContent?.trim() || ''
       if (mode === 'faq' && action) label = action.matches('summary') ? (expanded ? 'Close answer' : 'Read answer') : 'Say Hello'
       root.dataset.action = action ? 'true' : 'false'

@@ -49,7 +49,7 @@ export function System() {
         // least as tall as the overlap or it never finishes covering Works. At
         // 1024 the content is 855px against a 900px viewport, which used to
         // leave a strip of Works showing at the bottom.
-        'relative z-20 w-full overflow-hidden bg-white',
+        'relative z-20 w-full overflow-hidden bg-[var(--neuvo-paper)]',
         'lg:-mt-[100svh] lg:min-h-[100svh]',
         // Trimmed hard from the first pass, which opened with 160px and closed
         // with 182px on top of a 128px gap before the graph. The top padding

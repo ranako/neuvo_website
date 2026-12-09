@@ -1,6 +1,8 @@
 'use client'
 
 import { memo } from 'react'
+import Link from 'next/link'
+import { SERVICE_PATHS } from '@/lib/service-paths'
 import {
   ArrowRight,
   Fingerprint,
@@ -78,6 +80,7 @@ function ServiceNodeComponent({ node }: Props) {
             left edge, which would clip the cards away. */}
         {node.tier === 'core' ? <ServiceCards node={node} /> : null}
 
+        {node.tier === 'core' && SERVICE_PATHS[node.id] && <Link className="system-branding-link" href={`/services/${SERVICE_PATHS[node.id]}`} aria-label={`Explore ${node.label}`} />}
         <span className="system-pill">
           {node.tier === 'core' ? (
             <>

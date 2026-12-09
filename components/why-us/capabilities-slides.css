@@ -1,8 +1,4 @@
-.ys-page .cap-slides { position: relative; background: #fff; color: #111; }
-.ys-page .cap-slides__intro { display: flex; justify-content: space-between; gap: 32px; padding: 72px 5%; }
-.ys-page .cap-slides__intro h2 { font-size: clamp(28px,3vw,44px); line-height:1.05; letter-spacing:-.05em; margin:0; }
-.ys-page .cap-slides__intro h2 span { color:#ff0707; }
-.ys-page .cap-slides__intro p { max-width:350px; font-size:15px; line-height:1.4; margin:0; }
+.ys-page .cap-slides { position: relative; background: var(--neuvo-paper); color: #111; }
 .ys-page .cap-slides__stage { position:relative; height:100svh; min-height:640px; overflow:hidden; isolation:isolate; background:#6d597a; color:#fff; }
 .ys-page .cap-slides__panels,.ys-page .cap-slides__panel,.ys-page .cap-slides__outer,.ys-page .cap-slides__inner { position:absolute; inset:0; overflow:hidden; }
 .ys-page .cap-slides__panel { visibility:hidden; }
@@ -39,8 +35,6 @@
  .ys-page .cap-slides__count { right:6%; }
 }
 @media(max-width:767px) {
- .ys-page .cap-slides__intro { display:block; padding:48px 5%; }
- .ys-page .cap-slides__intro p { margin-top:20px; font-size:14px; }
  .ys-page .cap-slides__composition h3 { font-size:10.3vw; left:8%; }
  .ys-page .cap-slides__composition figure { height:36%; }
  .ys-page .cap-slides__foreground { top:28%; height:39%; }
@@ -63,10 +57,9 @@
 .ys-page .cap-slides[data-reduced=true] .cap-slides__panels { position:relative; }
 .ys-page .cap-slides[data-reduced=true] .cap-slides__panel { position:relative; visibility:visible; height:650px; }
 /* Each following section rises over the held section beneath it. */
-.ys-page #approach { position: relative; z-index: 1; background: #fff; }
+.ys-page #approach { position: relative; z-index: 1; background: var(--neuvo-paper); }
 .ys-page .cap-slides { z-index: 2; border-radius: 36px 36px 0 0; }
-.ys-page .cap-slides__intro { position: relative; background: #fff; border-radius: inherit; }
-.ys-page #works { z-index: 3; background: #fff; border-radius: 36px 36px 0 0; box-shadow: 0 -16px 40px -30px #0005; }
+.ys-page #works { z-index: 3; background: var(--neuvo-paper); border-radius: 36px 36px 0 0; box-shadow: 0 -16px 40px -30px #0005; }
 @media (max-width:767px) {
  .ys-page .cap-slides, .ys-page #works { border-radius:24px 24px 0 0; }
 }

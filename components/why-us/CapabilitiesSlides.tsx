@@ -125,14 +125,13 @@ export function CapabilitiesSlides() {
 
   const navigate = (index: number) => goTo.current(index)
 
-  return <section id="capabilities" className="cap-slides" ref={root} data-reduced={reduced} aria-label="Incredible devs you can count on" tabIndex={reduced ? undefined : 0} onKeyDown={event => {
+  return <section id="capabilities" className="cap-slides" ref={root} data-reduced={reduced} aria-label="Our capabilities" tabIndex={reduced ? undefined : 0} onKeyDown={event => {
     if (event.target !== event.currentTarget || reduced) return
     if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) {
       event.preventDefault()
       navigate(event.key === "Home" ? 0 : event.key === "End" ? slides.length - 1 : active + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1))
     }
   }}>
-    <header className="cap-slides__intro"><h2>Incredible devs<br /><span>you can count on.</span></h2><p>We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches.</p></header>
     <div className="cap-slides__stage" ref={stage}>
       <div className="cap-slides__panels">
         {slides.map((slide, index) => <article className="cap-slides__panel" key={slide.image} aria-hidden={!reduced && active !== index}>

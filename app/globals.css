@@ -4,12 +4,16 @@
 
 @layer base {
   :root {
+    /* Shared cool neutral surfaces across every route. */
+    --neuvo-paper: #eeeef0;
+    --neuvo-paper-raised: #f5f5f7;
+    --neuvo-paper-muted: #e3e4e7;
     /* shadcn/ui CSS Variables */
-    --background: 0 0% 100%;
+    --background: 240 6% 94%;
     --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
+    --card: 240 11% 96%;
     --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
+    --popover: 240 11% 96%;
     --popover-foreground: 222.2 84% 4.9%;
     --primary: 222.2 47.4% 11.2%;
     --primary-foreground: 210 40% 98%;
@@ -51,7 +55,7 @@
      * background, but tinting the body would put this behind any that turns
      * out to be transparent, anywhere on the site.
      */
-    --neuvo-ground: #ebebeb;
+    --neuvo-ground: var(--neuvo-paper-muted);
     /* Recent Events' two bottom corners, and all four of the footer's. */
     --neuvo-shell-radius: clamp(1.25rem, 2.6vw, 2.25rem);
     /* The float between Recent Events' bottom edge and the footer card. */
@@ -1002,8 +1006,8 @@
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      #ffffff 0%,
-      #ffffff 88%,
+      var(--neuvo-paper) 0%,
+      var(--neuvo-paper) 88%,
       rgba(255, 255, 255, 0) 100%
     );
   }
@@ -1729,7 +1733,7 @@
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      #ffffff 0%,
+      var(--neuvo-paper) 0%,
       rgba(255, 255, 255, 0.7) 42%,
       rgba(255, 255, 255, 0) 72%
     );
@@ -1770,7 +1774,7 @@
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      #ffffff 0%,
+      var(--neuvo-paper) 0%,
       rgba(255, 255, 255, 0.55) 40%,
       rgba(255, 255, 255, 0) 70%
     );
@@ -1808,7 +1812,7 @@
    * to one colour.
    */
   .ev-title-fade {
-    background: linear-gradient(96deg, #ffffff 0%, #999999 100%);
+    background: linear-gradient(96deg, var(--neuvo-paper) 0%, #999999 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1847,7 +1851,7 @@
     padding: clamp(0.5rem, 0.9vw, 0.8125rem) clamp(0.875rem, 1.35vw, 1.0625rem);
     padding-left: clamp(1.25rem, 2vw, 1.75rem);
     border-radius: 66px;
-    background: #ffffff;
+    background: var(--neuvo-paper);
     color: #000000;
   }
 
@@ -2061,7 +2065,7 @@
   }
 
   .cur-root[data-cur-tone='dark'] .cur-hero-dot {
-    background: #ffffff;
+    background: var(--neuvo-paper);
     box-shadow: 0 0 0 1px rgba(12, 12, 12, 0.5);
   }
 
@@ -2512,7 +2516,7 @@
     left: 0;
     width: 0;
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--neuvo-paper);
     mix-blend-mode: difference;
     pointer-events: none;
   }
@@ -2989,7 +2993,7 @@
   /* Figma `0:237` — a white pill filling the panel's bottom edge. */
   .ev-qr-caption {
     padding: clamp(0.375rem, 0.8vw, 0.625rem);
-    background: #ffffff;
+    background: var(--neuvo-paper);
     color: #000000;
     text-align: center;
     font-weight: 500;
@@ -3246,7 +3250,7 @@
     display: block;
     overflow: hidden;
     border-radius: 12px;
-    background-color: #ffffff;
+    background-color: var(--neuvo-paper);
     border: 1px solid rgba(12, 12, 12, 0.1);
     box-shadow:
       0 18px 40px rgba(12, 12, 12, 0.26),
@@ -3522,3 +3526,8 @@
   height: 100%;
   overflow: hidden;
 }
+
+/* Branding opens its service page while preserving the existing pill previews. */
+.system-branding-link { position:absolute; inset:0; z-index:10; border-radius:999px; }
+.system-branding-link:focus-visible { outline:2px solid #e60000; outline-offset:5px; }
+

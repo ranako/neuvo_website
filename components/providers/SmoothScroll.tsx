@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -12,6 +12,16 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null)
   const reducedMotion = useReducedMotion()
+
+  // Run once on document reload, before the scrolling engine starts.
+  useLayoutEffect(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type !== 'reload') return
+    const reset = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    reset()
+    const frame = requestAnimationFrame(reset)
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return

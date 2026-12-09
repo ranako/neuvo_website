@@ -108,7 +108,7 @@ export function WorksCursor({
         'h-4 w-4 opacity-0'
       )}
     >
-      <span ref={dotRef} className="absolute size-full rounded-full bg-white/80" />
+      <span ref={dotRef} className="absolute size-full rounded-full bg-[var(--neuvo-paper)]/80" />
       <span
         ref={labelRef}
         className={cn(

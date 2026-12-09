@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Kodchasan } from 'next/font/google'
+import { Archivo, Kodchasan, Inter_Tight } from 'next/font/google'
 import './globals.css'
+
+const interTight = Inter_Tight({ subsets:['latin'], weight:['400','500','600','700','800'], style:['normal','italic'], display:'swap', variable:'--font-hero-v2' })
 
 // Figma type family for the Neuvo wordmark / loading page (node 0:410).
 const kodchasan = Kodchasan({
@@ -96,7 +98,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${kodchasan.variable} ${archivo.variable}`}>
+    <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}` }} />
+      </head>
       {/* Browser extensions (Grammarly et al.) inject attributes on body
           before React hydrates. */}
       <body className="antialiased" suppressHydrationWarning>

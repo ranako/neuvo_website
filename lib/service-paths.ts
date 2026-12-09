@@ -1,0 +1,1 @@
+export const SERVICE_PATHS:Record<string,string> = { branding:'branding','ui-ux':'ui-ux-design',web:'web-design-development',app:'app-design-development',logo:'logo-design',motion:'graphic-motion-design' }

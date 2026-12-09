@@ -20,7 +20,7 @@ export function SystemBackground() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Ground */}
-      <div className="absolute inset-0 bg-white" />
+      <div className="absolute inset-0 bg-[var(--neuvo-paper)]" />
 
       {/* Two very faint red sources, well under the rings in contrast. */}
       <div

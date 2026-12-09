@@ -1,5 +1,5 @@
-.ys-page .capability-flex { position: relative; background: #fff; color: #0a0a0a; }
-.ys-page .capability-flex__stage { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100svh; min-height: 660px; padding-block: 24px; overflow: hidden; background: #fff; }
+.ys-page .capability-flex { position: relative; background: var(--neuvo-paper); color: #0a0a0a; }
+.ys-page .capability-flex__stage { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100svh; min-height: 660px; padding-block: 24px; overflow: hidden; background: var(--neuvo-paper); }
 .ys-page .capability-flex__heading { width: min(1320px, calc(100% - 80px)); margin-inline: auto; flex-shrink: 0; }
 .ys-page .capability-flex__heading h2 { font-size: clamp(36px, 4vw, 56px); font-weight: 600; line-height: 1.04; letter-spacing: -.055em; }
 .ys-page .capability-flex__heading h2 span { color: var(--red); }
@@ -8,7 +8,7 @@
 .ys-page .capability-flex__renderer { font-family: var(--font-display); overscroll-behavior: auto; }
 .ys-page .capability-flex__bottom { display: grid; grid-template-columns: 44px minmax(0, 600px) 44px; gap: 24px; align-items: center; justify-content: center; width: min(900px, calc(100% - 48px)); margin: 0 auto; flex-shrink: 0; }
 .ys-page .capability-flex__bottom p { min-height: 44px; font-size: 14px; line-height: 1.5; text-align: center; color: #606060; }
-.ys-page .capability-flex__bottom button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #dededc; border-radius: 50%; background: #fff; color: #171717; transition: transform 160ms cubic-bezier(.23,1,.32,1), background 160ms cubic-bezier(.23,1,.32,1), color 160ms cubic-bezier(.23,1,.32,1); }
+.ys-page .capability-flex__bottom button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #dededc; border-radius: 50%; background: var(--neuvo-paper); color: #171717; transition: transform 160ms cubic-bezier(.23,1,.32,1), background 160ms cubic-bezier(.23,1,.32,1), color 160ms cubic-bezier(.23,1,.32,1); }
 .ys-page .capability-flex__bottom button:active { transform: scale(.97); }
 .ys-page .capability-flex__loading { position: absolute; inset: 20% 16%; background: #f4f4f2; }
 .ys-page .capability-flex[data-fallback="true"] .capability-flex__stage { height: auto; min-height: 0; padding-block: 64px; }

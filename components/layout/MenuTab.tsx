@@ -29,7 +29,7 @@ export function MenuTab({
         'max-md:h-[200px] max-md:w-[64px]',
         'transition-colors duration-300 ease-neuvo',
         isClose
-          ? 'bg-white right-[-30.383px] max-md:right-[-24px]'
+          ? 'bg-[var(--neuvo-paper)] right-[-30.383px] max-md:right-[-24px]'
           : 'bg-black right-[-37.383px] max-md:right-[-28px]',
         className
       )}
@@ -51,9 +51,9 @@ export function MenuTab({
           <Image src="/icons/close.png" alt="" width={19} height={19} className="size-[19px]" />
         ) : (
           <>
-            <span className="block h-[2px] w-[22px] rounded-full bg-white" />
-            <span className="block h-[2px] w-[22px] rounded-full bg-white" />
-            <span className="block h-[2px] w-[22px] rounded-full bg-white" />
+            <span className="block h-[2px] w-[22px] rounded-full bg-[var(--neuvo-paper)]" />
+            <span className="block h-[2px] w-[22px] rounded-full bg-[var(--neuvo-paper)]" />
+            <span className="block h-[2px] w-[22px] rounded-full bg-[var(--neuvo-paper)]" />
           </>
         )}
       </span>

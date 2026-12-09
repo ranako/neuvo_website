@@ -4,6 +4,7 @@ import { Reveal, Words } from "./Reveal"
 
 export function Faq() {
   const [open, setOpen] = useState(0)
+  const [instant, setInstant] = useState(false)
 
   return (
     <section className="faq section-shell" id="faq">
@@ -20,7 +21,7 @@ export function Faq() {
         </h2>
       </Reveal>
 
-      <div className="faq__list">
+      <div className="faq__list" data-instant={instant || undefined}>
         {faqs.map((f, i) => {
           const isOpen = open === i
           return (
@@ -30,7 +31,10 @@ export function Faq() {
                 aria-expanded={isOpen}
                 className="faq-item__head"
                 id={`faq-head-${i}`}
-                onClick={() => setOpen(isOpen ? -1 : i)}
+                onClick={event => {
+                  setInstant(event.detail === 0)
+                  setOpen(isOpen ? -1 : i)
+                }}
                 type="button"
               >
                 <b>{String(i + 1).padStart(2, "0")}</b>
@@ -38,6 +42,7 @@ export function Faq() {
                 <i aria-hidden="true" className="faq-item__icon" />
               </button>
               <div
+                aria-hidden={!isOpen}
                 aria-labelledby={`faq-head-${i}`}
                 className="faq-item__panel"
                 id={`faq-panel-${i}`}
