@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
 import { SystemCursor } from '@/components/cursor/SystemCursor'
-import { ReviewsCursor } from '@/components/cursor/ReviewsCursor'
 import { HeroCursor } from '@/components/cursor/HeroCursor'
 import { EventsCursor } from '@/components/cursor/EventsCursor'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -218,10 +217,11 @@ export function NeuvoCursor() {
     const sysSolid = q<SVGCircleElement>('sys-ring-solid')
     const sysAxis = q<SVGGElement>('sys-axis')
     const sysDot = q<HTMLElement>('sys-dot')
-    const revRear = q<HTMLElement>('rev-rear')
-    const revFront = q<HTMLElement>('rev-front')
-    const revRearShape = q<HTMLElement>('rev-rear-shape')
-    const revFrontShape = q<HTMLElement>('rev-front-shape')
+    // Detached legacy targets keep shared teardown safe; no old review cursor is mounted.
+    const revRear = document.createElement('span')
+    const revFront = document.createElement('span')
+    const revRearShape = document.createElement('span')
+    const revFrontShape = document.createElement('span')
     const evAxis = q<HTMLElement>('ev-axis')
     const evT1 = q<HTMLElement>('ev-t1')
     const evT2 = q<HTMLElement>('ev-t2')
@@ -967,7 +967,7 @@ export function NeuvoCursor() {
 
     const resolve = (el: Element | null) => {
       const section =
-        el?.closest?.('#hero, #system, #client-reviews, #recent-events') ?? null
+        el?.closest?.('#hero, #system, #recent-events') ?? null
       const nextMode: Mode = !section
         ? 'none'
         : section.id === 'hero'
@@ -1218,7 +1218,6 @@ export function NeuvoCursor() {
     >
       <HeroCursor />
       <SystemCursor />
-      <ReviewsCursor />
       <EventsCursor />
     </div>
   )
