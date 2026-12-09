@@ -1,0 +1,70 @@
+/* Small, service-specific pointer; the badge center is the real click point. */
+.service-pointer { position:fixed; top:0; left:0; width:0; height:0; z-index:9998; pointer-events:none; opacity:0; color:#f4f4f6; --cursor-accent:#e50909; --cursor-ease:var(--ease-out,cubic-bezier(.23,1,.32,1)); }
+.service-pointer[data-visible=true] { opacity:1; }
+.service-pointer__response { position:absolute; inset:0; transform-origin:0 0; }
+.service-pointer__badge { position:absolute; left:0; top:0; translate:-50% -50%; width:37px; height:37px; display:grid; place-items:center; border-radius:50%; background:#17181d; border:1px solid #ffffffa0; box-shadow:0 1px 3px #00000018; transition:transform 160ms var(--cursor-ease),background-color 160ms ease,border-radius 180ms var(--cursor-ease); }
+.service-pointer__signature { display:flex; transition:transform 160ms var(--cursor-ease); }
+.service-pointer__section-tools { position:absolute; right:-2px; bottom:-1px; width:13px; height:13px; display:grid; place-items:center; border:1px solid #eeeef0; border-radius:50%; background:var(--cursor-accent); }
+.service-pointer__section-tools svg,.service-pointer__intent,.service-pointer__corners { display:none; }
+.service-pointer[data-section=hero] [data-tool=hero],.service-pointer[data-section=capabilities] [data-tool=capabilities],.service-pointer[data-section=showcase] [data-tool=showcase],.service-pointer[data-section=studies] [data-tool=studies],.service-pointer[data-section=benefits] [data-tool=benefits],.service-pointer[data-section=why] [data-tool=why],.service-pointer[data-section=resources] [data-tool=resources],.service-pointer[data-section=closing] [data-tool=closing] { display:block; }
+.service-pointer__label { position:absolute; left:30px; top:-12px; width:max-content; max-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:4px 7px; border-radius:4px; color:#f4f4f6; background:#17181d; font:500 11px/1.3 var(--font-grotesk),sans-serif; opacity:0; transform:translateX(-3px); transition:opacity 125ms ease,transform 160ms var(--cursor-ease); }
+.service-pointer[data-hover=true]:not([data-intent=explore]) .service-pointer__label { opacity:1; transform:translateX(0); }
+.service-pointer[data-flip=true] .service-pointer__label { left:auto; right:30px; }
+.service-pointer[data-lift=true] .service-pointer__label { top:-30px; }
+.service-pointer[data-service=ui-ux-design] .service-pointer__badge { border-radius:7px; }
+.service-pointer[data-service=web-design-development] .service-pointer__badge { border-radius:4px; }
+.service-pointer[data-service=app-design-development] .service-pointer__badge { width:31px; height:39px; border-radius:7px; }
+.service-pointer[data-service=logo-design] .service-pointer__badge { border-radius:5px; }
+.service-pointer[data-service=graphic-motion-design] .service-pointer__badge { border-radius:7px 3px 7px 3px; }
+.service-pointer[data-section=showcase] .service-pointer__badge,.service-pointer[data-section=studies] .service-pointer__badge { background:#eeeef0; color:#17181d; border-color:#17181d; }
+.service-pointer[data-section=resources] .service-pointer__badge { border-radius:4px; }
+.service-pointer[data-section=benefits] .service-pointer__section-tools,.service-pointer[data-section=closing] .service-pointer__section-tools { background:#17181d; }
+.service-pointer[data-hover=true] .service-pointer__badge { background:var(--cursor-accent); color:#fff; border-color:#ffffffb0; }
+.service-pointer[data-hover=true][data-service=branding] .service-pointer__signature { transform:rotate(8deg); }
+.service-pointer[data-hover=true][data-service=ui-ux-design] .service-pointer__badge { border-radius:4px; transform:scale(1.06); }
+.service-pointer[data-hover=true][data-service=web-design-development] .service-pointer__signature { transform:scaleX(1.1); }
+.service-pointer[data-hover=true][data-service=app-design-development] .service-pointer__signature { transform:scale(.9); }
+.service-pointer[data-hover=true][data-service=logo-design] .service-pointer__signature { transform:rotate(-12deg); }
+.service-pointer[data-hover=true][data-service=graphic-motion-design] .service-pointer__badge { border-radius:4px; transform:scaleX(1.08); }
+.service-pointer[data-pressed=true] .service-pointer__badge { transform:scale(.86)!important; transition-duration:100ms; }
+.service-pointer[data-intent=disabled] .service-pointer__badge { opacity:.45; }
+.service-pointer__burst { position:absolute; top:0; left:0; translate:-50% -50%; width:40px; height:40px; border:1px solid var(--cursor-accent); border-radius:50%; opacity:0; }
+.service-pointer[data-service=ui-ux-design] .service-pointer__burst,.service-pointer[data-service=web-design-development] .service-pointer__burst,.service-pointer[data-service=logo-design] .service-pointer__burst { border-radius:5px; }
+.service-pointer[data-service=app-design-development] .service-pointer__burst { width:34px; height:42px; border-radius:8px; }
+.service-pointer[data-service=graphic-motion-design] .service-pointer__burst { border-radius:3px; border-top:0; border-bottom:0; }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .service-pointer-active,.service-pointer-active * { cursor:none!important; } }
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce) { .service-pointer { display:none!important; } }
+
+/* A quieter follow layer supplies motion without moving the actual hit point. */
+.service-pointer__follow { position:fixed; top:0; left:0; width:45px; height:45px; translate:-50% -50%; border:1px solid #17181d45; border-radius:50%; opacity:0; pointer-events:none; transition:opacity 160ms ease,border-radius 180ms var(--cursor-ease),border-color 160ms ease; }
+.service-pointer[data-visible=true] .service-pointer__follow { opacity:.65; }
+.service-pointer[data-hover=true] .service-pointer__follow { border-color:var(--cursor-accent); opacity:.85; }
+.service-pointer[data-service=ui-ux-design] .service-pointer__follow { border-radius:12px; }
+.service-pointer[data-service=web-design-development] .service-pointer__follow { border-radius:5px; border-top:0; border-bottom:0; }
+.service-pointer[data-service=app-design-development] .service-pointer__follow { width:39px; height:48px; border-radius:11px; }
+.service-pointer[data-service=logo-design] .service-pointer__follow { border-radius:7px; border-style:dashed; }
+.service-pointer[data-service=graphic-motion-design] .service-pointer__follow { border-radius:7px; border-left:0; border-right:0; }
+.service-pointer[data-hover=true] .service-pointer__badge { transform:scale(1.08); }
+.service-pointer[data-hover=true][data-service=branding] .service-pointer__signature { transform:rotate(15deg) scale(1.05); }
+.service-pointer[data-hover=true][data-service=ui-ux-design] .service-pointer__badge { transform:scale(1.08); border-radius:10px; }
+.service-pointer[data-hover=true][data-service=web-design-development] .service-pointer__signature { transform:scaleX(1.2); }
+.service-pointer[data-hover=true][data-service=app-design-development] .service-pointer__signature { transform:scale(.88); }
+.service-pointer[data-hover=true][data-service=logo-design] .service-pointer__signature { transform:rotate(-20deg); }
+.service-pointer[data-hover=true][data-service=graphic-motion-design] .service-pointer__badge { transform:scaleX(1.15) scaleY(.95); }
+.service-pointer[data-hover=true] .service-pointer__section-tools { transform:scale(.88) rotate(12deg); }
+.service-pointer__section-tools { transition:transform 180ms var(--cursor-ease); }
+
+/* The exact click point stays independent of the animated badge and follow outline. */
+.service-pointer__precision { position:absolute; left:0; top:0; width:4px; height:4px; translate:-50% -50%; border-radius:50%; background:#fff; box-shadow:0 0 0 1px #17181d; z-index:3; pointer-events:none; }
+.service-pointer__text-lens { position:absolute; left:0; top:0; translate:-50% -50%; width:48px; height:48px; border-radius:50%; opacity:0; transform:scale(.78); backdrop-filter:invert(1); -webkit-backdrop-filter:invert(1); transition:transform 180ms var(--cursor-ease),opacity 125ms ease,border-radius 180ms var(--cursor-ease); }
+.service-pointer[data-text=true] .service-pointer__text-lens { opacity:1; transform:scale(1); }
+.service-pointer[data-text=true] .service-pointer__badge { background:transparent; color:#fff; border-color:#ffffffa0; box-shadow:none; }
+.service-pointer[data-text=true] .service-pointer__signature { opacity:0; }
+.service-pointer[data-text=true] .service-pointer__follow { opacity:.2; }
+.service-pointer[data-text=true] .service-pointer__precision { background:#e50909; box-shadow:0 0 0 1px #ffffffb0; }
+.service-pointer[data-service=ui-ux-design] .service-pointer__text-lens { border-radius:12px; }
+.service-pointer[data-service=web-design-development] .service-pointer__text-lens { border-radius:5px; width:52px; height:40px; }
+.service-pointer[data-service=app-design-development] .service-pointer__text-lens { border-radius:12px; width:39px; height:52px; }
+.service-pointer[data-service=logo-design] .service-pointer__text-lens { border-radius:8px; }
+.service-pointer[data-service=graphic-motion-design] .service-pointer__text-lens { border-radius:5px; width:54px; height:40px; }
+.service-pointer__signature { transition:transform 160ms var(--cursor-ease),opacity 125ms ease; }

@@ -107,7 +107,7 @@ export function BrandingShowcase({ slides, heading, label }: { slides: Slide[]; 
 
   const goTo = (index: number, instant = false) => changeSlide.current(index, instant)
 
-  return <section className="brand-showcase" ref={root} data-reduced={reduced} aria-labelledby="brand-showcase-title" tabIndex={reduced ? undefined : 0} onKeyDown={event => {
+  return <section data-service-cursor-section="showcase" className="brand-showcase" ref={root} data-reduced={reduced} aria-labelledby="brand-showcase-title" tabIndex={reduced ? undefined : 0} onKeyDown={event => {
     if (event.target !== event.currentTarget || reduced) return
     const forward = ['ArrowDown', 'ArrowRight', 'PageDown']
     const backward = ['ArrowUp', 'ArrowLeft', 'PageUp']

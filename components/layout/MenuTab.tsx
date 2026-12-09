@@ -40,7 +40,7 @@ export function MenuTab({
         className={cn(
           'absolute top-1/2 flex flex-col items-start gap-[2px]',
           'transition-transform duration-300 ease-neuvo',
-          '[@media(hover:hover)and(pointer:fine)]:group-hover:-translate-x-[3px]',
+          '[@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-[3px]',
           // Centred in the 53px / 46px visible strip (40px / 36px on phones).
           isClose ? 'left-[17px] max-md:left-[10px]' : 'left-[12px] max-md:left-[7px]'
         )}
