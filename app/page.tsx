@@ -11,7 +11,7 @@ export default function Home() {
       <Hero />
       <Showreel />
 
-      {/* Works owns its horizontal pin and the handoff into System. */}
+      {/* Works owns its native sticky 3D gallery; System follows after the last project. */}
       <div className="relative z-10">
         <Works />
       </div>

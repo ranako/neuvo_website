@@ -55,7 +55,7 @@ export function WorksBackground() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {/* Base — black space */}
-      <div className="absolute inset-0 bg-[#050505]" />
+      <div className="absolute inset-0 bg-[#060504]" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#080808_0%,#050505_45%,#0b0b0b_100%)]" />
 
       {/* Light sources. Drifting slowly, and lagging the scroll. */}
@@ -64,7 +64,7 @@ export function WorksBackground() {
         <span
           className={cn(
             'absolute left-[-10%] top-[4%] h-[450px] w-[450px] rounded-full',
-            'bg-[rgba(150,0,0,0.35)] blur-[100px]',
+            'bg-[rgba(148,115,73,0.35)] blur-[100px]',
             'animate-[works-drift-a_18s_ease-in-out_infinite] motion-reduce:animate-none'
           )}
         />
@@ -72,7 +72,7 @@ export function WorksBackground() {
         <span
           className={cn(
             'absolute right-[-8%] top-[26%] h-[250px] w-[600px] rounded-full',
-            'bg-[rgba(220,0,0,0.18)] blur-[100px]',
+            'bg-[rgba(148,115,73,0.18)] blur-[100px]',
             'animate-[works-drift-b_23s_ease-in-out_infinite] motion-reduce:animate-none'
           )}
           style={{ rotate: '-20deg' }}
@@ -81,7 +81,7 @@ export function WorksBackground() {
         <span
           className={cn(
             'absolute left-[46%] top-[52%] h-[220px] w-[220px] rounded-full',
-            'bg-[rgba(255,20,20,0.2)] blur-[70px]',
+            'bg-[rgba(148,115,73,0.2)] blur-[70px]',
             'animate-[works-drift-a_14s_ease-in-out_infinite_reverse] motion-reduce:animate-none'
           )}
         />
@@ -97,7 +97,7 @@ export function WorksBackground() {
         <span
           className={cn(
             'absolute right-[12%] top-[80%] h-[260px] w-[260px] rounded-full',
-            'bg-[rgba(220,0,0,0.16)] blur-[90px]',
+            'bg-[rgba(148,115,73,0.16)] blur-[90px]',
             'animate-[works-drift-a_20s_ease-in-out_infinite] motion-reduce:animate-none'
           )}
         />
@@ -111,7 +111,7 @@ export function WorksBackground() {
       ].map((line, i) => (
         <span
           key={i}
-          className="absolute h-px bg-gradient-to-r from-transparent via-[#ff0000] to-transparent blur-[0.5px]"
+          className="absolute h-px bg-gradient-to-r from-transparent via-[#765634] to-transparent blur-[0.5px]"
           style={{
             top: line.top,
             left: line.left,
@@ -131,14 +131,14 @@ export function WorksBackground() {
       >
         <defs>
           <linearGradient id="works-trail-a" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ff0000" stopOpacity="0" />
-            <stop offset="45%" stopColor="#ff2a2a" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ff0000" stopOpacity="0" />
+            <stop offset="0%" stopColor="#765634" stopOpacity="0" />
+            <stop offset="45%" stopColor="#765634" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#765634" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="works-trail-b" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ff0000" stopOpacity="0" />
-            <stop offset="55%" stopColor="#ff4040" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#ff0000" stopOpacity="0" />
+            <stop offset="0%" stopColor="#765634" stopOpacity="0" />
+            <stop offset="55%" stopColor="#765634" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#765634" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d="M-120 520 C 340 320, 800 720, 1560 380" stroke="url(#works-trail-a)" strokeWidth="1.5" />

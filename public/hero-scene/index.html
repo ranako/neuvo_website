@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuvo Haus</title>
+<meta name="claude:search" content="A liquid-silver chrome mark over ivory plaster, with cursor-revealed bird and blossom sculpture, liquid light and fine film grain.">
+<style>
+html,body{margin:0;height:100%;background:hsl(39,16%,83%);overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+</style>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+</head>
+<body>
+<div id="stage"></div>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.82826 198.113C16.3008 205.915 36.8318 187.625 45.7486 180.499C62.1946 166.949 78.722 153.048 96.7078 141.458C118.467 127.621 138.17 126.212 156.637 146.12C164.195 153.66 172.594 164.786 184.056 161.101C199.706 155.483 213.943 126.393 221.278 111.685C233.196 86.446 244.205 61.5399 248.417 34.1417C249.54 26.3788 251.09 15.5293 245.501 9.65672C233.911 -0.764512 210.113 21.4337 200.796 28.8319C186.807 40.4284 172.676 51.954 157.667 62.2584C151.278 66.577 144.541 70.6089 137.271 73.1965C120.067 79.5328 105.288 74.1487 93.1043 61.0691C85.4583 53.37 77.03 41.9965 65.3273 45.9682C46.1592 52.8354 27.6884 96.1097 19.5221 114.135C11.6424 132.404 4.41411 151.193 1.3557 170.92C0.208799 179.161 -2.21244 192.382 4.78225 198.074L4.8318 198.113H4.82826Z"/>
+<path d="M145.226 148.276C145.474 145.674 142.603 145.161 140.62 146.28C129.371 153.023 116.557 153.157 105.973 147.044C104.302 146.4 103.941 146.931 105.148 148.12C106.659 149.529 108.656 150.527 110.497 151.476C119.307 155.837 130.008 156.248 139.127 152.556C141.003 151.678 144.776 150.488 145.219 148.322L145.226 148.276Z"/>
+<path d="M150.185 155.367C149.371 155.236 148.468 155.498 147.495 155.99C132.642 165.345 114.437 166.478 100.518 157.965C99.7499 157.512 96.6774 155.579 96.5605 156.591C96.6597 157.228 98.0083 158.443 98.7623 158.938C109.226 166.39 122.73 169.413 135.371 167.03C140.564 166.078 145.598 164.248 150.199 161.675C151.198 161.126 152.458 160.262 152.762 159.253C153.307 157.689 151.952 155.636 150.238 155.374L150.189 155.367H150.185Z"/>
+<path d="M104.883 58.0497C104.631 60.6054 107.488 61.0019 109.407 59.9223C120.345 53.4302 132.55 53.3205 142.851 59.1931C143.679 59.501 144.242 59.5577 144.338 59.3134C144.461 58.7577 143.205 57.6957 142.564 57.2532C141.24 56.3506 139.824 55.5647 138.38 54.8603C129.902 50.7081 119.64 50.3152 110.876 53.8302C109.007 54.6975 105.332 55.8409 104.883 58.0001L104.876 58.0462L104.883 58.0497Z"/>
+<path d="M100.063 51.1572C100.863 51.2847 101.745 51.0298 102.697 50.5484C117.044 41.5289 134.623 40.4139 148.081 48.6086C148.835 49.0511 151.844 50.9413 151.968 49.9679C151.876 49.3626 150.577 48.1838 149.858 47.7095C140.212 40.8457 127.897 37.8404 116.166 39.582C112.52 40.1059 108.938 41.0723 105.525 42.4422C103.646 43.1962 101.816 44.0705 100.06 45.0546C99.09 45.5891 97.8829 46.4316 97.5891 47.4086C97.0546 48.9307 98.3466 50.9059 100.01 51.1502L100.06 51.1572H100.063Z"/>
+</svg>`;
+
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  // No canvas MSAA: everything is drawn through post-processing, where it would have no effect anyway.
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false });
+  let PR = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(PR);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xa8a8a8);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const quad = new THREE.PlaneGeometry(2, 2), oCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const VQ = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
+
+  // ================= Studio reflections (what the chrome mirrors) =================
+  {
+    const env = new THREE.Scene();
+    env.background = new THREE.Color(0x000000);
+    env.add(new THREE.Mesh(new THREE.SphereGeometry(40, 64, 32), new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `varying vec3 vP; void main(){
+        float y = vP.y, az = atan(vP.x, vP.z);
+        float c = mix(.5, 1.05, smoothstep(-.2, .9, y));                                        // bright grey sky
+        c *= .12 + .88 * smoothstep(.12, .55, abs(sin(az * 2.3 + y * 3.4 + sin(az * 5.) * .35)));  // broad dark flowing bands
+        c *= .2 + .8 * smoothstep(.05, .35, abs(sin(az * 5.1 - y * 2.2)));                       // thinner dark streaks
+        c += pow(max(0., cos(az - .7)), 14.) * smoothstep(-.1, .45, y) * 3.2;                     // big soft white panels
+        c += pow(max(0., cos(az + 2.3)), 24.) * smoothstep(-.2, .3, y) * 2.2;
+        c += exp(-abs(y - .05) * 40.) * 1.1;                                                      // horizon glint
+        c *= y < 0. ? mix(1., .3, smoothstep(0., -.5, y)) : 1.;                                  // darker floor
+        // liquid folds in front of the logo, so its flat faces carry flowing light-and-dark streaks
+        float fold = sin(vP.x * 7.5 + vP.y * 4. + sin(vP.y * 6. + vP.x * 3.) * 1.6);
+        float front = smoothstep(-.2, .6, vP.z);
+        c *= mix(1., .07 + .93 * smoothstep(-.35, .55, fold), front);
+        c += pow(max(0., fold), 18.) * 3.5 * front;
+        gl_FragColor = vec4(vec3(c), 1.); }`
+    })));
+    const cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+    const cubeCam = new THREE.CubeCamera(0.1, 100, cubeRT);
+    env.add(cubeCam);
+    cubeCam.update(renderer, env);
+    cubeRT.texture.needsPMREMUpdate = true;
+    scene.environment = cubeRT.texture;
+  }
+
+  // ================= Logos (they take turns: each shatter reforms as the next one) =================
+  const chrome = new THREE.MeshPhysicalMaterial({
+    color: 0xf2d5aa, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.2
+  });
+  const pivot = new THREE.Group(); scene.add(pivot);
+  function makeLogo(svgText, width) {
+    // whole logo: pillowy chrome
+    const geos = [], src = [];
+    for (const path of new SVGLoader().parse(svgText).paths) {
+      for (const shape of SVGLoader.createShapes(path)) {
+        const pts = shape.getPoints(64);
+        let area = Math.abs(THREE.ShapeUtils.area(pts)), per = 0;
+        for (const h of shape.holes) area -= Math.abs(THREE.ShapeUtils.area(h.getPoints(64)));
+        for (const loop of [pts, ...shape.holes.map(h => h.getPoints(64))])
+          for (let i = 0; i < loop.length; i++) per += loop[i].distanceTo(loop[(i + 1) % loop.length]);
+        const bs = THREE.MathUtils.clamp(Math.max(1, area / per) * 0.85, 1.2, 7);
+        src.push({ shape, bs });
+        const g = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.05, curveSegments: 48,
+          bevelEnabled: true, bevelThickness: bs * 1.05, bevelSize: bs, bevelOffset: -bs * 0.8, bevelSegments: 20
+        });
+        g.deleteAttribute('normal'); g.deleteAttribute('uv');
+        geos.push(mergeVertices(g, 1e-3));
+      }
+    }
+    const geo = mergeGeometries(geos);
+    geo.rotateX(Math.PI); geo.computeVertexNormals(); geo.computeBoundingBox();
+    const c0 = new THREE.Vector3(); geo.boundingBox.getCenter(c0); geo.center();
+    const size = new THREE.Vector3(); geo.boundingBox.getSize(size);
+    const S = width / Math.max(size.x, size.y);
+    geo.scale(S, S, S);
+    const mesh = new THREE.Mesh(geo, chrome); pivot.add(mesh);
+    return { mesh };
+  }
+  const logos = [makeLogo(SVG, 3.6)];
+
+  // ================= Faint spotlight from the top centre =================
+  let TOP = 5.2, BEAM_H = 8.2, BEAM_R = 2.3, BEAM_RT = 0.4;
+  const FLOOR_Y = -2.7;
+  const spot = new THREE.SpotLight(0xffffff, 45, 18, 0.4, 0.85, 1.4);
+  spot.position.set(0, TOP, 0.3); spot.target.position.set(0, 0, 0);
+  scene.add(spot, spot.target);
+  const beamMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uTime: { value: 0 }, uH: { value: BEAM_H } },
+    vertexShader: `uniform float uH; varying float vH; varying vec3 vN; varying vec3 vV;
+      void main(){ vH = position.y / uH + .5; vN = normalize(normalMatrix * normal);
+        vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uTime; varying float vH; varying vec3 vN; varying vec3 vV;
+      void main(){
+        float edge = pow(abs(dot(vN, vV)), 2.2);
+        float fall = smoothstep(0., .6, vH) * (.3 + .7 * vH);
+        float flick = .95 + .05 * sin(uTime * 1.7 + vH * 9.);
+        gl_FragColor = vec4(vec3(.95, .96, 1.) * edge * fall * .012 * flick, 1.); }`
+  });
+  const beam = new THREE.Mesh(new THREE.BufferGeometry(), beamMat);
+  beam.visible = false; scene.add(beam);
+  const zPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), ray = new THREE.Raycaster(), hit = new THREE.Vector3(), ndcV = new THREE.Vector2();
+  const toPlane = (x, y, w, h) => { ndcV.set(x / w * 2 - 1, -(y / h * 2 - 1)); ray.setFromCamera(ndcV, camera); ray.ray.intersectPlane(zPlane, hit); return hit.clone(); };
+  function placeBeam(w, h) {
+    camera.updateMatrixWorld();
+    const halfW = w > 700 ? 83 : 58;                         // the light's opening at the top edge
+    const P = toPlane(w / 2, 0, w, h), Q = toPlane(w / 2 + halfW, 0, w, h);
+    TOP = P.y; BEAM_RT = Math.abs(Q.x - P.x); BEAM_H = TOP - FLOOR_Y; BEAM_R = BEAM_RT + BEAM_H * 0.24;
+    beam.geometry.dispose();
+    beam.geometry = new THREE.CylinderGeometry(BEAM_RT, BEAM_R, BEAM_H, 96, 1, true);
+    beam.position.set(P.x, FLOOR_Y + BEAM_H / 2, 0);
+    beamMat.uniforms.uH.value = BEAM_H;
+    spot.position.set(P.x, TOP, 0.3);
+    dustMat.uniforms.uTop.value = TOP; dustMat.uniforms.uRT.value = BEAM_RT; dustMat.uniforms.uR.value = BEAM_R; dustMat.uniforms.uH.value = BEAM_H;
+  }
+  // dust in the beam: positions computed on the GPU from per-particle seeds
+  const DUST = 320, seeds = new Float32Array(DUST * 4);
+  for (let i = 0; i < DUST; i++) seeds.set([Math.random(), Math.random() * 6.28, Math.sqrt(Math.random()), 0.02 + Math.random() * 0.05], i * 4);
+  const dgeo = new THREE.BufferGeometry();
+  dgeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DUST * 3), 3));
+  dgeo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
+  const dustMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uTop: { value: TOP }, uFloor: { value: FLOOR_Y }, uRT: { value: BEAM_RT }, uR: { value: BEAM_R }, uH: { value: BEAM_H }, uScale: { value: 400 } },
+    vertexShader: `attribute vec4 aSeed; uniform float uT, uTop, uFloor, uRT, uR, uH, uScale;
+      void main(){
+        float h = fract(aSeed.x - aSeed.w * uT * .25), a = aSeed.y + uT * .05;
+        float y = uFloor + h * (uTop - uFloor), rMax = uRT + (uR - uRT) * (uTop - y) / uH;
+        vec4 mv = modelViewMatrix * vec4(cos(a) * aSeed.z * rMax, y, sin(a) * aSeed.z * rMax, 1.);
+        gl_PointSize = .016 * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `void main(){ gl_FragColor = vec4(vec3(1.), .14); }`
+  });
+  const dust = new THREE.Points(dgeo, dustMat); dust.frustumCulled = false; dust.visible = false;
+  scene.add(dust);
+
+  // ================= Trails =================
+  // Marks live in a fixed ring buffer (no per-frame allocation) and are drawn with one pre-rendered soft sprite.
+  const TR_W = 480, TR_H = 270;
+  const trailCanvas = document.createElement('canvas'); trailCanvas.width = TR_W; trailCanvas.height = TR_H;
+  const tctx = trailCanvas.getContext('2d', { alpha: false });
+  const trailTex = new THREE.CanvasTexture(trailCanvas);
+  trailTex.colorSpace = THREE.NoColorSpace; trailTex.minFilter = THREE.LinearFilter; trailTex.generateMipmaps = false;
+  const sprite = document.createElement('canvas'); sprite.width = sprite.height = 128;
+  { const sg = sprite.getContext('2d'), gr = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+    for (const [o, a] of [[0, 1], [.2, .86], [.45, .5], [.7, .18], [.88, .04], [1, 0]]) gr.addColorStop(o, `rgba(255,255,255,${a})`);
+    sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128); }
+  const CAP = 6000, MX = new Float32Array(CAP), MY = new Float32Array(CAP), MS = new Float32Array(CAP), MT = new Float32Array(CAP), MR = new Float32Array(CAP);
+  const ML=new Float32Array(CAP);
+  let head = 0, count = 0;
+  const push = (x, y, s, t0, r, life=2.4) => { const i = (head + count) % CAP; MX[i] = x; MY[i] = y; MS[i] = s; MT[i] = t0; MR[i] = r; ML[i]=life; if (count < CAP) count++; else head = (head + 1) % CAP; };
+  const RISE = .16, RAD = TR_H * .24, WRAD = TR_H * .17;
+  const ptr = { x: -1, y: -1, active: false };
+  const fol = { x: -1, y: -1 }, tVel = new THREE.Vector2();
+  let ambientStrokes=[],nextAmbientAt=0;
+  const randomPoint=()=>({x:.08+Math.random()*.84,y:.10+Math.random()*.80});
+  const inside=v=>Math.max(.04,Math.min(.96,v));
+  function beginAmbientGroup(t){
+    // Keep existing strokes while their successors build up: no empty intervals.
+    ambientStrokes=ambientStrokes.filter(s=>t<s.start+s.duration+s.life-.65);
+    const capacity=3-ambientStrokes.length;
+    if(capacity<=0)return;
+    const total=1+Math.floor(Math.random()*capacity);
+    for(let i=0;i<total;i++){
+      const a=randomPoint(); let b=randomPoint();
+      for(let j=0;j<12&&Math.hypot(b.x-a.x,b.y-a.y)<.38;j++)b=randomPoint();
+      const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy)||1;
+      const bend=(Math.random()<.5?-1:1)*(.36+Math.random()*.20);
+      const nx=-dy/length*bend,ny=dx/length*bend;
+      const turn=Math.random()<.65?-1:1;
+      ambientStrokes.push({a,b,
+        c:{x:inside(a.x+dx*.22+nx),y:inside(a.y+dy*.22+ny)},
+        d:{x:inside(a.x+dx*.78+nx*turn),y:inside(a.y+dy*.78+ny*turn)},
+        start:t+i*.16,duration:2.2+Math.random()*1.5,
+        life:4.2+Math.random()*.6,x:a.x,y:a.y,done:false});
+    }
+    nextAmbientAt=t+1.1+Math.random()*1.4;
+  }
+  function stampTrail(dt, t) {
+    if (ptr.active && ptr.x >= 0) {                          // cursor trail: laid down only while the cursor moves
+      if (fol.x < 0) { fol.x = ptr.x; fol.y = ptr.y; }
+      const k = 1 - Math.pow(0.0008, dt);
+      const nx = fol.x + (ptr.x - fol.x) * k, ny = fol.y + (ptr.y - fol.y) * k;
+      const dist = Math.hypot((nx - fol.x) * TR_W, (ny - fol.y) * TR_H);
+      if (dist > 0.3) {
+        const n = Math.ceil(dist / 2.5), s = .18 * Math.min(1, dist / n / 2.5);
+        for (let i = 1; i <= n; i++) push(fol.x + (nx - fol.x) * i / n, fol.y + (ny - fol.y) * i / n, s, t, RAD);
+      }
+      const vx = (nx - fol.x) / Math.max(dt, 1e-3), vy = -(ny - fol.y) / Math.max(dt, 1e-3);
+      tVel.x += (vx - tVel.x) * (1 - Math.pow(.02, dt)); tVel.y += (vy - tVel.y) * (1 - Math.pow(.02, dt));
+      fol.x = nx; fol.y = ny;
+    } else fol.x = -1;
+    tVel.multiplyScalar(Math.pow(.25, dt));                   // the push relaxes as the trail blends back in
+    if (tVel.length() > 1.6) tVel.setLength(1.6);
+    // Curved finite strokes overlap as they fade, with at least one always present.
+    if(!reduce){
+      if(t>=nextAmbientAt)beginAmbientGroup(t);
+      for(const stroke of ambientStrokes){
+        if(stroke.done||t<stroke.start)continue;
+        const progress=Math.min(1,(t-stroke.start)/stroke.duration);
+        const u=progress*progress*(3.-2.*progress),v=1.-u;
+        const x=v*v*v*stroke.a.x+3*v*v*u*stroke.c.x+3*v*u*u*stroke.d.x+u*u*u*stroke.b.x;
+        const y=v*v*v*stroke.a.y+3*v*v*u*stroke.c.y+3*v*u*u*stroke.d.y+u*u*u*stroke.b.y;
+        const distance=Math.hypot((x-stroke.x)*TR_W,(y-stroke.y)*TR_H);
+        if(distance>.05){
+          const steps=Math.max(1,Math.ceil(distance/2.5));
+          const strength=.065*Math.min(dt,.05)*60/steps;
+          for(let j=1;j<=steps;j++)push(stroke.x+(x-stroke.x)*j/steps,stroke.y+(y-stroke.y)*j/steps,strength,t,WRAD,stroke.life);
+        }
+        stroke.x=x;stroke.y=y;
+        if(progress===1)stroke.done=true;
+      }
+    }
+    while (count && t - MT[head] > ML[head]) { head = (head + 1) % CAP; count--; }
+    tctx.globalCompositeOperation = 'source-over'; tctx.globalAlpha = 1;
+    tctx.fillStyle = '#000'; tctx.fillRect(0, 0, TR_W, TR_H);
+    tctx.globalCompositeOperation = 'lighter';
+    for (let j = 0; j < count; j++) {
+      const i = (head + j) % CAP, age = t - MT[i], up = Math.min(1, age / RISE), down = Math.max(0,1 - age / ML[i]);
+      const a = MS[i] * (up * up * (3 - 2 * up)) * down * down;
+      if (a < .002) continue;
+      const r = MR[i];
+      tctx.globalAlpha = a; tctx.drawImage(sprite, MX[i] * TR_W - r, MY[i] * TR_H - r, r * 2, r * 2);
+    }
+    trailTex.needsUpdate = true;
+  }
+  addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth; ptr.y = e.clientY / innerHeight; ptr.active = true; }, { passive: true });
+  document.addEventListener('pointerleave', () => { ptr.active = false; }, { passive: true });
+
+
+  // Stone grain and veins don't move: baked once per screen size instead of computed every frame.
+  let stoneRT = null;
+  const stoneMat = new THREE.ShaderMaterial({
+    uniforms: { res: { value: new THREE.Vector2(1, 1) } },
+    vertexShader: VQ,
+    fragmentShader: `uniform vec2 res; varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+      float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y); }
+      float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++){ v += a * vnoise(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
+      void main(){
+        float vein = pow(1. - abs(fbm(vUv * vec2(res.x / res.y, 1.) * 3.2 + 4.) * 2. - 1.), 14.);
+        float stone = .92 + .08 * hash(floor(vUv * res / 2.)) + vein * .3;
+        gl_FragColor = vec4((stone - .8) / .6, 0., 0., 1.);
+      }`
+  });
+  const stoneScene = new THREE.Scene(); stoneScene.add(new THREE.Mesh(quad, stoneMat));
+
+  const flowerTexture = await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.png');
+  flowerTexture.colorSpace = THREE.NoColorSpace;
+  flowerTexture.wrapS = flowerTexture.wrapT = THREE.ClampToEdgeWrapping;
+  // Smooth the depth source so petals read as carved forms, without photo noise.
+  const depthCanvas=document.createElement('canvas');
+  depthCanvas.width=flowerTexture.image.width; depthCanvas.height=flowerTexture.image.height;
+  const depthContext=depthCanvas.getContext('2d');
+  depthContext.filter='blur(3px)';
+  depthContext.drawImage(flowerTexture.image,0,0);
+  const flowerDepth=new THREE.CanvasTexture(depthCanvas);
+  flowerDepth.colorSpace=THREE.NoColorSpace;
+  const relief = new THREE.Mesh(quad, new THREE.ShaderMaterial({
+    depthTest: false, depthWrite: false,
+    uniforms: { flowerDepth: { value: flowerDepth }, flowers: { value: flowerTexture }, imageAspect: { value: flowerTexture.image.width / flowerTexture.image.height }, mask: { value: trailTex }, uVel: { value: tVel }, stoneT: { value: null }, res: { value: new THREE.Vector2(1, 1) } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, .9999, 1.); }`,
+    fragmentShader: `uniform sampler2D flowerDepth, flowers, mask, stoneT; uniform vec2 res, uVel; uniform float imageAspect; varying vec2 vUv;
+      vec2 cover(vec2 uv){
+        float sa=res.x/res.y;
+        vec2 scale=sa>imageAspect?vec2(1.,imageAspect/sa):vec2(sa/imageAspect,1.);
+        return (uv-.5)*scale+.5;
+      }
+      float flowerShade(vec2 uv){ return dot(texture2D(flowers, cover(uv)).rgb,vec3(.299,.587,.114)); }
+      float hgt(vec2 uv){ return dot(texture2D(flowerDepth,cover(uv)).rgb,vec3(.299,.587,.114)); }
+      float amt(vec2 uv){ float m = clamp(texture2D(mask, uv).r * 2.1, 0., 1.); return m * m * (3. - 2. * m); }
+      void main(){
+        vec2 e = 1.2 / res, asp = vec2(res.x / res.y, 1.);
+        // the whole sculpt swells out of the wall with the trail: displayed height = relief x trail
+        // glass: the trail acts like a bead of glass, bending what is behind it, pushed the way the cursor moves
+        float r = amt(vUv);
+        vec2 gt = 9. / res;
+        vec2 gm = vec2(amt(vUv + vec2(gt.x, 0.)) - amt(vUv - vec2(gt.x, 0.)), amt(vUv + vec2(0., gt.y)) - amt(vUv - vec2(0., gt.y)));
+        vec2 W = vUv - gm * .028 - uVel * r * .022;
+        float h0 = hgt(W);
+        float hx = r * (hgt(W + vec2(e.x, 0.)) - hgt(W - vec2(e.x, 0.)));
+        float hy = r * (hgt(W + vec2(0., e.y)) - hgt(W - vec2(0., e.y)));
+        vec3 n = normalize(vec3(-hx * 55., -hy * 55., 1.));
+        vec3 L = normalize(vec3(-.55, .62, .56));                                // soft light from the top left
+        float lit = clamp(1. + .65 * (max(dot(n, L), 0.) / L.z - 1.), .72, 1.16);
+        // soft shadow falling down-right from the risen shapes
+        vec2 ld = normalize(L.xy / asp) * e;
+        float hr = h0 * r;
+        float occ = max(max(hgt(W + ld * 5.) * amt(vUv + ld * 5.) - hr, (hgt(W + ld * 11.) * amt(vUv + ld * 11.) - hr) * .8), (hgt(W + ld * 19.) * amt(vUv + ld * 19.) - hr) * .55);
+        lit *= 1. - smoothstep(.0, .3, occ) * .18;
+        float stone = texture2D(stoneT, W).r * .6 + .8;
+        float petals=flowerShade(vUv);
+        vec3 base=vec3(.770806,.671408,.526044)*(1.-r*(1.-petals)*.18)*(1.-.025*(stone-.92)); // Calibrated through the film tone mapping to hsl(39,16%,83%); relief only under the mask.
+        float rim = smoothstep(.015, .09, length(gm)) * (1. - r);                   // faint glint along the glass edge
+        gl_FragColor = vec4(base * lit * (1. + rim * .06), 1.);
+      }`
+  }));
+  relief.frustumCulled = false; relief.renderOrder = -10;
+  scene.add(relief);
+
+  // ================= One finishing pass: tone mapping + sRGB + film grain + vignette =================
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const film = new ShaderPass(new THREE.ShaderMaterial({
+    toneMapped: false,
+    uniforms: { tDiffuse: { value: null }, time: { value: 0 }, res: { value: new THREE.Vector2(1, 1) }, exposure: { value: renderer.toneMappingExposure } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float time, exposure; uniform vec2 res; varying vec2 vUv;
+      vec3 nhFit(vec3 v){ vec3 a = v * (v + .0245786) - .000090537; vec3 b = v * (.983729 * v + .4329510) + .238081; return a / b; }
+      vec3 nhAces(vec3 c){
+        const mat3 I = mat3(vec3(.59719, .07600, .02840), vec3(.35458, .90834, .13383), vec3(.04823, .01566, .83777));
+        const mat3 O = mat3(vec3(1.60475, -.10208, -.00327), vec3(-.53108, 1.10813, -.07276), vec3(-.07367, -.00605, 1.07602));
+        c *= exposure / .6; c = I * c; c = nhFit(c); c = O * c; return clamp(c, 0., 1.); }
+      vec3 nhSrgb(vec3 c){ return mix(pow(c, vec3(.41666)) * 1.055 - vec3(.055), c * 12.92, vec3(lessThanEqual(c, vec3(.0031308)))); }
+      float hash(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+      vec3 sceneAt(vec2 uv){ return texture2D(tDiffuse, uv).rgb; }
+      void main(){
+        vec3 c = nhSrgb(nhAces(sceneAt(vUv)));
+        float l = dot(c, vec3(.299, .587, .114));
+        c = mix(c, vec3(l), .08);
+        float g = hash(floor(vUv * res / 1.5) + mod(floor(time * 24.), 64.) * vec2(37.3, 91.7)) - .5;
+        c += g * (.023 + .014 * (1. - l));
+        vec2 d = vUv - .5;
+        c *= smoothstep(1.05, .25, length(d * vec2(1., 1.25)) * 1.25) * .04 + .96;
+        gl_FragColor = vec4(c, 1.);
+      }`
+  }));
+  composer.addPass(film);
+
+  const lookAt = new THREE.Vector3(0, 0.16, 0);
+  let anchorY=0, scenePaused=false;
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setPixelRatio(PR); renderer.setSize(w, h, false);
+    composer.setPixelRatio(PR); composer.setSize(w, h);
+    const W = Math.round(w * PR), H = Math.round(h * PR);
+    film.material.uniforms.res.value.set(W, H);
+    relief.material.uniforms.res.value.set(W, H);
+    dustMat.uniforms.uScale.value = H / 2;
+    if (stoneRT) stoneRT.dispose();
+    stoneRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
+    stoneMat.uniforms.res.value.set(W, H);
+    renderer.setRenderTarget(stoneRT); renderer.render(stoneScene, oCam); renderer.setRenderTarget(null);
+    relief.material.uniforms.stoneT.value = stoneRT.texture;
+    camera.aspect = w / h;
+    const t = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const d = camera.aspect >= 0.9
+      ? Math.max(3.6 / (0.4 * t * camera.aspect), 3.6 / (0.6 * t))
+      : Math.max(3.6 / (0.86 * t * camera.aspect), 3.6 / (0.5 * t));
+    camera.position.set(0, 0.55, d);
+    camera.lookAt(lookAt);
+    camera.updateProjectionMatrix();
+    const viewHeight=d*t
+    pivot.position.x=0
+    anchorY=w>=768?lookAt.y:-viewHeight*.06
+    placeBeam(w, h);
+  }
+  let rzT = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(resize); }).observe(stage);
+  resize();
+
+  // ================= Input: the logo leans toward the cursor =================
+  const aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
+  let lastMove = -10, spinAngle = 0;
+  addEventListener('pointermove', e => {
+    aim.y = ((e.clientX / innerWidth) * 2 - 1) * 0.6;
+    aim.x = ((e.clientY / innerHeight) * 2 - 1) * 0.4;
+    lastMove = clock.elapsedTime;
+  }, { passive: true });
+
+  // ================= Loop =================
+  const clock = new THREE.Clock();
+  let ftSum = 0, ftN = 0, lastNow = performance.now();
+  function frame() {
+    requestAnimationFrame(frame);
+    if(scenePaused || document.hidden){clock.getDelta();return;}
+    const dt = Math.min(clock.getDelta(), 1 / 30), t = clock.elapsedTime;
+    const idle = t - lastMove > 4;
+    const ty = idle ? 0 : aim.y, tx = (idle ? 0 : aim.x) + Math.sin(t * 0.31) * 0.1;
+    vel.y += ((ty - cur.y) * 26 - vel.y * 9) * dt; cur.y += vel.y * dt;
+    vel.x += ((tx - cur.x) * 26 - vel.x * 9) * dt; cur.x += vel.x * dt;
+    spinAngle += dt * (reduce ? 0.12 : 0.38);
+    pivot.rotation.set(cur.x, spinAngle + cur.y, Math.sin(t * 0.27) * 0.03, 'YXZ');
+    pivot.position.y = anchorY + (reduce ? 0 : Math.sin(t * 0.9) * 0.04);
+    beamMat.uniforms.uTime.value = t;
+    dustMat.uniforms.uT.value = t;
+
+    stampTrail(dt, t);
+    // The white surface remains fixed; only the light and relief trails evolve.
+    film.material.uniforms.time.value = t;
+    composer.render();
+
+    // safety net for weak devices only: if frames stay slow, render at a slightly lower pixel ratio
+    const now = performance.now(); ftSum += now - lastNow; lastNow = now;
+    if (++ftN === 90) { if (ftSum / ftN > 26 && PR > 1) { PR = Math.max(1, PR - .25); resize(); } ftSum = 0; ftN = 0; }
+  }
+  addEventListener('message',event=>{
+    if(event.source!==parent || event.origin!==location.origin)return
+    if(event.data?.type==='neuvo-scene-pointer')dispatchEvent(new PointerEvent('pointermove',{clientX:event.data.x,clientY:event.data.y,pointerType:'mouse'}))
+    if(event.data?.type==='neuvo-scene-leave'){ptr.active=false;}
+    if(event.data?.type==='neuvo-scene-visible')scenePaused=!event.data.visible
+  })
+  frame();
+}
+</script>
+</body>
+</html>

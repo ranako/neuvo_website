@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: 'Work' }
  * replace this; the card links already carry the right slugs.
  */
 export default function ProjectPage() {
-  return <main className="min-h-[100svh] bg-[#0d0d0d]" />
+  return <main className="min-h-[100svh] bg-[#0f0e0b]" />
 }

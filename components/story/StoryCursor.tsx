@@ -46,12 +46,15 @@ export function StoryCursor() {
       const expanded = !!action?.closest('details')?.hasAttribute('open')
       const card = hit?.closest('.story-expertise-card')
       const portrait = hit?.closest('figure')
+      const social = hit?.closest('.founder-social-placeholder')
+      root.dataset.social = social ? 'true' : 'false'
+      if (social) { springX.jump(event.clientX); springY.jump(event.clientY) }
       let label = ''
       if (mode === 'founders') label = portrait ? (portrait.getAttribute('data-role') || 'Profiles') : action?.matches('summary') ? (expanded ? 'Less' : 'Their story') : ''
       if (mode === 'expertise') label = card?.querySelector('h3')?.textContent?.trim() || ''
       if (mode === 'faq' && action) label = action.matches('summary') ? (expanded ? 'Close answer' : 'Read answer') : 'Say Hello'
       root.dataset.action = action ? 'true' : 'false'
-      root.dataset.detail = label ? 'true' : 'false'
+      root.dataset.detail = !social && label ? 'true' : 'false'
       root.dataset.expanded = expanded ? 'true' : 'false'
       root.dataset.email = action?.matches('a[href^="mailto:"]') ? 'true' : 'false'
       root.querySelectorAll('[data-pointer-label]').forEach(text => { if (text.textContent !== label) text.textContent = label })

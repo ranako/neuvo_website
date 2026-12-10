@@ -28,8 +28,44 @@ export function PageTransitions() {
 
   useEffect(() => {
     const doc = document as TransitionDocument
+    let fluid: HTMLDivElement | null = null
+    let disposed = false
     let guard: ReturnType<typeof setTimeout> | undefined
     const onClick = (event: MouseEvent) => {
+      const workLink = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-fluid-work]') : null
+      if (workLink && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        event.preventDefault()
+        if (fluid) return
+        const bounds = (workLink.querySelector('.hero-v2__cta-icon') || workLink).getBoundingClientRect()
+        const url = new URL(workLink.href)
+        router.prefetch(url.pathname)
+        fluid = document.createElement('div')
+        fluid.className = 'fluid-work-transition'
+        fluid.setAttribute('aria-hidden', 'true')
+        document.body.appendChild(fluid)
+        const curtain = fluid
+        const x = bounds.left + bounds.width / 2
+        const y = bounds.top + bounds.height / 2
+        const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y))
+        const from = `circle(${bounds.width/2}px at ${x}px ${y}px)`
+        const to = `circle(${radius}px at ${x}px ${y}px)`
+        void (async () => {
+          try {
+            await curtain.animate([{clipPath:from},{clipPath:to}],{duration:650,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'}).finished
+            if (disposed) return
+            await new Promise<void>(resolve => {
+              pending.current=resolve
+              guard=setTimeout(()=>{resolve();pending.current=null},3000)
+              router.push(url.pathname+url.search+url.hash)
+            })
+            clearTimeout(guard)
+            if (disposed) return
+            await curtain.animate([{transform:'translateY(0)',borderRadius:'0 0 0 0'},{transform:'translateY(-100%)',borderRadius:'0 0 35% 35%'}],{duration:550,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'}).finished
+          } catch { /* Navigation or cleanup may interrupt the curtain. */ }
+          finally { curtain.remove(); if(fluid===curtain)fluid=null }
+        })()
+        return
+      }
       // Preserve keyboard, new-tab, download, external and in-page navigation.
       if (event.defaultPrevented || event.button !== 0 || event.detail === 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
@@ -68,6 +104,9 @@ export function PageTransitions() {
     }
     document.addEventListener('click', onClick, true)
     return () => {
+      disposed=true
+      fluid?.getAnimations().forEach(animation=>animation.cancel())
+      fluid?.remove()
       document.removeEventListener('click', onClick, true)
       clearTimeout(guard)
       transition.current?.skipTransition()

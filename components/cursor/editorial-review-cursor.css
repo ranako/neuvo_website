@@ -1,10 +1,10 @@
-.editorial-pointer { position:fixed; top:0; left:0; width:0; height:0; z-index:9998; pointer-events:none; opacity:0; color:#17181b; }
+.editorial-pointer { position:fixed; top:0; left:0; width:0; height:0; z-index:9998; pointer-events:none; opacity:0; color:#1d1a15; }
 .editorial-pointer[data-visible=true] { opacity:1; }
-.editorial-pointer__face { position:absolute; left:-19px; top:-19px; width:38px; height:38px; display:grid; place-items:center; border:1px solid #17181b90; border-radius:50%; transition:background-color 160ms ease,border-color 160ms ease,width 180ms var(--ease-out),height 180ms var(--ease-out),left 180ms var(--ease-out),top 180ms var(--ease-out); }
+.editorial-pointer__face { position:absolute; left:-19px; top:-19px; width:38px; height:38px; display:grid; place-items:center; border:1px solid #1d1a1590; border-radius:50%; transition:background-color 160ms ease,border-color 160ms ease,width 180ms var(--ease-out),height 180ms var(--ease-out),left 180ms var(--ease-out),top 180ms var(--ease-out); }
 .editorial-pointer__quote { font:30px/1 Georgia,serif; margin-top:5px; }.editorial-pointer__previous,.editorial-pointer__next,.editorial-pointer__number { display:none; }
 .editorial-pointer[data-mode=read] .editorial-pointer__face { width:44px; height:44px; left:-22px; top:-22px; backdrop-filter:invert(1); -webkit-backdrop-filter:invert(1); border-color:#ffffff90; }
-.editorial-pointer[data-mode=read] .editorial-pointer__quote { display:block; color:#e11209; }
-.editorial-pointer:is([data-mode=previous],[data-mode=next],[data-mode=number]) .editorial-pointer__face { background:#df130b; border-color:#df130b; color:#fff; }
+.editorial-pointer[data-mode=read] .editorial-pointer__quote { display:block; color:var(--neuvo-text-accent); }
+.editorial-pointer:is([data-mode=previous],[data-mode=next],[data-mode=number]) .editorial-pointer__face { background:#765634; border-color:#765634; color:#fff; }
 .editorial-pointer:is([data-mode=previous],[data-mode=next],[data-mode=number]) .editorial-pointer__quote { display:none; }
 .editorial-pointer[data-mode=previous] .editorial-pointer__previous,.editorial-pointer[data-mode=next] .editorial-pointer__next,.editorial-pointer[data-mode=number] .editorial-pointer__number { display:block; }
 .editorial-pointer__number { font:12px var(--font-grotesk),sans-serif; }.editorial-pointer[data-pressed=true] .editorial-pointer__face { scale:.9; }

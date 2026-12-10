@@ -32,7 +32,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
  *   reviews  paired filled shapes, breathing             human
  *   events   linear timeline + marker + wake             chronological
  *
- * Only the events cursor is light — it is the one on the #050505 band — and
+ * Only the events cursor is light — it is the one on the #060504 band — and
  * only the hero cursor inverts wholesale, over its two dark CTAs. Nothing
  * symmetric appears twice.
  *
@@ -872,14 +872,14 @@ export function NeuvoCursor() {
     /*
      * Surfaces dark enough that an ink cursor disappears into them. Both
      * sections are white grounds, but each has real dark areas inside it: the
-     * System Venn is filled #434343 / #242424, the active review portrait is a
+     * System Venn is filled #4b453b / #2a261e, the active review portrait is a
      * dark photograph, and a hovered review arrow fills with ink from its own
      * hover. The cursor keeps its identity and only swaps its tone.
      */
     const DARK_GROUND = '.system-venn-shape, .review-card--active, .review-arrow'
 
     /*
-     * Recent Events runs the other way round: the band is #050505, so the
+     * Recent Events runs the other way round: the band is #060504, so the
      * cursor is light by default and only goes ink over the light shapes
      * inside it — the two CTAs fill white on hover (that fill is why the
      * cursor is there at all), and the QR caption is a white pill.

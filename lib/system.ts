@@ -86,13 +86,13 @@ export const GRAPH = {
  * Product, which the entrance then pulls apart into the axis.
  *
  * MEASURED from `refrence.mp4`, not from the screenshot: circles of r117 whose
- * centres sit 105 apart (d/r = 0.897), body `#434343` with a distinctly darker
- * `#262626` lens. The reference's settled axis spans 1025px against our 1048,
+ * centres sit 105 apart (d/r = 0.897), body `#4b453b` with a distinctly darker
+ * `#2c2820` lens. The reference's settled axis spans 1025px against our 1048,
  * so its geometry scales onto this canvas by 1.0224 — r120, centres 108 apart.
  *
  * The lens is a real path, not `mix-blend-mode: multiply`. Multiply of the body
- * colour on itself lands near `#121212`, far darker than the reference's
- * `#262626`: the two tones are a designed pair, not a blend result. A path also
+ * colour on itself lands near `#15130f`, far darker than the reference's
+ * `#2c2820`: the two tones are a designed pair, not a blend result. A path also
  * lets the lens fade independently the moment the circles merge, which is what
  * the reference does (`GRAPH_ANIMATION_ANALYSIS.md` section 2).
  */
@@ -107,9 +107,9 @@ export const VENN = {
    */
   offset: 52,
   /** The circle body. Lighter than the pills, as in the reference. */
-  fill: '#434343',
-  /** The overlap. Our existing ink, standing in for the reference's #262626. */
-  lensFill: '#242424',
+  fill: '#4b453b',
+  /** The overlap. Our existing ink, standing in for the reference's #2c2820. */
+  lensFill: '#2a261e',
   /** Label centres, in canvas units — inside each crescent, and the lens. */
   labelBrandX: 600,
   labelProductX: 840,
@@ -175,16 +175,14 @@ const CORE: ServiceNode[] = [
 /**
  * Supporting context nodes, outside the outer ring.
  *
- * Labels are PLACEHOLDERS and deliberately generic: naming real adjacent
- * disciplines here would publish service claims that have not been approved.
- * Replace the `label` values when approved copy arrives — nothing else changes,
- * and no component hardcodes any of it.
+ * Related disciplines outside the studio's offered services. These are
+ * supporting labels, deliberately quieter than the six core services.
  *
  * Scattered rather than ranked: four per side at four different heights, with
  * the left and right columns offset so the two sides never read as a mirrored
  * pair.
  */
-export const CONTEXT_LABELS_ARE_PLACEHOLDERS = true
+export const CONTEXT_LABELS_ARE_PLACEHOLDERS = false
 
 const CONTEXT: ServiceNode[] = [
   // Placed around the ring's perimeter at varied angles rather than in two
@@ -192,14 +190,14 @@ const CONTEXT: ServiceNode[] = [
   // the ring, and read as a grid; this fills the ring's upper and lower flanks
   // and never repeats an angle. Each one is just outside the outer ellipse
   // (normalised radius 1.05-1.8), so the "inside the rings" reading holds.
-  { id: 'context-1', label: 'Context 01', side: 'brand', tier: 'context', x: 27.1, y: 29.3, order: 0 },
-  { id: 'context-2', label: 'Context 02', side: 'brand', tier: 'context', x: 17.4, y: 40.0, order: 2 },
-  { id: 'context-3', label: 'Context 03', side: 'brand', tier: 'context', x: 17.7, y: 67.1, order: 4 },
-  { id: 'context-4', label: 'Context 04', side: 'brand', tier: 'context', x: 29.2, y: 84.3, order: 6 },
-  { id: 'context-5', label: 'Context 05', side: 'product', tier: 'context', x: 73.3, y: 26.4, order: 1 },
-  { id: 'context-6', label: 'Context 06', side: 'product', tier: 'context', x: 81.9, y: 45.7, order: 3 },
-  { id: 'context-7', label: 'Context 07', side: 'product', tier: 'context', x: 83.0, y: 62.9, order: 5 },
-  { id: 'context-8', label: 'Context 08', side: 'product', tier: 'context', x: 71.5, y: 87.1, order: 7 },
+  { id: 'context-1', label: 'SEO', side: 'brand', tier: 'context', x: 27.1, y: 29.3, order: 0 },
+  { id: 'context-2', label: 'Paid Advertising', side: 'brand', tier: 'context', x: 17.4, y: 40.0, order: 2 },
+  { id: 'context-3', label: 'Social Media Mgmt', side: 'brand', tier: 'context', x: 17.7, y: 67.1, order: 4 },
+  { id: 'context-4', label: 'Public Relations', side: 'brand', tier: 'context', x: 29.2, y: 84.3, order: 6 },
+  { id: 'context-5', label: 'Cloud Operations', side: 'product', tier: 'context', x: 73.3, y: 26.4, order: 1 },
+  { id: 'context-6', label: 'Cybersecurity', side: 'product', tier: 'context', x: 81.9, y: 45.7, order: 3 },
+  { id: 'context-7', label: 'Data Engineering', side: 'product', tier: 'context', x: 83.0, y: 62.9, order: 5 },
+  { id: 'context-8', label: 'IT Support', side: 'product', tier: 'context', x: 71.5, y: 87.1, order: 7 },
 ]
 
 export const SERVICE_NODES: ServiceNode[] = [...CORE, ...CONTEXT]

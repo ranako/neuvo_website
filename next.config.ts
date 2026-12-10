@@ -32,8 +32,9 @@ const nextConfig: NextConfig = {
   // Headers for security and performance
   async headers() {
     return [
+      { source:'/hero-scene/:path*', headers:[{key:'X-Frame-Options',value:'SAMEORIGIN'}] },
       {
-        source: '/:path*',
+        source: '/((?!hero-scene/).*)',
         headers: [
           {
             key: 'X-Content-Type-Options',

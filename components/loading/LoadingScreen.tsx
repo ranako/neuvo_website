@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useAppStore } from '@/lib/store'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
@@ -74,7 +74,15 @@ export function LoadingScreen() {
   const [phase, setPhase] = useState<Phase>('video')
   const [needsSound, setNeedsSound] = useState(false)
 
-  const finish = useCallback(() => setLoading(false), [setLoading])
+  const [checkedIntro, setCheckedIntro] = useState(false)
+  useLayoutEffect(() => {
+    try { if (sessionStorage.getItem('neuvo:intro-seen') === 'true') setLoading(false) } catch { /* Storage can be unavailable in private contexts. */ }
+    setCheckedIntro(true)
+  }, [setLoading])
+  const finish = useCallback(() => {
+    try { sessionStorage.setItem('neuvo:intro-seen', 'true') } catch { /* The in-memory store still preserves client navigation. */ }
+    setLoading(false)
+  }, [setLoading])
 
   /**
    * Retract the curtain. Runs once — `phaseRef` rather than `phase`, because
@@ -139,7 +147,7 @@ export function LoadingScreen() {
 
   /* --- playback, and the autoplay fallback ------------------------------- */
   useEffect(() => {
-    if (!isLoading || reducedMotion) return
+    if (!checkedIntro || !isLoading || reducedMotion) return
     const video = videoRef.current
     if (!video) return
 
@@ -223,7 +231,7 @@ export function LoadingScreen() {
       video.removeEventListener('error', reveal)
       unmountUnmute?.()
     }
-  }, [isLoading, reducedMotion, reveal])
+  }, [checkedIntro, isLoading, reducedMotion, reveal])
 
   /* --- tear everything down once the loader is done ---------------------- */
   useEffect(() => {
@@ -269,7 +277,7 @@ export function LoadingScreen() {
     }
   }, [isLoading])
 
-  if (!isLoading) return null
+  if (!checkedIntro || !isLoading) return null
 
   return (
     <div

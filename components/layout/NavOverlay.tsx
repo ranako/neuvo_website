@@ -247,11 +247,11 @@ export function NavOverlay() {
                                 'leading-[0.75] max-md:pl-[8%] max-md:pr-[76px]',
                                 'transition-colors duration-200 ease-neuvo',
                                 isCurrent
-                                  ? 'bg-[#2c0000] text-neuvo-red'
+                                  ? 'bg-[#302518] text-neuvo-red'
                                   : cn(
                                       'text-white/20',
-                                      'hover:bg-[#2c0000] hover:text-neuvo-red',
-                                      'focus-visible:bg-[#2c0000] focus-visible:text-neuvo-red'
+                                      'hover:bg-[#302518] hover:text-neuvo-red',
+                                      'focus-visible:bg-[#302518] focus-visible:text-neuvo-red'
                                     )
                               )}
                             >
@@ -285,7 +285,7 @@ export function NavOverlay() {
                         // A fixed aspect would outgrow the band on wide
                         // viewports, where the row height is capped.
                         'absolute inset-y-0 z-20 hidden',
-                        'overflow-hidden border border-[#9f9f9f] bg-black md:block'
+                        'overflow-hidden border border-[#aba293] bg-black md:block'
                       )}
                       style={{ left: COL_VISUAL, width: COL_VISUAL_W }}
                     >

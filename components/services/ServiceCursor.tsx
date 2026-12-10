@@ -92,8 +92,20 @@ export function ServiceCursor({ service }: { service: ServiceSlug }) {
       const action = hit.closest('a,button,summary,[role="tab"]')
       const disabled = action?.matches(':disabled,[aria-disabled="true"]')
       const textTarget = hit.closest('h1,h2,h3,h4,p,li,blockquote,.brand-eyebrow,.brand-study__caption,strong')
-      cursor.dataset.text = !action && textTarget ? 'true' : 'false'
-      const card = hit.closest('.brand-study,.brand-mini,.brand-cap-card,.brand-benefits__grid article,.brand-resource-grid article')
+      // Text elements can span a full column; only their rendered text fragments count.
+      let overText = false
+      if (textTarget && !action) {
+        const walker = document.createTreeWalker(textTarget, NodeFilter.SHOW_TEXT)
+        const range = document.createRange()
+        let node: Node | null
+        while ((node = walker.nextNode())) {
+          if (!node.textContent?.trim()) continue
+          range.selectNodeContents(node)
+          if (Array.from(range.getClientRects()).some(rect => pointer!.x >= rect.left && pointer!.x <= rect.right && pointer!.y >= rect.top && pointer!.y <= rect.bottom)) { overText = true; break }
+        }
+      }
+      cursor.dataset.text = overText ? 'true' : 'false'
+      const card = (overText || action) ? hit.closest('.brand-study,.brand-mini,.brand-cap-card,.brand-benefits__grid article,.brand-resource-grid article') : null
       cursor.dataset.hover = (action && !disabled) || card ? 'true' : 'false'
       cursor.dataset.card = card ? 'true' : 'false'
       let text = vocabulary[service][Math.max(0, index)]

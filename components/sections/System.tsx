@@ -40,17 +40,9 @@ export function System() {
       id="system"
       aria-labelledby="system-heading"
       className={cn(
-        // Rides up over the pinned Works: a higher layer, plus a negative
-        // margin into the tail of Works' track. Works holds still behind it
-        // for the WHOLE climb, so the two move at different rates. Desktop
-        // only — see the track in app/page.tsx.
-        //
-        // `min-h` is load-bearing, not cosmetic: the section has to be at
-        // least as tall as the overlap or it never finishes covering Works. At
-        // 1024 the content is 855px against a 900px viewport, which used to
-        // leave a strip of Works showing at the bottom.
+        // Follow the native sticky gallery after its last project is visible.
         'relative z-20 w-full overflow-hidden bg-[var(--neuvo-paper)]',
-        'lg:-mt-[100svh] lg:min-h-[100svh]',
+        'lg:min-h-[100svh]',
         // Trimmed hard from the first pass, which opened with 160px and closed
         // with 182px on top of a 128px gap before the graph. The top padding
         // stays generous because Works above ends on a hard dark edge with no
@@ -67,11 +59,11 @@ export function System() {
         <p
           className={cn(
             'font-grotesk inline-flex w-fit items-center rounded-[37px]',
-            'border border-[#ff2121] bg-[rgba(255,7,7,0.04)] px-[12px] py-[8px]',
-            // Figma sets #ff0101 at regular weight, which is ~4.0:1 on white
+            'border border-[#765634] bg-[rgba(148,115,73,0.04)] px-[12px] py-[8px]',
+            // Figma sets #765634 at regular weight, which is ~4.0:1 on white
             // and under AA at 20px. Medium closes the gap without moving off
             // the Figma colour.
-            'font-medium text-[#ff0101]',
+            'font-medium text-[#765634]',
             BADGE_SIZE
           )}
         >
@@ -91,7 +83,7 @@ export function System() {
               // 64% of the row, not half: "At the Intersection of" needs ~820px
               // at 78px in Archivo, and an even split wrapped it onto a third
               // line.
-              'font-grotesk font-bold text-[#1a1a1a] lg:shrink-0 lg:basis-[64%]',
+              'font-grotesk font-bold text-[#1e1b16] lg:shrink-0 lg:basis-[64%]',
               HEADING_SIZE,
               'leading-[1.1]'
             )}
@@ -104,7 +96,7 @@ export function System() {
           {/* Paragraph (0:384) */}
           <p
             className={cn(
-              'font-grotesk font-light text-[#3f3f46] lg:flex-1 lg:pb-[0.55em]',
+              'font-grotesk font-light text-[#4a453b] lg:flex-1 lg:pb-[0.55em]',
               BODY_SIZE,
               'leading-[1.5]'
             )}

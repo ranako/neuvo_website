@@ -110,7 +110,7 @@ const THEMES: Record<Palette, Record<string, string>> = {
     '--gn-frame-edge': 'rgba(255, 255, 255, 0.08)',
     '--gn-frame-highlight': 'rgba(255, 255, 255, 0.07)',
     '--gn-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--gn-ink': '#f4f4f5',
+    '--gn-ink': '#f6f5f3',
     '--gn-muted': 'rgba(244, 244, 245, 0.62)'
   },
   light: {
@@ -118,14 +118,14 @@ const THEMES: Record<Palette, Record<string, string>> = {
     '--gn-frame-edge': 'rgba(24, 24, 27, 0.07)',
     '--gn-frame-highlight': 'rgba(255, 255, 255, 0.95)',
     '--gn-frame-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
-    '--gn-ink': '#27272a',
+    '--gn-ink': '#2f2a22',
     '--gn-muted': 'rgba(39, 39, 42, 0.62)'
   }
 };
 
 const PILLS: Record<Palette, { color: string; hover: string; shadow: number }> = {
-  dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
-  light: { color: '#27272a', hover: 'rgba(24, 24, 27, 0.06)', shadow: 0.2 }
+  dark: { color: '#f6f5f3', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
+  light: { color: '#2f2a22', hover: 'rgba(24, 24, 27, 0.06)', shadow: 0.2 }
 };
 
 const SIZES: Record<Size, Record<string, string>> = {
@@ -259,7 +259,7 @@ const parse = (value: string): Rgba => {
   return [1, 1, 1, 1];
 };
 
-const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#18161d' : '#ffffff');
+const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#1e1b15' : '#ffffff');
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 

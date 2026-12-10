@@ -54,9 +54,9 @@ export function GraphField() {
           tracks the rings at every size. */}
       <defs>
         <radialGradient id="system-core-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff0707" stopOpacity="0.05" />
-          <stop offset="55%" stopColor="#ff0707" stopOpacity="0.016" />
-          <stop offset="100%" stopColor="#ff0707" stopOpacity="0" />
+          <stop offset="0%" stopColor="#765634" stopOpacity="0.05" />
+          <stop offset="55%" stopColor="#765634" stopOpacity="0.016" />
+          <stop offset="100%" stopColor="#765634" stopOpacity="0" />
         </radialGradient>
       </defs>
       <ellipse

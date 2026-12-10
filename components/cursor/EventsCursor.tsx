@@ -21,7 +21,7 @@
  * WHY IT CANNOT BE MISTAKEN FOR THE OTHER TWO. System is concentric and
  * stroked; Reviews is paired and filled. This is LINEAR and directional: a
  * horizontal axis, a vertical marker across it, and two dots trailing behind.
- * It is also the only one that is light — the band is #050505.
+ * It is also the only one that is light — the band is #060504.
  *
  * The wake is emergent, not authored: each layer follows the pointer with more
  * latency than the last, so the group stretches into a trail while moving and

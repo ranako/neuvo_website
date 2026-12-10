@@ -8,7 +8,7 @@
  *
  * There is deliberately no seam gradient. An earlier pass faded the dark Works
  * section above into this one across the section's top padding; it was removed
- * on request, so the two sections meet as a hard edge — Works' `#070707`
+ * on request, so the two sections meet as a hard edge — Works' `#080706`
  * straight into white. The section's top padding is kept so the badge is not
  * crowded against that edge.
  *
@@ -27,14 +27,14 @@ export function SystemBackground() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(48% 40% at 26% 46%, rgba(255,7,7,0.045), transparent 72%)',
+            'radial-gradient(48% 40% at 26% 46%, rgba(148,115,73,0.045), transparent 72%)',
         }}
       />
       <div
         className="absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(44% 36% at 78% 66%, rgba(255,7,7,0.035), transparent 70%)',
+            'radial-gradient(44% 36% at 78% 66%, rgba(148,115,73,0.035), transparent 70%)',
         }}
       />
     </div>
