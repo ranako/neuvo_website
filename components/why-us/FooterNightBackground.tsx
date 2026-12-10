@@ -268,7 +268,7 @@ export function FooterNightBackground() {
       ctx.imageSmoothingEnabled = true
       ctx.globalCompositeOperation = "source-over"
       ctx.globalAlpha = 1
-      ctx.fillStyle = '#141c2c'
+      ctx.fillStyle = '#282218'
       ctx.fillRect(0, 0, w, L.h)
       const litA = clamp(I)
       const dest = (sy: number) => dy + sy * scale
@@ -289,7 +289,7 @@ export function FooterNightBackground() {
         const sx = (((s.x / IMG_W * w - drift * s.speed * scale) % w) + w) % w
         const tw = 0.5 + 0.5 * Math.sin(t * 1.6 + s.phase)
         ctx.globalAlpha = 0.25 + 0.7 * (Math.floor(tw * 3) / 3)
-        ctx.fillStyle = "#cfe0ff"
+        ctx.fillStyle = "#ede9e1"
         ctx.fillRect(sx, dy + s.y * scale, s.size * scale, s.size * scale)
       }
       for (const c of clouds) {

@@ -78,8 +78,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#dbd6cd' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0a08' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -89,6 +89,7 @@ export const viewport: Viewport = {
 import { SmoothScrollProvider } from '@/components/providers/SmoothScroll'
 import { LoadingScreen } from '@/components/loading/LoadingScreen'
 import { Footer } from '@/components/layout/Footer'
+import { HeaderContact } from '@/components/layout/HeaderContact'
 import { FloatingNav } from '@/components/layout/FloatingNav'
 import { PageTransitions } from '@/components/layout/PageTransitions'
 
@@ -121,6 +122,7 @@ export default function RootLayout({
             <div aria-hidden className="footer-reveal-track" />
             <Footer />
           </div>
+          <HeaderContact />
           <FloatingNav />
         </SmoothScrollProvider>
       </body>

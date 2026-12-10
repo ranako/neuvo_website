@@ -4,43 +4,51 @@
 
 @layer base {
   :root {
-    /* Shared cool neutral surfaces across every route. */
-    --neuvo-paper: #eeeef0;
-    --neuvo-paper-raised: #f5f5f7;
-    --neuvo-paper-muted: #e3e4e7;
+    /* Shared ivory surfaces across every route. */
+    --neuvo-paper: hsl(39, 16%, 83%);
+    --neuvo-paper-raised: hsl(39, 16%, 88%);
+    --neuvo-paper-muted: hsl(39, 14%, 78%);
     /* shadcn/ui CSS Variables */
-    --background: 240 6% 94%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 240 11% 96%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 240 11% 96%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --background: 39 16% 83%;
+    --foreground: 35 18% 14%;
+    --card: 39 16% 88%;
+    --card-foreground: 35 18% 14%;
+    --popover: 39 16% 88%;
+    --popover-foreground: 35 18% 14%;
+    --primary: 88 17% 27%;
+    --primary-foreground: 39 22% 94%;
+    --secondary: 39 16% 88%;
+    --secondary-foreground: 35 18% 14%;
+    --muted: 39 14% 78%;
+    --muted-foreground: 35 12% 36%;
+    --accent: 39 16% 88%;
+    --accent-foreground: 35 18% 14%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 39 12% 72%;
+    --input: 39 12% 72%;
+    --ring: 33 39% 33%;
     --radius: 0.5rem;
 
     /* Brand Colors (from Figma) */
-    --color-primary: #0a0a0a;
-    --color-secondary: #1a1a2e;
-    --color-accent: #e94560;
+    --color-primary: #0c0a08;
+    --color-secondary: #2d271b;
+    --color-accent: #765634;
 
     /* Neuvo palette — Figma `Home Page` (0:81) */
-    --neuvo-ink: #0c0c0c;
-    --neuvo-red: #ff0707;
-    --neuvo-green: #34c759; /* Figma variable Accents/Green */
-    --neuvo-green-soft: #e1ffd8;
-    --neuvo-green-line: #00d207;
+    --neuvo-ink: #0e0d0a;
+    --neuvo-champagne: #f2d5aa;
+    --neuvo-bronze: #765634;
+    --neuvo-olive: #46513a;
+    --neuvo-olive-ink: #30392b;
+    --neuvo-text-accent: var(--neuvo-olive);
+    --neuvo-olive-highlight: #68754f;
+    --neuvo-text: #181a16;
+    --neuvo-text-muted: #4b4d47;
+    --neuvo-red: var(--neuvo-olive);
+    --neuvo-green: #9e875d; /* Figma variable Accents/Green */
+    --neuvo-green-soft: #f1ede6;
+    --neuvo-green-line: #84714e;
     --neuvo-dot: rgba(12, 12, 12, 0.13);
 
     /*
@@ -66,13 +74,13 @@
      * small white text (the System service pills). Display type stays on
      * --neuvo-red, which passes AA at large sizes.
      */
-    --neuvo-red-aa: #d40000;
+    --neuvo-red-aa: #765634;
 
     /* Our System (0:310) — dotted rings and axis, red on white */
     /* Tuned for the white ground, and deliberately assertive: at 0.5/0.34 with
        a 1px hairline the orbits read as a faint smudge rather than as the
        structure the nodes are arranged on. */
-    --system-ring: rgba(255, 7, 7, 0.72);
+    --system-ring: rgba(148, 115, 73, 0.72);
 
     /* Semantic Colors */
     --color-success: 142 76% 36%;
@@ -181,7 +189,7 @@
         inset 0 -1px 0 rgba(255, 255, 255, 0.08),
         inset 0 0 18px 9px rgba(255, 255, 255, 0.07),
         /* Environmental red picked up off the glass, not a glow. */
-        inset 0 0 60px 10px rgba(255, 26, 26, 0.05);
+        inset 0 0 60px 10px rgba(148, 115, 73, 0.05);
     }
   }
 
@@ -410,7 +418,7 @@
     color: var(--neuvo-ink);
   }
   .system-group[data-side='product'] .system-group-label {
-    color: var(--neuvo-red);
+    color: var(--neuvo-text-accent);
   }
   .system-group[data-side='context'] .system-group-label {
     color: rgba(12, 12, 12, 0.45);
@@ -475,7 +483,7 @@
   }
 
   /* Context: an outline rather than a fill, so it recedes without vanishing.
-     Text at ~4.7:1, where the reference's #ccc-on-#fafafa is ~1.6:1. */
+     Text at ~4.7:1, where the reference's #d2cec6-on-#fbfaf9 is ~1.6:1. */
   .system-node[data-tier='context'] .system-pill {
     color: rgba(12, 12, 12, 0.52);
     background-color: rgba(12, 12, 12, 0.02);
@@ -867,15 +875,15 @@
 
   /*
    * MEASURED from the supplied screenshot: 239px circles, centres 99px apart,
-   * `#242424` with a near-black lens. The lens is `multiply` rather than a
+   * `#2a261e` with a near-black lens. The lens is `multiply` rather than a
    * computed intersection path, so it narrows and vanishes on its own as the
    * circles separate.
    */
   /*
    * The lens used to be `mix-blend-mode: multiply` between two overlapping
    * shapes. It is a real path now (`lensPath` in lib/system.ts): multiplying
-   * the reference body colour by itself lands near #121212, but the reference
-   * lens is #262626 — the two tones are a designed pair, not a blend result.
+   * the reference body colour by itself lands near #15130f, but the reference
+   * lens is #2c2820 — the two tones are a designed pair, not a blend result.
    * A path also lets the lens fade on its own the instant the circles merge,
    * which is exactly what the reference does.
    */
@@ -938,7 +946,7 @@
   .review-section {
     /* Card radius as a share of the card, from Figma's 38 on 233. */
     --review-radius: 16.3%;
-    --review-ink: #0c0c0c;
+    --review-ink: #0e0d0a;
   }
 
   /*
@@ -953,13 +961,13 @@
     background:
       radial-gradient(
         58% 48% at 24% 60%,
-        rgba(255, 7, 7, 0.05) 0%,
-        rgba(255, 7, 7, 0.018) 45%,
+        rgba(148, 115, 73, 0.05) 0%,
+        rgba(148, 115, 73, 0.018) 45%,
         transparent 72%
       ),
       radial-gradient(
         46% 40% at 84% 26%,
-        rgba(255, 7, 7, 0.03) 0%,
+        rgba(148, 115, 73, 0.03) 0%,
         transparent 70%
       );
   }
@@ -1101,7 +1109,7 @@
   .review-stack-slot--decor {
     background: linear-gradient(
       158deg,
-      rgba(255, 7, 7, 0.075) 0%,
+      rgba(148, 115, 73, 0.075) 0%,
       rgba(12, 12, 12, 0.045) 100%
     );
     box-shadow: inset 0 0 0 1px rgba(12, 12, 12, 0.05);
@@ -1121,7 +1129,7 @@
      */
     background: linear-gradient(
       158deg,
-      rgba(255, 7, 7, 0.075) 0%,
+      rgba(148, 115, 73, 0.075) 0%,
       rgba(12, 12, 12, 0.05) 62%,
       rgba(12, 12, 12, 0.065) 100%
     );
@@ -1509,7 +1517,7 @@
   .ev-section {
     /* Not flat #000. Figma layers a large ellipse inside the panel (`0:143`);
        this is the base it sits on. */
-    background: #050505;
+    background: #060504;
     color: #ffffff;
   }
 
@@ -1556,7 +1564,7 @@
       ),
       radial-gradient(
         26% 38% at 72% 62%,
-        rgba(255, 90, 90, 0.07) 0%,
+        rgba(148, 115, 73, 0.07) 0%,
         transparent 72%
       );
   }
@@ -1643,8 +1651,8 @@
   .ev-sphere[data-tone='warm'] {
     background: radial-gradient(
       circle at 36% 32%,
-      rgba(255, 92, 92, 0.2) 0%,
-      rgba(255, 60, 60, 0.06) 48%,
+      rgba(148, 115, 73, 0.2) 0%,
+      rgba(148, 115, 73, 0.06) 48%,
       transparent 74%
     );
   }
@@ -1806,13 +1814,13 @@
   }
 
   /*
-   * Figma `0:186` fills "The Community" with a white-to-#999 gradient and
+   * Figma `0:186` fills "The Community" with a white-to-#a59d8d gradient and
    * leaves "Pulse" solid white. That contrast is what makes the first line
    * recede and the second one land, so it is reproduced rather than flattened
    * to one colour.
    */
   .ev-title-fade {
-    background: linear-gradient(96deg, var(--neuvo-paper) 0%, #999999 100%);
+    background: linear-gradient(96deg, var(--neuvo-paper) 0%, #a59d8d 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -2074,7 +2082,7 @@
   }
 
   /*
-   * The Recent Events cursor. Light, because the band is #050505 — the only
+   * The Recent Events cursor. Light, because the band is #060504 — the only
    * one of the three that is not ink, and the fastest way to tell them apart.
    *
    * Nothing here is a ticket miniature: no notch mask, no glass, no
@@ -2141,7 +2149,7 @@
    * ADAPTIVE TONE, not inversion.
    *
    * Both sections are white grounds, but each holds genuinely dark shapes: the
-   * System Venn is filled #434343 / #242424, the active review portrait is a
+   * System Venn is filled #4b453b / #2a261e, the active review portrait is a
    * dark photograph, and a review arrow fills with ink from its own hover. An
    * ink cursor vanishes into all three — measured, not predicted.
    *
@@ -3320,7 +3328,7 @@
       .system-node[data-tier='core']:hover
       .system-pill {
       transform: translateY(-2px);
-      background-color: #1c1c1f;
+      background-color: #221f19;
       box-shadow:
         0 10px 26px rgba(12, 12, 12, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.24);
@@ -3332,7 +3340,7 @@
       background-color: var(--neuvo-red);
       box-shadow:
         0 10px 26px rgba(12, 12, 12, 0.28),
-        0 0 24px rgba(255, 7, 7, 0.3),
+        0 0 24px rgba(148, 115, 73, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
@@ -3529,5 +3537,23 @@
 
 /* Branding opens its service page while preserving the existing pill previews. */
 .system-branding-link { position:absolute; inset:0; z-index:10; border-radius:999px; }
-.system-branding-link:focus-visible { outline:2px solid #e60000; outline-offset:5px; }
+.system-branding-link:focus-visible { outline:2px solid #765634; outline-offset:5px; }
 
+
+/* One shared header contact action across every route. */
+.site-talk-link { position:absolute; top:28px; right:5.5%; z-index:61; display:flex; align-items:center; gap:clamp(14px,1vw,26px); min-height:clamp(40px,3vw,64px); padding:0 0 clamp(7px,.5vw,12px); border-bottom:1px solid #ffffff70; color:#fff; mix-blend-mode:difference; text-decoration:none; font:500 clamp(14px,1.1vw,28px) var(--font-hero-v2),sans-serif; }
+.site-talk-link svg { width:1.25em; height:1.25em; flex-shrink:0; transition:transform 180ms cubic-bezier(.23,1,.32,1); }
+.site-talk-link:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+.hero-v2__hello,.brand-top>a:last-child,.site-header .hello-button,.story-hello,.contact-hero__social { display:none!important; }
+@media(hover:hover) and (pointer:fine) { .site-talk-link:hover svg { transform:translate(3px,-3px); } }
+@media(max-width:560px) { .site-talk-link { top:68px; right:6%; font-size:13px; gap:10px; } }
+@media(prefers-reduced-motion:reduce) { .site-talk-link svg { transition:none; } }
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .site-talk-link[data-custom-cursor],.site-talk-link[data-custom-cursor] * { cursor:none!important; }
+}
+.site-talk-cursor { position:fixed; top:0; left:0; width:0; height:0; z-index:10001; pointer-events:none; }
+.site-talk-cursor>span { display:grid; place-items:center; width:38px; height:38px; margin:-19px; border:1px solid #ffffffa0; border-radius:50%; color:#fff; background:#1f1c17; box-shadow:0 3px 12px #0002; transition:scale 130ms cubic-bezier(.23,1,.32,1); animation:talk-cursor-enter 160ms cubic-bezier(.23,1,.32,1) both; }
+.site-talk-cursor[data-pressed=true]>span { scale:.88; }
+@keyframes talk-cursor-enter { from { opacity:0; scale:.85; } to { opacity:1; scale:1; } }
+.loading-video { filter:sepia(1) saturate(.65); }

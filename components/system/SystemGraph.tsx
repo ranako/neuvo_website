@@ -166,15 +166,12 @@ export function SystemGraph() {
         </div>
       ))}
 
-      {/* Adjacent work, shown faded outside the outer ring. Announced rather
-          than hidden — the labels are placeholders today, but hiding real
-          on-screen text from a screen reader would be the wrong default once
-          the approved copy lands. */}
+      {/* Related domains outside the studio's service offering. */}
       <div className="system-group system-group--context" data-side="context">
         <p className="system-group-label font-grotesk font-medium" aria-hidden>
-          Adjacent
+          Outside our focus
         </p>
-        <ul aria-label="Adjacent work" className="system-list">
+        <ul aria-label="Related domains outside our services" className="system-list">
           {context.map((node) => (
             <ServiceNode key={node.id} node={node} />
           ))}

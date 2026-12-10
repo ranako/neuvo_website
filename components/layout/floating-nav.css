@@ -29,3 +29,107 @@
 .v2-nav__cta a { background:#e2e5ed; color:#20232b; }
 .v2-nav__cta a:focus-visible { outline-color:#6c748a; }
 @media(hover:hover) and (pointer:fine){.v2-nav__cta a:hover { background:#cfd5e2; transform:none; }}
+
+
+/* A compact directory opens into a contrasting two-column surface. */
+.v2-nav[data-open][data-programmes] .v2-nav__shell { width:min(560px,94vw); }
+.v2-nav .v2-nav__viewport { max-height:calc(100dvh - 60px); overflow-y:auto; overscroll-behavior:contain; }
+.v2-nav__programmes { grid-column:1/-1; }
+.v2-nav__programmes-toggle { display:flex; align-items:center; justify-content:space-between; min-height:46px; width:100%; padding:0 14px; border:0; border-radius:12px; background:#ffffff0b; color:#fff; font:500 14px var(--font-hero-v2),var(--font-grotesk),sans-serif; cursor:pointer; }
+.v2-nav__expand { font-size:22px; font-weight:300; transition:transform 200ms cubic-bezier(.23,1,.32,1); }
+.v2-nav[data-programmes] .v2-nav__expand { transform:rotate(45deg); }
+.v2-nav__directory { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows 220ms cubic-bezier(.23,1,.32,1),visibility 0s 220ms; }
+.v2-nav[data-programmes] .v2-nav__directory { grid-template-rows:1fr; visibility:visible; transition-delay:0s; }
+.v2-nav__directory>div { min-height:0; overflow:hidden; }
+.v2-nav__directory p { display:flex; justify-content:space-between; gap:10px; margin:0; padding:18px 8px 10px; font-size:12px; color:#e5e6eb; }
+.v2-nav__directory p>span { font-size:10px; color:#9398a5; }
+.v2-nav .v2-nav__directory ul { grid-template-columns:1fr 1fr; gap:1px; padding:0; margin:0 0 8px; border-radius:12px; overflow:hidden; background:#c9cdd6; }
+.v2-nav .v2-nav__directory li { opacity:1; transform:none; transition:none; }
+.v2-nav .v2-nav__directory a { display:grid; grid-template-columns:1fr 16px; align-content:space-between; align-items:start; gap:12px; height:112px; padding:16px; border-radius:0; background:#e8eaf0; color:#252934; font-size:13px; line-height:1.3; opacity:0; transform:translateY(8px); transition:opacity 160ms ease,transform 220ms cubic-bezier(.23,1,.32,1),background-color 150ms ease; }
+.v2-nav[data-programmes] .v2-nav__directory a { opacity:1; transform:translateY(0); }
+.v2-nav__service-mark { grid-column:1; font-size:24px; line-height:1; color:#697285; }
+.v2-nav__directory a>span:nth-child(2) { grid-column:1; grid-row:2; max-width:180px; }
+.v2-nav__service-arrow { grid-column:2; grid-row:1; color:#9299a8; }
+.v2-nav .v2-nav__directory a[aria-current=page] { background:#d1d8e5; color:#131823; }
+.v2-nav__programmes-toggle:active { transform:scale(.98); }
+@media(hover:hover) and (pointer:fine) { .v2-nav .v2-nav__directory a:hover { background:#f5f6f9; transform:none; }.v2-nav__programmes-toggle:hover { background:#ffffff17; } }
+@media(max-width:420px) { .v2-nav .v2-nav__directory a { height:116px; padding:12px; font-size:12px; } }
+@media(prefers-reduced-motion:reduce) { .v2-nav .v2-nav__directory a { transform:none; transition:none; } }
+
+/* Keep short-screen scrolling available without exposing a scrollbar during expansion. */
+.v2-nav .v2-nav__viewport { scrollbar-width:none; -ms-overflow-style:none; overflow-x:hidden; }
+.v2-nav .v2-nav__viewport::-webkit-scrollbar { display:none; width:0; height:0; }
+
+/* Motion owns dimensions and reveal progress, avoiding competing CSS transitions. */
+.v2-nav .v2-nav__shell { transition:none; }
+.v2-nav .v2-nav__menu { display:block; visibility:visible; overflow:clip; transition:none; }
+.v2-nav .v2-nav__directory { display:block; visibility:visible; overflow:clip; transition:none; }
+.v2-nav .v2-nav__directory a { opacity:1; transform:none; transition:background-color 150ms ease; }
+
+/* Cool, distinct service surfaces with coordinated icon contrast. */
+.v2-nav__directory li:nth-child(1) { --service-bg:#292528; --service-hover:#393034; --service-ink:#d4bcc2; }
+.v2-nav__directory li:nth-child(2) { --service-bg:#25262a; --service-hover:#32343a; --service-ink:#c5c8d1; }
+.v2-nav__directory li:nth-child(3) { --service-bg:#292629; --service-hover:#383035; --service-ink:#cfbdc6; }
+.v2-nav__directory li:nth-child(4) { --service-bg:#26282b; --service-hover:#33373c; --service-ink:#bdc8d2; }
+.v2-nav__directory li:nth-child(5) { --service-bg:#2d2528; --service-hover:#403036; --service-ink:#dfb7c1; }
+.v2-nav__directory li:nth-child(6) { --service-bg:#29272d; --service-hover:#38333f; --service-ink:#cfc1db; }
+.v2-nav .v2-nav__directory a,.v2-nav .v2-nav__directory a[aria-current=page] { background:var(--service-bg); color:#f0f0f5; }
+.v2-nav__service-mark,.v2-nav__service-arrow { color:var(--service-ink); }
+.v2-nav .v2-nav__directory a[aria-current=page] { box-shadow:inset 0 -3px 0 var(--service-ink); }
+.v2-nav .v2-nav__directory a:focus-visible { outline:2px solid var(--service-ink); outline-offset:-4px; }
+@media(hover:hover) and (pointer:fine) { .v2-nav .v2-nav__directory a:hover { background:var(--service-hover); } }
+
+.v2-nav .v2-nav__directory ul { background:#ffffff12; }
+
+/* Smoked glass keeps the dark palette while reflecting the navbar's red glow. */
+.v2-nav .v2-nav__directory ul { background:transparent; gap:6px; overflow:visible; }
+.v2-nav .v2-nav__directory a,
+.v2-nav .v2-nav__directory a[aria-current=page] {
+ position:relative; overflow:hidden; border-radius:10px;
+ background:linear-gradient(140deg,#ff47471c,transparent 65%),color-mix(in srgb,var(--service-bg) 58%,transparent);
+ border:1px solid #ed777724;
+ backdrop-filter:blur(14px) saturate(115%); -webkit-backdrop-filter:blur(14px) saturate(115%);
+ box-shadow:inset 0 1px 0 #ffffff0c,0 4px 12px #00000012;
+ transition:background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease;
+}
+.v2-nav .v2-nav__directory a::before { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(120deg,transparent 15%,#ffffff0d 45%,transparent 70%); opacity:0; transform:translateX(-25%); transition:opacity 180ms ease,transform 240ms cubic-bezier(.23,1,.32,1); }
+.v2-nav .v2-nav__directory a[aria-current=page] { border-color:color-mix(in srgb,var(--service-ink) 40%,transparent); box-shadow:inset 0 1px 0 #ffffff15, inset 0 -2px 0 color-mix(in srgb,var(--service-ink) 45%,transparent); }
+@media(hover:hover) and (pointer:fine) {
+ .v2-nav .v2-nav__directory a:hover { background:linear-gradient(140deg,#ff3c3c30,transparent 65%),color-mix(in srgb,var(--service-hover) 65%,transparent); border-color:#ed777747; box-shadow:inset 0 1px 0 #ffaaaa1a,0 5px 14px #00000020; }
+ .v2-nav .v2-nav__directory a:hover::before { opacity:1; transform:translateX(0); }
+}
+@media(prefers-reduced-motion:reduce) { .v2-nav .v2-nav__directory a::before { transition:none; transform:none; } }
+
+/* Ivory, aged bronze and champagne echo the homepage sculpture. */
+.v2-nav { --nav-shell:#29251f; --nav-ink:#eee7da; --nav-gold:#f2d5aa; --nav-hover:#ffffff12; }
+.v2-nav__shell { background:var(--nav-shell); box-shadow:0 18px 40px -16px #211b1666,inset 0 -1px 0 #f2d5aa33; }
+.v2-nav__shell::before,.v2-nav__shell::after { background:var(--nav-shell); }
+.v2-nav__sheen { background:linear-gradient(180deg,transparent 26px,#b9966030); }
+.v2-nav__toggle,.v2-nav__menu a,.v2-nav__programmes-toggle { color:var(--nav-ink); }
+.v2-nav__toggle i::before,.v2-nav__toggle i::after { background:var(--nav-ink); }
+.v2-nav__menu a[aria-current=page] { background:var(--nav-gold); color:#29251f; }
+.v2-nav__programmes-toggle { background:#f2d5aa0c; }
+.v2-nav__directory p { color:#e3d9c9; }
+.v2-nav__directory p>span { color:#baaf9e; }
+.v2-nav__cta a { background:var(--neuvo-paper); color:#29251f; }
+.v2-nav a:focus-visible,.v2-nav button:focus-visible { outline-color:var(--nav-gold); }
+.v2-nav__cta a:focus-visible { outline-color:#685236; }
+.v2-nav__directory li:nth-child(1) { --service-bg:#3e3529; --service-hover:#534735; --service-ink:#f2d5aa; }
+.v2-nav__directory li:nth-child(2) { --service-bg:#36352e; --service-hover:#49483c; --service-ink:#ddd5bb; }
+.v2-nav__directory li:nth-child(3) { --service-bg:#3b342d; --service-hover:#51463b; --service-ink:#e3ccb0; }
+.v2-nav__directory li:nth-child(4) { --service-bg:#34362f; --service-hover:#45483d; --service-ink:#d3d5bb; }
+.v2-nav__directory li:nth-child(5) { --service-bg:#40372b; --service-hover:#564936; --service-ink:#efcf9e; }
+.v2-nav__directory li:nth-child(6) { --service-bg:#39332e; --service-hover:#4e453c; --service-ink:#e0ccbc; }
+.v2-nav .v2-nav__directory a,.v2-nav .v2-nav__directory a[aria-current=page] {
+ background:linear-gradient(140deg,#f2d5aa12,transparent 65%),color-mix(in srgb,var(--service-bg) 70%,transparent);
+ color:var(--nav-ink); border-color:#f2d5aa26;
+ box-shadow:inset 0 1px 0 #fff6e910,0 4px 12px #18130e18;
+}
+.v2-nav .v2-nav__directory a[aria-current=page] { border-color:#f2d5aa80; box-shadow:inset 0 -2px 0 var(--nav-gold); }
+.v2-nav .v2-nav__directory a::before { background:linear-gradient(120deg,transparent 15%,#fff2db12 45%,transparent 70%); }
+@media(hover:hover) and (pointer:fine) {
+ .v2-nav__menu a:hover,.v2-nav__programmes-toggle:hover { background:var(--nav-hover); }
+ .v2-nav__menu a[aria-current=page]:hover { background:#e6c18d; color:#29251f; }
+ .v2-nav__cta a:hover { background:#f2d5aa; color:#29251f; }
+ .v2-nav .v2-nav__directory a:hover { background:linear-gradient(140deg,#f2d5aa26,transparent 65%),var(--service-hover); border-color:#f2d5aa66; box-shadow:inset 0 1px 0 #fff3db20,0 5px 14px #18130e28; }
+}

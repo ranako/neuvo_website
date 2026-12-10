@@ -33,7 +33,7 @@ import { cn } from '@/lib/utils'
  * same way — the panel runs 200px past the CTA group.
  *
  * The title is Figma's two-tone treatment (`0:186`): "The Community " in a
- * white-to-#999 gradient and "Pulse" solid white, which is what makes the
+ * white-to-#a59d8d gradient and "Pulse" solid white, which is what makes the
  * first line recede and the second land. It wraps after "Community" on
  * desktop because the 779px text box in Figma forces that break at 78px.
  *

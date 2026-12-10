@@ -99,6 +99,6 @@ export const faqs = [
   },
 ]
 
-export const brandLogo = a("7b6ac.svg")
+export const brandLogo = "/images/hero/neuvo-logo.svg"
 export const discoveryArt = a("discovery.webp")
 export const keyArt = a("ctrl-key.png")

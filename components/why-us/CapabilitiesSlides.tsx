@@ -132,7 +132,7 @@ export function CapabilitiesSlides() {
       navigate(event.key === "Home" ? 0 : event.key === "End" ? slides.length - 1 : active + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1))
     }
   }}>
-    <div className="cap-slides__stage" ref={stage}>
+    <div className="cap-slides__stage" ref={stage} data-active={active}>
       <div className="cap-slides__panels">
         {slides.map((slide, index) => <article className="cap-slides__panel" key={slide.image} aria-hidden={!reduced && active !== index}>
           <div className="cap-slides__outer"><div className="cap-slides__inner"><div className="cap-slides__composition">

@@ -1,14 +1,14 @@
-.brand-showcase { position:relative; background:#fff0b8; }
-.brand-showcase__stage { position:relative; height:100svh; min-height:700px; overflow:hidden; isolation:isolate; color:#111215; background:#fff0b8; }
+.brand-showcase { position:relative; background:#e5ded2; }
+.brand-showcase__stage { position:relative; height:100svh; min-height:700px; overflow:hidden; isolation:isolate; color:#161410; background:#e5ded2; }
 .brand-showcase__heading { position:absolute; top:4%; left:5.5%; z-index:10; pointer-events:none; }
-.brand-showcase__heading>span { font-size:11px; color:#e60000; }
+.brand-showcase__heading>span { font-size:11px; color:var(--neuvo-text-accent); }
 .brand-page .brand-showcase__heading h2 { margin-top:12px; font-size:clamp(27px,3.5vw,52px); letter-spacing:-.055em; line-height:1.15; }
 .brand-showcase__panels,.brand-showcase__panel,.brand-showcase__outer,.brand-showcase__inner { position:absolute; inset:0; overflow:hidden; }
 .brand-showcase__panel:not(:first-child) { visibility:hidden; }
-.brand-showcase__inner { background:#fff0b8; }
-.brand-showcase__panel:nth-child(2) .brand-showcase__inner { background:#ffdabd; }
-.brand-showcase__panel:nth-child(3) .brand-showcase__inner { background:#f9ccd0; }
-.brand-showcase__word { position:absolute; left:8%; top:27%; translate:0 -50%; z-index:3; font-size:clamp(50px,10.2vw,160px); line-height:1.1; letter-spacing:-.065em; font-weight:600; color:#e60000; }
+.brand-showcase__inner { background:#e5ded2; }
+.brand-showcase__panel:nth-child(2) .brand-showcase__inner { background:#e7e1d5; }
+.brand-showcase__panel:nth-child(3) .brand-showcase__inner { background:#ebe5da; }
+.brand-showcase__word { position:absolute; left:8%; top:27%; translate:0 -50%; z-index:3; font-size:clamp(50px,10.2vw,160px); line-height:1.1; letter-spacing:-.065em; font-weight:600; color:var(--neuvo-text-accent); }
 .brand-showcase__back { position:absolute; top:27%; left:8%; width:48%; height:41%; overflow:hidden; }
 .brand-showcase__back img { object-fit:cover; }
 .brand-showcase__photos { position:absolute; top:34%; left:33%; width:60%; height:38%; overflow:hidden; z-index:5; pointer-events:none; }
@@ -16,20 +16,20 @@
 .brand-showcase__photo:not(:first-child) { visibility:hidden; }
 .brand-showcase__photo img { object-fit:cover; }
 .brand-showcase__copy { position:absolute; left:33%; right:7%; top:75%; }
-.brand-showcase__copy>span { color:#e60000; font-size:12px; }
+.brand-showcase__copy>span { color:var(--neuvo-text-accent); font-size:12px; }
 .brand-page .brand-showcase__copy h3 { font-size:clamp(20px,2.4vw,34px); line-height:1.15; letter-spacing:-.045em; font-weight:500; margin:10px 0; }
-.brand-showcase__copy p { max-width:60ch; color:#55565e; font-size:clamp(13px,1.1vw,16px); line-height:1.55; }
+.brand-showcase__copy p { max-width:60ch; color:var(--neuvo-text-muted); font-size:clamp(13px,1.1vw,16px); line-height:1.55; }
 .brand-showcase__nav { position:absolute; inset:0; z-index:12; pointer-events:none; }
-.brand-showcase__count { position:absolute; top:22%; right:7%; font-size:42px; letter-spacing:-.05em; font-variant-numeric:tabular-nums; border-bottom:3px solid #e60000; padding-bottom:10px; }
-.brand-showcase__count small { font-size:12px; letter-spacing:0; color:#65656d; }
+.brand-showcase__count { position:absolute; top:22%; right:7%; font-size:42px; letter-spacing:-.05em; font-variant-numeric:tabular-nums; border-bottom:3px solid #765634; padding-bottom:10px; }
+.brand-showcase__count small { font-size:12px; letter-spacing:0; color:var(--neuvo-text-muted); }
 .brand-showcase__dots { position:absolute; left:5.5%; bottom:16%; display:flex; pointer-events:auto; }
 .brand-showcase__dots button { width:36px; height:44px; border:0; background:transparent; display:grid; place-items:center; }
-.brand-showcase__dots button>span { height:5px; width:18px; border-radius:5px; background:#a9a9b0; transition:background-color 180ms ease; }
-.brand-showcase__dots button[aria-pressed=true]>span { background:#e60000; }
+.brand-showcase__dots button>span { height:5px; width:18px; border-radius:5px; background:#b6afa3; transition:background-color 180ms ease; }
+.brand-showcase__dots button[aria-pressed=true]>span { background:#765634; }
 .brand-showcase__arrows { position:absolute; bottom:16%; left:5.5%; display:flex; gap:8px; transform:translateY(-50px); pointer-events:auto; }
-.brand-showcase__arrows button { display:grid; place-items:center; border:1px solid #bdbdc5; width:44px; height:44px; border-radius:50%; background:transparent; color:#111215; transition:background-color 180ms ease; }
+.brand-showcase__arrows button { display:grid; place-items:center; border:1px solid #c8c3ba; width:44px; height:44px; border-radius:50%; background:transparent; color:#161410; transition:background-color 180ms ease; }
 .brand-showcase__arrows button:disabled { opacity:.3; cursor:default; }
-.brand-showcase__hint { position:absolute; left:5.5%; bottom:12%; z-index:12; font-size:10px; color:#61616a; max-width:20ch; line-height:1.5; }
+.brand-showcase__hint { position:absolute; left:5.5%; bottom:12%; z-index:12; font-size:10px; color:var(--neuvo-text-muted); max-width:20ch; line-height:1.5; }
 @media (hover:hover) and (pointer:fine) { .brand-showcase__arrows button:hover:not(:disabled) { background:var(--neuvo-paper); } }
 @media (max-width:700px) {
  .brand-showcase__stage { min-height:740px; }
@@ -65,7 +65,7 @@
 .brand-showcase[data-reduced=true] .brand-showcase__copy { top:70%; }
 
 /* Match the solid, image-reactive headline treatment used in Why Us. */
-.brand-showcase__word { width:max-content; white-space:nowrap; color:#f2f1fc; mix-blend-mode:difference; font-weight:900; text-transform:uppercase; line-height:.9; }
+.brand-showcase__word { width:max-content; white-space:nowrap; color:#f9f7f4; mix-blend-mode:difference; font-weight:900; text-transform:uppercase; line-height:.9; }
 .brand-showcase__photo { overflow:hidden; }
 
 /* Position the wrapper; GSAP only moves the lettering inside it. */
