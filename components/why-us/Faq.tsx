@@ -1,66 +1,29 @@
 import { useState } from "react"
+import Link from "next/link"
 import { faqs } from "./data"
-import { Reveal, Words } from "./Reveal"
+import "./faq-studio.css"
+
+const questions = ["What problem does Neuvo solve?", "Why choose Neuvo over a traditional agency?", "How does a new project begin?", "What makes Neuvo’s work different?", "Why Neuvo?"]
 
 export function Faq() {
-  const [open, setOpen] = useState(0)
-  const [instant, setInstant] = useState(false)
-
-  return (
-    <section className="faq section-shell" id="faq">
-      <Reveal className="faq__head">
-        <p className="pill">04 FAQ</p>
-        <h2>
-          <Words>
-            The Common
-            <br />
-            Question Answer With
-            <br />
-            <em>Neuvo Pov</em>
-          </Words>
-        </h2>
-      </Reveal>
-
-      <div className="faq__list" data-instant={instant || undefined}>
-        {faqs.map((f, i) => {
-          const isOpen = open === i
-          return (
-            <div className={`faq-item ${isOpen ? "is-open" : ""}`} key={f.q}>
-              <button
-                aria-controls={`faq-panel-${i}`}
-                aria-expanded={isOpen}
-                className="faq-item__head"
-                id={`faq-head-${i}`}
-                onClick={event => {
-                  setInstant(event.detail === 0)
-                  setOpen(isOpen ? -1 : i)
-                }}
-                type="button"
-              >
-                <b>{String(i + 1).padStart(2, "0")}</b>
-                <span>{f.q}</span>
-                <i aria-hidden="true" className="faq-item__icon" />
-              </button>
-              <div
-                aria-hidden={!isOpen}
-                aria-labelledby={`faq-head-${i}`}
-                className="faq-item__panel"
-                id={`faq-panel-${i}`}
-                role="region"
-              >
-                <div className="faq-item__inner">
-                  <p>{f.a}</p>
-                </div>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="faq__ask">
-        <h3>Have A Question ??</h3>
-        <a href="mailto:neuvohaus@gmail.com">Ask Us</a>
-      </div>
-    </section>
-  )
+  const [open, setOpen] = useState<number | null>(0)
+  return <section className="faq section-shell faq-studio" id="faq" aria-labelledby="why-faq-title">
+    <div className="faq-studio__intro">
+      <p className="faq-studio__eyebrow">04 / A little more clarity</p>
+      <h2 id="why-faq-title">Good questions.<br /><span>Clear answers.</span></h2>
+      <p>A few things worth knowing before we make something together.</p>
+      <Link href="/contact" className="faq-studio__contact">Have something else in mind? <span aria-hidden="true">↗</span></Link>
+    </div>
+    <div className="faq-studio__ledger">
+      {faqs.map((faq, i) => <div className="faq-studio__item" data-open={open === i} key={faq.q}>
+        <button type="button" id={`why-faq-${i}`} aria-expanded={open === i} aria-controls={`why-answer-${i}`} onClick={() => setOpen(open === i ? null : i)}>
+          <span className="faq-studio__number">0{i + 1}</span><span>{questions[i]}</span><i aria-hidden="true" />
+        </button>
+        <div className="faq-studio__answer" id={`why-answer-${i}`} role="region" aria-labelledby={`why-faq-${i}`} aria-hidden={open !== i}>
+          <div><p>{faq.a}</p></div>
+        </div>
+      </div>)}
+      <p className="faq-studio__note">Every project starts with a conversation.</p>
+    </div>
+  </section>
 }

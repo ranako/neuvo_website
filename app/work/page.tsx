@@ -1,8 +1,4 @@
 import type { Metadata } from 'next'
-import { Works } from '@/components/sections/Works'
-
-export const metadata: Metadata = { title: 'Work', description: 'Explore selected identity, digital and motion work from Neuvo Haus.' }
-
-export default function WorkIndexPage() {
-  return <Works />
-}
+import { WorkGallery } from '@/components/work/WorkGallery'
+export const metadata: Metadata = { title:'Work', description:'Explore the Neuvo Haus project collection, from identity to digital experiences.' }
+export default function WorkIndexPage() { return <WorkGallery /> }

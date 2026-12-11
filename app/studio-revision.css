@@ -1,0 +1,114 @@
+/* The studio edition: shared art direction, without replacing route behavior. */
+body.neuvo-studio {
+  --neuvo-text:#192019;
+  --neuvo-text-muted:#50584a;
+  --neuvo-olive:#48543c;
+  --neuvo-olive-ink:#293424;
+  --neuvo-olive-highlight:#687650;
+  --studio-rule:rgba(62,76,49,.24);
+  --studio-elevation:0 2px 3px #29342405,0 16px 40px -28px #29342440;
+  color:var(--neuvo-text);
+  background:var(--neuvo-paper);
+}
+.neuvo-studio ::selection { background:#687650; color:#f1ede3; }
+.neuvo-studio main :is(h1,h2,h3) { text-rendering:optimizeLegibility; }
+.neuvo-studio main :is(input,textarea,select) { accent-color:var(--neuvo-olive); }
+.neuvo-studio :is(a,button,input,textarea,summary):focus-visible { outline:2px solid #687650; outline-offset:5px; }
+
+/* A floating navigation object replaces the heavy attached notch. */
+.neuvo-studio .v2-nav { top:18px; --nav-shell:#293424; --nav-ink:#f0eddf; --nav-gold:#d7dfc1; }
+.neuvo-studio .v2-nav__shell { border-radius:28px; background:rgba(39,49,34,.94); border:1px solid #f0eddf24; box-shadow:0 4px 8px #1920190a,0 16px 36px -20px #19201966; backdrop-filter:blur(18px); }
+.neuvo-studio .v2-nav__shell::before,.neuvo-studio .v2-nav__shell::after { display:none; }
+.neuvo-studio .v2-nav__sheen { background:linear-gradient(145deg,#f2f1e50c,transparent 55%); }
+.neuvo-studio .v2-nav__toggle { height:46px; font-weight:500; letter-spacing:-.025em; }
+.neuvo-studio .v2-nav__menu { padding-inline:2px; }
+.neuvo-studio .v2-nav .v2-nav__directory ul { border-radius:12px; background:#e4e5d522; }
+.neuvo-studio .v2-nav .v2-nav__directory a { background:#eef1df08; color:#f0eddf; border-color:#d7dfc11f; box-shadow:none; }
+.neuvo-studio .v2-nav .v2-nav__directory a[aria-current=page] { background:#d7dfc1; color:#293424; border-color:#d7dfc1; }
+.neuvo-studio .v2-nav__directory .v2-nav__service-mark { color:#c7d2ae; }
+.neuvo-studio .v2-nav__directory p { color:#e1e7d2; }
+.neuvo-studio .v2-nav__directory p>span { color:#a8b393; }
+.neuvo-studio .v2-nav__cta a { background:#dce2cc; color:#293424; border-radius:16px; }
+.neuvo-studio .site-talk-link { font-weight:500; letter-spacing:-.025em; border-bottom-width:1px; }
+.neuvo-studio .site-talk-link svg { padding:5px; box-sizing:content-box; border:1px solid currentColor; border-radius:50%; }
+
+/* A consistent editorial hierarchy across the main route families. */
+.neuvo-studio .hero-v2--editorial .hero-v2__editorial-copy h1 { font-weight:500; letter-spacing:-.07em; }
+.neuvo-studio .hero-v2--editorial .hero-v2__work-link { border-color:var(--studio-rule); }
+.neuvo-studio :is(.portfolio-hero,.brand-hero,.story-intro) h1 { font-weight:500; letter-spacing:-.065em; }
+.neuvo-studio .brand-page .brand-hero h1>span { color:var(--neuvo-olive); font-weight:500; }
+.neuvo-studio .brand-page { --brand-red:var(--neuvo-olive); }
+.neuvo-studio .brand-page :is(.brand-hero__swatch i:nth-child(2),.service-phone__shape,.service-motion__disc) { background:var(--neuvo-olive); }
+.neuvo-studio .brand-page :is(.brand-eyebrow,.brand-section__top,.brand-back) { color:#4e5a43; }
+.neuvo-studio .brand-page .brand-section { border-color:var(--studio-rule); }
+.neuvo-studio .brand-page .brand-hero__art { border-radius:8px; }
+.neuvo-studio .brand-page :is(.brand-tabs button,.brand-bottom-tabs button)[aria-selected=true] { color:#edf0df; background:var(--neuvo-olive); }
+.neuvo-studio .brand-page .brand-link { border-color:var(--studio-rule); }
+.neuvo-studio .story-page .story-intro h1 { line-height:1.04; }
+.neuvo-studio .story-page .founder-story { background:#28362b; }
+.neuvo-studio .story-page .story-disciplines__display { border-radius:8px; box-shadow:var(--studio-elevation); }
+.neuvo-studio .story-page .story-expertise-tab { border-color:var(--studio-rule); }
+.neuvo-studio .ys-page .method-privacy { background:#33422d; border-radius:8px; }
+.neuvo-studio .ys-page .faq-studio__item[data-open=true] { background:#edf0df42; }
+.neuvo-studio .portfolio-hero { border-bottom:1px solid var(--studio-rule); }
+.neuvo-studio .portfolio-hero-layout h1 { font-weight:500; }
+.neuvo-studio .portfolio-contact { background:#cbd0bd; border-radius:8px; }
+.neuvo-studio .works-exhibit :is(.works-project,.work-card) { box-shadow:var(--studio-elevation); }
+.neuvo-studio .work-detail.work-dialog { border-radius:10px; border-color:#dce2cc66; }
+.neuvo-studio .reviews-editorial { background:#d1d4c5; }
+.neuvo-studio .reviews-editorial__watermark { opacity:.035; }
+.neuvo-studio #system { background:var(--neuvo-paper); }
+.neuvo-studio .footer-night__fade { background:linear-gradient(180deg,#223022ed,#223022cb 40%,#1820187a 75%,#0e150ce6); }
+.neuvo-studio .footer-night-host .footer-link { text-decoration-thickness:1px; text-underline-offset:5px; }
+
+/* Contact becomes a sequence of editorial chapters around the same sculpture. */
+.neuvo-studio .contact-page { --contact-ink:#192019; --contact-accent:var(--neuvo-olive); }
+.neuvo-studio .contact-hero__dots { opacity:.2; }
+.neuvo-studio .contact-hero h1 { font-weight:500; line-height:1.02; }
+.neuvo-studio .contact-hero h1 em { font-weight:500; font-style:normal; }
+.neuvo-studio .contact-hero__email { background:#33422d; color:#f1efe4; border-radius:6px; }
+.neuvo-studio .contact-sections>section { scroll-margin-top:104px; }
+.neuvo-studio .contact-schedule__heading,.neuvo-studio .contact-message__intro,.neuvo-studio .contact-faq__heading,.neuvo-studio .contact-socials__intro { text-align:left; margin-inline:0; max-width:none; }
+.neuvo-studio .contact-schedule__label { display:flex; align-items:center; gap:14px; border:0; padding:0; text-transform:uppercase; letter-spacing:.09em; font-size:10px; color:#58654c; }
+.neuvo-studio .contact-schedule__label::before { content:''; height:1px; width:32px; background:#738062; }
+.neuvo-studio .contact-page :is(.contact-schedule,.contact-message,.contact-faq,.contact-socials) h2 { font-weight:500; letter-spacing:-.06em; line-height:1.06; }
+.neuvo-studio .contact-page h2 em { color:var(--neuvo-olive); font-style:normal; font-weight:500; }
+.neuvo-studio .contact-page :is(.contact-schedule__heading,.contact-message__intro,.contact-socials__intro)>p:last-child { margin-left:0; text-wrap:pretty; color:#50584a; }
+.neuvo-studio .contact-schedule__calendar { border-radius:8px; border-color:var(--studio-rule); background:#e5e4d942; box-shadow:var(--studio-elevation); }
+.neuvo-studio .contact-message__form { border-radius:8px; background:#e7e7db; border:1px solid var(--studio-rule); box-shadow:var(--studio-elevation); }
+.neuvo-studio .contact-message__recipient { background:#f0efe34d; border-color:var(--studio-rule); }
+.neuvo-studio .contact-message :is(input,textarea) { border-radius:4px; border-color:#a7af9a; background:#f0efe3a6; color:#192019; box-shadow:none; }
+.neuvo-studio .contact-message :is(input,textarea):focus { background:#f3f2e8; border-color:#687650; }
+.neuvo-studio .contact-message__send { border-radius:5px; background:var(--neuvo-olive); }
+.neuvo-studio .contact-message__actions { border-color:var(--studio-rule); }
+.neuvo-studio .contact-faq__list { gap:0; border-top:1px solid var(--studio-rule); }
+.neuvo-studio .contact-faq__item,.neuvo-studio .contact-faq__item[open] { border:0; border-bottom:1px solid var(--studio-rule); border-radius:0; background:transparent; color:#192019; }
+.neuvo-studio .contact-faq__item summary { padding:24px 0; color:#192019; font-weight:500; }
+.neuvo-studio .contact-faq__item[open] summary { color:var(--neuvo-olive); }
+.neuvo-studio .contact-faq__answer { padding-inline:0; color:#50584a; }
+.neuvo-studio .contact-faq__answer p { color:#50584a; }
+.neuvo-studio .contact-faq__ask { border-top:0; padding-top:32px; }
+.neuvo-studio .contact-logo-journey__light { background:radial-gradient(ellipse,#eff0dd99,transparent 70%); }
+.neuvo-studio .contact-logo-journey__shadow { opacity:.6; }
+
+@media(hover:hover) and (pointer:fine) {
+ .neuvo-studio .v2-nav .v2-nav__directory a:hover { background:#d7dfc120; border-color:#d7dfc166; box-shadow:none; }
+ .neuvo-studio .v2-nav__cta a:hover { background:#edf0df; }
+ .neuvo-studio :is(.brand-link,.story-text-link,.portfolio-contact>a,.hero-v2__work-link) svg { transition:transform 220ms var(--ease-out); }
+ .neuvo-studio :is(.brand-link,.story-text-link,.portfolio-contact>a,.hero-v2__work-link):hover svg { transform:translate(4px,-4px); }
+ .neuvo-studio .contact-message__send:hover { background:#293424; }
+ .neuvo-studio .footer-link:hover { text-decoration:underline; }
+}
+@media(min-width:1024px) {
+ .neuvo-studio .contact-sections>section { padding-block:clamp(64px,7vw,112px); }
+ .neuvo-studio .contact-schedule__heading,.neuvo-studio .contact-message__intro,.neuvo-studio .contact-faq__heading { padding-top:24px; border-top:1px solid var(--studio-rule); }
+}
+@media(max-width:767px) {
+ .neuvo-studio .v2-nav { top:12px; }
+ .neuvo-studio .v2-nav__toggle { height:42px; }
+ .neuvo-studio .contact-page :is(.contact-schedule,.contact-message,.contact-faq,.contact-socials) h2 { font-size:clamp(32px,8.7vw,44px); }
+ .neuvo-studio .contact-message__step-nav button { border-radius:5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .neuvo-studio :is(.brand-link,.story-text-link,.portfolio-contact>a,.hero-v2__work-link) svg { transition:none; }
+}

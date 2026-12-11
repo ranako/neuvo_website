@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Image from 'next/image'
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Observer } from "gsap/Observer"
@@ -15,6 +16,13 @@ const slides = [
   { title: "Top Quality", label: "Precision.", image: "quality", text: "Thoughtful typography, responsive layouts, and carefully tested interactions. The details matter because your audience notices them." },
   { title: "Scale", label: "Forward.", image: "scale", text: "A flexible team and reusable systems that grow with your product, campaign, or next stage of business." },
 ]
+const notes = [
+  'A shared brief and open conversation keep every discipline working towards the same outcome. You know who is involved and what happens next.',
+  'We agree priorities early and share work while it is taking shape, so useful feedback arrives when it can still make a difference.',
+  'You speak directly with the people making the work. Decisions stay clear, questions get answered, and the brief stays close throughout.',
+  'We check the less visible moments too: small screens, keyboard access, loading states and the practical details behind a polished result.',
+  'Reusable components, organised assets and clear guidance give your team something useful to build on after the first launch.',
+]
 
 // Alternative to Capabilities.tsx: the layered horizontal-wipe reference,
 // scoped to a pinned section so the rest of the page keeps native scrolling.
@@ -23,7 +31,7 @@ export function CapabilitiesSlides() {
   const stage = useRef<HTMLDivElement>(null)
   const trigger = useRef<ScrollTrigger | null>(null)
   const [active, setActive] = useState(0)
-  const goTo = useRef<(index: number) => void>(() => {})
+  const goTo = useRef<(index: number, instant?: boolean) => void>(() => {})
   const reduced = useReducedMotion()
 
   useEffect(() => {
@@ -56,7 +64,8 @@ export function CapabilitiesSlides() {
         const pin = trigger.current!
         window.scrollTo({ top: direction > 0 ? pin.end + 3 : pin.start - 3, behavior: "instant" })
       }
-      const change = (index: number) => {
+      const change = (index: number, instant = false) => {
+        if (busy && instant) transition?.progress(1)
         if (busy) return
         if (index < 0 || index >= slides.length) { leave(index < 0 ? -1 : 1); return }
         if (index === current) return
@@ -68,7 +77,7 @@ export function CapabilitiesSlides() {
         gsap.set(outgoing, { zIndex: 1 })
         gsap.set(images[index], { autoAlpha: 1, zIndex: 2 })
         gsap.set(images[current], { zIndex: 1 })
-        transition = gsap.timeline({ defaults: { duration: 0.9, ease: "expo.inOut" }, onComplete: () => {
+        transition = gsap.timeline({ defaults: { duration: instant ? 0 : .9, ease: "expo.inOut" }, onComplete: () => {
           gsap.set(outgoing, { autoAlpha: 0 })
           gsap.set(images[current], { autoAlpha: 0 })
           current = index
@@ -76,17 +85,18 @@ export function CapabilitiesSlides() {
         } })
           .fromTo(incoming.querySelector(".cap-slides__outer"), { xPercent: 100 * direction }, { xPercent: 0 }, 0)
           .fromTo(incoming.querySelector(".cap-slides__inner"), { xPercent: -100 * direction }, { xPercent: 0 }, 0)
-          .fromTo(incoming.querySelector("h3"), { xPercent: -30 * direction, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1 }, 0)
-          .to(outgoing.querySelector("h3"), { xPercent: 30 * direction, autoAlpha: 0, duration: 0.3 }, 0)
-          .fromTo(incoming.querySelector(".cap-slides__back-image"), { scale: 1.6 }, { scale: 1 }, 0)
-          .fromTo(images[index], { xPercent: 125 * direction, scaleX: 1.5, scaleY: 1.3 }, { xPercent: 0, scaleX: 1, scaleY: 1 }, 0)
-          .to(images[current], { xPercent: -125 * direction, scaleX: 1.5, scaleY: 1.3 }, 0)
+          .fromTo(incoming.querySelector("h3"), { xPercent: -12 * direction, yPercent: 16, autoAlpha: 0 }, { xPercent: 0, yPercent: 0, autoAlpha: 1 }, 0)
+          .to(outgoing.querySelector("h3"), { xPercent: 12 * direction, autoAlpha: 0, duration: instant ? 0 : .3 }, 0)
+          .fromTo(incoming.querySelector(".cap-slides__back-image"), { scale: 1.12, xPercent: -3 * direction }, { scale: 1, xPercent: 0 }, 0)
+          .fromTo(images[index], { xPercent: 105 * direction, scale: 1.08 }, { xPercent: 0, scale: 1 }, 0)
+          .to(images[current], { xPercent: -105 * direction, scale: .98 }, 0)
+          .fromTo(incoming.querySelectorAll('.cap-slides__copy > *'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: instant ? 0 : .55, stagger: instant ? 0 : .07, ease: 'power3.out' }, instant ? 0 : .25)
         setActive(index)
       }
       goTo.current = change
       observer = Observer.create({
         target: window, type: "wheel,touch", preventDefault: true,
-        wheelSpeed: -1, tolerance: 15, onStopDelay: 0.2,
+        wheelSpeed: -1, tolerance: 15, onStopDelay: 0.2, ignore: '.v2-nav,[role="dialog"],.site-talk-link',
         onStop: () => { armed = true },
         onUp: () => { if (armed && !busy) { armed = false; change(current + 1) } },
         onDown: () => { if (armed && !busy) { armed = false; change(current - 1) } },
@@ -123,29 +133,30 @@ export function CapabilitiesSlides() {
     }
   }, [reduced])
 
-  const navigate = (index: number) => goTo.current(index)
+  const navigate = (index: number, instant = false) => goTo.current(index, instant)
 
   return <section id="capabilities" className="cap-slides" ref={root} data-reduced={reduced} aria-label="Our capabilities" tabIndex={reduced ? undefined : 0} onKeyDown={event => {
     if (event.target !== event.currentTarget || reduced) return
     if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) {
       event.preventDefault()
-      navigate(event.key === "Home" ? 0 : event.key === "End" ? slides.length - 1 : active + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1))
+      navigate(event.key === "Home" ? 0 : event.key === "End" ? slides.length - 1 : active + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1), true)
     }
   }}>
     <div className="cap-slides__stage" ref={stage} data-active={active}>
+      <p className="cap-slides__eyebrow">The way we work <span>Five shared standards</span></p>
       <div className="cap-slides__panels">
         {slides.map((slide, index) => <article className="cap-slides__panel" key={slide.image} aria-hidden={!reduced && active !== index}>
           <div className="cap-slides__outer"><div className="cap-slides__inner"><div className="cap-slides__composition">
-            <h3>{slide.label.replace(".", "").toUpperCase()}</h3>
-            <figure><img className="cap-slides__back-image" src={`/why-us/assets/capability-${slides[(index + 1) % slides.length].image}.webp`} alt={`${slide.title}: studio artwork`} width={1536} height={1024} /></figure>
-            <div className="cap-slides__copy"><span>0{index + 1} / {slide.title}</span><p>{slide.text}</p></div>
+            <div className="cap-slides__word-anchor"><h3>{slide.label.replace(".", "").toUpperCase()}</h3></div>
+            <figure><Image className="cap-slides__back-image" src={`/why-us/assets/capability-${slides[(index + 1) % slides.length].image}.webp`} alt={`${slide.title}: studio artwork`} width={1536} height={1024} sizes="66vw" /></figure>
+            <div className="cap-slides__copy"><span>0{index + 1} / {slide.title}</span><p>{slide.text}</p><p className="cap-slides__detail">{notes[index]}</p></div>
           </div></div></div>
         </article>)}
       </div>
-      {!reduced && <div className="cap-slides__foreground" aria-hidden="true">{slides.map(slide => <img key={slide.image} src={`/why-us/assets/capability-${slide.image}.webp`} alt="" width={1536} height={1024} />)}</div>}
+      {!reduced && <div className="cap-slides__foreground" aria-hidden="true">{slides.map(slide => <Image key={slide.image} src={`/why-us/assets/capability-${slide.image}.webp`} alt="" width={1536} height={1024} sizes="74vw" />)}</div>}
       {!reduced && <nav className="cap-slides__navigation" aria-label="Capability slides">
         <span className="cap-slides__count" aria-live="polite">0{active + 1}<small> / 05</small></span>
-        <div><button onClick={() => navigate(active - 1)} disabled={active === 0} aria-label="Previous capability"><ArrowLeft size={20} /></button><button onClick={() => navigate(active + 1)} disabled={active === slides.length - 1} aria-label="Next capability"><ArrowRight size={20} /></button></div>
+        <div><button onClick={event => navigate(active - 1, event.detail === 0)} disabled={active === 0} aria-label="Previous capability"><ArrowLeft size={20} /></button><button onClick={event => navigate(active + 1, event.detail === 0)} disabled={active === slides.length - 1} aria-label="Next capability"><ArrowRight size={20} /></button></div>
         <span className="cap-slides__hint">Scroll / swipe to explore</span>
       </nav>}
     </div>

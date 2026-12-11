@@ -1,0 +1,47 @@
+'use client'
+import { useLayoutEffect,useRef } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowLeft,ArrowUpRight,ArrowRight } from 'lucide-react'
+import { gsap,ScrollTrigger } from '@/lib/gsap'
+import { WORK_PROGRAMMES } from '@/lib/work-programmes'
+import { WORK_CASES } from '@/lib/work-cases'
+import { WORK_SURFACES,WORK_NOTES } from '@/lib/work-presentation'
+import { ContactCursor } from '@/components/contact/ContactCursor'
+import './work-gallery.css'
+import './work-programmes.css'
+import './work-category.css'
+type Category=(typeof WORK_PROGRAMMES)[number]
+export function WorkCategory({category}:{category:Category}){
+ const root=useRef<HTMLDivElement>(null)
+ useLayoutEffect(()=>{
+  window.dispatchEvent(new Event('neuvo:scroll-to-top'))
+  const media=gsap.matchMedia()
+  media.add('(min-width:1024px) and (prefers-reduced-motion:no-preference)',()=>{
+   const cards=gsap.utils.toArray<HTMLElement>('.category-project',root.current!)
+   cards.slice(0,-1).forEach((card,index)=>{
+    gsap.to(card.querySelector('a'),{scale:.96,opacity:.5,transformOrigin:'center top',ease:'none',scrollTrigger:{trigger:cards[index+1],start:'top 85%',end:'top 110px',scrub:.6,invalidateOnRefresh:true}})
+   })
+  },root)
+  media.add('(prefers-reduced-motion:no-preference)',()=>{
+   gsap.from('.category-intro h1,.category-intro>p',{y:32,opacity:0,stagger:.08,duration:.8,ease:'power3.out',clearProps:'transform,opacity'})
+   gsap.utils.toArray<HTMLElement>('.category-project',root.current!).forEach(card=>{
+    gsap.from(card,{y:24,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 94%',once:true},clearProps:'transform,opacity'})
+    gsap.fromTo(card.querySelector('.category-image'),{yPercent:-2,scale:1.04},{yPercent:2,scale:1.04,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.6}})
+   })
+  },root)
+  let alive=true
+  document.fonts.ready.then(()=>{if(alive)ScrollTrigger.refresh()})
+  return()=>{alive=false;media.revert()}
+ },[category.id])
+ const next=WORK_PROGRAMMES[(WORK_PROGRAMMES.findIndex(item=>item.id===category.id)+1)%WORK_PROGRAMMES.length]
+ return <div ref={root} className="work-gallery work-gallery--programmes work-category"><ContactCursor variant="work"/>
+  <section id={category.id} aria-labelledby="category-heading">
+   <header className="category-brand"><Link href="/" aria-label="Neuvo Haus home"><Image src="/images/hero/neuvo-logo.svg" alt="Neuvo Haus" width={140} height={42} priority/></Link></header>
+   <div className="category-intro"><Link className="category-back" href={`/work#${category.id}`}><ArrowLeft size={17}/> All work</Link><h1 id="category-heading">{category.title}</h1><p>{category.description}</p><div className="category-meta"><span>{category.projects.length} projects</span><span>{category.note}</span></div></div>
+   <nav className="category-nav" aria-label="Project categories">{WORK_PROGRAMMES.map(item=><Link href={`/work/category/${item.id}`} key={item.id} aria-current={item.id===category.id?'page':undefined}>{item.short}</Link>)}</nav>
+   <div className="category-projects">{category.projects.map(slug=>{const project=WORK_CASES.find(item=>item.slug===slug)!;return <article key={slug} className="category-project" id={slug}><Link href={`/work/${slug}?from=${category.id}&collection=1`} data-project-expand="true" aria-label={`Explore ${project.title}`}><div className="work-gallery__art category-art" style={{backgroundColor:WORK_SURFACES[slug]}}><div className="category-image"><Image src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 88vw, 62vw"/></div></div><div className="category-caption"><div><h2>{project.title}</h2><p>{WORK_NOTES[slug]}</p></div><ArrowUpRight size={28}/></div></Link></article>})}</div>
+  </section>
+  <section className="category-next cta"><p>Keep exploring</p><Link href={`/work/category/${next.id}`}>{next.title}<ArrowRight size={32}/></Link><Link className="category-back" href="/work"><ArrowLeft size={17}/> All work</Link></section>
+ </div>
+}

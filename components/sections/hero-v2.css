@@ -171,4 +171,10 @@
 .hero-v2--editorial .hero-v2__disciplines { color:var(--neuvo-text); }
 .hero-v2--editorial .hero-v2__studio-note>.hero-v2__statement { color:var(--neuvo-text); }
 .hero-v2--editorial .hero-v2__work-link { color:var(--neuvo-text); border-color:#181a1666; }
+/* Two upper corners frame the central emblem. */
+@media(min-width:821px) {
+ .hero-v2__editorial-copy { left:6vw; right:auto; top:clamp(144px,14svh,224px); text-align:left; }
+ .hero-v2--editorial h1 { text-align:left; }
+ .hero-v2__studio-note { left:auto; right:6vw; top:clamp(144px,14svh,224px); bottom:auto; text-align:right; max-width:30vw; }
+}
 @media(hover:hover) and (pointer:fine) { .hero-v2--editorial .hero-v2__work-link:hover { color:#24351c; border-color:#34442b; } }

@@ -1,5 +1,4 @@
-import { Hero } from '@/components/sections/Hero'
-import { Showreel } from '@/components/sections/Showreel'
+import { HeroShowreel } from '@/components/sections/HeroShowreel'
 import { Works } from '@/components/sections/Works'
 import { System } from '@/components/sections/System'
 import { ClientReviews } from '@/components/sections/ClientReviews'
@@ -8,11 +7,10 @@ import { NeuvoCursor } from '@/components/cursor/NeuvoCursor'
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Showreel />
+      <HeroShowreel />
 
       {/* Works owns its native sticky 3D gallery; System follows after the last project. */}
-      <div className="relative z-10">
+      <div className="home-work-cover relative z-10">
         <Works />
       </div>
 

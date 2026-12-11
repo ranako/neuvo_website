@@ -14,19 +14,22 @@ export function StoryFaq() {
   return (
     <section className="story-faq font-grotesk" aria-labelledby="story-faq-title">
       <div className="story-faq-inner">
+       <div className="story-faq-questions">
         <StoryReveal className="story-faq-heading">
-          <h2 id="story-faq-title">The questions behind the work.<br /><em>Our point of view.</em></h2>
-          <p className="story-faq-intro">Good work starts with a shared understanding. Here’s how we think, collaborate, and turn a clear direction into something you can use.</p>
+          <p className="story-kicker">03 / A little more clarity</p>
+          <h2 id="story-faq-title">Before<br />we begin.</h2>
+          <p className="story-faq-intro">A few things worth knowing about the way we think and work.</p>
         </StoryReveal>
         <div className="story-faq-list">
           {questions.map((item, index) => (
             <details key={item.question} open={index === 0} name="story-faq">
-              <summary><span>{item.question}</span><span className="story-faq-plus" aria-hidden="true" /></summary>
-              <p>{item.answer}</p>
+              <summary><span className="story-faq-number">0{index+1}</span><span>{item.question}</span><span className="story-faq-plus" aria-hidden="true" /></summary>
+              <div className="story-faq-answer"><p>{item.answer}</p></div>
             </details>
           ))}
         </div>
-        <div className="story-faq-contact"><p>Something we haven’t covered?</p><a href={`mailto:${FOOTER_EMAIL}`}>Say Hello</a></div>
+       </div>
+        <div className="story-faq-contact"><div><span className="story-kicker">Your next chapter</span><p>Have something<br />on your mind?</p></div><a href={`mailto:${FOOTER_EMAIL}`}>Let’s talk <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
   )

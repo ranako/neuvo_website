@@ -10,8 +10,8 @@ export function ScheduleSection() {
   return (
     <section className="contact-schedule" id="schedule" aria-labelledby="schedule-heading">
       <header className="contact-schedule__heading">
-        <p className="contact-schedule__label">01 Schedule</p>
-        <h2 id="schedule-heading">Have a <em>call with us.</em></h2>
+        <p className="contact-schedule__label">02 / A little face time</p>
+        <h2 id="schedule-heading">Make room for<br /><em>a conversation.</em></h2>
         <p>Pick a time. Bring your ideas. Let&rsquo;s talk about what comes next.</p>
       </header>
       {valid ? <BookingCalendar eventPath={eventPath} /> : (

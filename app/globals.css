@@ -3557,3 +3557,8 @@
 .site-talk-cursor[data-pressed=true]>span { scale:.88; }
 @keyframes talk-cursor-enter { from { opacity:0; scale:.85; } to { opacity:1; scale:1; } }
 .loading-video { filter:sepia(1) saturate(.65); }
+
+/* Keyboard access to the same precise, mesh-tested logo interaction. */
+.scene-spin-access { position:absolute; z-index:3; left:50%; bottom:8%; transform:translateX(-50%); width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.scene-spin-caption { position:absolute; z-index:3; left:50%; bottom:8%; transform:translateX(-50%); color:#626d55; font:400 11px/1.5 var(--font-hero-v2),sans-serif; letter-spacing:.03em; white-space:nowrap; pointer-events:none; }
+.scene-spin-access:focus-visible + .scene-spin-caption { text-decoration:underline; text-underline-offset:4px; }

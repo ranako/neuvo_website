@@ -37,18 +37,24 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 </svg>`;
 
 {
+  const modelOnly = new URLSearchParams(location.search).has('model-only');
+  const contactMode = new URLSearchParams(location.search).has('contact');
+  let contactTurn = -.32, contactTilt = -.16, contactRoll = -.16, contactLight = 0, contactSpread = 0, contactReduced = false, contactDragging = false;
+  if (modelOnly) document.documentElement.style.background = document.body.style.background = 'transparent';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stage = document.getElementById('stage');
-  // No canvas MSAA: everything is drawn through post-processing, where it would have no effect anyway.
-  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', stencil: false });
-  let PR = Math.min(devicePixelRatio, 2);
+  // Contact uses a clean direct render so hardware MSAA actually reaches the
+  // final image. Other scenes retain their authored film/relief composite.
+  const renderer = new THREE.WebGLRenderer({ alpha: modelOnly, antialias: contactMode, powerPreference: 'high-performance', stencil: false });
+  let PR = contactMode ? Math.min(Math.max(devicePixelRatio, 2), 2.25) : Math.min(devicePixelRatio, 2);
   renderer.setPixelRatio(PR);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = contactMode ? 1.2 : 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xa8a8a8);
+  scene.background = modelOnly ? null : new THREE.Color(0xa8a8a8);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const quad = new THREE.PlaneGeometry(2, 2), oCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const VQ = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
@@ -76,7 +82,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         c += pow(max(0., fold), 18.) * 3.5 * front;
         gl_FragColor = vec4(vec3(c), 1.); }`
     })));
-    const cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+    const cubeRT = new THREE.WebGLCubeRenderTarget(contactMode ? 512 : 256, { type: THREE.HalfFloatType });
     const cubeCam = new THREE.CubeCamera(0.1, 100, cubeRT);
     env.add(cubeCam);
     cubeCam.update(renderer, env);
@@ -89,6 +95,12 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     color: 0xf2d5aa, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.2
   });
   const pivot = new THREE.Group(); scene.add(pivot);
+  const contactParts = [];
+  if(contactMode){
+    const key=new THREE.DirectionalLight(0xfff7e8,3);key.position.set(4,6,7);scene.add(key);
+    const fill=new THREE.DirectionalLight(0xe5ecdf,1.8);fill.position.set(-4,2,4);scene.add(fill);
+    const rim=new THREE.DirectionalLight(0xffffff,2.5);rim.position.set(0,4,-5);scene.add(rim);
+  }
   function makeLogo(svgText, width) {
     // whole logo: pillowy chrome
     const geos = [], src = [];
@@ -115,7 +127,17 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     const size = new THREE.Vector3(); geo.boundingBox.getSize(size);
     const S = width / Math.max(size.x, size.y);
     geo.scale(S, S, S);
-    const mesh = new THREE.Mesh(geo, chrome); pivot.add(mesh);
+    const mesh = new THREE.Mesh(geo, chrome);
+    if(contactMode){
+      // Keep the brand silhouette intact at rest, but give its five actual
+      // strokes independent depth during the scroll-controlled turn.
+      geos.forEach((source,index)=>{
+        const partGeo=source.clone(); partGeo.rotateX(Math.PI);
+        partGeo.translate(-c0.x,-c0.y,-c0.z); partGeo.scale(S,S,S); partGeo.computeVertexNormals();
+        const part=new THREE.Mesh(partGeo,chrome); pivot.add(part); contactParts.push(part);
+      });
+      geo.dispose();
+    }else pivot.add(mesh);
     return { mesh };
   }
   const logos = [makeLogo(SVG, 3.6)];
@@ -287,7 +309,9 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   });
   const stoneScene = new THREE.Scene(); stoneScene.add(new THREE.Mesh(quad, stoneMat));
 
-  const flowerTexture = await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.png');
+  // Transparent Contact scenes do not need the large relief image.
+  const blankRelief = document.createElement('canvas'); blankRelief.width = blankRelief.height = 2;
+  const flowerTexture = contactMode ? new THREE.CanvasTexture(blankRelief) : await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.png');
   flowerTexture.colorSpace = THREE.NoColorSpace;
   flowerTexture.wrapS = flowerTexture.wrapT = THREE.ClampToEdgeWrapping;
   // Smooth the depth source so petals read as carved forms, without photo noise.
@@ -339,6 +363,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   }));
   relief.frustumCulled = false; relief.renderOrder = -10;
   scene.add(relief);
+  relief.visible = !modelOnly;
 
   // ================= One finishing pass: tone mapping + sRGB + film grain + vignette =================
   const composer = new EffectComposer(renderer);
@@ -364,7 +389,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         c += g * (.023 + .014 * (1. - l));
         vec2 d = vUv - .5;
         c *= smoothstep(1.05, .25, length(d * vec2(1., 1.25)) * 1.25) * .04 + .96;
-        gl_FragColor = vec4(c, 1.);
+        gl_FragColor = vec4(c, texture2D(tDiffuse, vUv).a);
       }`
   }));
   composer.addPass(film);
@@ -374,19 +399,21 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setPixelRatio(PR); renderer.setSize(w, h, false);
-    composer.setPixelRatio(PR); composer.setSize(w, h);
+    if(!contactMode){composer.setPixelRatio(PR); composer.setSize(w, h);}
     const W = Math.round(w * PR), H = Math.round(h * PR);
     film.material.uniforms.res.value.set(W, H);
     relief.material.uniforms.res.value.set(W, H);
     dustMat.uniforms.uScale.value = H / 2;
-    if (stoneRT) stoneRT.dispose();
-    stoneRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
-    stoneMat.uniforms.res.value.set(W, H);
-    renderer.setRenderTarget(stoneRT); renderer.render(stoneScene, oCam); renderer.setRenderTarget(null);
-    relief.material.uniforms.stoneT.value = stoneRT.texture;
+    if(!contactMode){
+      if (stoneRT) stoneRT.dispose();
+      stoneRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
+      stoneMat.uniforms.res.value.set(W, H);
+      renderer.setRenderTarget(stoneRT); renderer.render(stoneScene, oCam); renderer.setRenderTarget(null);
+      relief.material.uniforms.stoneT.value = stoneRT.texture;
+    }
     camera.aspect = w / h;
     const t = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const d = camera.aspect >= 0.9
+    const d = modelOnly ? Math.max(3.6 / (.82 * t * camera.aspect), 3.6 / (.78 * t)) : camera.aspect >= 0.9
       ? Math.max(3.6 / (0.4 * t * camera.aspect), 3.6 / (0.6 * t))
       : Math.max(3.6 / (0.86 * t * camera.aspect), 3.6 / (0.5 * t));
     camera.position.set(0, 0.55, d);
@@ -403,7 +430,12 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 
   // ================= Input: the logo leans toward the cursor =================
   const aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
-  let lastMove = -10, spinAngle = 0;
+  let lastMove = -10, spinAngle = 0, sceneExit = 0;
+  let clickTurn = 0, clickStart = 0, clickTarget = 0, clickProgress = 1;
+  const spinLogo = () => {
+    if(reduce){clickTurn += Math.PI / 2;clickTarget=clickTurn;clickProgress=1;return;}
+    clickStart=clickTurn;clickTarget=clickTurn+Math.PI*2;clickProgress=0;
+  };
   addEventListener('pointermove', e => {
     aim.y = ((e.clientX / innerWidth) * 2 - 1) * 0.6;
     aim.x = ((e.clientY / innerHeight) * 2 - 1) * 0.4;
@@ -415,33 +447,65 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   let ftSum = 0, ftN = 0, lastNow = performance.now();
   function frame() {
     requestAnimationFrame(frame);
-    if(scenePaused || document.hidden){clock.getDelta();return;}
+    if(scenePaused || document.hidden){clock.getDelta();lastNow=performance.now();return;}
     const dt = Math.min(clock.getDelta(), 1 / 30), t = clock.elapsedTime;
     const idle = t - lastMove > 4;
     const ty = idle ? 0 : aim.y, tx = (idle ? 0 : aim.x) + Math.sin(t * 0.31) * 0.1;
     vel.y += ((ty - cur.y) * 26 - vel.y * 9) * dt; cur.y += vel.y * dt;
     vel.x += ((tx - cur.x) * 26 - vel.x * 9) * dt; cur.x += vel.x * dt;
-    spinAngle += dt * (reduce ? 0.12 : 0.38);
-    pivot.rotation.set(cur.x, spinAngle + cur.y, Math.sin(t * 0.27) * 0.03, 'YXZ');
-    pivot.position.y = anchorY + (reduce ? 0 : Math.sin(t * 0.9) * 0.04);
+    spinAngle += dt * (contactMode ? (contactReduced || reduce || contactDragging ? 0 : .12) : reduce ? 0.12 : 0.38);
+    if(clickProgress<1){clickProgress=Math.min(1,clickProgress+dt/1.15);const p=clickProgress;const eased=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;clickTurn=clickStart+(clickTarget-clickStart)*eased;}
+    pivot.rotation.set(contactMode ? contactTilt : cur.x, spinAngle + clickTurn + (contactMode ? contactTurn : cur.y), contactMode ? contactRoll : Math.sin(t * 0.27) * 0.03, 'YXZ');
+    if(contactMode){
+      spot.position.x=-2+contactLight*4;
+      spot.position.z=2+Math.sin(contactLight*Math.PI)*2;
+      chrome.envMapIntensity=1.3+contactSpread*.35;
+      chrome.roughness=.12+Math.sin(contactLight*Math.PI)*.1;
+      contactParts.forEach((part,index)=>{
+        if(index===0){part.scale.set(1+contactSpread*.07,1-contactSpread*.08,1+contactSpread*.8);return;}
+        const direction=index<3?-1:1;
+        part.position.set((index%2?-.12:.12)*contactSpread,direction*.28*contactSpread,.34*contactSpread);
+        part.rotation.z=direction*contactSpread*.14;
+      });
+    }
+    const exitCurve=sceneExit*sceneExit*(3-2*sceneExit);
+    pivot.visible=sceneExit<.999;
+    pivot.position.y = anchorY + (reduce || (contactMode && contactReduced) ? 0 : Math.sin(t * 0.9) * 0.04) + exitCurve*7;
+    pivot.position.x = -exitCurve*3;
+    pivot.scale.setScalar(1-exitCurve*.25);
     beamMat.uniforms.uTime.value = t;
     dustMat.uniforms.uT.value = t;
 
-    stampTrail(dt, t);
+    if (!modelOnly) stampTrail(dt, t);
     // The white surface remains fixed; only the light and relief trails evolve.
     film.material.uniforms.time.value = t;
-    composer.render();
+    if(contactMode)renderer.render(scene,camera);else composer.render();
 
     // safety net for weak devices only: if frames stay slow, render at a slightly lower pixel ratio
-    const now = performance.now(); ftSum += now - lastNow; lastNow = now;
-    if (++ftN === 90) { if (ftSum / ftN > 26 && PR > 1) { PR = Math.max(1, PR - .25); resize(); } ftSum = 0; ftN = 0; }
+    const now = performance.now(); ftSum += Math.min(now - lastNow,100); lastNow = now;
+    const qualityFloor=contactMode?1.5:1;
+    if (++ftN === 90) { if (ftSum / ftN > (contactMode?32:26) && PR > qualityFloor) { PR = Math.max(qualityFloor, PR - .25); resize(); } ftSum = 0; ftN = 0; }
   }
   addEventListener('message',event=>{
     if(event.source!==parent || event.origin!==location.origin)return
     if(event.data?.type==='neuvo-scene-pointer')dispatchEvent(new PointerEvent('pointermove',{clientX:event.data.x,clientY:event.data.y,pointerType:'mouse'}))
     if(event.data?.type==='neuvo-scene-leave'){ptr.active=false;}
     if(event.data?.type==='neuvo-scene-visible')scenePaused=!event.data.visible
+    if(event.data?.type==='neuvo-scene-transition')sceneExit=Math.max(0,Math.min(1,Number(event.data.progress)||0))
+    if(!contactMode && event.data?.type==='neuvo-scene-spin' && !scenePaused && sceneExit<.1){
+      if(event.data.force)spinLogo();
+      else {
+        const x=Number(event.data.x),y=Number(event.data.y);
+        if(Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<=innerWidth&&y<=innerHeight){
+          ndcV.set(x/innerWidth*2-1,-y/innerHeight*2+1);ray.setFromCamera(ndcV,camera);
+          pivot.updateWorldMatrix(true,true);
+          if(ray.intersectObjects(pivot.children,true).length)spinLogo();
+        }
+      }
+    }
+    if(contactMode && event.data?.type==='neuvo-contact-pose'){contactTurn=Number(event.data.turn)||0;contactTilt=Number(event.data.tilt)||0;contactRoll=Number(event.data.roll)||0;contactLight=Number(event.data.light)||0;contactSpread=Math.max(0,Math.min(1,Number(event.data.spread)||0));contactReduced=Boolean(event.data.reduced);contactDragging=Boolean(event.data.dragging);}
   })
+  parent.postMessage({type:'neuvo-scene-ready'},location.origin)
   frame();
 }
 </script>

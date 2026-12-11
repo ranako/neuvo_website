@@ -9,6 +9,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import './branding-showcase.css'
 
 import type { Pair, Slide } from './service-data'
+import { showcaseNotes } from './showcase-notes'
 
 export function BrandingShowcase({ slides, heading, label }: { slides: Slide[]; heading: Pair; label: string }) {
   const root = useRef<HTMLElement>(null)
@@ -44,6 +45,7 @@ export function BrandingShowcase({ slides, heading, label }: { slides: Slide[]; 
         if (pin) window.scrollTo({ top: direction > 0 ? pin.end + 3 : pin.start - 3, behavior: 'instant' })
       }
       const change = (index: number, instant = false) => {
+        if (busy && instant) animation?.progress(1)
         if (busy) return
         if (index < 0 || index >= slides.length) { leave(index < 0 ? -1 : 1); return }
         const previous = current.current
@@ -62,11 +64,12 @@ export function BrandingShowcase({ slides, heading, label }: { slides: Slide[]; 
         } })
           .fromTo(panels[index].querySelector('.brand-showcase__outer'), { xPercent: 100 * direction }, { xPercent: 0 }, 0)
           .fromTo(panels[index].querySelector('.brand-showcase__inner'), { xPercent: -100 * direction }, { xPercent: 0 }, 0)
-          .fromTo(panels[index].querySelector('.brand-showcase__word'), { xPercent: -25 * direction, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1 }, 0)
-          .to(panels[previous].querySelector('.brand-showcase__word'), { xPercent: 25 * direction, autoAlpha: 0, duration: instant ? 0 : .25 }, 0)
-          .fromTo(photos[index], { xPercent: 115 * direction, scale: 1.15 }, { xPercent: 0, scale: 1 }, 0)
-          .to(photos[previous], { xPercent: -115 * direction, scale: 1.15 }, 0)
-          .fromTo(panels[index].querySelector('.brand-showcase__copy'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: instant ? 0 : .35 }, instant ? 0 : .35)
+          .fromTo(panels[index].querySelector('.brand-showcase__word'), { xPercent: -12 * direction, yPercent: 16, autoAlpha: 0 }, { xPercent: 0, yPercent: 0, autoAlpha: 1 }, 0)
+          .to(panels[previous].querySelector('.brand-showcase__word'), { xPercent: 12 * direction, autoAlpha: 0, duration: instant ? 0 : .25 }, 0)
+          .fromTo(panels[index].querySelector('.brand-showcase__back img'), { scale: 1.12, xPercent: -3 * direction }, { scale: 1, xPercent: 0 }, 0)
+          .fromTo(photos[index], { xPercent: 105 * direction, scale: 1.08 }, { xPercent: 0, scale: 1 }, 0)
+          .to(photos[previous], { xPercent: -105 * direction, scale: .98 }, 0)
+          .fromTo(panels[index].querySelectorAll('.brand-showcase__copy > *'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: instant ? 0 : .55, stagger: instant ? 0 : .07, ease: 'power3.out' }, instant ? 0 : .25)
         setActive(index)
       }
       changeSlide.current = change
@@ -123,7 +126,7 @@ export function BrandingShowcase({ slides, heading, label }: { slides: Slide[]; 
           <div className="brand-showcase__word-anchor" aria-hidden="true"><span className="brand-showcase__word">{slide.word}</span></div>
           <div className="brand-showcase__back"><Image src={slides[(i + 1) % slides.length].image} alt="" fill sizes="55vw" /></div>
           {reduced && <div className="brand-showcase__static-photo"><Image src={slide.image} alt={slide.alt} fill sizes="(max-width: 700px) 90vw, 60vw" /></div>}
-          <div className="brand-showcase__copy"><span>0{i + 1} / {slide.word}</span><h3>{slide.title}</h3><p>{slide.text}</p></div>
+          <div className="brand-showcase__copy"><span>0{i + 1} / {slide.word}</span><h3>{slide.title}</h3><p>{slide.text}</p>{showcaseNotes[slide.word] && <p className="brand-showcase__detail">{showcaseNotes[slide.word]}</p>}</div>
         </div></div>
       </article>)}</div>
       {!reduced && <><div className="brand-showcase__photos">{slides.map(slide => <div className="brand-showcase__photo" key={slide.word}><Image src={slide.image} alt={slide.alt} fill sizes="(max-width: 700px) 90vw, 60vw" onLoad={() => ScrollTrigger.refresh()} /></div>)}</div>
