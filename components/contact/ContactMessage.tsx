@@ -66,7 +66,8 @@ export function ContactMessage() {
   return (
     <section className="contact-message" id="message" aria-labelledby="message-heading">
       <header className="contact-message__intro">
-        <h2 id="message-heading">Less scheduling.<br /><em>More saying hello.</em></h2>
+        <p className="contact-schedule__label">01 / A note to the studio</p>
+        <h2 id="message-heading">Tell us what<br /><em>you have in mind.</em></h2>
         <p>Put your idea into words. We&rsquo;ll take it from there.</p>
       </header>
       <form ref={formRef} noValidate className="contact-message__form" onSubmit={event => { if (mobile && step < 2) { event.preventDefault(); changeStep(step + 1) } else void sendMessage(event) }} aria-busy={status === 'sending'}>

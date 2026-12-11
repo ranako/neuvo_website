@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T23:09:44.780599+00:00",
+  "title": "Design System: Neuvo Haus",
+  "extensions": {
+    "colorMeta": {
+      "neuvo-paper": {
+        "displayName": "Neuvo Paper",
+        "canonical": "hsl(39, 16%, 83%)",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(39, 12%, 15%)",
+          "hsl(39, 12%, 26%)",
+          "hsl(39, 12%, 38%)",
+          "hsl(39, 12%, 49%)",
+          "hsl(39, 12%, 61%)",
+          "hsl(39, 12%, 72%)",
+          "hsl(39, 12%, 84%)",
+          "hsl(39, 12%, 95%)"
+        ]
+      },
+      "neuvo-paper-raised": {
+        "displayName": "Neuvo Paper Raised",
+        "canonical": "hsl(39, 16%, 88%)",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(39, 12%, 15%)",
+          "hsl(39, 12%, 26%)",
+          "hsl(39, 12%, 38%)",
+          "hsl(39, 12%, 49%)",
+          "hsl(39, 12%, 61%)",
+          "hsl(39, 12%, 72%)",
+          "hsl(39, 12%, 84%)",
+          "hsl(39, 12%, 95%)"
+        ]
+      },
+      "neuvo-paper-muted": {
+        "displayName": "Neuvo Paper Muted",
+        "canonical": "hsl(39, 14%, 78%)",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(39, 12%, 15%)",
+          "hsl(39, 12%, 26%)",
+          "hsl(39, 12%, 38%)",
+          "hsl(39, 12%, 49%)",
+          "hsl(39, 12%, 61%)",
+          "hsl(39, 12%, 72%)",
+          "hsl(39, 12%, 84%)",
+          "hsl(39, 12%, 95%)"
+        ]
+      },
+      "neuvo-olive": {
+        "displayName": "Neuvo Olive",
+        "canonical": "#46513a",
+        "role": "primary",
+        "tonalRamp": [
+          "hsl(88, 17%, 15%)",
+          "hsl(88, 17%, 26%)",
+          "hsl(88, 17%, 38%)",
+          "hsl(88, 17%, 49%)",
+          "hsl(88, 17%, 61%)",
+          "hsl(88, 17%, 72%)",
+          "hsl(88, 17%, 84%)",
+          "hsl(88, 17%, 95%)"
+        ]
+      },
+      "exhibition-olive": {
+        "displayName": "Exhibition Olive",
+        "canonical": "#3f4d33",
+        "role": "primary",
+        "tonalRamp": [
+          "hsl(88, 17%, 15%)",
+          "hsl(88, 17%, 26%)",
+          "hsl(88, 17%, 38%)",
+          "hsl(88, 17%, 49%)",
+          "hsl(88, 17%, 61%)",
+          "hsl(88, 17%, 72%)",
+          "hsl(88, 17%, 84%)",
+          "hsl(88, 17%, 95%)"
+        ]
+      },
+      "exhibition-link-hover": {
+        "displayName": "Exhibition Link Hover",
+        "canonical": "#d1dda8",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      },
+      "exhibition-ink": {
+        "displayName": "Exhibition Ink",
+        "canonical": "#f0eee5",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      },
+      "collection-ink": {
+        "displayName": "Collection Ink",
+        "canonical": "#252e21",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      },
+      "exhibition-light": {
+        "displayName": "Exhibition Light",
+        "canonical": "#eeeee3",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(39, 12%, 15%)",
+          "hsl(39, 12%, 26%)",
+          "hsl(39, 12%, 38%)",
+          "hsl(39, 12%, 49%)",
+          "hsl(39, 12%, 61%)",
+          "hsl(39, 12%, 72%)",
+          "hsl(39, 12%, 84%)",
+          "hsl(39, 12%, 95%)"
+        ]
+      },
+      "collection-label": {
+        "displayName": "Collection Label",
+        "canonical": "#4c5c3e",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      },
+      "exhibition-current": {
+        "displayName": "Exhibition Current",
+        "canonical": "#dce0ce",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      },
+      "exhibition-current-ink": {
+        "displayName": "Exhibition Current Ink",
+        "canonical": "#2c3824",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      },
+      "app-ground": {
+        "displayName": "App Ground",
+        "canonical": "#c5cdb7",
+        "role": "neutral",
+        "tonalRamp": [
+          "hsl(88, 12%, 15%)",
+          "hsl(88, 12%, 26%)",
+          "hsl(88, 12%, 38%)",
+          "hsl(88, 12%, 49%)",
+          "hsl(88, 12%, 61%)",
+          "hsl(88, 12%, 72%)",
+          "hsl(88, 12%, 84%)",
+          "hsl(88, 12%, 95%)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "exhibition-heading": {
+        "displayName": "Exhibition Heading",
+        "purpose": "Discipline exhibition heading."
+      },
+      "collection-heading": {
+        "displayName": "Collection Heading",
+        "purpose": "Category archive heading."
+      },
+      "exhibition-summary": {
+        "displayName": "Exhibition Summary",
+        "purpose": "Exhibition description."
+      },
+      "discipline-label": {
+        "displayName": "Discipline Label",
+        "purpose": "Exhibition navigation label."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Shared arrow and press feedback."
+      },
+      {
+        "name": "exhibition-image-filter",
+        "value": "350ms ease",
+        "purpose": "Grayscale/sepia to original-color feedback."
+      },
+      {
+        "name": "exhibition-aperture",
+        "value": "inset(5% 4% 5% 4% round 12px) to inset(0% 0% 0% 0% round 12px)",
+        "purpose": "Scroll aperture with scrub .7 when motion is allowed."
+      },
+      {
+        "name": "exhibition-image-travel",
+        "value": "-2% to 2%; scale 1.04; scrub .7",
+        "purpose": "Image travel in a stable field."
+      },
+      {
+        "name": "category-image-travel",
+        "value": "-2% to 2%; scale 1.04; scrub .6",
+        "purpose": "Archive image travel when motion is allowed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "767px"
+      },
+      {
+        "name": "tablet-max",
+        "value": "1023px"
+      }
+    ],
+    "rampProvenance": "Synthesized HSL ramps for preview only; not implemented CSS tokens.",
+    "sources": [
+      "app/globals.css",
+      "app/layout.tsx",
+      "components/work/work-exhibition.css",
+      "components/work/work-category.css",
+      "components/work/work-gallery.css",
+      "components/work/work-programmes.css"
+    ],
+    "rasterProvenance": {
+      "source": "User-provided neuvo-worksds.zip",
+      "paths": [
+        "public/images/work-import/p-1.jpg",
+        "public/images/work-import/p-2.jpg",
+        "public/images/work-import/p-3.jpg",
+        "public/images/work-import/p-4.jpg",
+        "public/images/work-import/p-5.jpg",
+        "public/images/work-import/p-6.jpg",
+        "public/images/work-import/p-7.jpg",
+        "public/images/work-import/p-8.jpg"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Collection link",
+      "kind": "button",
+      "description": "Underlined collection destination on the olive gallery.",
+      "html": "<div class=\"ds-preview-ground\"><a class=\"ds-more\" href=\"#collection\">Explore more projects<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div>",
+      "css": ".ds-preview-ground{background:#3f4d33;padding:24px}.ds-more{font-family:Inter Tight,sans-serif;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:12px 0;border-bottom:1px solid #c4d0aa;color:#edf0e0;font-size:14px;transition:color 180ms ease}.ds-more svg{transition:transform 200ms cubic-bezier(.23,1,.32,1)}.ds-more:hover{color:#d1dda8}.ds-more:hover svg{transform:translate(3px,-3px)}.ds-more:focus-visible{outline:2px solid #d4dfa8;outline-offset:6px;}.ds-more:active{color:#edf0e0}@media(prefers-reduced-motion:reduce){.ds-more{transition:none!important}}",
+      "refersTo": "collection-link"
+    },
+    {
+      "name": "Discipline link",
+      "kind": "nav",
+      "description": "Inactive exhibition navigation link on olive.",
+      "html": "<div class=\"ds-preview-ground\"><a class=\"ds-discipline\" href=\"#branding\">Branding</a></div>",
+      "css": ".ds-preview-ground{background:#3f4d33;padding:24px}.ds-discipline{font-family:Inter Tight,sans-serif;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;font-size:13px;color:#e7e9de;transition:background-color 180ms ease,color 180ms ease,transform 140ms cubic-bezier(.23,1,.32,1)}.ds-discipline:hover{background:#e1e8cc20}.ds-discipline:focus-visible{outline:2px solid #d4dfa8;outline-offset:6px;}.ds-discipline:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.ds-discipline{transition:none!important}}"
+    },
+    {
+      "name": "Current discipline",
+      "kind": "nav",
+      "description": "Pale current-location pill in the olive exhibition.",
+      "html": "<div class=\"ds-preview-ground\"><a class=\"ds-current\" aria-current=\"location\" href=\"#branding\">Branding</a></div>",
+      "css": ".ds-preview-ground{background:#3f4d33;padding:24px}.ds-current{font-family:Inter Tight,sans-serif;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;font-size:13px;color:#2c3824;background:#dce0ce;transition:transform 140ms cubic-bezier(.23,1,.32,1)}.ds-current:hover{background:#dce0ce}.ds-current:focus-visible{outline:2px solid #d4dfa8;outline-offset:6px;}.ds-current:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.ds-current{transition:none!important}}",
+      "refersTo": "discipline-current"
+    },
+    {
+      "name": "Featured artwork field",
+      "kind": "card",
+      "description": "Full-width framed artwork and caption; neutral SVG marks the artwork slot in this documentation preview.",
+      "html": "<div class=\"ds-preview-ground\"><a class=\"ds-plate\" href=\"#project\"><span class=\"ds-art\"><svg viewBox=\"0 0 300 180\" aria-label=\"Artwork slot\"><rect x=\"40\" y=\"35\" width=\"220\" height=\"110\" fill=\"#46513a\"/></svg></span><span class=\"ds-caption\">Project title<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></a></div>",
+      "css": ".ds-preview-ground{background:#3f4d33;padding:24px}.ds-plate{font-family:Inter Tight,sans-serif;box-sizing:border-box;text-decoration:none;display:block;width:640px;max-width:100%;color:#f0eee5}.ds-art{display:block;overflow:hidden;border-radius:12px;background:#c5c7b8;aspect-ratio:1.8}.ds-art svg{width:100%;height:100%;box-sizing:border-box;filter:grayscale(1) sepia(.18);transition:filter 350ms ease}.ds-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 20px;border-bottom:1px solid #c6cdb144;font-size:clamp(30px,3.2vw,48px);font-weight:500;letter-spacing:-.035em}.ds-plate:hover .ds-art svg,.ds-plate:focus-visible .ds-art svg{filter:none}.ds-plate:focus-visible{outline:2px solid #d4dfa8;outline-offset:6px;}.ds-plate:active{color:#f0eee5}@media(prefers-reduced-motion:reduce){.ds-art,.ds-caption,.ds-plate{transition:none!important}}@media(max-width:767px){.ds-art{aspect-ratio:1.5}.ds-art svg{filter:none}.ds-caption{font-size:28px;padding:18px 0}}",
+      "refersTo": "artwork-plate"
+    },
+    {
+      "name": "Collection return",
+      "kind": "nav",
+      "description": "Light return link in the olive category introduction.",
+      "html": "<div class=\"ds-preview-ground\"><a class=\"ds-back\" href=\"#all-work\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m12 5-7 7 7 7M5 12h14\"/></svg>All work</a></div>",
+      "css": ".ds-preview-ground{background:#3f4d33;padding:24px}.ds-back{font-family:Inter Tight,sans-serif;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;color:#e3e9d5}.ds-back:hover{color:#e3e9d5}.ds-back:focus-visible{outline:2px solid #d4dfa8;outline-offset:6px}.ds-back:active{color:#e3e9d5}@media(prefers-reduced-motion:reduce){.ds-back{transition:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The olive project catalogue",
+    "overview": "This name describes the revised Works direction: a continuous olive gallery with one featured project per discipline, native sticky headings and full-width image fields. Complete category collections use an olive introduction followed by a stable project index on paper. The established typography, olive and paper palette carry the studio identity.\n\nThis is a source-based record of the existing brand and completed Works surface, not a site-wide audit or a new visual world. The original `/work` hero, its copy, model and interactions remain unchanged; page strategy lives in `.impeccable/briefs/work.md`.",
+    "keyCharacteristics": [
+      "One featured artwork field per discipline with visible project captions.",
+      "Paper and olive surfaces with flat tonal separation.",
+      "Stable desktop index rows and a single-column phone layout.",
+      "Scroll motion with reduced-motion alternatives and visible keyboard focus."
+    ],
+    "rules": [],
+    "dos": [
+      "Do retain the paper ground, olive accents and Inter Tight Works typography.",
+      "Do present supplied artwork in full-size cover fields with visible captions and original color on phones.",
+      "Do keep 44px navigation targets, visible focus and reduced-motion alternatives.",
+      "Do use the existing category assignments and preserve collection context through project details."
+    ],
+    "donts": [
+      "Don't replace the retained Works hero or its model interactions as part of gallery refinements.",
+      "Don't invent projects, client outcomes or metrics to fill a collection.",
+      "Don't reintroduce floating, tilted or staggered exhibition layouts into the stable project catalogue.",
+      "Don't treat the sidecar's synthesized tonal ramps as implemented palette tokens."
+    ]
+  }
+}

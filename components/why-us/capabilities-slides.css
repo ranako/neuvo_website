@@ -79,3 +79,46 @@
 .ys-page .cap-slides__stage[data-active="2"] .cap-slides__navigation button,
 .ys-page .cap-slides__stage[data-active="3"] .cap-slides__navigation button { border-color:#252b2170; }
 .ys-page .cap-slides__copy p { color:inherit; }
+
+/* Supporting copy keeps the layered artwork's original composition. */
+.ys-page .cap-slides__copy { display:grid; grid-template-columns:1fr 1fr; gap:12px 32px; }
+.ys-page .cap-slides__copy>span { grid-column:1/-1; }
+.ys-page .cap-slides__copy p { margin:0; max-width:44ch; line-height:1.55; }
+.ys-page .cap-slides__copy .cap-slides__detail { font-size:13px; }
+.ys-page .cap-slides__navigation button { transition:background-color 180ms var(--ease-out),transform 140ms var(--ease-out); }
+@media(max-width:767px) {
+ .ys-page .cap-slides__stage { min-height:740px; }
+ .ys-page .cap-slides__composition figure { top:18%; height:32%; }
+ .ys-page .cap-slides__foreground { top:28%; height:34%; }
+ .ys-page .cap-slides__copy { top:66%; left:8%; width:84%; grid-template-columns:1fr; gap:10px; }
+ .ys-page .cap-slides__copy>span { grid-column:auto; }
+ .ys-page .cap-slides__copy p,.ys-page .cap-slides__copy .cap-slides__detail { font-size:12px; line-height:1.45; max-width:none; }
+}
+
+/* Image and lettering share one edge; movement belongs to the inner word. */
+.ys-page .cap-slides__eyebrow { position:absolute; z-index:25; top:11%; left:7%; right:7%; display:flex; justify-content:space-between; gap:24px; font-size:11px; letter-spacing:.06em; color:inherit; }
+.ys-page .cap-slides__eyebrow span { opacity:.7; }
+.ys-page .cap-slides__composition { --back-image-top:29%; }
+.ys-page .cap-slides__word-anchor { position:absolute; left:7%; top:var(--back-image-top); transform:translateY(-50%); z-index:5; width:max-content; pointer-events:none; mix-blend-mode:difference; }
+.ys-page .cap-slides__word-anchor h3 { position:relative; left:auto; top:auto; translate:none; margin:0; font-size:clamp(56px,10.3vw,164px); line-height:.8; white-space:nowrap; mix-blend-mode:normal; letter-spacing:-.06em; }
+@supports(text-box-trim:trim-both) { .ys-page .cap-slides__word-anchor h3 { text-box-trim:trim-both; text-box-edge:cap alphabetic; line-height:1; } }
+.ys-page .cap-slides__composition figure { left:7%; top:var(--back-image-top); width:49%; height:39%; }
+.ys-page .cap-slides__foreground { left:39%; top:40%; width:54%; height:34%; box-shadow:0 22px 40px -26px #191b154d; }
+.ys-page .cap-slides__copy { top:79%; left:7%; width:86%; grid-template-columns:.65fr 1fr 1fr; gap:24px; }
+.ys-page .cap-slides__copy>span { grid-column:auto; max-width:16ch; font-size:16px; line-height:1.4; }
+.ys-page .cap-slides__copy p { font-size:13px; }
+.ys-page .cap-slides__count { top:17%; right:7%; font-size:32px; border-bottom-width:2px; padding-bottom:8px; }
+.ys-page .cap-slides__hint { left:7%; bottom:3%; font-size:10px; }
+.ys-page .cap-slides__navigation>div { bottom:3%; right:7%; }
+@media(max-width:767px) {
+ .ys-page .cap-slides__eyebrow { top:13%; left:7%; right:7%; font-size:9px; }
+ .ys-page .cap-slides__eyebrow span { max-width:12ch; text-align:right; }
+ .ys-page .cap-slides__composition { --back-image-top:27%; }
+ .ys-page .cap-slides__word-anchor h3 { font-size:10.5vw; }
+ .ys-page .cap-slides__composition figure { width:65%; height:29%; }
+ .ys-page .cap-slides__foreground { left:25%; top:37%; width:68%; height:26%; }
+ .ys-page .cap-slides__copy { top:68%; left:7%; width:86%; grid-template-columns:1fr; gap:10px; }
+ .ys-page .cap-slides__copy>span { max-width:none; font-size:14px; }
+ .ys-page .cap-slides__copy p,.ys-page .cap-slides__copy .cap-slides__detail { font-size:12px; }
+ .ys-page .cap-slides__count { top:18%; right:7%; font-size:24px; }
+}

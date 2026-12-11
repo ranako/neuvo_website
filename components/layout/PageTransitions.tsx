@@ -32,6 +32,48 @@ export function PageTransitions() {
     let disposed = false
     let guard: ReturnType<typeof setTimeout> | undefined
     const onClick = (event: MouseEvent) => {
+      const projectLink = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-project-expand]') : null
+      if (projectLink && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.detail !== 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        event.preventDefault()
+        if (fluid) return
+        const image=projectLink.querySelector('img')
+        const bounds=(projectLink.querySelector('.work-gallery__art') || projectLink).getBoundingClientRect()
+        const url=new URL(projectLink.href)
+        router.prefetch(url.pathname)
+        fluid=document.createElement('div')
+        fluid.className='project-expand-transition'
+        fluid.style.backgroundImage=`url("${image?.currentSrc || image?.src || ''}")`
+        fluid.setAttribute('aria-hidden','true')
+        Object.assign(fluid.style,{left:`${bounds.left}px`,top:`${bounds.top}px`,width:`${bounds.width}px`,height:`${bounds.height}px`,borderRadius:'12px'})
+        document.body.appendChild(fluid)
+        const artwork=fluid
+        window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:true}))
+        void (async()=>{
+          try {
+            await artwork.animate([{left:`${bounds.left}px`,top:`${bounds.top}px`,width:`${bounds.width}px`,height:`${bounds.height}px`,borderRadius:'12px'},{left:'0px',top:'0px',width:`${innerWidth}px`,height:`${innerHeight}px`,borderRadius:'0px'}],{duration:650,easing:'cubic-bezier(.77,0,.175,1)',fill:'forwards'}).finished
+            if(disposed)return
+            await new Promise<void>(resolve=>{pending.current=resolve;guard=setTimeout(()=>{resolve();pending.current=null},3000);router.push(url.pathname+url.search+url.hash)})
+            clearTimeout(guard)
+            if(disposed)return
+            // Reset after Next's scroll restoration so a mobile case study opens at its introduction.
+            window.dispatchEvent(new Event('neuvo:scroll-to-top'))
+            window.scrollTo({top:0,left:0,behavior:'instant'})
+            await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+            const landing=document.querySelector('[data-project-landing]')?.getBoundingClientRect()
+            if(landing) await artwork.animate([{left:'0px',top:'0px',width:`${innerWidth}px`,height:`${innerHeight}px`,borderRadius:'0px'},{left:`${landing.left}px`,top:`${landing.top}px`,width:`${landing.width}px`,height:`${landing.height}px`,borderRadius:'24px'}],{duration:650,easing:'cubic-bezier(.77,0,.175,1)',fill:'forwards'}).finished
+            await artwork.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).finished
+          } catch { /* Navigation can interrupt the artwork transition. */ }
+          finally {
+            artwork.remove();if(fluid===artwork)fluid=null
+            window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:false}))
+            if(location.pathname===url.pathname){
+              window.dispatchEvent(new Event('neuvo:scroll-to-top'))
+              window.scrollTo({top:0,left:0,behavior:'instant'})
+            }
+          }
+        })()
+        return
+      }
       const workLink = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-fluid-work]') : null
       if (workLink && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         event.preventDefault()

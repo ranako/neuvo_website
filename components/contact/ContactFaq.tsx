@@ -21,8 +21,8 @@ export function ContactFaq() {
       }}
     >
       <header className="contact-faq__heading">
-        <p className="contact-schedule__label">02 FAQ</p>
-        <h2 id="contact-faq-heading">Common questions.<br /><em>The Neuvo point of view.</em></h2>
+        <p className="contact-schedule__label">03 / Before we begin</p>
+        <h2 id="contact-faq-heading">A little<br /><em>more clarity.</em></h2>
       </header>
       <div className="contact-faq__list">
         {faqs.map((faq, index) => (

@@ -1,0 +1,26 @@
+/* Normal document flow is the no-JS and reduced-motion fallback. */
+.hero-showreel { position:relative; z-index:0; background:var(--neuvo-paper); }
+.hero-showreel[data-motion=true] { height:177svh; }
+.hero-showreel[data-motion=true] .hero-showreel__stage { position:sticky; top:0; height:100svh; isolation:isolate; overflow:clip; }
+.hero-showreel__stage::after { content:''; position:absolute; inset:0; z-index:30; pointer-events:none; background:#25291f; opacity:var(--work-cover-dim,0); }
+/* Rounded surface without overflow clipping, so the project's own sticky stage still works. */
+.home-work-cover { border-radius:clamp(28px,3.8vw,56px) clamp(28px,3.8vw,56px) 0 0; background:#cbd0bf; box-shadow:0 -2px 6px #282b2210,0 -18px 48px -12px #282b2229; }
+.home-work-cover>.works-gallery { border-radius:inherit; }
+@media(prefers-reduced-motion:no-preference) {
+ .hero-showreel[data-motion=true][data-covered=true] .hero-showreel__stage { position:fixed; inset:0; width:100%; }
+}
+.hero-showreel[data-motion=true] #hero { height:100svh; min-height:0; }
+.hero-showreel[data-motion=true] #showreel { position:absolute; inset:0; z-index:20; height:100%; background:transparent; visibility:hidden; pointer-events:none; }
+.hero-showreel[data-motion=true] #showreel[data-active=true] { pointer-events:auto; }
+.hero-showreel[data-motion=true] .showreel-v2__stage { position:relative; height:100%; }
+.hero-showreel[data-motion=true] .showreel-v2__frame { width:84%; max-height:76svh; transform:none; transition:none; border-radius:18px; }
+@media(max-width:600px) {
+ .hero-showreel[data-motion=true] .showreel-v2__frame { width:92%; border-radius:12px; }
+ .hero-showreel[data-motion=true] .hero-v2__studio-note { bottom:128px; }
+ .hero-showreel[data-motion=true] .hero-v2__disciplines { bottom:24px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero-showreel[data-motion=true] { height:auto; }
+ .hero-showreel[data-motion=true] .hero-showreel__stage { position:relative; height:auto; overflow:visible; }
+ .hero-showreel[data-motion=true] #showreel { position:relative; visibility:visible; height:100svh; pointer-events:auto; }
+}

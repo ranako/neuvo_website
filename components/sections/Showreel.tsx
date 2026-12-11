@@ -7,7 +7,7 @@ import { useAppStore } from '@/lib/store'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import './showreel-v2.css'
 
-export function Showreel() {
+export function Showreel({embedded=false}:{embedded?:boolean}) {
  const section=useRef<HTMLElement>(null)
  const frame=useRef<HTMLDivElement>(null)
  const video=useRef<HTMLVideoElement>(null)
@@ -17,21 +17,23 @@ export function Showreel() {
  const reduced=useReducedMotion()
  const isLoading=useAppStore(s=>s.isLoading)
  useLayoutEffect(()=>{
-  if(reduced || !section.current) return
+  if(reduced || embedded || !section.current) return
   const context=gsap.context(()=>{
    ScrollTrigger.create({trigger:section.current,start:'top top',end:'bottom bottom',onUpdate:self=>setExpanded(self.progress>.04),onRefresh:self=>setExpanded(self.progress>.04),onLeave:()=>setExpanded(true),onLeaveBack:()=>setExpanded(false)})
   },section)
   return ()=>context.revert()
- },[reduced])
+ },[reduced,embedded])
  useEffect(()=>{
   const source=video.current,card=frame.current
   if(!source || !card || isLoading)return
   let visible=false
-  const sync=()=>{if(document.hidden || !visible){source.pause();return}source.play().catch(()=>{})}
+  const owner=section.current!
+  const sync=()=>{if(document.hidden || !visible || (embedded && owner.dataset.active==='false')){source.pause();return}source.play().catch(()=>{})}
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:0})
   observer.observe(card);document.addEventListener('visibilitychange',sync)
-  return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);source.pause()}
- },[isLoading])
+  owner.addEventListener('neuvo:showreel-active',sync)
+  return ()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);owner.removeEventListener('neuvo:showreel-active',sync);source.pause()}
+ },[isLoading,embedded])
  return <section id="showreel" ref={section} className="showreel-v2" data-expanded={expanded || reduced} data-reduced={reduced} aria-label="Neuvo Haus showreel">
   <div className="showreel-v2__stage">
    <div className="showreel-v2__frame" ref={frame}>

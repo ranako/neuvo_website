@@ -1,0 +1,51 @@
+.contact-pointer { position:fixed; left:0; top:0; width:0; height:0; z-index:9998; pointer-events:none; color:#fff; mix-blend-mode:difference; opacity:0; }
+.contact-pointer[data-visible=true] { opacity:1; }
+.contact-pointer__face { position:absolute; width:0; height:0; transform-origin:0 0; }
+.contact-pointer__glyph { position:absolute; width:34px; height:34px; left:-17px; top:-17px; transition:transform 220ms var(--ease-out); }
+.contact-pointer__glyph [data-shape] { display:none; }
+.contact-pointer[data-section=hero] [data-shape=hero],.contact-pointer[data-section=message] [data-shape=message],.contact-pointer[data-section=schedule] [data-shape=schedule],.contact-pointer[data-section=faq] [data-shape=faq],.contact-pointer[data-section=closing] [data-shape=closing] { display:block; }
+.contact-pointer__precision { position:absolute; left:-2px; top:-2px; width:4px; height:4px; border-radius:50%; background:currentColor; }
+.contact-pointer__burst { position:absolute; left:-21px; top:-21px; width:42px; height:42px; border:1px solid currentColor; border-radius:50%; opacity:0; }
+.contact-pointer[data-section=message] .contact-pointer__burst { border-radius:8px; }
+.contact-pointer[data-section=hero] .contact-pointer__burst { border-radius:12px; }
+.contact-pointer__flap,.contact-pointer__hands,.contact-pointer__question { transform-origin:20px 20px; transition:transform 240ms var(--ease-out); }
+.contact-pointer[data-hover=true] .contact-pointer__glyph { transform:scale(1.18); }
+.contact-pointer[data-hover=true][data-section=hero] .contact-pointer__glyph { transform:rotate(20deg) scale(1.15); }
+.contact-pointer[data-hover=true] .contact-pointer__flap { transform:translateY(-3px); }
+.contact-pointer[data-hover=true] .contact-pointer__hands { transform:rotate(60deg); }
+.contact-pointer[data-hover=true] .contact-pointer__question { transform:translateY(-2px) rotate(-8deg); }
+.contact-pointer[data-pressed=true] .contact-pointer__glyph { transform:scale(.82); transition-duration:90ms; }
+.contact-pointer__caret { position:absolute; top:-9px; left:-4px; width:8px; height:18px; border-block:1px solid currentColor; opacity:0; }
+.contact-pointer__caret:before { content:''; position:absolute; left:3.5px; top:0; height:100%; border-left:1px solid currentColor; }
+.contact-pointer[data-field=true] .contact-pointer__glyph,.contact-pointer[data-field=true] .contact-pointer__precision { opacity:0; }
+.contact-pointer[data-field=true] .contact-pointer__caret { opacity:1; }
+.contact-pointer[data-model=true] .contact-pointer__glyph [data-shape] { display:none; }
+.contact-pointer[data-model=true] .contact-pointer__glyph [data-shape=model] { display:block; }
+.contact-pointer[data-model=true] .contact-pointer__glyph { transform:scale(1.15); }
+.contact-pointer[data-dragging=true] .contact-pointer__glyph { transform:rotate(18deg) scale(.92); }
+.contact-pointer__model-label { position:absolute; top:12px; left:24px; font:500 10px var(--font-grotesk),sans-serif; white-space:nowrap; opacity:0; }
+.contact-pointer[data-model=true] .contact-pointer__model-label { opacity:1; }
+.contact-pointer__model-label:after { content:'Drag'; }
+.contact-pointer[data-dragging=true] .contact-pointer__model-label:after { content:'Rotate'; }
+@media(hover:hover) and (pointer:fine) { .contact-pointer-active,.contact-pointer-active * { cursor:none!important; } }
+@media(hover:none),(pointer:coarse) { .contact-pointer { display:none!important; } }
+@media(prefers-reduced-motion:reduce) { .contact-pointer * { transition:none!important; } }
+
+/* Why Us: precision, process, layers, a viewfinder, and conversation. */
+.contact-pointer[data-section=approach] [data-shape=approach],.contact-pointer[data-section=capabilities] [data-shape=capabilities],.contact-pointer[data-section=works] [data-shape=works],.contact-pointer[data-section=ribbon] [data-shape=ribbon] { display:block; }
+.contact-pointer__orbit,.contact-pointer__layers,.contact-pointer__brackets,.contact-pointer__slide { transform-origin:20px 20px; transition:transform 220ms var(--ease-out); }
+.contact-pointer[data-hover=true] .contact-pointer__orbit { transform:rotate(45deg); }
+.contact-pointer[data-hover=true] .contact-pointer__layers { transform:translateY(-2px) scaleY(1.12); }
+.contact-pointer[data-hover=true] .contact-pointer__brackets { transform:scaleX(1.16); }
+.contact-pointer[data-hover=true] .contact-pointer__slide { transform:translate(2px,-2px); }
+.contact-pointer[data-section=approach] .contact-pointer__burst,.contact-pointer[data-section=works] .contact-pointer__burst { border-radius:4px; }
+.contact-pointer[data-section=capabilities] .contact-pointer__burst { border-radius:8px; rotate:45deg; }
+.contact-pointer[data-section=ribbon] .contact-pointer__burst { border-radius:0; rotate:45deg; }
+.contact-pointer[data-variant=why-us][data-section=faq] .contact-pointer__glyph { width:32px; height:32px; left:-16px; top:-16px; }
+
+.contact-pointer[data-section=brand] [data-shape=brand],.contact-pointer[data-section=interface] [data-shape=interface],.contact-pointer[data-section=code] [data-shape=code],.contact-pointer[data-section=app] [data-shape=app],.contact-pointer[data-section=mark] [data-shape=mark] { display:block; }
+.contact-pointer[data-variant=work][data-project=true] .contact-pointer__model-label { opacity:1; }
+.contact-pointer[data-variant=work][data-project=true] .contact-pointer__model-label:after { content:'View'; }
+.contact-pointer[data-section=interface] .contact-pointer__burst { border-radius:5px; }
+.contact-pointer[data-section=app] .contact-pointer__burst { width:30px; left:-15px; border-radius:6px; }
+.contact-pointer[data-section=mark] .contact-pointer__burst { border-radius:5px; rotate:45deg; }

@@ -73,3 +73,51 @@
 .brand-showcase__word-anchor .brand-showcase__word { position:relative; display:block; left:auto; top:auto; translate:none; mix-blend-mode:normal; line-height:.9; }
 @media (max-width:700px) { .brand-showcase__word-anchor { left:5.5%; top:28%; } }
 @media (max-height:700px) and (min-width:701px) { .brand-showcase__word-anchor { top:25%; } }
+
+.brand-showcase__copy .brand-showcase__detail { margin-top:12px; font-size:clamp(12px,1vw,15px); line-height:1.55; max-width:64ch; }
+@media(min-width:1100px) {
+ .brand-showcase__copy { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
+ .brand-showcase__copy>span,.brand-showcase__copy h3 { grid-column:1/-1; }
+ .brand-showcase__copy .brand-showcase__detail { margin-top:0; }
+}
+@media(max-width:700px) {
+ .brand-showcase__photos { top:33%; height:27%; }
+ .brand-showcase__copy { top:63%; }
+ .brand-page .brand-showcase__copy h3 { font-size:22px; margin:8px 0; }
+ .brand-showcase__copy p,.brand-showcase__copy .brand-showcase__detail { font-size:12px; line-height:1.45; }
+ .brand-showcase__copy .brand-showcase__detail { margin-top:8px; }
+ .brand-showcase__arrows,.brand-showcase__dots { bottom:3%; }
+}
+
+/* Offset image windows, with the word precisely centred on their top edge. */
+.brand-showcase__heading { top:9%; left:7%; }
+.brand-page .brand-showcase__heading h2 { font-size:clamp(28px,3vw,48px); max-width:28ch; }
+.brand-showcase__word-anchor { left:7%; top:32%; }
+.brand-showcase__word-anchor .brand-showcase__word { font-size:clamp(52px,9.8vw,156px); line-height:.8; }
+@supports(text-box-trim:trim-both) { .brand-showcase__word-anchor .brand-showcase__word { text-box-trim:trim-both; text-box-edge:cap alphabetic; line-height:1; } }
+.brand-showcase__back { left:7%; top:32%; width:49%; height:35%; }
+.brand-showcase__photos { left:39%; top:43%; width:54%; height:30%; box-shadow:0 22px 40px -26px #191b154d; }
+.brand-showcase__copy { left:29%; right:7%; top:78%; }
+.brand-showcase__count { right:7%; top:13%; font-size:30px; border-bottom-width:2px; }
+.brand-showcase__arrows { left:7%; bottom:3%; transform:none; }
+.brand-showcase__dots { left:18%; bottom:3%; }
+.brand-showcase__hint { left:7%; top:21%; bottom:auto; max-width:none; }
+@media(max-width:700px) {
+ .brand-showcase__heading { top:10%; }
+ .brand-page .brand-showcase__heading h2 { font-size:26px; max-width:17ch; }
+ .brand-showcase__heading>span { font-size:10px; }
+ .brand-showcase__count { top:21%; font-size:24px; }
+ .brand-showcase__word-anchor { left:7%; top:32%; }
+ .brand-showcase__word-anchor .brand-showcase__word { font-size:10.4vw; }
+ .brand-showcase__back { left:7%; top:32%; width:65%; height:25%; }
+ .brand-showcase__photos { left:25%; top:40%; width:68%; height:23%; }
+ .brand-showcase__copy { left:7%; right:7%; top:67%; }
+ .brand-showcase__arrows { left:7%; bottom:3%; }
+ .brand-showcase__dots { left:auto; right:7%; bottom:3%; }
+}
+.brand-showcase[data-reduced=true] .brand-showcase__static-photo { left:39%; right:7%; top:43%; height:30%; }
+.brand-showcase[data-reduced=true] .brand-showcase__copy { top:78%; }
+@media(max-width:700px) {
+ .brand-showcase[data-reduced=true] .brand-showcase__static-photo { left:25%; right:7%; top:40%; height:23%; }
+ .brand-showcase[data-reduced=true] .brand-showcase__copy { top:67%; }
+}
