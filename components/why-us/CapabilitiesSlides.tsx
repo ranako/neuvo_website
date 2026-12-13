@@ -1,4 +1,6 @@
 "use client"
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef, useState } from "react"
 import Image from 'next/image'
@@ -143,21 +145,21 @@ export function CapabilitiesSlides() {
     }
   }}>
     <div className="cap-slides__stage" ref={stage} data-active={active}>
-      <p className="cap-slides__eyebrow">The way we work <span>Five shared standards</span></p>
+      <p className="cap-slides__eyebrow"><SiteText id="062e6ba40575" value={"The way we work "} source="components/why-us/CapabilitiesSlides.tsx"/><span><SiteText id="ec2cd0b3f7f5" value={"Five shared standards"} source="components/why-us/CapabilitiesSlides.tsx"/></span></p>
       <div className="cap-slides__panels">
         {slides.map((slide, index) => <article className="cap-slides__panel" key={slide.image} aria-hidden={!reduced && active !== index}>
           <div className="cap-slides__outer"><div className="cap-slides__inner"><div className="cap-slides__composition">
-            <div className="cap-slides__word-anchor"><h3>{slide.label.replace(".", "").toUpperCase()}</h3></div>
-            <figure><Image className="cap-slides__back-image" src={`/why-us/assets/capability-${slides[(index + 1) % slides.length].image}.webp`} alt={`${slide.title}: studio artwork`} width={1536} height={1024} sizes="66vw" /></figure>
-            <div className="cap-slides__copy"><span>0{index + 1} / {slide.title}</span><p>{slide.text}</p><p className="cap-slides__detail">{notes[index]}</p></div>
+            <div className="cap-slides__word-anchor"><h3><SiteText id="7ab29e0b0a54" value={slide.label.replace(".", "").toUpperCase()} source="components/why-us/CapabilitiesSlides.tsx"/></h3></div>
+            <figure><SiteElement cmsInstance={slide.image} component={Image} cmsId="a7dbd7714682" cmsSource="components/why-us/CapabilitiesSlides.tsx" className="cap-slides__back-image" src={`/why-us/assets/capability-${slides[(index + 1) % slides.length].image}.webp`} alt={`${slide.title}: studio artwork`} width={1536} height={1024} sizes="66vw" /></figure>
+            <div className="cap-slides__copy"><span><SiteText id="b8dcbe845401" value={"0"} source="components/why-us/CapabilitiesSlides.tsx"/>{index + 1} <SiteText id="14922b38cc5c" value={" / "} source="components/why-us/CapabilitiesSlides.tsx"/><SiteText id="3a8a0bb9fc90" value={slide.title} source="components/why-us/CapabilitiesSlides.tsx"/></span><p><SiteText id="aeea88684e62" value={slide.text} source="components/why-us/CapabilitiesSlides.tsx"/></p><p className="cap-slides__detail"><SiteText id="30fc8f4f4f4a" value={notes[index]} source="components/why-us/CapabilitiesSlides.tsx"/></p></div>
           </div></div></div>
         </article>)}
       </div>
-      {!reduced && <div className="cap-slides__foreground" aria-hidden="true">{slides.map(slide => <Image key={slide.image} src={`/why-us/assets/capability-${slide.image}.webp`} alt="" width={1536} height={1024} sizes="74vw" />)}</div>}
+      {!reduced && <div className="cap-slides__foreground" aria-hidden="true">{slides.map(slide => <SiteElement component={Image} cmsId="8db873a88d4a" cmsSource="components/why-us/CapabilitiesSlides.tsx" key={slide.image} src={`/why-us/assets/capability-${slide.image}.webp`} alt="" width={1536} height={1024} sizes="74vw" />)}</div>}
       {!reduced && <nav className="cap-slides__navigation" aria-label="Capability slides">
-        <span className="cap-slides__count" aria-live="polite">0{active + 1}<small> / 05</small></span>
+        <span className="cap-slides__count" aria-live="polite"><SiteText id="d9000ec7e819" value={"0"} source="components/why-us/CapabilitiesSlides.tsx"/>{active + 1}<small> <SiteText id="19490e34fa28" value={" / 05"} source="components/why-us/CapabilitiesSlides.tsx"/></small></span>
         <div><button onClick={event => navigate(active - 1, event.detail === 0)} disabled={active === 0} aria-label="Previous capability"><ArrowLeft size={20} /></button><button onClick={event => navigate(active + 1, event.detail === 0)} disabled={active === slides.length - 1} aria-label="Next capability"><ArrowRight size={20} /></button></div>
-        <span className="cap-slides__hint">Scroll / swipe to explore</span>
+        <span className="cap-slides__hint"><SiteText id="f2cf9d5f65c1" value={"Scroll / swipe to explore"} source="components/why-us/CapabilitiesSlides.tsx"/></span>
       </nav>}
     </div>
   </section>

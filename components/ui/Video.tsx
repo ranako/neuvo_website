@@ -1,4 +1,6 @@
 'use client'
+import { SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useRef, useEffect, useState } from 'react'
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
@@ -58,7 +60,7 @@ export function Video({
 
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
-      <video
+      <SiteElement component={"video"} cmsId="5ee8f2d14f4a" cmsSource="components/ui/Video.tsx"
         ref={videoRef}
         poster={poster}
         loop={loop && !reducedMotion}

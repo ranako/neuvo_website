@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 import { useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -54,18 +56,18 @@ export function WorkExhibition(){
   return()=>{alive=false;cancelAnimationFrame(frame);observer.disconnect();media.revert()}
  },[])
  return <div ref={root} className="work-exhibition">
-  <nav className="exhibit-nav" aria-label="Work disciplines"><span>Selected perspectives</span><div>{WORK_PROGRAMMES.map(category=><a href={`#${category.id}`} key={category.id}>{category.short}</a>)}</div></nav>
+  <nav className="exhibit-nav" aria-label="Work disciplines"><span><SiteText id="fa21be8b6f02" value={"Selected perspectives"} source="components/work/WorkExhibition.tsx"/></span><div>{WORK_PROGRAMMES.map(category=><SiteElement cmsInstance={category.id} component={"a"} cmsId="09507b794014" cmsSource="components/work/WorkExhibition.tsx" href={`#${category.id}`} key={category.id}><SiteText id="bc5472785682" value={category.short} source="components/work/WorkExhibition.tsx"/></SiteElement>)}</div></nav>
   {WORK_PROGRAMMES.map((category)=><section className={`exhibit-scene exhibit-scene--${category.id}`} id={category.id} key={category.id} aria-labelledby={`exhibit-${category.id}`}>
    <div className="exhibit-stage">
     {category.projects.map(slug=>WORK_PROGRAMMES.find(item=>(item.projects as readonly string[]).includes(slug))?.id===category.id?<span className="exhibit-anchor" id={slug} key={slug} aria-hidden="true"/>:null)}
     {category.projects.slice(2).map(slug=><span className="exhibit-anchor" id={`${category.id}-${slug}`} key={slug} aria-hidden="true"/>)}
-    <header className="exhibit-head"><div><h2 className="exhibit-title" id={`exhibit-${category.id}`}><span>{category.short==='Web'?'Web design.':category.short==='Apps'?'App design.':category.title+'.'}</span></h2><p className="exhibit-note">{category.note}</p></div><Link className="exhibit-more" href={`/work/category/${category.id}`}><span>Explore more projects</span><ArrowUpRight size={20}/></Link></header>
+    <header className="exhibit-head"><div><h2 className="exhibit-title" id={`exhibit-${category.id}`}><span><SiteText id="1faf5c97b472" value={category.short==='Web'?'Web design.':category.short==='Apps'?'App design.':category.title+'.'} source="components/work/WorkExhibition.tsx"/></span></h2><p className="exhibit-note"><SiteText id="71f3fe0b2dcc" value={category.note} source="components/work/WorkExhibition.tsx"/></p></div><SiteElement cmsInstance={category.id} component={Link} cmsId="9851745d09b0" cmsSource="components/work/WorkExhibition.tsx" className="exhibit-more" href={`/work/category/${category.id}`}><span><SiteText id="1f776ffa8ac0" value={"Explore more projects"} source="components/work/WorkExhibition.tsx"/></span><ArrowUpRight size={20}/></SiteElement></header>
     <div className="exhibit-plates">{category.projects.slice(0,2).map(slug=>{const project=WORK_CASES.find(item=>item.slug===slug)!;return <article key={slug} className="exhibit-plate exhibit-primary" id={`${category.id}-${slug}`}>
-     <Link href={`/work/${slug}?from=${category.id}`} data-project-expand="true" aria-label={`Explore ${project.title} / ${category.title}`}><div className="work-gallery__art exhibit-art" style={{backgroundColor:WORK_SURFACES[slug]}}><Image src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 90vw, 89vw"/></div><div className="exhibit-caption"><h3>{project.title}</h3><span>View project <ArrowUpRight size={20}/></span></div></Link>
+     <SiteElement cmsInstance={slug} component={Link} cmsId="4e3280c8db14" cmsSource="components/work/WorkExhibition.tsx" href={`/work/${slug}?from=${category.id}`} data-project-expand="true" aria-label={`Explore ${project.title} / ${category.title}`}><div className="work-gallery__art exhibit-art" style={{backgroundColor:WORK_SURFACES[slug]}}><SiteElement cmsInstance={slug} component={Image} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 90vw, 89vw"/></div><div className="exhibit-caption"><h3><SiteText id="276466fe4ce6" value={project.title} source="components/work/WorkExhibition.tsx"/></h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div></SiteElement>
     </article>})}</div>
-    <div className="exhibit-summary"><p>{category.description}</p><span>{category.projects.length} projects in this collection</span></div>
+    <div className="exhibit-summary"><p><SiteText id="9239c6de5409" value={category.description} source="components/work/WorkExhibition.tsx"/></p><span>{category.projects.length} <SiteText id="681cea62171e" value={" projects in this collection"} source="components/work/WorkExhibition.tsx"/></span></div>
    </div>
   </section>)}
-  <section className="exhibit-close cta"><h2>What could<br/>we make together?</h2><Link href="/contact">Let’s talk <ArrowRight size={26}/></Link></section>
+  <section className="exhibit-close cta"><h2><SiteText id="e528d94a0986" value={"What could"} source="components/work/WorkExhibition.tsx"/><br/><SiteText id="988f7cf2bf62" value={"we make together?"} source="components/work/WorkExhibition.tsx"/></h2><SiteElement component={Link} cmsId="47bcd06c74b8" cmsSource="components/work/WorkExhibition.tsx" href="/contact"><SiteText id="4a3b674fe133" value={"Let’s talk "} source="components/work/WorkExhibition.tsx"/><ArrowRight size={26}/></SiteElement></section>
  </div>
 }

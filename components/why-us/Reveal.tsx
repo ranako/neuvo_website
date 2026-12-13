@@ -1,3 +1,5 @@
+
+import { SiteText } from '@/components/studio/SiteContent'
 import {
   Children,
   cloneElement,
@@ -47,7 +49,7 @@ function splitWords(node: ReactNode, counter: { n: number }): ReactNode {
             key={`${counter.n}-${i}`}
             style={{ "--i": counter.n++ } as CSSProperties}
           >
-            {part}
+            <SiteText id="03b6dc565df2" value={part} source="components/why-us/Reveal.tsx"/>
           </span>
         ),
       )

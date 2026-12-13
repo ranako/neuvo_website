@@ -1,3 +1,5 @@
+
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { useState } from "react"
 import Link from "next/link"
 import { faqs } from "./data"
@@ -9,21 +11,21 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return <section className="faq section-shell faq-studio" id="faq" aria-labelledby="why-faq-title">
     <div className="faq-studio__intro">
-      <p className="faq-studio__eyebrow">04 / A little more clarity</p>
-      <h2 id="why-faq-title">Good questions.<br /><span>Clear answers.</span></h2>
-      <p>A few things worth knowing before we make something together.</p>
-      <Link href="/contact" className="faq-studio__contact">Have something else in mind? <span aria-hidden="true">↗</span></Link>
+      <p className="faq-studio__eyebrow"><SiteText id="388739b5dc5a" value={"04 / A little more clarity"} source="components/why-us/Faq.tsx"/></p>
+      <h2 id="why-faq-title"><SiteText id="a85f9fd9745a" value={"Good questions."} source="components/why-us/Faq.tsx"/><br /><span><SiteText id="38a166c93541" value={"Clear answers."} source="components/why-us/Faq.tsx"/></span></h2>
+      <p><SiteText id="53f763cc74a7" value={"A few things worth knowing before we make something together."} source="components/why-us/Faq.tsx"/></p>
+      <SiteElement component={Link} cmsId="bcd17e857c29" cmsSource="components/why-us/Faq.tsx" href="/contact" className="faq-studio__contact"><SiteText id="48cd86f9687c" value={"Have something else in mind? "} source="components/why-us/Faq.tsx"/><span aria-hidden="true"><SiteText id="db6288beca38" value={"↗"} source="components/why-us/Faq.tsx"/></span></SiteElement>
     </div>
     <div className="faq-studio__ledger">
       {faqs.map((faq, i) => <div className="faq-studio__item" data-open={open === i} key={faq.q}>
         <button type="button" id={`why-faq-${i}`} aria-expanded={open === i} aria-controls={`why-answer-${i}`} onClick={() => setOpen(open === i ? null : i)}>
-          <span className="faq-studio__number">0{i + 1}</span><span>{questions[i]}</span><i aria-hidden="true" />
+          <span className="faq-studio__number"><SiteText id="eeb5403b8947" value={"0"} source="components/why-us/Faq.tsx"/>{i + 1}</span><span><SiteText id="a8eb9327faeb" value={questions[i]} source="components/why-us/Faq.tsx"/></span><i aria-hidden="true" />
         </button>
         <div className="faq-studio__answer" id={`why-answer-${i}`} role="region" aria-labelledby={`why-faq-${i}`} aria-hidden={open !== i}>
-          <div><p>{faq.a}</p></div>
+          <div><p><SiteText id="4c305c90aa18" value={faq.a} source="components/why-us/Faq.tsx"/></p></div>
         </div>
       </div>)}
-      <p className="faq-studio__note">Every project starts with a conversation.</p>
+      <p className="faq-studio__note"><SiteText id="617d59336a02" value={"Every project starts with a conversation."} source="components/why-us/Faq.tsx"/></p>
     </div>
   </section>
 }

@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { MASTERY, TIMING } from '@/lib/system'
 
@@ -32,9 +34,9 @@ export function MasteryLabel() {
         } as React.CSSProperties
       }
     >
-      {MASTERY.line1}
+      <SiteText id="368c68512a53" value={MASTERY.line1} source="components/system/MasteryLabel.tsx"/>
       <br />
-      {MASTERY.line2}
+      <SiteText id="e953e77a6e4b" value={MASTERY.line2} source="components/system/MasteryLabel.tsx"/>
     </p>
   )
 }

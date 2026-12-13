@@ -1,3 +1,5 @@
+
+import { SiteText } from '@/components/studio/SiteContent'
 import type { Metadata } from 'next'
 import { StoryReveal } from '@/components/story/StoryReveal'
 import { FounderPortraits } from '@/components/story/FounderPortraits'
@@ -29,8 +31,8 @@ export default function OurStoryPage() {
     <FounderJourney>
       <div className="founder-story-inner">
         <StoryReveal className="founder-story-opening">
-          <h2 id="story-origin-title">Three minds.<br /><span>One direction.</span></h2>
-          <p className="founder-story-intro">Rana Shivam Raj, Niloy Das, and Kenil Patel.<br />The people bringing Neuvo Haus to life.</p>
+          <h2 id="story-origin-title"><SiteText id="b01366ed425e" value={"Three minds."} source="app/our-story/page.tsx"/><br /><span><SiteText id="39668838f742" value={"One direction."} source="app/our-story/page.tsx"/></span></h2>
+          <p className="founder-story-intro"><SiteText id="9a1330cf0a37" value={"Rana Shivam Raj, Niloy Das, and Kenil Patel."} source="app/our-story/page.tsx"/><br /><SiteText id="baf2f2c48a88" value={"The people bringing Neuvo Haus to life."} source="app/our-story/page.tsx"/></p>
         </StoryReveal>
 
         <div className="founder-portrait-chapter"><StoryReveal><FounderPortraits /></StoryReveal></div>
@@ -40,17 +42,17 @@ export default function OurStoryPage() {
        <div className="founder-route-inner">
         <div className="founder-origin-intro">
           <StoryReveal className="founder-origin-title">
-            <p className="founder-route-eyebrow">A shared starting point</p>
+            <p className="founder-route-eyebrow"><SiteText id="efa5caf53bc7" value={"A shared starting point"} source="app/our-story/page.tsx"/></p>
             <h3><FounderHandwriting kind="origin" /></h3>
           </StoryReveal>
           <span className="founder-route-point" data-story-node="" aria-hidden="true" />
           <StoryReveal className="founder-origin-copy">
-           <p>Our early work lived in logos, interfaces, motion, and digital experiences. Across those projects, the same question kept returning: what makes the work mean something?</p>
-           <p>For us, the answer is connection. Between what a brand stands for, how it looks, and how it works. That thinking brings our three perspectives together at Neuvo Haus.</p>
+           <p><SiteText id="9e478394dec8" value={"Our early work lived in logos, interfaces, motion, and digital experiences. Across those projects, the same question kept returning: what makes the work mean something?"} source="app/our-story/page.tsx"/></p>
+           <p><SiteText id="29183e76422f" value={"For us, the answer is connection. Between what a brand stands for, how it looks, and how it works. That thinking brings our three perspectives together at Neuvo Haus."} source="app/our-story/page.tsx"/></p>
           </StoryReveal>
         </div>
 
-        <p className="founder-route-eyebrow founder-route-bridge">Different strengths. A shared standard.</p>
+        <p className="founder-route-eyebrow founder-route-bridge"><SiteText id="32f1e59fad60" value={"Different strengths. A shared standard."} source="app/our-story/page.tsx"/></p>
         <ol className="founder-contributions" aria-label="Three perspectives behind Neuvo Haus">
           {[
             { name: 'Rana Shivam Raj', code: 'CTO', discipline: 'Technology', role: 'Co-founder & CTO', focus: 'Making it work.', copy: 'Shivam brings the technical perspective. He builds the systems and technology that turn creative ideas into working digital experiences and help the studio scale.' },
@@ -59,13 +61,13 @@ export default function OurStoryPage() {
           ].map((founder, index) => (
             <li className="founder-contribution" key={founder.name}>
              <StoryReveal className="founder-contribution__copy">
-              <p className="founder-route-eyebrow">0{index+1} / {founder.discipline}</p>
+              <p className="founder-route-eyebrow"><SiteText id="d49b30dea936" value={"0"} source="app/our-story/page.tsx"/>{index+1} <SiteText id="bff42fe67935" value={" / "} source="app/our-story/page.tsx"/><SiteText id="1f97c9a7f719" value={founder.discipline} source="app/our-story/page.tsx"/></p>
               <h3><FounderHandwriting kind={index===0?'technology':index===1?'creative':'operations'} /></h3>
-              <p className="founder-contribution__body">{founder.copy}</p>
-              <p className="founder-contribution__name">{founder.name}<span>{founder.role}</span></p>
+              <p className="founder-contribution__body"><SiteText id="180938228a7f" value={founder.copy} source="app/our-story/page.tsx"/></p>
+              <p className="founder-contribution__name"><SiteText id="1ccbed2a5b5e" value={founder.name} source="app/our-story/page.tsx"/><span><SiteText id="5949d31f197b" value={founder.role} source="app/our-story/page.tsx"/></span></p>
              </StoryReveal>
              <span className="founder-route-point" data-story-node="" aria-hidden="true" />
-             <div className="founder-contribution__visual" aria-hidden="true"><span className="founder-contribution__monogram">{founder.code}</span><span className="founder-contribution__orbit" /></div>
+             <div className="founder-contribution__visual" aria-hidden="true"><span className="founder-contribution__monogram"><SiteText id="84ca52b1edcc" value={founder.code} source="app/our-story/page.tsx"/></span><span className="founder-contribution__orbit" /></div>
             </li>
           ))}
         </ol>
@@ -76,7 +78,7 @@ export default function OurStoryPage() {
          </StoryReveal>
          <span className="founder-route-point founder-route-point--end" data-story-node="" aria-hidden="true" />
          <StoryReveal className="founder-route-final">
-          <p>Three perspectives, working as one.<br />That’s the story we’re still writing.</p>
+          <p><SiteText id="3482a5594e80" value={"Three perspectives, working as one."} source="app/our-story/page.tsx"/><br /><SiteText id="7c2ce794b8fd" value={"That’s the story we’re still writing."} source="app/our-story/page.tsx"/></p>
          </StoryReveal>
         </div>
        </div>

@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
@@ -278,7 +280,7 @@ export function RecentEvents() {
               data-ev="label"
               className={cn('ev-label font-grotesk', LABEL_SIZE)}
             >
-              {EVENTS_LABEL}
+              <SiteText id="c1db127590bf" value={EVENTS_LABEL} source="components/sections/RecentEvents.tsx"/>
             </p>
 
             <h2
@@ -291,9 +293,9 @@ export function RecentEvents() {
               )}
             >
               {/* Two spans, two fills — Figma `0:186`. */}
-              <span className="ev-title-fade">The Community</span>
+              <span className="ev-title-fade"><SiteText id="282e8c36f16f" value={"The Community"} source="components/sections/RecentEvents.tsx"/></span>
               <br />
-              <span className="ev-title-solid">Pulse</span>
+              <span className="ev-title-solid"><SiteText id="2e889ba00b65" value={"Pulse"} source="components/sections/RecentEvents.tsx"/></span>
             </h2>
           </div>
 
@@ -311,7 +313,7 @@ export function RecentEvents() {
                 STANDFIRST_SIZE,
               )}
             >
-              {EVENTS_STANDFIRST}
+              <SiteText id="aa53e5a8db2d" value={EVENTS_STANDFIRST} source="components/sections/RecentEvents.tsx"/>
             </p>
 
             {/*
@@ -325,14 +327,13 @@ export function RecentEvents() {
               damped. Separate elements, no conflict.
             */}
             <div data-ev="button" className="ev-past-slot">
-              <a href="#recent-events" className="ev-past ev-wipe">
+              <SiteElement component={"a"} cmsId="83e332beaad3" cmsSource="components/sections/RecentEvents.tsx" href="#recent-events" className="ev-past ev-wipe">
                 {/* Label AND arrow roll together, so this button matches the
                     CTA pair below rather than rolling only half of itself. */}
                 <RollLabel>
                   <span className={cn('font-grotesk', BUTTON_SIZE)}>
-                    View Past Events
-                  </span>
-                  <Image
+                    <SiteText id="1ae0d5abe868" value={"View Past Events"} source="components/sections/RecentEvents.tsx"/></span>
+                  <SiteElement component={Image} cmsId="a47d85c856d8" cmsSource="components/sections/RecentEvents.tsx"
                     src="/images/events/arrow.svg"
                     alt=""
                     width={48}
@@ -340,7 +341,7 @@ export function RecentEvents() {
                     className="ev-past-arrow"
                   />
                 </RollLabel>
-              </a>
+              </SiteElement>
             </div>
           </div>
         </div>

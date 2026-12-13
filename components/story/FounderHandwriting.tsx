@@ -1,4 +1,6 @@
 'use client'
+import { useSiteAsset } from '@/components/studio/SiteContent'
+
 
 import { useId } from 'react'
 import { founderLettering } from './founder-handwriting-data'
@@ -8,6 +10,8 @@ import { founderPenStrokes } from './founder-pen-strokes'
 export function FounderHandwriting({kind}:{kind:keyof typeof founderLettering}) {
  const id=`founder-ink-${useId().replace(/:/g,'')}`
  const lettering=founderLettering[kind]
+ const replacement=useSiteAsset(`founder-lettering-${kind}`,`Story / Brush lettering / ${kind}`)
+ if(replacement)return <span className="founder-handwriting">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={replacement} alt={lettering.text} style={{width:'100%',height:'auto',display:'block'}}/></span>
  return <span className="founder-handwriting">
   <span className="sr-only">{lettering.text}</span>
   <svg viewBox={lettering.viewBox} data-handwriting="" aria-hidden="true" focusable="false">

@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useState } from 'react'
 import { FooterNightBackground } from '@/components/why-us/FooterNightBackground'
@@ -84,13 +86,13 @@ function FooterAnchor({
   // Socials leave the site; everything else is an internal route and gets the
   // router. Same split the nav makes.
   return link.external ? (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={classes}>
-      {link.label}
-    </a>
+    <SiteElement component={"a"} cmsId="ff531b925c21" cmsSource="components/layout/Footer.tsx" href={link.href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <SiteText id="d10306de687e" value={link.label} source="components/layout/Footer.tsx"/>
+    </SiteElement>
   ) : (
-    <Link href={link.href} className={classes}>
-      {link.label}
-    </Link>
+    <SiteElement component={Link} cmsId="dcd117d72905" cmsSource="components/layout/Footer.tsx" href={link.href} className={classes}>
+      <SiteText id="9a825b990aa5" value={link.label} source="components/layout/Footer.tsx"/>
+    </SiteElement>
   )
 }
 
@@ -213,7 +215,7 @@ export function Footer() {
           <div>
             {/* `TAP` rather than `inline-block`: measured 95x28 at 390, and the
                 logo is a link like any other. Above `sm` it is inline again. */}
-            <Link
+            <SiteElement component={Link} cmsId="2e7c20c197e9" cmsSource="components/layout/Footer.tsx"
               href="/"
               aria-label="Neuvo — home"
               className={cn('w-fit', TAP, 'sm:inline-block')}
@@ -232,7 +234,7 @@ export function Footer() {
                 keeps the aspect exact at every viewport, because clamp is
                 linear in between its bounds.
               */}
-              <Image
+              <SiteElement component={Image} cmsId="6f0a6d94b48a" cmsSource="components/layout/Footer.tsx"
                 src="/images/hero/neuvo-logo.svg"
                 alt="Neuvo"
                 width={140}
@@ -242,7 +244,7 @@ export function Footer() {
                   'w-[clamp(5.9652rem,8.8625vw,7.2434rem)]'
                 )}
               />
-            </Link>
+            </SiteElement>
 
             <h2
               id="footer-heading"
@@ -252,13 +254,13 @@ export function Footer() {
                 'leading-[1.18] tracking-[-0.015em]'
               )}
             >
-              {FOOTER_HEADLINE.lead}{' '}
+              <SiteText id="7aa7a2c03f00" value={FOOTER_HEADLINE.lead} source="components/layout/Footer.tsx"/><SiteText id="d47745414d27" value={' '} source="components/layout/Footer.tsx"/>
               {/* The colour break is the design's. At this size it no longer
                   needs its own line — the phrase fits the measure. */}
-              <span className="text-neuvo-red">{FOOTER_HEADLINE.accent}</span>
+              <span className="text-neuvo-red"><SiteText id="5f6654023c07" value={FOOTER_HEADLINE.accent} source="components/layout/Footer.tsx"/></span>
             </h2>
 
-            <a
+            <SiteElement component={"a"} cmsId="3224b0368490" cmsSource="components/layout/Footer.tsx"
               href={`mailto:${FOOTER_EMAIL}`}
               className={cn(
                 'footer-link font-grotesk mt-[clamp(1rem,1.8vw,1.5rem)] w-fit',
@@ -267,8 +269,8 @@ export function Footer() {
                 BODY_SIZE
               )}
             >
-              {FOOTER_EMAIL}
-            </a>
+              <SiteText id="f922931878dd" value={FOOTER_EMAIL} source="components/layout/Footer.tsx"/>
+            </SiteElement>
 
             {/*
               Icons rather than labels, as the reference has them. lucide still
@@ -282,7 +284,7 @@ export function Footer() {
                 const Icon = SOCIAL_ICONS[social.label as keyof typeof SOCIAL_ICONS]
                 return (
                   <li key={social.label}>
-                    <a
+                    <SiteElement cmsInstance={social.label} component={"a"} cmsId="31e804f24017" cmsSource="components/layout/Footer.tsx"
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -293,7 +295,7 @@ export function Footer() {
                       )}
                     >
                       <Icon aria-hidden size={18} strokeWidth={1.75} />
-                    </a>
+                    </SiteElement>
                   </li>
                 )
               })}
@@ -319,7 +321,7 @@ export function Footer() {
                     HEADING_SIZE
                   )}
                 >
-                  {group.heading}
+                  <SiteText id="30ce67fb0070" value={group.heading} source="components/layout/Footer.tsx"/>
                 </h3>
                 <ul
                   className={cn(
@@ -350,11 +352,11 @@ export function Footer() {
             'md:flex-row md:items-center md:justify-between'
           )}
         >
-          <p>{FOOTER_META.copyright}</p>
+          <p><SiteText id="b6aba2e38c2d" value={FOOTER_META.copyright} source="components/layout/Footer.tsx"/></p>
           {/* `flex-wrap` because at 390 the three items measure 284px against a
               280px track and would otherwise overhang by 4px. */}
           <div className="flex flex-wrap items-center gap-x-[clamp(1rem,2.4vw,2rem)]">
-            <span className={cn(TAP, 'sm:inline')}>{FOOTER_META.location}</span>
+            <span className={cn(TAP, 'sm:inline')}><SiteText id="9dd1f95a9477" value={FOOTER_META.location} source="components/layout/Footer.tsx"/></span>
             {FOOTER_META.legal.map((link) => (
               // Underlined, as the reference has them: these are the only links
               // in the rule and without it they read as more grey text.

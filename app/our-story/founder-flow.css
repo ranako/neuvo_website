@@ -13,7 +13,7 @@
 .founder-thread { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:0; fill:none; }
 .founder-thread__base { stroke:#46513a26; stroke-width:1; stroke-dasharray:3 7; }
 .founder-thread__fill { stroke:#66734e; stroke-width:1.5; }
-.founder-thread__head { fill:#46513a; stroke:var(--neuvo-paper); stroke-width:3; }
+.founder-thread__head { fill:var(--neuvo-olive,#46513a); stroke:var(--neuvo-paper); stroke-width:3; }
 .founder-word-mask { display:inline-block; overflow:clip; vertical-align:top; padding-bottom:.08em; margin-bottom:-.08em; }
 .founder-word { display:inline-block; }
 .founder-handwriting { display:block; color:#354126; }

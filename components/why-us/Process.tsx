@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -44,21 +46,21 @@ export function Process() {
  return <section className="process section-shell process-studio" id="approach" aria-labelledby="method-title" ref={root}>
   <div className="method-layout">
    <div className="method-intro">
-    <p className="method-eyebrow">What we do / Our approach</p>
-    <h2 id="method-title"><span className="method-title-line"><span>Different.</span></span><span className="method-title-line"><span>By design.</span></span></h2>
-    <p className="method-intro__lead">A clear process, a direct conversation, and care that carries from the first question to the final handover.</p>
-    <div className="method-progress" aria-hidden="true"><div><span className="method-progress__number">0{active+1}</span><span>/ 03</span><span>From idea to delivery</span></div><div className="method-progress__track"><span className="method-progress__fill"/></div><p>{steps[active].kicker}</p></div>
+    <p className="method-eyebrow"><SiteText id="cddcb3910bb5" value={"What we do / Our approach"} source="components/why-us/Process.tsx"/></p>
+    <h2 id="method-title"><span className="method-title-line"><span><SiteText id="5126c1c7c67e" value={"Different."} source="components/why-us/Process.tsx"/></span></span><span className="method-title-line"><span><SiteText id="1014b9c65a11" value={"By design."} source="components/why-us/Process.tsx"/></span></span></h2>
+    <p className="method-intro__lead"><SiteText id="8db64c2a8c7b" value={"A clear process, a direct conversation, and care that carries from the first question to the final handover."} source="components/why-us/Process.tsx"/></p>
+    <div className="method-progress" aria-hidden="true"><div><span className="method-progress__number"><SiteText id="8eccdcd3ee2b" value={"0"} source="components/why-us/Process.tsx"/>{active+1}</span><span><SiteText id="91600d9028db" value={"/ 03"} source="components/why-us/Process.tsx"/></span><span><SiteText id="cfaa96fd76b1" value={"From idea to delivery"} source="components/why-us/Process.tsx"/></span></div><div className="method-progress__track"><span className="method-progress__fill"/></div><p><SiteText id="9f8d9c4b335d" value={steps[active].kicker} source="components/why-us/Process.tsx"/></p></div>
    </div>
    <div className="method-track">
     <span className="method-line" aria-hidden="true"><span className="method-line__fill"/></span>
    <ol className="method-steps" aria-label="Our process">
     {steps.map((step,index)=>{const Icon=step.icon;return <li key={step.title} className="method-step" data-current={active===index}>
-     <span className="method-step__marker" aria-hidden="true">0{index+1}</span>
-     <div className="method-step__content"><div className="method-step__top"><p>{step.kicker}</p><Icon size={25} weight="light" aria-hidden="true"/></div><h3>{step.title}</h3><p className="method-step__description">{step.description}</p><p className="method-step__detail">{step.detail}</p><div className="method-step__outputs"><span>What takes shape</span><ul>{step.outputs.map(output=><li key={output}>{output}</li>)}</ul></div></div>
+     <span className="method-step__marker" aria-hidden="true"><SiteText id="b803b39c333e" value={"0"} source="components/why-us/Process.tsx"/>{index+1}</span>
+     <div className="method-step__content"><div className="method-step__top"><p><SiteText id="32b69bc803c3" value={step.kicker} source="components/why-us/Process.tsx"/></p><Icon size={25} weight="light" aria-hidden="true"/></div><h3><SiteText id="4883b5b21dd6" value={step.title} source="components/why-us/Process.tsx"/></h3><p className="method-step__description"><SiteText id="6d8127bbc722" value={step.description} source="components/why-us/Process.tsx"/></p><p className="method-step__detail"><SiteText id="2dc661f0f68e" value={step.detail} source="components/why-us/Process.tsx"/></p><div className="method-step__outputs"><span><SiteText id="850c87b6180a" value={"What takes shape"} source="components/why-us/Process.tsx"/></span><ul>{step.outputs.map(output=><li key={output}><SiteText id="94661ea6f6fa" value={output} source="components/why-us/Process.tsx"/></li>)}</ul></div></div>
     </li>})}
    </ol>
    </div>
   </div>
-  <aside className="method-privacy" aria-label="Privacy throughout the process"><LockKey size={32} weight="light" aria-hidden="true"/><div><p className="method-eyebrow">Privacy, throughout.</p><h3>Your ideas stay yours.</h3><p>Private review links, careful file access, and NDAs on request. Your unreleased work stays behind the scenes until you’re ready.</p></div><Link href="/contact">Let’s talk <ArrowUpRight size={20} aria-hidden="true"/></Link></aside>
+  <aside className="method-privacy" aria-label="Privacy throughout the process"><LockKey size={32} weight="light" aria-hidden="true"/><div><p className="method-eyebrow"><SiteText id="a2fc3f9a131c" value={"Privacy, throughout."} source="components/why-us/Process.tsx"/></p><h3><SiteText id="64c6609e4e05" value={"Your ideas stay yours."} source="components/why-us/Process.tsx"/></h3><p><SiteText id="ac0ea95ec3a8" value={"Private review links, careful file access, and NDAs on request. Your unreleased work stays behind the scenes until you’re ready."} source="components/why-us/Process.tsx"/></p></div><SiteElement component={Link} cmsId="298224e300fd" cmsSource="components/why-us/Process.tsx" href="/contact"><SiteText id="74537c0b12ef" value={"Let’s talk "} source="components/why-us/Process.tsx"/><ArrowUpRight size={20} aria-hidden="true"/></SiteElement></aside>
  </section>
 }

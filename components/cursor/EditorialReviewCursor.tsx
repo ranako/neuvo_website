@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
@@ -62,5 +64,5 @@ export function EditorialReviewCursor({ section }: { section: RefObject<HTMLElem
     }
   },[mounted,section])
   if(!mounted)return null
-  return createPortal(<div ref={cursor} className="editorial-pointer" data-visible="false" aria-hidden="true"><div className="editorial-pointer__face"><span className="editorial-pointer__quote">“</span><ChevronLeft className="editorial-pointer__previous" size={19}/><ChevronRight className="editorial-pointer__next" size={19}/><span className="editorial-pointer__number" data-review-number=""/></div></div>,document.body)
+  return createPortal(<div ref={cursor} className="editorial-pointer" data-visible="false" aria-hidden="true"><div className="editorial-pointer__face"><span className="editorial-pointer__quote"><SiteText id="74edb7ae2a0a" value={"“"} source="components/cursor/EditorialReviewCursor.tsx"/></span><ChevronLeft className="editorial-pointer__previous" size={19}/><ChevronRight className="editorial-pointer__next" size={19}/><span className="editorial-pointer__number" data-review-number=""/></div></div>,document.body)
 }

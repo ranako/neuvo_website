@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
@@ -116,8 +118,7 @@ export function WorksCursor({
           'text-[clamp(1rem,1.6vw,1.5rem)]'
         )}
       >
-        view project
-      </span>
+        <SiteText id="a868a08c3fb5" value={"view project"} source="components/works/WorksCursor.tsx"/></span>
     </div>
   )
 }

@@ -1,4 +1,6 @@
 'use client'
+import { SiteElement } from '@/components/studio/SiteContent'
+
 
 import Image from 'next/image'
 import type { ServicePreview } from '@/lib/system'
@@ -33,7 +35,7 @@ export function ServiceCards({ node }: Props) {
     <span className="system-cards" aria-hidden>
       {node.secondaryPreview ? (
         <span className="system-card system-card--back">
-          <Image
+          <SiteElement component={Image} cmsId="dbcce9179a58" cmsSource="components/system/ServiceCards.tsx"
             src={node.secondaryPreview.src}
             alt={node.secondaryPreview.alt}
             fill
@@ -44,7 +46,7 @@ export function ServiceCards({ node }: Props) {
       ) : null}
 
       <span className="system-card system-card--front">
-        <Image
+        <SiteElement component={Image} cmsId="7e26c55a6721" cmsSource="components/system/ServiceCards.tsx"
           src={node.preview.src}
           alt={node.preview.alt}
           fill

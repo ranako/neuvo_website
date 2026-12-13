@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { AnimatePresence, motion } from 'motion/react'
 import { EASE_OUT } from '@/lib/motion'
@@ -62,8 +64,7 @@ export function ReviewContent({
           {/* Figma `0:119` — decorative, so the real quote stays a <blockquote>
               and screen readers do not read a stray glyph. */}
           <span aria-hidden className="review-mark font-grotesk">
-            &ldquo;
-          </span>
+            <SiteText id="07c69b18dc86" value={"“"} source="components/reviews/ReviewContent.tsx"/></span>
 
           <blockquote
             className={cn(
@@ -72,7 +73,7 @@ export function ReviewContent({
               'leading-[1.45]'
             )}
           >
-            {review.quote}
+            <SiteText id="fe8cdd177105" value={review.quote} source="components/reviews/ReviewContent.tsx"/>
           </blockquote>
 
           <figcaption className="review-attribution">
@@ -83,7 +84,7 @@ export function ReviewContent({
                 'leading-[1.24]'
               )}
             >
-              {review.name}
+              <SiteText id="7477dccf67a5" value={review.name} source="components/reviews/ReviewContent.tsx"/>
             </span>
             <span
               className={cn(
@@ -92,8 +93,8 @@ export function ReviewContent({
                 'leading-[1.5]'
               )}
             >
-              {review.designation}
-              {review.company ? ` at ${review.company}` : ''}
+              <SiteText id="4b6efdc88af7" value={review.designation} source="components/reviews/ReviewContent.tsx"/>
+              <SiteText id="eade97078be9" value={review.company ? ` at ${review.company}` : ''} source="components/reviews/ReviewContent.tsx"/>
             </span>
           </figcaption>
         </motion.div>

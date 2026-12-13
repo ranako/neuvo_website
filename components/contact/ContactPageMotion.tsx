@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import gsap from 'gsap'
@@ -140,5 +142,5 @@ export function ContactHeroMark() {
       window.removeEventListener('message', ready); document.removeEventListener('visibilitychange', visibility); reduced.removeEventListener('change', motionChange)
     }
   }, [])
-  return <div ref={root} className="contact-hero__mark"><div className="contact-hero__mark-light" aria-hidden="true" /><iframe ref={frame} src="/hero-scene/index.html?model-only=1&contact=1" title="Neuvo chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="contact-hero__mark-control" data-logo-interaction="" aria-label="Rotate the Neuvo 3D logo" aria-describedby="contact-logo-help" /><span className="contact-hero__mark-caption" aria-hidden="true">Click to spin</span><span id="contact-logo-help" className="sr-only">Drag to rotate. Use arrow keys to turn the logo, Enter or Space to rotate a quarter turn, and Home to reset. On touch screens, swipe horizontally to rotate.</span></div>
+  return <div ref={root} className="contact-hero__mark"><div className="contact-hero__mark-light" aria-hidden="true" /><iframe ref={frame} src="/hero-scene/index.html?model-only=1&contact=1" title="Neuvo chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="contact-hero__mark-control" data-logo-interaction="" aria-label="Rotate the Neuvo 3D logo" aria-describedby="contact-logo-help" /><span className="contact-hero__mark-caption" aria-hidden="true"><SiteText id="23347fa0182c" value={"Click to spin"} source="components/contact/ContactPageMotion.tsx"/></span><span id="contact-logo-help" className="sr-only"><SiteText id="43305dd6702a" value={"Drag to rotate. Use arrow keys to turn the logo, Enter or Space to rotate a quarter turn, and Home to reset. On touch screens, swipe horizontally to rotate."} source="components/contact/ContactPageMotion.tsx"/></span></div>
 }

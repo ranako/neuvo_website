@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { Canvas } from '@react-three/fiber'
 import { Suspense, useMemo } from 'react'
@@ -17,7 +19,7 @@ function Loader() {
     <Html center>
       <div className="flex flex-col items-center gap-2">
         <div className="w-12 h-12 border-2 border-accent border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-muted-foreground">{progress.toFixed(0)}%</p>
+        <p className="text-sm text-muted-foreground"><SiteText id="14fd0d4a067e" value={progress.toFixed(0)} source="components/3d/scenes/Scene.tsx"/><SiteText id="80951c25a37a" value={"%"} source="components/3d/scenes/Scene.tsx"/></p>
       </div>
     </Html>
   )
@@ -31,7 +33,7 @@ export function SceneLoader() {
     <div className="w-full h-full flex items-center justify-center bg-muted">
       <div className="flex flex-col items-center gap-4">
         <div className="w-16 h-16 border-2 border-accent border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-muted-foreground">Loading 3D scene...</p>
+        <p className="text-sm text-muted-foreground"><SiteText id="6d730bee8b30" value={"Loading 3D scene..."} source="components/3d/scenes/Scene.tsx"/></p>
       </div>
     </div>
   )
@@ -44,8 +46,8 @@ export function SceneFallback() {
   return (
     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-secondary to-primary">
       <div className="text-center text-white">
-        <h2 className="text-2xl font-bold mb-2">3D Experience</h2>
-        <p className="text-sm opacity-80">Enable WebGL for the full experience</p>
+        <h2 className="text-2xl font-bold mb-2"><SiteText id="066228ab2a85" value={"3D Experience"} source="components/3d/scenes/Scene.tsx"/></h2>
+        <p className="text-sm opacity-80"><SiteText id="0b7325237677" value={"Enable WebGL for the full experience"} source="components/3d/scenes/Scene.tsx"/></p>
       </div>
     </div>
   )

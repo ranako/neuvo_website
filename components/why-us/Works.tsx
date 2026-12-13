@@ -1,3 +1,5 @@
+
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import {
   useEffect,
   useRef,
@@ -96,18 +98,14 @@ export function Works() {
   return (
     <section className="works" id="works">
       <Reveal className="works__head section-shell">
-        <p className="pill">02 The Works</p>
+        <p className="pill"><SiteText id="d6b77858b617" value={"02 The Works"} source="components/why-us/Works.tsx"/></p>
         <h2>
           <Words>
-            The Latest
-            <br />
-            Delivery
-          </Words>
+            <SiteText id="4813d0381fa0" value={"The Latest"} source="components/why-us/Works.tsx"/><br />
+            <SiteText id="24b7d72daa43" value={"Delivery"} source="components/why-us/Works.tsx"/></Words>
         </h2>
         <p>
-          We step in on high-stakes projects where execution can’t fail, from
-          rebrands and marketing campaigns to product launches.
-        </p>
+          <SiteText id="ea7aca67674a" value={"We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches."} source="components/why-us/Works.tsx"/></p>
       </Reveal>
 
       <div
@@ -157,7 +155,7 @@ export function Works() {
                   style={{ "--d": d, "--a": a, "--i": i } as CSSProperties}
                   type="button"
                 >
-                  <img alt="" draggable={false} src={w.image} />
+                  <SiteElement cmsInstance={w.title} component={"img"} cmsId="5fc0e6bd6fb2" cmsSource="components/why-us/Works.tsx" alt="" draggable={false} src={w.image} />
                 </button>
               </div>
             )
@@ -171,14 +169,14 @@ export function Works() {
         <div className="works-page-numbers">
           {works.map((work, i) => (
             <button key={work.title} type="button" className="works-page-number" aria-label={`Project ${i + 1}: ${work.title}`} aria-current={i === active ? 'true' : undefined} onClick={() => go(i)}>
-              {String(i + 1).padStart(2, '0')}
+              <SiteText id="98ef8c0b80c6" value={String(i + 1).padStart(2, '0')} source="components/why-us/Works.tsx"/>
             </button>
           ))}
         </div>
         <button className="works-page-arrow" type="button" aria-label="Next project" onClick={() => go(active + 1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </button>
-        <p className="works-current-project" aria-live="polite">{works[active].title}</p>
+        <p className="works-current-project" aria-live="polite"><SiteText id="6385aa14e585" value={works[active].title} source="components/why-us/Works.tsx"/></p>
       </div>
     </section>
   )

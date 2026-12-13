@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 /**
  * The QR panel — Figma `0:234`.
@@ -33,19 +35,18 @@ export function EventQrPanel({ src }: { src?: string }) {
           <span aria-hidden className="ev-qr-frame" />
           {src ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt="QR code to join the Neuvo community" />
+            <SiteElement component={"img"} cmsId="ea12c14184f9" cmsSource="components/events/EventQrPanel.tsx" src={src} alt="QR code to join the Neuvo community" />
           ) : (
             <span className="ev-qr-todo font-grotesk">
               {/* Visible on purpose: this is a hole in the design, not a
                   finished state. */}
-              TODO
-              <em>QR asset pending</em>
+              <SiteText id="1150c6f07629" value={"TODO"} source="components/events/EventQrPanel.tsx"/><em><SiteText id="f827cdadf6e0" value={"QR asset pending"} source="components/events/EventQrPanel.tsx"/></em>
             </span>
           )}
         </div>
 
         {/* Figma `0:237` — a white pill filling the panel's bottom edge. */}
-        <p className="ev-qr-caption font-grotesk">Scan this QR</p>
+        <p className="ev-qr-caption font-grotesk"><SiteText id="2be29cc853eb" value={"Scan this QR"} source="components/events/EventQrPanel.tsx"/></p>
       </div>
     </div>
   )

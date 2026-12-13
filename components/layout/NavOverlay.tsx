@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useState } from 'react'
 import Image from 'next/image'
@@ -69,14 +71,14 @@ function SocialLinks({ className }: { className?: string }) {
     >
       {SOCIALS.map((social) => (
         <li key={social.label}>
-          <a
+          <SiteElement cmsInstance={social.label} component={"a"} cmsId="949335e6054b" cmsSource="components/layout/NavOverlay.tsx"
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
             className="block whitespace-nowrap py-[10px] transition-colors duration-200 ease-neuvo hover:text-white"
           >
-            {social.label}
-          </a>
+            <SiteText id="d37696d17e68" value={social.label} source="components/layout/NavOverlay.tsx"/>
+          </SiteElement>
         </li>
       ))}
     </ul>
@@ -153,7 +155,7 @@ export function NavOverlay() {
                 animate="visible"
                 exit="exit"
               >
-                <Dialog.Title className="sr-only">Site navigation</Dialog.Title>
+                <Dialog.Title className="sr-only"><SiteText id="751fcafea062" value={"Site navigation"} source="components/layout/NavOverlay.tsx"/></Dialog.Title>
 
                 {/* Column rules (0:51, 0:35, 0:36) */}
                 <span
@@ -183,8 +185,8 @@ export function NavOverlay() {
                     'justify-between gap-6 py-[5px] max-md:left-[8%] max-md:right-[6%]'
                   )}
                 >
-                  <Link href="/" aria-label="Neuvo — home" onClick={() => setOpen(false)}>
-                    <Image
+                  <SiteElement component={Link} cmsId="a6039dbbd0fc" cmsSource="components/layout/NavOverlay.tsx" href="/" aria-label="Neuvo — home" onClick={() => setOpen(false)}>
+                    <SiteElement component={Image} cmsId="21b89306db21" cmsSource="components/layout/NavOverlay.tsx"
                       src="/images/nav/neuvo-logo-light.svg"
                       alt="Neuvo"
                       width={180}
@@ -195,7 +197,7 @@ export function NavOverlay() {
                         'h-[clamp(2.375rem,4.14vw,3.75rem)] w-[clamp(8.1rem,14.1vw,12.78rem)]'
                       )}
                     />
-                  </Link>
+                  </SiteElement>
 
                   <SocialLinks className="max-md:hidden" />
                 </motion.header>
@@ -228,7 +230,7 @@ export function NavOverlay() {
                         const isCurrent = pathname === entry.href
                         return (
                           <li key={entry.label} className={ROW_HEIGHT}>
-                            <Link
+                            <SiteElement cmsInstance={entry.label} component={Link} cmsId="dbdd454341e4" cmsSource="components/layout/NavOverlay.tsx"
                               href={entry.href}
                               aria-current={isCurrent ? 'page' : undefined}
                               onClick={() => setOpen(false)}
@@ -263,10 +265,10 @@ export function NavOverlay() {
                                   initial="hidden"
                                   animate="visible"
                                 >
-                                  {entry.label}
+                                  <SiteText id="543d3c636a72" value={entry.label} source="components/layout/NavOverlay.tsx"/>
                                 </motion.span>
                               </span>
-                            </Link>
+                            </SiteElement>
                           </li>
                         )
                       })}
@@ -296,7 +298,7 @@ export function NavOverlay() {
                         custom={0.2}
                         className="absolute inset-0"
                       >
-                        <Image
+                        <SiteElement component={Image} cmsId="c1fd922ad924" cmsSource="components/layout/NavOverlay.tsx"
                           src="/images/nav/nav-visual.png"
                           alt=""
                           fill
@@ -334,7 +336,7 @@ export function NavOverlay() {
                               ease: EASE_OUT,
                             }}
                           >
-                            {hovered}
+                            <SiteText id="536529f74569" value={hovered} source="components/layout/NavOverlay.tsx"/>
                           </motion.span>
                         )}
                       </AnimatePresence>
@@ -365,15 +367,14 @@ export function NavOverlay() {
                     'text-[clamp(0.875rem,1.5625vw,1.25rem)] text-white/70'
                   )}
                 >
-                  Ready to launch an intelligent experience?{' '}
-                  <a
+                  <SiteText id="1f83578725c3" value={"Ready to launch an intelligent experience?"} source="components/layout/NavOverlay.tsx"/><SiteText id="6b22d0aee812" value={' '} source="components/layout/NavOverlay.tsx"/>
+                  <SiteElement component={"a"} cmsId="556e33f42648" cmsSource="components/layout/NavOverlay.tsx"
                     href="https://neuvo.ranax.co/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-neuvo-red underline decoration-solid underline-offset-2"
                   >
-                    Let’s talk
-                  </a>
+                    <SiteText id="a5f154631253" value={"Let’s talk"} source="components/layout/NavOverlay.tsx"/></SiteElement>
                 </motion.p>
 
                 {/* Open state: the same tab, inverted (0:79 + 0:80) */}

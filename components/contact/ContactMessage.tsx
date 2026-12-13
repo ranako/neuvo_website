@@ -1,4 +1,6 @@
 "use client"
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import emailjs from '@emailjs/browser'
@@ -66,17 +68,17 @@ export function ContactMessage() {
   return (
     <section className="contact-message" id="message" aria-labelledby="message-heading">
       <header className="contact-message__intro">
-        <p className="contact-schedule__label">01 / A note to the studio</p>
-        <h2 id="message-heading">Tell us what<br /><em>you have in mind.</em></h2>
-        <p>Put your idea into words. We&rsquo;ll take it from there.</p>
+        <p className="contact-schedule__label"><SiteText id="cbcdc1d2c4c2" value={"01 / A note to the studio"} source="components/contact/ContactMessage.tsx"/></p>
+        <h2 id="message-heading"><SiteText id="53b44e507b43" value={"Tell us what"} source="components/contact/ContactMessage.tsx"/><br /><em><SiteText id="f34ac6ed3ee1" value={"you have in mind."} source="components/contact/ContactMessage.tsx"/></em></h2>
+        <p><SiteText id="24af96751da1" value={"Put your idea into words. We’ll take it from there."} source="components/contact/ContactMessage.tsx"/></p>
       </header>
       <form ref={formRef} noValidate className="contact-message__form" onSubmit={event => { if (mobile && step < 2) { event.preventDefault(); changeStep(step + 1) } else void sendMessage(event) }} aria-busy={status === 'sending'}>
         <div className="contact-message__recipient">
           <span className="contact-message__mailmark" aria-hidden="true"><Mail size={22} strokeWidth={1.5} /></span>
-          <span>To <strong>Neuvo Haus</strong></span>
-          <a href="mailto:neuvohaus@gmail.com">neuvohaus@gmail.com</a>
+          <span><SiteText id="16d6e983834d" value={"To "} source="components/contact/ContactMessage.tsx"/><strong><SiteText id="371088499755" value={"Neuvo Haus"} source="components/contact/ContactMessage.tsx"/></strong></span>
+          <SiteElement component={"a"} cmsId="ab26a2124e07" cmsSource="components/contact/ContactMessage.tsx" href="mailto:neuvohaus@gmail.com"><SiteText id="4f5f6b8fa694" value={"neuvohaus@gmail.com"} source="components/contact/ContactMessage.tsx"/></SiteElement>
         </div>
-        <div className="contact-message__steps" aria-live="polite"><span>0{step + 1} / 03</span><p>{steps[step]}</p><div aria-hidden="true">{steps.map((_, index) => <i key={index} data-complete={index <= step} />)}</div></div>
+        <div className="contact-message__steps" aria-live="polite"><span><SiteText id="88ca277f5868" value={"0"} source="components/contact/ContactMessage.tsx"/>{step + 1} <SiteText id="236687d0ca63" value={" / 03"} source="components/contact/ContactMessage.tsx"/></span><p><SiteText id="8040d8a10a69" value={steps[step]} source="components/contact/ContactMessage.tsx"/></p><div aria-hidden="true">{steps.map((_, index) => <i key={index} data-complete={index <= step} />)}</div></div>
         <div className="contact-message__slider" onTouchStart={event => {
           if ((event.target as HTMLElement).closest('input, textarea, button, a')) return
           touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
@@ -90,21 +92,21 @@ export function ContactMessage() {
         }}>
         <fieldset className="contact-message__fields" disabled={status === 'sending'} style={{ '--message-step': step } as React.CSSProperties}>
           <div className="contact-message__panel contact-message__row" data-step="0" data-active={step === 0} aria-hidden={mobile && step !== 0}>
-            <div className="contact-message__field"><label htmlFor="message-name">Your name</label><Input tabIndex={mobile && step !== 0 ? -1 : 0} id="message-name" name="name" autoComplete="name" required maxLength={80} placeholder="How should we call you?" /></div>
-            <div className="contact-message__field"><label htmlFor="message-email">Email address</label><Input tabIndex={mobile && step !== 0 ? -1 : 0} id="message-email" name="email" type="email" autoComplete="email" required maxLength={160} placeholder="you@company.com" /></div>
+            <div className="contact-message__field"><label htmlFor="message-name"><SiteText id="d263ba100f7e" value={"Your name"} source="components/contact/ContactMessage.tsx"/></label><Input tabIndex={mobile && step !== 0 ? -1 : 0} id="message-name" name="name" autoComplete="name" required maxLength={80} placeholder="How should we call you?" /></div>
+            <div className="contact-message__field"><label htmlFor="message-email"><SiteText id="1471919f9aff" value={"Email address"} source="components/contact/ContactMessage.tsx"/></label><Input tabIndex={mobile && step !== 0 ? -1 : 0} id="message-email" name="email" type="email" autoComplete="email" required maxLength={160} placeholder="you@company.com" /></div>
           </div>
-          <div className="contact-message__panel contact-message__field" data-step="1" data-active={step === 1} aria-hidden={mobile && step !== 1}><label htmlFor="message-subject">Subject</label><Input tabIndex={mobile && step !== 1 ? -1 : 0} id="message-subject" name="subject" required maxLength={100} placeholder="What are you thinking about?" /><p className="contact-message__card-hint">A new brand, a website, or an idea worth exploring.</p></div>
-          <div className="contact-message__panel contact-message__field" data-step="2" data-active={step === 2} aria-hidden={mobile && step !== 2}><label htmlFor="message-body">Your message</label><Textarea tabIndex={mobile && step !== 2 ? -1 : 0} id="message-body" name="message" required minLength={10} maxLength={5000} rows={5} placeholder="Tell us about your project, what you need, or where you want to go next." aria-describedby="message-help" /></div>
+          <div className="contact-message__panel contact-message__field" data-step="1" data-active={step === 1} aria-hidden={mobile && step !== 1}><label htmlFor="message-subject"><SiteText id="594a50d07fe5" value={"Subject"} source="components/contact/ContactMessage.tsx"/></label><Input tabIndex={mobile && step !== 1 ? -1 : 0} id="message-subject" name="subject" required maxLength={100} placeholder="What are you thinking about?" /><p className="contact-message__card-hint"><SiteText id="620019b776aa" value={"A new brand, a website, or an idea worth exploring."} source="components/contact/ContactMessage.tsx"/></p></div>
+          <div className="contact-message__panel contact-message__field" data-step="2" data-active={step === 2} aria-hidden={mobile && step !== 2}><label htmlFor="message-body"><SiteText id="e7c30435f1f7" value={"Your message"} source="components/contact/ContactMessage.tsx"/></label><Textarea tabIndex={mobile && step !== 2 ? -1 : 0} id="message-body" name="message" required minLength={10} maxLength={5000} rows={5} placeholder="Tell us about your project, what you need, or where you want to go next." aria-describedby="message-help" /></div>
         </fieldset>
         </div>
-        <div className="contact-message__step-nav"><button type="button" disabled={step === 0 || status === 'sending'} onClick={() => changeStep(step - 1)}><ArrowLeft size={18} /> Back</button><span>Swipe to move between cards</span>{step < 2 && <button type="button" onClick={() => changeStep(step + 1)}>Next <ArrowRight size={18} /></button>}</div>
+        <div className="contact-message__step-nav"><button type="button" disabled={step === 0 || status === 'sending'} onClick={() => changeStep(step - 1)}><ArrowLeft size={18} /> <SiteText id="c1a7075da0e1" value={" Back"} source="components/contact/ContactMessage.tsx"/></button><span><SiteText id="c4ad94bb8dbe" value={"Swipe to move between cards"} source="components/contact/ContactMessage.tsx"/></span>{step < 2 && <button type="button" onClick={() => changeStep(step + 1)}><SiteText id="4b40003ab33e" value={"Next "} source="components/contact/ContactMessage.tsx"/><ArrowRight size={18} /></button>}</div>
         <div className="contact-message__actions">
-          <p id="message-help">Your message goes straight to our inbox.<br />We can reply to the email you provide.</p>
-          <button className="contact-message__send" data-ready={step === 2} type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending...' : 'Send message'} <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /></button>
+          <p id="message-help"><SiteText id="a75f8636553e" value={"Your message goes straight to our inbox."} source="components/contact/ContactMessage.tsx"/><br /><SiteText id="30e57de50d9b" value={"We can reply to the email you provide."} source="components/contact/ContactMessage.tsx"/></p>
+          <button className="contact-message__send" data-ready={step === 2} type="submit" disabled={status === 'sending'}><SiteText id="20a379e5f565" value={status === 'sending' ? 'Sending...' : 'Send message'} source="components/contact/ContactMessage.tsx"/> <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /></button>
         </div>
         <div className="contact-message__feedback" role={status === 'error' ? 'alert' : 'status'}>
-          {status === 'success' && <p>Message sent. Thank you for getting in touch.</p>}
-          {status === 'error' && <p>{error}</p>}
+          {status === 'success' && <p><SiteText id="40cfdff420ff" value={"Message sent. Thank you for getting in touch."} source="components/contact/ContactMessage.tsx"/></p>}
+          {status === 'error' && <p><SiteText id="4c1b9f2e271d" value={error} source="components/contact/ContactMessage.tsx"/></p>}
         </div>
       </form>
     </section>

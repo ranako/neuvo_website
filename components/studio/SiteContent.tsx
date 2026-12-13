@@ -1,0 +1,87 @@
+'use client'
+import React,{createContext,useContext,useEffect,useMemo,useState,useCallback,useRef,type ElementType,type ReactNode} from 'react'
+import { usePathname } from 'next/navigation'
+import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/schema'
+
+type Field={id:string;kind:'text'|'asset'|'link';value:string;original:string;source:string;route:string}
+type Context={document:StudioDocument;preview:boolean;register:(field:Field)=>void}
+const SiteContext=createContext<Context>({document:defaultDocument,preview:false,register:()=>{}})
+export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
+ const [document,setDocument]=useState(initial);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false)
+ const pathname=usePathname();const fields=useRef(new Map<string,Field>());const timer=useRef<ReturnType<typeof setTimeout>>()
+ const register=useCallback((field:Field)=>{fields.current.set(field.id,field);clearTimeout(timer.current);timer.current=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'studio-fields',fields:[...fields.current.values()],route:location.pathname},location.origin)},150)},[])
+ useEffect(()=>{if(!new URLSearchParams(location.search).has('studio-preview'))setDocument(initial)},[initial])
+ useEffect(()=>{
+  const active=new URLSearchParams(location.search).has('studio-preview')&&window.parent!==window
+  setPreview(active)
+  if(!active)return
+  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setDocument(event.data.document);setSelecting(Boolean(event.data.selecting))}}
+  window.addEventListener('message',receive);window.parent.postMessage({type:'studio-ready',route:location.pathname},location.origin)
+  return()=>{window.removeEventListener('message',receive);clearTimeout(timer.current)}
+ },[])
+ useEffect(()=>{
+  if(!preview)return
+  const click=(event:MouseEvent)=>{
+   const target=event.target as Element
+   if(selecting){
+    let element=target.closest<HTMLElement>('[data-studio-id]')
+    if(!element){for(const candidate of Array.from(target.querySelectorAll<HTMLElement>('[data-studio-kind="text"]'))){const range=window.document.createRange();range.selectNodeContents(candidate);if(Array.from(range.getClientRects()).some(rect=>event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom)){element=candidate;break}}}
+    if(element){event.preventDefault();event.stopPropagation();window.parent.postMessage({type:'studio-select',id:element.dataset.studioId,kind:element.dataset.studioKind},location.origin);return}
+   }
+   const anchor=target.closest<HTMLAnchorElement>('a[href]')
+   if(anchor){const url=new URL(anchor.href);if(url.origin!==location.origin){event.preventDefault();return}url.searchParams.set('studio-preview','1');if(url.pathname!==location.pathname){event.preventDefault();location.assign(url.href)}}
+  }
+  window.addEventListener('click',click,true);return()=>window.removeEventListener('click',click,true)
+ },[preview,selecting])
+ useEffect(()=>{
+  const send=()=>window.document.querySelectorAll<HTMLIFrameElement>('iframe[src*="hero-scene"]').forEach(frame=>frame.contentWindow?.postMessage({type:'studio-scene',scene:{...document.scene,paper:document.brand.colors['--neuvo-paper']||''}},location.origin))
+  send();const ready=(event:MessageEvent)=>{if(event.origin!==location.origin)return;if(event.data?.type==='neuvo-scene-ready')send();if(event.data?.type==='studio-scene-error'&&preview)window.parent.postMessage(event.data,location.origin)};window.addEventListener('message',ready);return()=>window.removeEventListener('message',ready)
+ },[document.scene,document.brand.colors,pathname,preview])
+ const css=useMemo(()=>{
+  const font=(value:string)=>({'Archivo, sans-serif':'var(--font-grotesk)','Inter Tight, sans-serif':'var(--font-hero-v2)','Kodchasan, sans-serif':'var(--font-display)'}[value]||value)
+  let value='';for(const [key,color]of Object.entries(document.brand.colors))value+=`${key}:${color}!important;`
+  let result=value?`:root,body.neuvo-studio{${value}}`:''
+  if(document.brand.headingFont)result+=`body:not(:has(.studio-app)) :is(h1,h2,h3,h4){font-family:${font(document.brand.headingFont)}!important}`
+  if(document.brand.bodyFont)result+=`body:not(:has(.studio-app)),body:not(:has(.studio-app)) :is(p,a,button,input,textarea,select,label,li,small){font-family:${font(document.brand.bodyFont)}!important}`
+  if(document.brand.colors['--studio-gallery'])result+=`.works-exhibit,.category-intro,.exhibit-nav{background:var(--studio-gallery)!important}`
+  if(document.brand.colors['--studio-nav'])result+=`.v2-nav__shell{background:var(--studio-nav)!important}`
+  if(document.brand.colors['--studio-on-dark'])result+=`.works-exhibit,.category-intro{color:var(--studio-on-dark)!important}`
+  if(preview&&selecting)result+='[data-studio-id]:hover{outline:2px solid #637548!important;outline-offset:3px;cursor:crosshair!important} [data-studio-kind="text"]:hover{background:#c7d5b555}'
+  return result
+ },[document.brand,preview,selecting])
+ return <SiteContext.Provider value={{document,preview,register}}>{css&&<style>{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>
+}
+export function SiteText({id,value,source,svg=false}:{id:string;value:ReactNode;source:string;svg?:boolean}){
+ const {document,preview,register}=useContext(SiteContext);const route=usePathname();const original=typeof value==='string'?value:'';const key=contentKey(id,original);let text=document.text[key]?.value??value
+ if(typeof text==='string'&&document.brand.name!=='Neuvo Haus')text=text.replace(/Neuvo Haus|NEUVO HAUS|NEUVO|Neuvo/g,document.brand.name)
+ useEffect(()=>{if(preview&&original.trim())register({id:key,kind:'text',value:typeof text==='string'?text:original,original,source,route})},[preview,key,text,original,source,route,register])
+ if(!preview||!original.trim())return <>{text}</>
+ if(svg)return <tspan data-studio-id={key} data-studio-kind="text">{text}</tspan>
+ return <span data-studio-id={key} data-studio-kind="text" style={{display:'contents'}}>{text}</span>
+}
+// This component adds no wrapper element: image sizing, link targets and CSS selectors remain intact.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const SiteElement=React.forwardRef<unknown,{component:ElementType;cmsId:string;cmsSource:string;cmsInstance?:string|number;[key:string]:any}>(function SiteElement({component:Component,cmsId,cmsSource,cmsInstance,...props},ref){
+ const {document,preview,register}=useContext(SiteContext);const route=usePathname();const output={...props}
+ const instance=cmsInstance===undefined?'':':'+cmsInstance
+ for(const attr of ['src','poster','href'] as const){const original=props[attr];if(typeof original!=='string'||!original)continue;const kind=attr==='href'?'link':'asset';const key=contentKey(`${cmsId}${instance}:${attr}`,original);output[attr]=(kind==='asset'?document.assets:document.links)[key]??original
+  if(attr==='src'&&document.brand.logo&&/(?:neuvo.*logo|logo.*neuvo|\/logo\.|wordmark)/i.test(original)&&!/^video|source$/.test(String(Component)))output[attr]=document.brand.logo
+  if(preview){output['data-studio-id']=key;output['data-studio-kind']=kind}
+ }
+ for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original!=='string'||!original)continue;const key=contentKey(`${cmsId}:${attr}`,original);output[attr]=document.text[key]?.value??original;if(document.brand.name!=='Neuvo Haus')output[attr]=output[attr].replace(/Neuvo Haus|NEUVO HAUS|NEUVO|Neuvo/g,document.brand.name)}
+ useEffect(()=>{if(!preview)return;for(const attr of ['src','poster','href']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}${instance}:${attr}`,original),kind:attr==='href'?'link':'asset',value:output[attr],original,source:cmsSource,route})}},[preview,cmsId,cmsSource,instance,route,register,props.src,props.poster,props.href,output.src,output.poster,output.href]) // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{if(!preview)return;for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}:${attr}`,original),kind:'text',value:output[attr],original,source:cmsSource,route})}},[preview,cmsId,cmsSource,route,register,props.alt,props.title,props.placeholder,props['aria-label'],document.text]) // eslint-disable-line react-hooks/exhaustive-deps
+ if(typeof output.src==='string'&&typeof Component!=='string'&&(output.src.startsWith('/api/studio/media/')||output.src!==props.src))output.unoptimized=true
+ if(ref)output.ref=ref
+ return <Component {...output}/>
+})
+export function useSiteValue(id:string,original:string,source:string){
+ const {document,preview,register}=useContext(SiteContext);const route=usePathname();const key=contentKey(id,original);const value=document.text[key]?.value??original
+ useEffect(()=>{if(preview)register({id:key,kind:'text',value,original,source,route})},[preview,key,value,original,source,route,register])
+ return value
+}
+export function useSiteAsset(id:string,source:string){
+ const {document,preview,register}=useContext(SiteContext);const route=usePathname();const value=document.assets[id]||''
+ useEffect(()=>{if(preview)register({id,kind:'asset',value,original:'',source,route})},[preview,id,value,source,route,register])
+ return value
+}

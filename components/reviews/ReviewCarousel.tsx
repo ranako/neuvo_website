@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
@@ -181,7 +183,7 @@ export function ReviewCarousel({ revealed }: { revealed: boolean }) {
         showing, for anyone not looking at it. Polite so it does not interrupt.
       */}
       <p className="sr-only" aria-live="polite">
-        Testimonial {activeIndex + 1} of {total}
+        <SiteText id="1740fb5a2095" value={"Testimonial "} source="components/reviews/ReviewCarousel.tsx"/>{activeIndex + 1} <SiteText id="b245540f9eb4" value={" of "} source="components/reviews/ReviewCarousel.tsx"/>{total}
       </p>
     </div>
   )

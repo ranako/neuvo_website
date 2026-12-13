@@ -1,4 +1,6 @@
 "use client"
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 'use client';
 
@@ -807,7 +809,7 @@ const PillNav = ({
   const face = (item: PillNavItem) => (
     <>
       {item.icon}
-      {item.label}
+      <SiteText id="f47200cecd1d" value={item.label} source="components/layout/PillNav.tsx"/>
     </>
   );
 
@@ -827,7 +829,7 @@ const PillNav = ({
         <span ref={logoRef} className={[LOGO, joined ? '' : SURFACE].filter(Boolean).join(' ')}>
           <LinkComponent href={logoHref} className={LOGO_LINK} aria-label={logoAlt} onPointerEnter={undefined}>
             <span ref={markRef} className={MARK}>
-              {typeof logo === 'string' ? <img src={logo} alt="" draggable={false} /> : logo}
+              {typeof logo === 'string' ? <SiteElement component={"img"} cmsId="32e17dbc038b" cmsSource="components/layout/PillNav.tsx" src={logo} alt="" draggable={false} /> : logo}
             </span>
           </LinkComponent>
           {!joined && <span className={RIM} />}

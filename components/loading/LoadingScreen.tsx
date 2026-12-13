@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useAppStore } from '@/lib/store'
@@ -311,7 +313,7 @@ export function LoadingScreen() {
         ))}
       </div>
 
-      <video
+      <SiteElement component={"video"} cmsId="0e772d8f2ebf" cmsSource="components/loading/LoadingScreen.tsx"
         ref={videoRef}
         className="loading-video"
         src={SRC}
@@ -342,8 +344,7 @@ export function LoadingScreen() {
           }}
         >
           <span className="loading-sound-chip" aria-hidden>
-            Click anywhere for sound
-          </span>
+            <SiteText id="30bd03cd92df" value={"Click anywhere for sound"} source="components/loading/LoadingScreen.tsx"/></span>
         </button>
       )}
     </div>
