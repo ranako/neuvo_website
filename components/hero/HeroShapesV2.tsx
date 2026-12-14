@@ -1,4 +1,6 @@
 "use client"
+import { SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
@@ -57,7 +59,7 @@ export function HeroShapesV2() {
   return ()=>{disposed=true;stop();observer.disconnect();resizer.disconnect();document.removeEventListener('visibilitychange',sync)}
  },[isLoading,reduced])
  return <div ref={root} className="v2-shapes" aria-hidden="true">
-  {!reduced && <video ref={video} className="v2-shapes__source" src="/videos/hero-wave-v2.mp4" muted loop playsInline preload="metadata" />}
+  {!reduced && <SiteElement component={"video"} cmsId="19becf33ce39" cmsSource="components/hero/HeroShapesV2.tsx" ref={video} className="v2-shapes__source" src="/videos/hero-wave-v2.mp4" muted loop playsInline preload="metadata" />}
   {slices.map((slice,i)=><div className={`v2-shape v2-shape--${slice.image}`} key={slice.image}><div className="v2-shape__tilt"><div className="v2-shape__base"/><canvas ref={el=>{canvases.current[i]=el}} className="v2-shape__video"/></div></div>)}
  </div>
 }

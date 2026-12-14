@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import Image from 'next/image'
 import { RollLabel } from '@/components/events/RollLabel'
@@ -27,20 +29,20 @@ import { FEATURED_EVENT } from '@/lib/events'
 export function CommunityCta() {
   return (
     <div data-ev="cta" className="ev-cta">
-      <a
+      <SiteElement component={"a"} cmsId="40793d05ce59" cmsSource="components/events/CommunityCta.tsx"
         className="ev-cta-primary ev-wipe font-grotesk font-medium"
         href={FEATURED_EVENT.joinUrl}
       >
-        <RollLabel>Join Our Community</RollLabel>
-      </a>
+        <RollLabel><SiteText id="3bef233e1088" value={"Join Our Community"} source="components/events/CommunityCta.tsx"/></RollLabel>
+      </SiteElement>
 
-      <a
+      <SiteElement component={"a"} cmsId="ceb9f7487baf" cmsSource="components/events/CommunityCta.tsx"
         className="ev-cta-discord ev-wipe"
         href={FEATURED_EVENT.joinUrl}
         aria-label="Join the Neuvo community on Discord"
       >
         <RollLabel>
-          <Image
+          <SiteElement component={Image} cmsId="63b20c7c6c41" cmsSource="components/events/CommunityCta.tsx"
             src="/images/events/discord.svg"
             alt=""
             width={42}
@@ -48,7 +50,7 @@ export function CommunityCta() {
             className="ev-cta-discord-mark"
           />
         </RollLabel>
-      </a>
+      </SiteElement>
     </div>
   )
 }

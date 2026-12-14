@@ -62,3 +62,6 @@ dist/
 
 # Archived Next.js builds
 .next-*/
+
+# Private website studio database, sessions, setup key and uploads
+.studio/

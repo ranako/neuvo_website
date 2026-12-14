@@ -1,3 +1,5 @@
+
+import { SiteText } from '@/components/studio/SiteContent'
 const words = ["Motion", "Editing", "Motion", "Editing", "Branding", "Design"]
 
 function Star() {
@@ -21,7 +23,7 @@ export function Ribbon() {
           <div className="ribbon__set" key={copy}>
             {words.map((word, i) => (
               <span className="ribbon__item" key={`${copy}-${i}`}>
-                {word}
+                <SiteText id="d325d0429f54" value={word} source="components/why-us/Ribbon.tsx"/>
                 <Star />
               </span>
             ))}

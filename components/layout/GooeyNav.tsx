@@ -1,4 +1,6 @@
 'use client';
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 // Adapted from the React Bits GooeyNav source supplied for this project.
 import Link from 'next/link';
@@ -876,7 +878,7 @@ const GooeyNav = ({
       const content = (
         <>
           {item.icon && <span className={ICON}>{item.icon}</span>}
-          {item.label && <span>{item.label}</span>}
+          {item.label && <span><SiteText id="58114cab770d" value={item.label} source="components/layout/GooeyNav.tsx"/></span>}
         </>
       );
       if (!interactive) {
@@ -904,9 +906,9 @@ const GooeyNav = ({
           data-active={index === current ? '' : undefined}
         >
           {item.href ? (
-            <Link href={item.href} {...shared}>
+            <SiteElement cmsInstance={index} component={Link} cmsId="4be7aff3946a" cmsSource="components/layout/GooeyNav.tsx" href={item.href} {...shared}>
               {content}
-            </Link>
+            </SiteElement>
           ) : (
             <button type="button" {...shared}>
               {content}

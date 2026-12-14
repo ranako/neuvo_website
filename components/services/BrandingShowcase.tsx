@@ -1,4 +1,6 @@
 "use client"
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
@@ -120,18 +122,18 @@ export function BrandingShowcase({ slides, heading, label }: { slides: Slide[]; 
     }
   }}>
     <div className="brand-showcase__stage" ref={stage}>
-      <header className="brand-showcase__heading"><span>02 / {label}</span><h2 id="brand-showcase-title">{heading[0]} <em>{heading[1]}</em></h2></header>
+      <header className="brand-showcase__heading"><span><SiteText id="3f727536b300" value={"02 / "} source="components/services/BrandingShowcase.tsx"/><SiteText id="44ce2608e6ee" value={label} source="components/services/BrandingShowcase.tsx"/></span><h2 id="brand-showcase-title"><SiteText id="28bf56f52e7e" value={heading[0]} source="components/services/BrandingShowcase.tsx"/> <em><SiteText id="e3bca168306d" value={heading[1]} source="components/services/BrandingShowcase.tsx"/></em></h2></header>
       <div className="brand-showcase__panels">{slides.map((slide, i) => <article className="brand-showcase__panel" key={slide.word} aria-hidden={!reduced && active !== i}>
         <div className="brand-showcase__outer"><div className="brand-showcase__inner">
-          <div className="brand-showcase__word-anchor" aria-hidden="true"><span className="brand-showcase__word">{slide.word}</span></div>
-          <div className="brand-showcase__back"><Image src={slides[(i + 1) % slides.length].image} alt="" fill sizes="55vw" /></div>
-          {reduced && <div className="brand-showcase__static-photo"><Image src={slide.image} alt={slide.alt} fill sizes="(max-width: 700px) 90vw, 60vw" /></div>}
-          <div className="brand-showcase__copy"><span>0{i + 1} / {slide.word}</span><h3>{slide.title}</h3><p>{slide.text}</p>{showcaseNotes[slide.word] && <p className="brand-showcase__detail">{showcaseNotes[slide.word]}</p>}</div>
+          <div className="brand-showcase__word-anchor" aria-hidden="true"><span className="brand-showcase__word"><SiteText id="064d2986c3e6" value={slide.word} source="components/services/BrandingShowcase.tsx"/></span></div>
+          <div className="brand-showcase__back"><SiteElement cmsInstance={slide.word} component={Image} cmsId="86784ae60d26" cmsSource="components/services/BrandingShowcase.tsx" src={slides[(i + 1) % slides.length].image} alt="" fill sizes="55vw" /></div>
+          {reduced && <div className="brand-showcase__static-photo"><SiteElement cmsInstance={slide.word} component={Image} cmsId="485b4af97157" cmsSource="components/services/BrandingShowcase.tsx" src={slide.image} alt={slide.alt} fill sizes="(max-width: 700px) 90vw, 60vw" /></div>}
+          <div className="brand-showcase__copy"><span><SiteText id="c00f9bc6cd0a" value={"0"} source="components/services/BrandingShowcase.tsx"/>{i + 1} <SiteText id="f8e6f977183f" value={" / "} source="components/services/BrandingShowcase.tsx"/><SiteText id="dc9180d7c4b2" value={slide.word} source="components/services/BrandingShowcase.tsx"/></span><h3><SiteText id="2433949b2f2d" value={slide.title} source="components/services/BrandingShowcase.tsx"/></h3><p><SiteText id="24774c1beb70" value={slide.text} source="components/services/BrandingShowcase.tsx"/></p>{showcaseNotes[slide.word] && <p className="brand-showcase__detail"><SiteText id="c169f49d4d78" value={showcaseNotes[slide.word]} source="components/services/BrandingShowcase.tsx"/></p>}</div>
         </div></div>
       </article>)}</div>
-      {!reduced && <><div className="brand-showcase__photos">{slides.map(slide => <div className="brand-showcase__photo" key={slide.word}><Image src={slide.image} alt={slide.alt} fill sizes="(max-width: 700px) 90vw, 60vw" onLoad={() => ScrollTrigger.refresh()} /></div>)}</div>
-      <nav className="brand-showcase__nav" aria-label={`${label} slides`}><span className="brand-showcase__count" aria-live="polite">0{active + 1}<small> / 03</small></span><div className="brand-showcase__dots">{slides.map((slide,i) => <button key={slide.word} onClick={e => goTo(i, e.detail === 0)} aria-label={`Show ${slide.word}`} aria-pressed={active === i}><span /></button>)}</div><div className="brand-showcase__arrows"><button disabled={active === 0} onClick={e => goTo(active - 1,e.detail === 0)} aria-label="Previous showcase slide"><ArrowLeft size={20} /></button><button disabled={active === slides.length - 1} onClick={e => goTo(active + 1,e.detail === 0)} aria-label="Next showcase slide"><ArrowRight size={20} /></button></div></nav>
-      <span className="brand-showcase__hint">One scroll, one idea / Studio concept imagery</span></>}
+      {!reduced && <><div className="brand-showcase__photos">{slides.map(slide => <div className="brand-showcase__photo" key={slide.word}><SiteElement cmsInstance={slide.word} component={Image} cmsId="7d2d60ba82c3" cmsSource="components/services/BrandingShowcase.tsx" src={slide.image} alt={slide.alt} fill sizes="(max-width: 700px) 90vw, 60vw" onLoad={() => ScrollTrigger.refresh()} /></div>)}</div>
+      <nav className="brand-showcase__nav" aria-label={`${label} slides`}><span className="brand-showcase__count" aria-live="polite"><SiteText id="72819c954dfd" value={"0"} source="components/services/BrandingShowcase.tsx"/>{active + 1}<small> <SiteText id="0c64ba503a13" value={" / 03"} source="components/services/BrandingShowcase.tsx"/></small></span><div className="brand-showcase__dots">{slides.map((slide,i) => <button key={slide.word} onClick={e => goTo(i, e.detail === 0)} aria-label={`Show ${slide.word}`} aria-pressed={active === i}><span /></button>)}</div><div className="brand-showcase__arrows"><button disabled={active === 0} onClick={e => goTo(active - 1,e.detail === 0)} aria-label="Previous showcase slide"><ArrowLeft size={20} /></button><button disabled={active === slides.length - 1} onClick={e => goTo(active + 1,e.detail === 0)} aria-label="Next showcase slide"><ArrowRight size={20} /></button></div></nav>
+      <span className="brand-showcase__hint"><SiteText id="46fc6a8a9540" value={"One scroll, one idea / Studio concept imagery"} source="components/services/BrandingShowcase.tsx"/></span></>}
     </div>
   </section>
 }

@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { AXIS_LABELS, TIMING } from '@/lib/system'
 import { cn } from '@/lib/utils'
@@ -49,7 +51,7 @@ export function GraphAxisLabels() {
             } as React.CSSProperties
           }
         >
-          {label.label}
+          <SiteText id="8e3ef11e41f4" value={label.label} source="components/system/GraphAxisLabels.tsx"/>
         </p>
       ))}
     </>

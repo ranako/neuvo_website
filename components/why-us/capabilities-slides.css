@@ -1,4 +1,4 @@
-.ys-page .cap-slides { position: relative; background: var(--neuvo-paper); color: #14120e; }
+.ys-page .cap-slides { position:relative; background:var(--neuvo-paper); color:#14120e; }
 .ys-page .cap-slides__stage { position:relative; height:100svh; min-height:640px; overflow:hidden; isolation:isolate; background:#766d5d; color:#fff; }
 .ys-page .cap-slides__panels,.ys-page .cap-slides__panel,.ys-page .cap-slides__outer,.ys-page .cap-slides__inner { position:absolute; inset:0; overflow:hidden; }
 .ys-page .cap-slides__panel { visibility:hidden; }
@@ -57,9 +57,9 @@
 .ys-page .cap-slides[data-reduced=true] .cap-slides__panels { position:relative; }
 .ys-page .cap-slides[data-reduced=true] .cap-slides__panel { position:relative; visibility:visible; height:650px; }
 /* Each following section rises over the held section beneath it. */
-.ys-page #approach { position: relative; z-index: 1; background: var(--neuvo-paper); }
-.ys-page .cap-slides { z-index: 2; border-radius: 36px 36px 0 0; }
-.ys-page #works { z-index: 3; background: var(--neuvo-paper); border-radius: 36px 36px 0 0; box-shadow: 0 -16px 40px -30px #0005; }
+.ys-page #approach { position:relative; z-index:1; background:var(--neuvo-paper); }
+.ys-page .cap-slides { z-index:2; border-radius:36px 36px 0 0; }
+.ys-page #works { z-index:3; background:var(--neuvo-paper); border-radius:36px 36px 0 0; box-shadow:0 -16px 40px -30px #0005; }
 @media (max-width:767px) {
  .ys-page .cap-slides, .ys-page #works { border-radius:24px 24px 0 0; }
 }

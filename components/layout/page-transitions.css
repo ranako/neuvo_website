@@ -1,18 +1,18 @@
 /* Keep the navigation visually anchored while the page changes behind it. */
-.floating-nav { view-transition-name: site-navigation; }
-::view-transition { pointer-events: none; }
-::view-transition-group(root) { animation-duration: 480ms; }
+.floating-nav { view-transition-name:site-navigation; }
+::view-transition { pointer-events:none; }
+::view-transition-group(root) { animation-duration:480ms; }
 ::view-transition-old(root) {
-  animation: page-leave 350ms var(--ease-in-out) both;
-  mix-blend-mode: normal;
+  animation:page-leave 350ms var(--ease-in-out) both;
+  mix-blend-mode:normal;
 }
 ::view-transition-new(root) {
-  animation: page-arrive 480ms var(--ease-out) both;
-  mix-blend-mode: normal;
+  animation:page-arrive 480ms var(--ease-out) both;
+  mix-blend-mode:normal;
 }
-::view-transition-group(site-navigation) { animation: none; z-index: 1; }
-::view-transition-old(site-navigation) { animation: none; opacity: 0; }
-::view-transition-new(site-navigation) { animation: none; }
+::view-transition-group(site-navigation) { animation:none; z-index:1; }
+::view-transition-old(site-navigation) { animation:none; opacity:0; }
+::view-transition-new(site-navigation) { animation:none; }
 
 @keyframes page-leave {
   to { transform:translateY(-4%) scale(.98); filter:brightness(.88); }
@@ -21,9 +21,9 @@
   from { clip-path:inset(100% 0 0 0 round 24px 24px 0 0); transform:translateY(3%); }
   to { clip-path:inset(0% 0 0 0 round 0 0 0 0); transform:translateY(0); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
-    animation: none !important;
+    animation:none !important;
   }
 }
 

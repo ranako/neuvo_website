@@ -26,7 +26,7 @@ const archivo = Archivo({
   variable: '--font-grotesk',
 })
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://neuvo.com'),
   title: {
     default: 'Neuvo',
@@ -87,46 +87,18 @@ export const viewport: Viewport = {
   maximumScale: 5,
 }
 
-import { SmoothScrollProvider } from '@/components/providers/SmoothScroll'
-import { LoadingScreen } from '@/components/loading/LoadingScreen'
-import { Footer } from '@/components/layout/Footer'
-import { HeaderContact } from '@/components/layout/HeaderContact'
-import { FloatingNav } from '@/components/layout/FloatingNav'
-import { PageTransitions } from '@/components/layout/PageTransitions'
+import { WebsiteShell } from '@/components/studio/WebsiteShell'
+import { SiteContentProvider } from '@/components/studio/SiteContent'
+import { readPublicDocument } from '@/lib/studio/store'
+export const dynamic='force-dynamic'
+export async function generateMetadata():Promise<Metadata>{
+ const {document}=readPublicDocument();const name=document.brand.name==='Neuvo Haus'?'Neuvo':document.brand.name
+ return {...baseMetadata,title:{default:name,template:`%s | ${name}`},description:document.brand.description||baseMetadata.description,applicationName:name,creator:name,authors:[{name}],openGraph:{...baseMetadata.openGraph,siteName:name,title:name,description:document.brand.description||'Neuvo - Premium digital experience'},twitter:{...baseMetadata.twitter,title:name,description:document.brand.description||'Neuvo - Premium digital experience'}}
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}` }} />
-      </head>
-      {/* Browser extensions (Grammarly et al.) inject attributes on body
-          before React hydrates. */}
-      <body className="antialiased neuvo-studio" suppressHydrationWarning>
-        <LoadingScreen />
-        <SmoothScrollProvider>
-          <PageTransitions />
-          <main>{children}</main>
-          {/*
-            The footer sits BEHIND Recent Events and is uncovered as the page
-            bottoms out. The wrapper is what makes that possible: `position:
-            sticky` is bounded by its containing block, so the footer needs a
-            parent of its own to travel inside. See `.footer-reveal`.
-          */}
-          <div className="footer-reveal">
-            {/* The room the footer travels through while it is held. Empty and
-                out of the tree — it is layout, not content. */}
-            <div aria-hidden className="footer-reveal-track" />
-            <Footer />
-          </div>
-          <HeaderContact />
-          <FloatingNav />
-        </SmoothScrollProvider>
-      </body>
-    </html>
-  )
+export default async function RootLayout({children}:{children:React.ReactNode}){
+ const {document}=readPublicDocument()
+ return <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
+ <head><script dangerouslySetInnerHTML={{__html:"if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}"}}/></head>
+ <body className="antialiased neuvo-studio" suppressHydrationWarning><SiteContentProvider initial={document}><WebsiteShell>{children}</WebsiteShell></SiteContentProvider></body></html>
 }

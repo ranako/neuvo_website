@@ -1,4 +1,6 @@
 'use client';
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
@@ -389,7 +391,7 @@ const Digits = ({ value }: { value: number }) => (
           >
             {'0123456789'.split('').map(n => (
               <span key={n} className="h-[1em]">
-                {n}
+                <SiteText id="99cce9a6e192" value={n} source="components/FlexCarousel.tsx"/>
               </span>
             ))}
           </span>
@@ -1444,7 +1446,7 @@ const FlexCarousel = ({
       aria-describedby={describedBy}
       tabIndex={0}
     >
-      <style>{STYLE}</style>
+      <style><SiteText id="c0f45f4add0b" value={STYLE} source="components/FlexCarousel.tsx"/></style>
       {captions && current && revealed && (
         <div
           className="flex-carousel-captions pointer-events-none absolute inset-x-0 top-[calc(50%_+_var(--flex-carousel-half)_*_var(--flex-carousel-lift,1)_+_22px)] flex flex-col items-center gap-1.5 px-4 text-center animate-[flex-carousel-reveal_900ms_ease_both] motion-reduce:animate-none"
@@ -1454,21 +1456,21 @@ const FlexCarousel = ({
             key={active}
             className="flex max-w-full flex-col items-center text-[15px] font-medium leading-[1.35] animate-[flex-carousel-title_520ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
           >
-            {current.title || current.alt}
-            {current.subtitle && <span className="font-normal opacity-60">{current.subtitle}</span>}
+            <SiteText id="59c5a03326ec" value={current.title || current.alt} source="components/FlexCarousel.tsx"/>
+            {current.subtitle && <span className="font-normal opacity-60"><SiteText id="cfd52955e0b7" value={current.subtitle} source="components/FlexCarousel.tsx"/></span>}
           </span>
           <span
             className="inline-flex items-center gap-[3px] text-[12px] leading-none tabular-nums opacity-50 transition-opacity [transition-duration:400ms] data-[hidden]:opacity-0"
             data-hidden={focusOpen ? '' : undefined}
           >
             <Digits value={active + 1} />
-            <span className="opacity-60">/</span>
-            <span>{String(list.length).padStart(2, '0')}</span>
+            <span className="opacity-60"><SiteText id="99d741718384" value={"/"} source="components/FlexCarousel.tsx"/></span>
+            <span><SiteText id="a31788f67ce2" value={String(list.length).padStart(2, '0')} source="components/FlexCarousel.tsx"/></span>
           </span>
         </div>
       )}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
-        {`${label}, ${active + 1} of ${list.length}`}
+        <SiteText id="514fa0b26e0e" value={`${label}, ${active + 1} of ${list.length}`} source="components/FlexCarousel.tsx"/>
       </div>
     </div>
   );

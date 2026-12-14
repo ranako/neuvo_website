@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
@@ -46,13 +48,13 @@ export function FeaturedEventCard() {
               data-ev="heading"
               className={cn('font-grotesk font-bold text-white', TITLE, 'leading-[1.1]')}
             >
-              {E.title}
+              <SiteText id="8c78b846eb77" value={E.title} source="components/events/FeaturedEventCard.tsx"/>
             </h3>
             <p
               data-ev="blurb"
               className={cn('ev-blurb font-grotesk font-light', BLURB, 'leading-[1.55]')}
             >
-              {E.blurb}
+              <SiteText id="5a7b39c11ab2" value={E.blurb} source="components/events/FeaturedEventCard.tsx"/>
             </p>
           </div>
 
@@ -61,10 +63,10 @@ export function FeaturedEventCard() {
             <div data-ev="meta" className="ev-meta">
               <div className="ev-meta-text">
                 <p className={cn('font-grotesk font-semibold text-white', VENUE, 'leading-[1.2]')}>
-                  {E.venue}
+                  <SiteText id="d258fca8d19a" value={E.venue} source="components/events/FeaturedEventCard.tsx"/>
                 </p>
                 <p className={cn('font-grotesk font-semibold text-white', META, 'leading-[1.2]')}>
-                  {E.date}
+                  <SiteText id="07af6b509f0c" value={E.date} source="components/events/FeaturedEventCard.tsx"/>
                 </p>
 
                 {/*
@@ -73,7 +75,7 @@ export function FeaturedEventCard() {
                   (`0:225`), not a substitute glyph.
                 */}
                 <p className="ev-time">
-                  <Image
+                  <SiteElement component={Image} cmsId="da9ea6e21b73" cmsSource="components/events/FeaturedEventCard.tsx"
                     src="/images/events/arrow-right.svg"
                     alt=""
                     width={33}
@@ -81,7 +83,7 @@ export function FeaturedEventCard() {
                     className="ev-time-arrow"
                   />
                   <span className={cn('font-grotesk font-medium text-white', PILL)}>
-                    {E.time}
+                    <SiteText id="f449c96ecb73" value={E.time} source="components/events/FeaturedEventCard.tsx"/>
                   </span>
                 </p>
               </div>
@@ -98,14 +100,14 @@ export function FeaturedEventCard() {
             {/* Contact — Figma `0:229`. */}
             <div data-ev="contact" className="ev-contact">
               <p className={cn('font-grotesk font-medium text-white', META, 'leading-[1.3]')}>
-                {E.phone}
+                <SiteText id="92b157504fb1" value={E.phone} source="components/events/FeaturedEventCard.tsx"/>
               </p>
-              <a
+              <SiteElement component={"a"} cmsId="eecc9279737b" cmsSource="components/events/FeaturedEventCard.tsx"
                 href={`mailto:${E.email}`}
                 className={cn('ev-email font-grotesk font-normal', META, 'leading-[1.3]')}
               >
-                {E.email}
-              </a>
+                <SiteText id="39f9e0f11a12" value={E.email} source="components/events/FeaturedEventCard.tsx"/>
+              </SiteElement>
             </div>
           </div>
 

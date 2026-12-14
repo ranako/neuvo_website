@@ -1,0 +1,3842 @@
+[
+  {
+    "id": "30bd03cd92df:8n7bp0",
+    "kind": "text",
+    "value": "Click anywhere for sound",
+    "original": "Click anywhere for sound",
+    "source": "components/loading/LoadingScreen.tsx",
+    "route": ""
+  },
+  {
+    "id": "2e7c20c197e9:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/layout/Footer.tsx",
+    "route": ""
+  },
+  {
+    "id": "6f0a6d94b48a:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/layout/Footer.tsx",
+    "route": ""
+  },
+  {
+    "id": "84c31e8aeb6e:9ccjws",
+    "kind": "text",
+    "value": "Let’s talk ",
+    "original": "Let’s talk ",
+    "source": "components/layout/HeaderContact.tsx",
+    "route": ""
+  },
+  {
+    "id": "38f8bfe52199:11xc3zm",
+    "kind": "text",
+    "value": "Programmes",
+    "original": "Programmes",
+    "source": "components/layout/FloatingNav.tsx",
+    "route": ""
+  },
+  {
+    "id": "4cc8bcc909aa:crz1ka",
+    "kind": "text",
+    "value": "+",
+    "original": "+",
+    "source": "components/layout/FloatingNav.tsx",
+    "route": ""
+  },
+  {
+    "id": "995f6c4e99fb:1xtg7lt",
+    "kind": "text",
+    "value": "Find your next direction ",
+    "original": "Find your next direction ",
+    "source": "components/layout/FloatingNav.tsx",
+    "route": ""
+  },
+  {
+    "id": "3b15b0fea1d6:ysmrco",
+    "kind": "text",
+    "value": "06 disciplines",
+    "original": "06 disciplines",
+    "source": "components/layout/FloatingNav.tsx",
+    "route": ""
+  },
+  {
+    "id": "e5b221583c1d:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/layout/FloatingNav.tsx",
+    "route": ""
+  },
+  {
+    "id": "e2fe023a5117:1i8ifms",
+    "kind": "text",
+    "value": "Click to spin",
+    "original": "Click to spin",
+    "source": "components/hero/HeroScene.tsx",
+    "route": "/"
+  },
+  {
+    "id": "279d2eb94aca:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "cb03a802ae8f:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "7a39b4507853:1tx5r0q",
+    "kind": "text",
+    "value": "Strategy meets instinct.",
+    "original": "Strategy meets instinct.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "da0a5085bfb0:1nne5eb",
+    "kind": "text",
+    "value": "Design.",
+    "original": "Design.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "681775467e8b:1egve51",
+    "kind": "text",
+    "value": "With feeling.",
+    "original": "With feeling.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "5f8323c53f4a:xdgtnl",
+    "kind": "text",
+    "value": "Distinctive brands.",
+    "original": "Distinctive brands.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "dd4435520d1d:j87gie",
+    "kind": "text",
+    "value": "Thoughtful digital experiences.",
+    "original": "Thoughtful digital experiences.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "389747298ffa:href:4b5ddv",
+    "kind": "link",
+    "value": "/work",
+    "original": "/work",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "790425a396c7:dei6ub",
+    "kind": "text",
+    "value": "Explore our work",
+    "original": "Explore our work",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "0e1f5528aca3:5qz7ld",
+    "kind": "text",
+    "value": "Neuvo Haus / Independent creative studio",
+    "original": "Neuvo Haus / Independent creative studio",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "d7b43d260ec9:1cbflem",
+    "kind": "text",
+    "value": "Made to mean",
+    "original": "Made to mean",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "0ceab6e3dcca:490fj3",
+    "kind": "text",
+    "value": "something.",
+    "original": "something.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "39d0c713d905:sxz9iv",
+    "kind": "text",
+    "value": "We connect strategy, identity and technology",
+    "original": "We connect strategy, identity and technology",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "7aa5fe5067ca:y5snek",
+    "kind": "text",
+    "value": "to turn a good idea into a lasting impression.",
+    "original": "to turn a good idea into a lasting impression.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "18630db60cd8:qi786y",
+    "kind": "text",
+    "value": "From identity to interaction",
+    "original": "From identity to interaction",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "74d693abb349:7cxsh2",
+    "kind": "text",
+    "value": "Brand identities.",
+    "original": "Brand identities.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "e7a0b3c91aba:1in2024",
+    "kind": "text",
+    "value": "Digital experiences.",
+    "original": "Digital experiences.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "8839e63364fb:ink966",
+    "kind": "text",
+    "value": "Ideas in motion.",
+    "original": "Ideas in motion.",
+    "source": "components/sections/Hero.tsx",
+    "route": "/"
+  },
+  {
+    "id": "70270b9b5b08:src:1d5j0yg",
+    "kind": "asset",
+    "value": "/videos/showreel-v2.mp4",
+    "original": "/videos/showreel-v2.mp4",
+    "source": "components/sections/Showreel.tsx",
+    "route": "/"
+  },
+  {
+    "id": "b422cf7dd31e:1wu0z99",
+    "kind": "text",
+    "value": "The showreel could not load. ",
+    "original": "The showreel could not load. ",
+    "source": "components/sections/Showreel.tsx",
+    "route": "/"
+  },
+  {
+    "id": "aa2885abe98d:href:1d5j0yg",
+    "kind": "link",
+    "value": "/videos/showreel-v2.mp4",
+    "original": "/videos/showreel-v2.mp4",
+    "source": "components/sections/Showreel.tsx",
+    "route": "/"
+  },
+  {
+    "id": "f61e7532cde5:z750xi",
+    "kind": "text",
+    "value": "Open video",
+    "original": "Open video",
+    "source": "components/sections/Showreel.tsx",
+    "route": "/"
+  },
+  {
+    "id": "3376d888adb4:7r2xks",
+    "kind": "text",
+    "value": "Sound ",
+    "original": "Sound ",
+    "source": "components/sections/Showreel.tsx",
+    "route": "/"
+  },
+  {
+    "id": "40fe4427ef9f:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "db51217bc86e:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "6227283b655c:4v09ko",
+    "kind": "text",
+    "value": "Neuvo Haus / Selected work",
+    "original": "Neuvo Haus / Selected work",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "2bebc9829ee5:setzea",
+    "kind": "text",
+    "value": "Ideas, made",
+    "original": "Ideas, made",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "70510a5f0ec0:hbtu2p",
+    "kind": "text",
+    "value": "tangible.",
+    "original": "tangible.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "ae53100bf6c3:w4tmkm",
+    "kind": "text",
+    "value": "Selected projects",
+    "original": "Selected projects",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "c019416d099f:amza0s",
+    "kind": "text",
+    "value": "Identity, digital and motion.",
+    "original": "Identity, digital and motion.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "99102ff73e87:jvviqp",
+    "kind": "text",
+    "value": "Different expressions.",
+    "original": "Different expressions.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "905ace37d374:1wdw4tp",
+    "kind": "text",
+    "value": "One considered approach.",
+    "original": "One considered approach.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "773cbbb0f05c:1rnmd7y",
+    "kind": "text",
+    "value": "From the first idea to the final detail.",
+    "original": "From the first idea to the final detail.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "59d1bc92a9cc:href:g1j43q",
+    "kind": "link",
+    "value": "#work-collection",
+    "original": "#work-collection",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "bd9f486a2aa0:o8xug3",
+    "kind": "text",
+    "value": "Explore the collection ",
+    "original": "Explore the collection ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "c798ef61c955:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "5d7bc1d7414b:2aoyoj",
+    "kind": "text",
+    "value": "Neuvo Haus",
+    "original": "Neuvo Haus",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "25587e21481b:cbvweg",
+    "kind": "text",
+    "value": "The next idea could be yours.",
+    "original": "The next idea could be yours.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "11baa904fde9:1meyws7",
+    "kind": "text",
+    "value": "Something in mind?",
+    "original": "Something in mind?",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "1e20a8fb6f3c:14uj4qd",
+    "kind": "text",
+    "value": "Let’s give it shape.",
+    "original": "Let’s give it shape.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "592b16f0ca79:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "37cbac580503:1q1h1rl",
+    "kind": "text",
+    "value": "Start a conversation ",
+    "original": "Start a conversation ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "fa775e7e88e3:1t1btrx",
+    "kind": "text",
+    "value": " Selected work ",
+    "original": " Selected work ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "5f3f684ba644:1w4ywvn",
+    "kind": "text",
+    "value": "/ The collection",
+    "original": "/ The collection",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "b2e0ea488421:1supq2k",
+    "kind": "text",
+    "value": "Ideas made",
+    "original": "Ideas made",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "5a95298a8064:hbtu2p",
+    "kind": "text",
+    "value": "tangible.",
+    "original": "tangible.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "17eaa7f40b90:18ybbsp",
+    "kind": "text",
+    "value": "A few different ways",
+    "original": "A few different ways",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "d832f99046f1:zvye5x",
+    "kind": "text",
+    "value": "to make an idea matter.",
+    "original": "to make an idea matter.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "0f608af5f640:1cs8llm",
+    "kind": "text",
+    "value": "/ ",
+    "original": "/ ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "f0a5fdf78d11:n327wr",
+    "kind": "text",
+    "value": "Identity, digital & motion",
+    "original": "Identity, digital & motion",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "7a4fa52c8f9a:wuyoe2",
+    "kind": "text",
+    "value": "Scroll to the next project",
+    "original": "Scroll to the next project",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "6b293e3cab43:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "4a2317889054:href:4b5ddv",
+    "kind": "link",
+    "value": "/work",
+    "original": "/work",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "00e4b5b6f2db:cu5ari",
+    "kind": "text",
+    "value": "All selected work ",
+    "original": "All selected work ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "5c253f43f7fd:4v09ko",
+    "kind": "text",
+    "value": "Neuvo Haus / Selected work",
+    "original": "Neuvo Haus / Selected work",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "2b1174eec2fc:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "06027e824a69:c1z8xl",
+    "kind": "text",
+    "value": "Project overview",
+    "original": "Project overview",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "ffb9fa71b5c6:wva2xh",
+    "kind": "text",
+    "value": "External project links have not been added yet.",
+    "original": "External project links have not been added yet.",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "2b5dd3dbc18c:1t5jxvs",
+    "kind": "text",
+    "value": "Previous",
+    "original": "Previous",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "60984fa02b43:1padbm0",
+    "kind": "text",
+    "value": "Next",
+    "original": "Next",
+    "source": "components/sections/Works.tsx",
+    "route": "/"
+  },
+  {
+    "id": "910ba34f353b:u9vrme",
+    "kind": "text",
+    "value": "Brand",
+    "original": "Brand",
+    "source": "components/system/GraphVenn.tsx",
+    "route": ""
+  },
+  {
+    "id": "8304883e2e4f:mx6d3g",
+    "kind": "text",
+    "value": "Product",
+    "original": "Product",
+    "source": "components/system/GraphVenn.tsx",
+    "route": ""
+  },
+  {
+    "id": "308b7f8c5b7e:cdp53r",
+    "kind": "text",
+    "value": "Our services",
+    "original": "Our services",
+    "source": "components/system/SystemGraph.tsx",
+    "route": ""
+  },
+  {
+    "id": "0d9b0d779378:1rt8fre",
+    "kind": "text",
+    "value": "Outside our focus",
+    "original": "Outside our focus",
+    "source": "components/system/SystemGraph.tsx",
+    "route": ""
+  },
+  {
+    "id": "401f8cdff213:yvzqbm",
+    "kind": "text",
+    "value": "02 Our System",
+    "original": "02 Our System",
+    "source": "components/sections/System.tsx",
+    "route": "/"
+  },
+  {
+    "id": "a68bf54bab7d:18qpzx9",
+    "kind": "text",
+    "value": "At the Intersection of",
+    "original": "At the Intersection of",
+    "source": "components/sections/System.tsx",
+    "route": "/"
+  },
+  {
+    "id": "7f68632578d1:1fb5x2w",
+    "kind": "text",
+    "value": "Product and Brand",
+    "original": "Product and Brand",
+    "source": "components/sections/System.tsx",
+    "route": "/"
+  },
+  {
+    "id": "b6c57dd85ee9:1bdsbbk",
+    "kind": "text",
+    "value": "With over 15 years of experience in the industry, our offerings have evolved into a set of services that complement each other and allow us to design, develop, implement, maintain, and extend a consistent experience across all touchpoints",
+    "original": "With over 15 years of experience in the industry, our offerings have evolved into a set of services that complement each other and allow us to design, develop, implement, maintain, and extend a consistent experience across all touchpoints",
+    "source": "components/sections/System.tsx",
+    "route": "/"
+  },
+  {
+    "id": "74edb7ae2a0a:7065cr",
+    "kind": "text",
+    "value": "“",
+    "original": "“",
+    "source": "components/cursor/EditorialReviewCursor.tsx",
+    "route": ""
+  },
+  {
+    "id": "f921c5a74db0:1ld3y5v",
+    "kind": "text",
+    "value": "Together.",
+    "original": "Together.",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "4e9ae8747349:1w61ake",
+    "kind": "text",
+    "value": "03 / In good company",
+    "original": "03 / In good company",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "3000d8654b33:pja13x",
+    "kind": "text",
+    "value": "Good words.",
+    "original": "Good words.",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "bf654ab158c0:yoag97",
+    "kind": "text",
+    "value": "Better together.",
+    "original": "Better together.",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "bff177c2f32e:1cs8llm",
+    "kind": "text",
+    "value": "/ ",
+    "original": "/ ",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "336f1e73cca4:7065cr",
+    "kind": "text",
+    "value": "“",
+    "original": "“",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "88b1f8b7fcaa:1utmyox",
+    "kind": "text",
+    "value": "A shared",
+    "original": "A shared",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "c560f9afcc85:1ck93n3",
+    "kind": "text",
+    "value": "point of view.",
+    "original": "point of view.",
+    "source": "components/sections/ClientReviews.tsx",
+    "route": "/"
+  },
+  {
+    "id": "948217d57bc9:1cvtpfo",
+    "kind": "text",
+    "value": "Loading available times...",
+    "original": "Loading available times...",
+    "source": "components/contact/BookingCalendar.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "80faef5b1d8d:14rh0s3",
+    "kind": "text",
+    "value": "Having trouble loading the calendar?",
+    "original": "Having trouble loading the calendar?",
+    "source": "components/contact/BookingCalendar.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "fc6a16fcf3a4:1xk5lyt",
+    "kind": "text",
+    "value": "Open booking page",
+    "original": "Open booking page",
+    "source": "components/contact/BookingCalendar.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "98f355e592ad:cdpmat",
+    "kind": "text",
+    "value": "02 / A little face time",
+    "original": "02 / A little face time",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "91b1ba66f3ea:1jv6vjx",
+    "kind": "text",
+    "value": "Make room for",
+    "original": "Make room for",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "43cc140a5c49:1li7c2v",
+    "kind": "text",
+    "value": "a conversation.",
+    "original": "a conversation.",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "7b8b6c1048df:k6klg3",
+    "kind": "text",
+    "value": "Pick a time. Bring your ideas. Let’s talk about what comes next.",
+    "original": "Pick a time. Bring your ideas. Let’s talk about what comes next.",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "5a226da3ab84:ttmcro",
+    "kind": "text",
+    "value": "A conversation worth making time for.",
+    "original": "A conversation worth making time for.",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "9eeef30ba013:1e4g19l",
+    "kind": "text",
+    "value": "Online booking is coming soon.",
+    "original": "Online booking is coming soon.",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "1d02ddc3ca74:5f7mk0",
+    "kind": "text",
+    "value": "For now, email us to arrange a call.",
+    "original": "For now, email us to arrange a call.",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "dac046eeefb3:href:s8dz2o",
+    "kind": "link",
+    "value": "mailto:neuvohaus@gmail.com",
+    "original": "mailto:neuvohaus@gmail.com",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "3b82c3faa5c3:vn3ya4",
+    "kind": "text",
+    "value": "Arrange a call ",
+    "original": "Arrange a call ",
+    "source": "components/contact/ScheduleSection.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "f0cc386b02c2:qybnk9",
+    "kind": "text",
+    "value": "03 / Before we begin",
+    "original": "03 / Before we begin",
+    "source": "components/contact/ContactFaq.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "0eae7912738a:1nyr7g8",
+    "kind": "text",
+    "value": "A little",
+    "original": "A little",
+    "source": "components/contact/ContactFaq.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "41637a1cd8d4:1pghn7y",
+    "kind": "text",
+    "value": "more clarity.",
+    "original": "more clarity.",
+    "source": "components/contact/ContactFaq.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "633290e86b05:1tnv9u9",
+    "kind": "text",
+    "value": "Have another question?",
+    "original": "Have another question?",
+    "source": "components/contact/ContactFaq.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "d956147e9e8a:href:s8dz2o",
+    "kind": "link",
+    "value": "mailto:neuvohaus@gmail.com",
+    "original": "mailto:neuvohaus@gmail.com",
+    "source": "components/contact/ContactFaq.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "e701f83cc909:135rlum",
+    "kind": "text",
+    "value": "Ask us",
+    "original": "Ask us",
+    "source": "components/contact/ContactFaq.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "cbcdc1d2c4c2:x1eev0",
+    "kind": "text",
+    "value": "01 / A note to the studio",
+    "original": "01 / A note to the studio",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "53b44e507b43:bgzpvk",
+    "kind": "text",
+    "value": "Tell us what",
+    "original": "Tell us what",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "f34ac6ed3ee1:1dms03b",
+    "kind": "text",
+    "value": "you have in mind.",
+    "original": "you have in mind.",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "24af96751da1:uzzkx0",
+    "kind": "text",
+    "value": "Put your idea into words. We’ll take it from there.",
+    "original": "Put your idea into words. We’ll take it from there.",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "16d6e983834d:fzfmng",
+    "kind": "text",
+    "value": "To ",
+    "original": "To ",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "371088499755:2aoyoj",
+    "kind": "text",
+    "value": "Neuvo Haus",
+    "original": "Neuvo Haus",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "ab26a2124e07:href:s8dz2o",
+    "kind": "link",
+    "value": "mailto:neuvohaus@gmail.com",
+    "original": "mailto:neuvohaus@gmail.com",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "4f5f6b8fa694:1yfzh5a",
+    "kind": "text",
+    "value": "neuvohaus@gmail.com",
+    "original": "neuvohaus@gmail.com",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "88ca277f5868:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "236687d0ca63:rwdo5l",
+    "kind": "text",
+    "value": " / 03",
+    "original": " / 03",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "d263ba100f7e:g3lfb1",
+    "kind": "text",
+    "value": "Your name",
+    "original": "Your name",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "1471919f9aff:1cdit03",
+    "kind": "text",
+    "value": "Email address",
+    "original": "Email address",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "594a50d07fe5:18ix78v",
+    "kind": "text",
+    "value": "Subject",
+    "original": "Subject",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "620019b776aa:k8gsf2",
+    "kind": "text",
+    "value": "A new brand, a website, or an idea worth exploring.",
+    "original": "A new brand, a website, or an idea worth exploring.",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "e7c30435f1f7:1o8eyxp",
+    "kind": "text",
+    "value": "Your message",
+    "original": "Your message",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "c1a7075da0e1:n21b4o",
+    "kind": "text",
+    "value": " Back",
+    "original": " Back",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "c4ad94bb8dbe:146ztlg",
+    "kind": "text",
+    "value": "Swipe to move between cards",
+    "original": "Swipe to move between cards",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "4b40003ab33e:1qglz3s",
+    "kind": "text",
+    "value": "Next ",
+    "original": "Next ",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "a75f8636553e:1lsbb4e",
+    "kind": "text",
+    "value": "Your message goes straight to our inbox.",
+    "original": "Your message goes straight to our inbox.",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "30e57de50d9b:yu88c5",
+    "kind": "text",
+    "value": "We can reply to the email you provide.",
+    "original": "We can reply to the email you provide.",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "40cfdff420ff:18zkbm",
+    "kind": "text",
+    "value": "Message sent. Thank you for getting in touch.",
+    "original": "Message sent. Thank you for getting in touch.",
+    "source": "components/contact/ContactMessage.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "23347fa0182c:1i8ifms",
+    "kind": "text",
+    "value": "Click to spin",
+    "original": "Click to spin",
+    "source": "components/contact/ContactPageMotion.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "43305dd6702a:2jamto",
+    "kind": "text",
+    "value": "Drag to rotate. Use arrow keys to turn the logo, Enter or Space to rotate a quarter turn, and Home to reset. On touch screens, swipe horizontally to rotate.",
+    "original": "Drag to rotate. Use arrow keys to turn the logo, Enter or Space to rotate a quarter turn, and Home to reset. On touch screens, swipe horizontally to rotate.",
+    "source": "components/contact/ContactPageMotion.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "31680d2a59b0:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "18f25dc85e86:src:1q8yeb9",
+    "kind": "asset",
+    "value": "/images/contact/neuvo-logo.svg",
+    "original": "/images/contact/neuvo-logo.svg",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "d1b083fc23a1:href:11a5reg",
+    "kind": "link",
+    "value": "https://www.linkedin.com/company/neuvohaus/",
+    "original": "https://www.linkedin.com/company/neuvohaus/",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "fd9b4637eafb:bbpcnh",
+    "kind": "text",
+    "value": "LinkedIn ",
+    "original": "LinkedIn ",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "60b9074e16c1:wffkxs",
+    "kind": "text",
+    "value": "Contact / Neuvo Haus",
+    "original": "Contact / Neuvo Haus",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "9840be271f62:1521qx1",
+    "kind": "text",
+    "value": "Good things start",
+    "original": "Good things start",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "d117d51926a2:1a6aud6",
+    "kind": "text",
+    "value": "with a ",
+    "original": "with a ",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "fada4dfc2f27:b6ogs8",
+    "kind": "text",
+    "value": "conversation.",
+    "original": "conversation.",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "ba548cd9915d:q55j7x",
+    "kind": "text",
+    "value": "A first thought. A new direction. Something ready to take shape.",
+    "original": "A first thought. A new direction. Something ready to take shape.",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "107104058e47:njp2fx",
+    "kind": "text",
+    "value": "We’d like to hear it.",
+    "original": "We’d like to hear it.",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "3fc8539de619:href:s8dz2o",
+    "kind": "link",
+    "value": "mailto:neuvohaus@gmail.com",
+    "original": "mailto:neuvohaus@gmail.com",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "433bc7370036:1yfzh5a",
+    "kind": "text",
+    "value": "neuvohaus@gmail.com",
+    "original": "neuvohaus@gmail.com",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "830d18dac760:href:1keuevt",
+    "kind": "link",
+    "value": "#message",
+    "original": "#message",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "97a1d686c3ad:1fuksia",
+    "kind": "text",
+    "value": "01 / Put it into words",
+    "original": "01 / Put it into words",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "93510be2f0b2:1kbj6r1",
+    "kind": "text",
+    "value": "Write to us ",
+    "original": "Write to us ",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "4a15b6e8a6fe:href:s0k7rr",
+    "kind": "link",
+    "value": "#schedule",
+    "original": "#schedule",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "3fdcb9627bb0:1nf847a",
+    "kind": "text",
+    "value": "02 / Make a little time",
+    "original": "02 / Make a little time",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "1f5b83ff1266:p9q8su",
+    "kind": "text",
+    "value": "Book a conversation ",
+    "original": "Book a conversation ",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "ee833dc35cea:href:37as5e",
+    "kind": "link",
+    "value": "#faq",
+    "original": "#faq",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "9b8fe68fe629:qybnk9",
+    "kind": "text",
+    "value": "03 / Before we begin",
+    "original": "03 / Before we begin",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "b9d9ab1afb4d:f25iz7",
+    "kind": "text",
+    "value": "A few answers ",
+    "original": "A few answers ",
+    "source": "app/contact/page.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "cf184148ed04:1sjsrwi",
+    "kind": "text",
+    "value": "Different",
+    "original": "Different",
+    "source": "components/story/FounderPortraits.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "969fa8979218:jkajtp",
+    "kind": "text",
+    "value": "Thinking",
+    "original": "Thinking",
+    "source": "components/story/FounderPortraits.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "d26d388286ec:b02oxb",
+    "kind": "text",
+    "value": "Better",
+    "original": "Better",
+    "source": "components/story/FounderPortraits.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "f13569aa0292:1d46ppm",
+    "kind": "text",
+    "value": "outcomes.",
+    "original": "outcomes.",
+    "source": "components/story/FounderPortraits.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "b384312d88d9:jqy58q",
+    "kind": "text",
+    "value": "DIRECTION",
+    "original": "DIRECTION",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6138afc7123a:179lefx",
+    "kind": "text",
+    "value": "A CLEAR POINT OF VIEW",
+    "original": "A CLEAR POINT OF VIEW",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "05717f220f01:l1h6xj",
+    "kind": "text",
+    "value": "Aa",
+    "original": "Aa",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "137ecced8b3c:4xb0sx",
+    "kind": "text",
+    "value": "FORM / TYPE / COLOUR",
+    "original": "FORM / TYPE / COLOUR",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "351c09392c7f:1y2cvzp",
+    "kind": "text",
+    "value": "ONE VISUAL LANGUAGE",
+    "original": "ONE VISUAL LANGUAGE",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "0074f0082bd5:1iehxo9",
+    "kind": "text",
+    "value": "THINK / BUILD / CONNECT",
+    "original": "THINK / BUILD / CONNECT",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "59ed3beadf13:y68gnk",
+    "kind": "text",
+    "value": "MADE TO WORK TOGETHER",
+    "original": "MADE TO WORK TOGETHER",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "ad79de3f4046:sbo3to",
+    "kind": "text",
+    "value": "Your perspective",
+    "original": "Your perspective",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "928e05728ac3:apht5r",
+    "kind": "text",
+    "value": "Our perspective",
+    "original": "Our perspective",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "c25d7479efa9:vr4fqn",
+    "kind": "text",
+    "value": "A SHARED UNDERSTANDING",
+    "original": "A SHARED UNDERSTANDING",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "1788d1be4135:156wn84",
+    "kind": "text",
+    "value": "ONE TEAM",
+    "original": "ONE TEAM",
+    "source": "components/story/ExpertiseIllustration.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "bfd8cd989f4e:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "489303587e56:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "d1f5bf176eb2:2aoyoj",
+    "kind": "text",
+    "value": "Neuvo Haus",
+    "original": "Neuvo Haus",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "5c32e4c5f21c:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "2e741e8c5443:9a1sos",
+    "kind": "text",
+    "value": "02 / What we bring",
+    "original": "02 / What we bring",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "97634c6e1ad3:1poahbf",
+    "kind": "text",
+    "value": "The right minds.",
+    "original": "The right minds.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "431028b8bb60:djde7r",
+    "kind": "text",
+    "value": "Around one idea.",
+    "original": "Around one idea.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "b9869504399f:k9mqym",
+    "kind": "text",
+    "value": "Strategy, creative and technology in conversation.",
+    "original": "Strategy, creative and technology in conversation.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "46c85e9d3ab7:10z207q",
+    "kind": "text",
+    "value": "A connected approach from the start.",
+    "original": "A connected approach from the start.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "d2fb9a3a0c5e:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "703f51070a69:139x5o3",
+    "kind": "text",
+    "value": "Studio study / 0",
+    "original": "Studio study / 0",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "27540f9902e3:1j9oc72",
+    "kind": "text",
+    "value": "One connected approach.",
+    "original": "One connected approach.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "71ad2ebea2e1:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "ef108d6c23b1:s6d9uk",
+    "kind": "text",
+    "value": " / 04",
+    "original": " / 04",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "23c57267893b:61pi0r",
+    "kind": "text",
+    "value": "Scroll to explore · select any discipline",
+    "original": "Scroll to explore · select any discipline",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "27ec1e8990c7:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "75bbebfad0fe:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "515602a5d314:14nvvpa",
+    "kind": "text",
+    "value": "01 / The studio",
+    "original": "01 / The studio",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e5eee1d6adaa:18s8whj",
+    "kind": "text",
+    "value": "Different minds.",
+    "original": "Different minds.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "9f673a332fe8:fo18py",
+    "kind": "text",
+    "value": "Shared instinct.",
+    "original": "Shared instinct.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "edb4a07bbb8a:fpc3io",
+    "kind": "text",
+    "value": "We’re Neuvo Haus. An independent studio connecting the way a brand thinks, looks, and works.",
+    "original": "We’re Neuvo Haus. An independent studio connecting the way a brand thinks, looks, and works.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "3a1cb8c59862:href:kac9eg",
+    "kind": "link",
+    "value": "#founder-introduction",
+    "original": "#founder-introduction",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "3db8266b4e90:95vuwo",
+    "kind": "text",
+    "value": "Meet the people ",
+    "original": "Meet the people ",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "7b586582957b:1nsxoz4",
+    "kind": "text",
+    "value": "Three perspectives.",
+    "original": "Three perspectives.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e5723786b23a:wei8wv",
+    "kind": "text",
+    "value": "One considered outcome.",
+    "original": "One considered outcome.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "bf3eff57171a:1mrki4a",
+    "kind": "text",
+    "value": "A shared curiosity.",
+    "original": "A shared curiosity.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "95f007b39339:rd5o07",
+    "kind": "text",
+    "value": "A belief in making things matter.",
+    "original": "A belief in making things matter.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "ff9c07d6db42:1b9fhne",
+    "kind": "text",
+    "value": "Strategy. Design. Technology.",
+    "original": "Strategy. Design. Technology.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "0b6e9c71df07:href:4b5ddv",
+    "kind": "link",
+    "value": "/work",
+    "original": "/work",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6c2aa3c6f28a:erg9qq",
+    "kind": "text",
+    "value": "See what that looks like ",
+    "original": "See what that looks like ",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "86ec578ed54f:qphp37",
+    "kind": "text",
+    "value": "03 / A little more clarity",
+    "original": "03 / A little more clarity",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "2fb2bb855fc0:afxo4e",
+    "kind": "text",
+    "value": "Before",
+    "original": "Before",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "9e1543d0753e:r87ee",
+    "kind": "text",
+    "value": "we begin.",
+    "original": "we begin.",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "ca4578b5cf6a:cs94ax",
+    "kind": "text",
+    "value": "A few things worth knowing about the way we think and work.",
+    "original": "A few things worth knowing about the way we think and work.",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "379ca2be60bb:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "198756d8c792:qp702m",
+    "kind": "text",
+    "value": "Your next chapter",
+    "original": "Your next chapter",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "2e9534115f3c:ceiki7",
+    "kind": "text",
+    "value": "Have something",
+    "original": "Have something",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "bb7c81182211:8ycbfq",
+    "kind": "text",
+    "value": "on your mind?",
+    "original": "on your mind?",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "11186edea710:9ccjws",
+    "kind": "text",
+    "value": "Let’s talk ",
+    "original": "Let’s talk ",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "0aad51627b2e:14kpn2u",
+    "kind": "text",
+    "value": "↗",
+    "original": "↗",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "b01366ed425e:1jabg7o",
+    "kind": "text",
+    "value": "Three minds.",
+    "original": "Three minds.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "39668838f742:ihm2t0",
+    "kind": "text",
+    "value": "One direction.",
+    "original": "One direction.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "9a1330cf0a37:1i0ioqz",
+    "kind": "text",
+    "value": "Rana Shivam Raj, Niloy Das, and Kenil Patel.",
+    "original": "Rana Shivam Raj, Niloy Das, and Kenil Patel.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "baf2f2c48a88:11og0m",
+    "kind": "text",
+    "value": "The people bringing Neuvo Haus to life.",
+    "original": "The people bringing Neuvo Haus to life.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "efa5caf53bc7:1x3mmu1",
+    "kind": "text",
+    "value": "A shared starting point",
+    "original": "A shared starting point",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "9e478394dec8:13g1enq",
+    "kind": "text",
+    "value": "Our early work lived in logos, interfaces, motion, and digital experiences. Across those projects, the same question kept returning: what makes the work mean something?",
+    "original": "Our early work lived in logos, interfaces, motion, and digital experiences. Across those projects, the same question kept returning: what makes the work mean something?",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "29183e76422f:px7ufk",
+    "kind": "text",
+    "value": "For us, the answer is connection. Between what a brand stands for, how it looks, and how it works. That thinking brings our three perspectives together at Neuvo Haus.",
+    "original": "For us, the answer is connection. Between what a brand stands for, how it looks, and how it works. That thinking brings our three perspectives together at Neuvo Haus.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "32f1e59fad60:1y46itf",
+    "kind": "text",
+    "value": "Different strengths. A shared standard.",
+    "original": "Different strengths. A shared standard.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "d49b30dea936:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "bff42fe67935:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "3482a5594e80:1dfezff",
+    "kind": "text",
+    "value": "Three perspectives, working as one.",
+    "original": "Three perspectives, working as one.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "7c2ce794b8fd:1c473sw",
+    "kind": "text",
+    "value": "That’s the story we’re still writing.",
+    "original": "That’s the story we’re still writing.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "de0355d01830:1fhx34f",
+    "kind": "text",
+    "value": "Select Your Currency",
+    "original": "Select Your Currency",
+    "source": "components/pricing/PricingPlans.tsx",
+    "route": ""
+  },
+  {
+    "id": "c10d3f95896b:zkouah",
+    "kind": "text",
+    "value": "Retry",
+    "original": "Retry",
+    "source": "components/pricing/PricingPlans.tsx",
+    "route": ""
+  },
+  {
+    "id": "f4a5f1f9a050:1k9ucyp",
+    "kind": "text",
+    "value": "Illustrative starting estimates. Scope and final pricing confirmed after consultation.",
+    "original": "Illustrative starting estimates. Scope and final pricing confirmed after consultation.",
+    "source": "components/pricing/PricingPlans.tsx",
+    "route": ""
+  },
+  {
+    "id": "c38d3d45c3e7:1fqt7gd",
+    "kind": "text",
+    "value": "Most Recommended",
+    "original": "Most Recommended",
+    "source": "components/pricing/PricingPlans.tsx",
+    "route": ""
+  },
+  {
+    "id": "db5307bd9231:eet6gf",
+    "kind": "text",
+    "value": "From ",
+    "original": "From ",
+    "source": "components/pricing/PricingPlans.tsx",
+    "route": ""
+  },
+  {
+    "id": "b33c6e538af3:1lyevym",
+    "kind": "text",
+    "value": "Get Started",
+    "original": "Get Started",
+    "source": "components/pricing/PricingPlans.tsx",
+    "route": ""
+  },
+  {
+    "id": "c5c93194ad73:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "974cddb1ab11:src:1q8yeb9",
+    "kind": "asset",
+    "value": "/images/contact/neuvo-logo.svg",
+    "original": "/images/contact/neuvo-logo.svg",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "edb33d728aae:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "3c1a29fd9a9f:mxmlx4",
+    "kind": "text",
+    "value": "Say Hello",
+    "original": "Say Hello",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "c8c142cb71c3:1dlum75",
+    "kind": "text",
+    "value": "The cost of being",
+    "original": "The cost of being",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "e3a3be52d194:1dzy3pv",
+    "kind": "text",
+    "value": "Remembered",
+    "original": "Remembered",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "66f4e989d1cf:16w5j1h",
+    "kind": "text",
+    "value": "Your creative investment starts here",
+    "original": "Your creative investment starts here",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "ac5a59e47bbb:href:11vsqdy",
+    "kind": "link",
+    "value": "/contact#schedule",
+    "original": "/contact#schedule",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "ea40f9979f63:iguqj2",
+    "kind": "text",
+    "value": "Book A Meeting",
+    "original": "Book A Meeting",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "13811dc02785:src:zr8u1f",
+    "kind": "asset",
+    "value": "/images/pricing/meeting.svg",
+    "original": "/images/pricing/meeting.svg",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "855f96cf54f8:13016bt",
+    "kind": "text",
+    "value": "Need Something",
+    "original": "Need Something",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "ed48b327938e:15dsham",
+    "kind": "text",
+    "value": "Custom",
+    "original": "Custom",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "6e52bc3e2e8d:q5vk8n",
+    "kind": "text",
+    "value": "Have a unique project in mind? We love challenges. Let’s discuss your specific requirements and create a tailored solution.",
+    "original": "Have a unique project in mind? We love challenges. Let’s discuss your specific requirements and create a tailored solution.",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "485a7ccae1e0:href:11vsqdy",
+    "kind": "link",
+    "value": "/contact#schedule",
+    "original": "/contact#schedule",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "de7e1be4ef68:wd341b",
+    "kind": "text",
+    "value": "Get A Custom Quote",
+    "original": "Get A Custom Quote",
+    "source": "app/pricing/page.tsx",
+    "route": "/pricing"
+  },
+  {
+    "id": "3f727536b300:v15day",
+    "kind": "text",
+    "value": "02 / ",
+    "original": "02 / ",
+    "source": "components/services/BrandingShowcase.tsx",
+    "route": ""
+  },
+  {
+    "id": "c00f9bc6cd0a:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/services/BrandingShowcase.tsx",
+    "route": ""
+  },
+  {
+    "id": "f8e6f977183f:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/services/BrandingShowcase.tsx",
+    "route": ""
+  },
+  {
+    "id": "72819c954dfd:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/services/BrandingShowcase.tsx",
+    "route": ""
+  },
+  {
+    "id": "0c64ba503a13:rwdo5l",
+    "kind": "text",
+    "value": " / 03",
+    "original": " / 03",
+    "source": "components/services/BrandingShowcase.tsx",
+    "route": ""
+  },
+  {
+    "id": "46fc6a8a9540:bdgbk0",
+    "kind": "text",
+    "value": "One scroll, one idea / Studio concept imagery",
+    "original": "One scroll, one idea / Studio concept imagery",
+    "source": "components/services/BrandingShowcase.tsx",
+    "route": ""
+  },
+  {
+    "id": "263a5d469f5c:1mtbi1",
+    "kind": "text",
+    "value": "NEUVO HAUS / IDENTITY STUDY",
+    "original": "NEUVO HAUS / IDENTITY STUDY",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "3b62d1bea299:k3edan",
+    "kind": "text",
+    "value": "Make",
+    "original": "Make",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "5c931f9dff18:9eduy",
+    "kind": "text",
+    "value": "your",
+    "original": "your",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "20359ab742cd:156xdai",
+    "kind": "text",
+    "value": "mark.",
+    "original": "mark.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "90bd162a7fa6:9rppl9",
+    "kind": "text",
+    "value": "n.",
+    "original": "n.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "a4550a5bec5c:1py3c6g",
+    "kind": "text",
+    "value": "Distinct by design. / 001",
+    "original": "Distinct by design. / 001",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "0697131ef898:1m8ahwt",
+    "kind": "text",
+    "value": "Character, in colour.",
+    "original": "Character, in colour.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "4b01f39f3931:1nxqp3s",
+    "kind": "text",
+    "value": "A clear idea. A lasting impression.",
+    "original": "A clear idea. A lasting impression.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "ce59ca5c8aa9:19oy2e5",
+    "kind": "text",
+    "value": "NEUVO / INTERACTIVE CONCEPT",
+    "original": "NEUVO / INTERACTIVE CONCEPT",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "8222700859f7:aw4cba",
+    "kind": "text",
+    "value": "Workspace",
+    "original": "Workspace",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "3890bd267b8e:9rppl9",
+    "kind": "text",
+    "value": "n.",
+    "original": "n.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "5558a607b91e:1bisce",
+    "kind": "text",
+    "value": "Your week, at a glance.",
+    "original": "Your week, at a glance.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "8295bd81cfcf:1o5p4xl",
+    "kind": "text",
+    "value": "A little more",
+    "original": "A little more",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "82b2eba0e963:11tekhv",
+    "kind": "text",
+    "value": "clarity.",
+    "original": "clarity.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "1438948018c5:1vgngca",
+    "kind": "text",
+    "value": "Focus on what matters.",
+    "original": "Focus on what matters.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "ed74eeeb214f:1v964ct",
+    "kind": "text",
+    "value": "Make space",
+    "original": "Make space",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "9dad1d8ba150:5dp9p8",
+    "kind": "text",
+    "value": "for good work.",
+    "original": "for good work.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "49233227bf0a:1oh3cv9",
+    "kind": "text",
+    "value": "•••",
+    "original": "•••",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "e777ef71b0fc:1dwpf2p",
+    "kind": "text",
+    "value": "neuvo.studio / concept",
+    "original": "neuvo.studio / concept",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "1fd1fe3b6c61:113tygc",
+    "kind": "text",
+    "value": "NEUVO / DIGITAL EXPERIMENT",
+    "original": "NEUVO / DIGITAL EXPERIMENT",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "8c5607343899:tv92f3",
+    "kind": "text",
+    "value": "Your story.",
+    "original": "Your story.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "94f9aa176765:14zm13i",
+    "kind": "text",
+    "value": "In full view.",
+    "original": "In full view.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "01c13031627d:chcpff",
+    "kind": "text",
+    "value": "A considered digital presence.",
+    "original": "A considered digital presence.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "cf8bfd1ccbdc:1upe8qd",
+    "kind": "text",
+    "value": " Desktop",
+    "original": " Desktop",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "706a63c05b3b:1tjcawh",
+    "kind": "text",
+    "value": " Mobile",
+    "original": " Mobile",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "290ef4535d60:1wwpj1t",
+    "kind": "text",
+    "value": "9:41",
+    "original": "9:41",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "8df990d05682:w3aeuh",
+    "kind": "text",
+    "value": "NEUVO / CONCEPT",
+    "original": "NEUVO / CONCEPT",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "ae4a21d0d70e:c3nfmp",
+    "kind": "text",
+    "value": "Good things.",
+    "original": "Good things.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "45a794a4e2c3:1jdnp0m",
+    "kind": "text",
+    "value": "One tap away.",
+    "original": "One tap away.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "a4eaa78f9fb7:1bx39m",
+    "kind": "text",
+    "value": "A little focus.",
+    "original": "A little focus.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "4a06c404e10e:9v626v",
+    "kind": "text",
+    "value": "A lot of possibility.",
+    "original": "A lot of possibility.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "030c21e67819:9rppl9",
+    "kind": "text",
+    "value": "n.",
+    "original": "n.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "f17fe2354295:hbiy70",
+    "kind": "text",
+    "value": "Designed for a thumb.",
+    "original": "Designed for a thumb.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "a6005f6ad631:13nyzli",
+    "kind": "text",
+    "value": "Built around a person.",
+    "original": "Built around a person.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "27c317387dde:1geobkc",
+    "kind": "text",
+    "value": "NEUVO / LETTERFORM EXPLORATION",
+    "original": "NEUVO / LETTERFORM EXPLORATION",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "69a83504f1df:sxgtmk",
+    "kind": "text",
+    "value": "01 — Form",
+    "original": "01 — Form",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "eb87149dc7b4:1ueq5o3",
+    "kind": "text",
+    "value": "02 — Proportion",
+    "original": "02 — Proportion",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "fcd56264a956:1y4xu93",
+    "kind": "text",
+    "value": "03 — Character",
+    "original": "03 — Character",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "a0cb546dddd8:1377mw",
+    "kind": "text",
+    "value": "NEUVO / MOTION STUDY",
+    "original": "NEUVO / MOTION STUDY",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "3a88804137b5:1rct45v",
+    "kind": "text",
+    "value": "Composition → rhythm → expression",
+    "original": "Composition → rhythm → expression",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "fa2432388089:1egj4ru",
+    "kind": "text",
+    "value": " Replay motion",
+    "original": " Replay motion",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "f139785291f7:x1e1f3",
+    "kind": "text",
+    "value": "An illustrative study. Try the controls.",
+    "original": "An illustrative study. Try the controls.",
+    "source": "components/services/ServiceHeroArt.tsx",
+    "route": ""
+  },
+  {
+    "id": "bb620c221e7b:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "b5042defca8a:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "407fda29c14e:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "70caed7dae6b:9ccjws",
+    "kind": "text",
+    "value": "Let’s talk ",
+    "original": "Let’s talk ",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "e6f5ec6b8910:href:gd8qiu",
+    "kind": "link",
+    "value": "/#system",
+    "original": "/#system",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "1f5ce90b83a2:96ifur",
+    "kind": "text",
+    "value": " Our system / ",
+    "original": " Our system / ",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "38cde4840847:38d80p",
+    "kind": "text",
+    "value": "Our",
+    "original": "Our",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "fee9ada78a16:href:11vsqdy",
+    "kind": "link",
+    "value": "/contact#schedule",
+    "original": "/contact#schedule",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "8374378162c0:ctyb3s",
+    "kind": "text",
+    "value": " by Neuvo Haus",
+    "original": " by Neuvo Haus",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "f0284b560320:href:l5icew",
+    "kind": "link",
+    "value": "#brand-capabilities",
+    "original": "#brand-capabilities",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "cebd09d0a61d:14obzm8",
+    "kind": "text",
+    "value": "Explore the possibilities ",
+    "original": "Explore the possibilities ",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "4a91d263a003:1y50ir2",
+    "kind": "text",
+    "value": "A clear direction.",
+    "original": "A clear direction.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "5ef88065f426:1wbgmm2",
+    "kind": "text",
+    "value": "The details to make it happen.",
+    "original": "The details to make it happen.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "9ddde1fdffb5:1842ygo",
+    "kind": "text",
+    "value": "Selected visual explorations from our studio.",
+    "original": "Selected visual explorations from our studio.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "bd2b63085f5f:pu3xpb",
+    "kind": "text",
+    "value": "Concept work, showing the possibilities.",
+    "original": "Concept work, showing the possibilities.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "b2a8e082131c:1grch89",
+    "kind": "text",
+    "value": "Visual language / Concept study",
+    "original": "Visual language / Concept study",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "6fcfb0c73d2f:1x9fzlz",
+    "kind": "text",
+    "value": "Art direction / Concept study",
+    "original": "Art direction / Concept study",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "2ddfbb825829:zc19nq",
+    "kind": "text",
+    "value": "NEUVO / VISUAL EXPERIMENT 0",
+    "original": "NEUVO / VISUAL EXPERIMENT 0",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "24c700bd546e:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "5d5d031ff198:1ejpvu4",
+    "kind": "text",
+    "value": "Find your direction ",
+    "original": "Find your direction ",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "99a674eb2b6d:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "f869f74262b2:to80x",
+    "kind": "text",
+    "value": "05 / Why Neuvo Haus",
+    "original": "05 / Why Neuvo Haus",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "f79e2e63f662:of41c4",
+    "kind": "text",
+    "value": "Small enough to care.",
+    "original": "Small enough to care.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "964c01439dc2:fgygc2",
+    "kind": "text",
+    "value": "Curious enough to go further.",
+    "original": "Curious enough to go further.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "1a7451e9d043:href:1cdf34f",
+    "kind": "link",
+    "value": "/why-us",
+    "original": "/why-us",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "d6bed993080e:1of23rb",
+    "kind": "text",
+    "value": "Meet your creative partners ",
+    "original": "Meet your creative partners ",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "d58f57398ca2:1tq3aln",
+    "kind": "text",
+    "value": "You work with the people making the work. We bring strategy, design and technology into the same conversation, with clear feedback and care from the first question to the final file.",
+    "original": "You work with the people making the work. We bring strategy, design and technology into the same conversation, with clear feedback and care from the first question to the final file.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "2d1b8db405b0:href:11vsqdy",
+    "kind": "link",
+    "value": "/contact#schedule",
+    "original": "/contact#schedule",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "a650252b06e4:cka87n",
+    "kind": "text",
+    "value": "Let’s discuss it ",
+    "original": "Let’s discuss it ",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "5e99d927319d:1eyqc61",
+    "kind": "text",
+    "value": "Your next chapter starts with a conversation.",
+    "original": "Your next chapter starts with a conversation.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "231b5ee1b9e6:href:11vsqdy",
+    "kind": "link",
+    "value": "/contact#schedule",
+    "original": "/contact#schedule",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "29c9215788f0:1v50ndu",
+    "kind": "text",
+    "value": "Let’s build",
+    "original": "Let’s build",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "ed92f08f802b:12tbcw4",
+    "kind": "text",
+    "value": "No perfect brief needed. Just a little ambition.",
+    "original": "No perfect brief needed. Just a little ambition.",
+    "source": "components/services/BrandingPage.tsx",
+    "route": ""
+  },
+  {
+    "id": "062e6ba40575:1v0t5km",
+    "kind": "text",
+    "value": "The way we work ",
+    "original": "The way we work ",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "ec2cd0b3f7f5:gkoya8",
+    "kind": "text",
+    "value": "Five shared standards",
+    "original": "Five shared standards",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "b8dcbe845401:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "14922b38cc5c:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "d9000ec7e819:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "19490e34fa28:sgcvjj",
+    "kind": "text",
+    "value": " / 05",
+    "original": " / 05",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "f2cf9d5f65c1:pvirdb",
+    "kind": "text",
+    "value": "Scroll / swipe to explore",
+    "original": "Scroll / swipe to explore",
+    "source": "components/why-us/CapabilitiesSlides.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "388739b5dc5a:1vvkzmq",
+    "kind": "text",
+    "value": "04 / A little more clarity",
+    "original": "04 / A little more clarity",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "a85f9fd9745a:1kj727l",
+    "kind": "text",
+    "value": "Good questions.",
+    "original": "Good questions.",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "38a166c93541:ddjrad",
+    "kind": "text",
+    "value": "Clear answers.",
+    "original": "Clear answers.",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "53f763cc74a7:s5dzc7",
+    "kind": "text",
+    "value": "A few things worth knowing before we make something together.",
+    "original": "A few things worth knowing before we make something together.",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "bcd17e857c29:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "48cd86f9687c:1fc1fwm",
+    "kind": "text",
+    "value": "Have something else in mind? ",
+    "original": "Have something else in mind? ",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "db6288beca38:14kpn2u",
+    "kind": "text",
+    "value": "↗",
+    "original": "↗",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "eeb5403b8947:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "617d59336a02:1v7nb7a",
+    "kind": "text",
+    "value": "Every project starts with a conversation.",
+    "original": "Every project starts with a conversation.",
+    "source": "components/why-us/Faq.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "2e449d45ecc8:1vpq7dt",
+    "kind": "text",
+    "value": "Have ",
+    "original": "Have ",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "8d7467b9971b:1sivvfz",
+    "kind": "text",
+    "value": "Design",
+    "original": "Design",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "1df9ffdfab99:qzo6xo",
+    "kind": "text",
+    "value": " Project",
+    "original": " Project",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "be0493bc2c69:16rz53w",
+    "kind": "text",
+    "value": "and need help ?",
+    "original": "and need help ?",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "3b97af14ef2b:12jzifi",
+    "kind": "text",
+    "value": "Let’s turn your ideas into something extraordinary",
+    "original": "Let’s turn your ideas into something extraordinary",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "68764e1d9a1f:11nou0h",
+    "kind": "text",
+    "value": "We’re here to help",
+    "original": "We’re here to help",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "1ba2c4f44569:href:s8dz2o",
+    "kind": "link",
+    "value": "mailto:neuvohaus@gmail.com",
+    "original": "mailto:neuvohaus@gmail.com",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "8418adc07b46:1f20qvv",
+    "kind": "text",
+    "value": "Connect Us",
+    "original": "Connect Us",
+    "source": "components/why-us/Cta.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "dc774be05f17:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "f75d8a76ceeb:16xxe22",
+    "kind": "text",
+    "value": "Why Neuvo / A shared standard",
+    "original": "Why Neuvo / A shared standard",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "13322c4e81f3:1hymbag",
+    "kind": "text",
+    "value": "Built on trust.",
+    "original": "Built on trust.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "40bfd8f5f76b:pjhtcd",
+    "kind": "text",
+    "value": "Designed for impact.",
+    "original": "Designed for impact.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "63faaa062bdf:1vdluso",
+    "kind": "text",
+    "value": "Clear thinking.",
+    "original": "Clear thinking.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "eaaba2c2c2bf:viq41u",
+    "kind": "text",
+    "value": "Careful making.",
+    "original": "Careful making.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "5a7a1d97bf46:1ec6xrx",
+    "kind": "text",
+    "value": "One connected team.",
+    "original": "One connected team.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "89e3c0539d56:1wk5njf",
+    "kind": "text",
+    "value": "From the first conversation to the final detail, your ambition stays at the centre.",
+    "original": "From the first conversation to the final detail, your ambition stays at the centre.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "a2433834c7a1:href:10lrhua",
+    "kind": "link",
+    "value": "#approach",
+    "original": "#approach",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "2dab2431e3e6:rodllp",
+    "kind": "text",
+    "value": "See how we work ",
+    "original": "See how we work ",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "42fedf9cb652:17ml9pj",
+    "kind": "text",
+    "value": "↘",
+    "original": "↘",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "13e11f2e31fd:14e0tk6",
+    "kind": "text",
+    "value": "Independent minds.",
+    "original": "Independent minds.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "223e94703e53:3d487u",
+    "kind": "text",
+    "value": "A collective point of view.",
+    "original": "A collective point of view.",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "71067073ac21:xbecvi",
+    "kind": "text",
+    "value": "Strategy / Design / Technology",
+    "original": "Strategy / Design / Technology",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "7f6ea98743d8:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "84b662ca5298:apup9s",
+    "kind": "text",
+    "value": "Good work starts with a conversation ",
+    "original": "Good work starts with a conversation ",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "ec54670269a0:14kpn2u",
+    "kind": "text",
+    "value": "↗",
+    "original": "↗",
+    "source": "components/why-us/Hero.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "cddcb3910bb5:um587f",
+    "kind": "text",
+    "value": "What we do / Our approach",
+    "original": "What we do / Our approach",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "5126c1c7c67e:1aaos90",
+    "kind": "text",
+    "value": "Different.",
+    "original": "Different.",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "1014b9c65a11:129iac4",
+    "kind": "text",
+    "value": "By design.",
+    "original": "By design.",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "8db64c2a8c7b:1cyqwyj",
+    "kind": "text",
+    "value": "A clear process, a direct conversation, and care that carries from the first question to the final handover.",
+    "original": "A clear process, a direct conversation, and care that carries from the first question to the final handover.",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "8eccdcd3ee2b:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "91600d9028db:cr7t3r",
+    "kind": "text",
+    "value": "/ 03",
+    "original": "/ 03",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "cfaa96fd76b1:zjxzaf",
+    "kind": "text",
+    "value": "From idea to delivery",
+    "original": "From idea to delivery",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "b803b39c333e:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "850c87b6180a:edb6l2",
+    "kind": "text",
+    "value": "What takes shape",
+    "original": "What takes shape",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "a2fc3f9a131c:e11zpq",
+    "kind": "text",
+    "value": "Privacy, throughout.",
+    "original": "Privacy, throughout.",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "64c6609e4e05:yv25sv",
+    "kind": "text",
+    "value": "Your ideas stay yours.",
+    "original": "Your ideas stay yours.",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "ac0ea95ec3a8:1ux6xm",
+    "kind": "text",
+    "value": "Private review links, careful file access, and NDAs on request. Your unreleased work stays behind the scenes until you’re ready.",
+    "original": "Private review links, careful file access, and NDAs on request. Your unreleased work stays behind the scenes until you’re ready.",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "298224e300fd:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "74537c0b12ef:9ccjws",
+    "kind": "text",
+    "value": "Let’s talk ",
+    "original": "Let’s talk ",
+    "source": "components/why-us/Process.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "d6b77858b617:ukd9o6",
+    "kind": "text",
+    "value": "02 The Works",
+    "original": "02 The Works",
+    "source": "components/why-us/Works.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "4813d0381fa0:vikly7",
+    "kind": "text",
+    "value": "The Latest",
+    "original": "The Latest",
+    "source": "components/why-us/Works.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "24b7d72daa43:k8ovhx",
+    "kind": "text",
+    "value": "Delivery",
+    "original": "Delivery",
+    "source": "components/why-us/Works.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "ea7aca67674a:1wxn2lv",
+    "kind": "text",
+    "value": "We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches.",
+    "original": "We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches.",
+    "source": "components/why-us/Works.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "fa21be8b6f02:fafh1b",
+    "kind": "text",
+    "value": "Selected perspectives",
+    "original": "Selected perspectives",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "1f776ffa8ac0:mpx6n9",
+    "kind": "text",
+    "value": "Explore more projects",
+    "original": "Explore more projects",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "c4aa491fb7d9:w4gp53",
+    "kind": "text",
+    "value": "View project ",
+    "original": "View project ",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "681cea62171e:1ds7718",
+    "kind": "text",
+    "value": " projects in this collection",
+    "original": " projects in this collection",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "e528d94a0986:ah55za",
+    "kind": "text",
+    "value": "What could",
+    "original": "What could",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "988f7cf2bf62:7vn8cy",
+    "kind": "text",
+    "value": "we make together?",
+    "original": "we make together?",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "47bcd06c74b8:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "4a3b674fe133:9ccjws",
+    "kind": "text",
+    "value": "Let’s talk ",
+    "original": "Let’s talk ",
+    "source": "components/work/WorkExhibition.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "76ea40fc08a0:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "10fe25d1783d:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "7954f763cb6d:agruai",
+    "kind": "text",
+    "value": "Neuvo Haus / The work index",
+    "original": "Neuvo Haus / The work index",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "28608b44298e:cd5l7k",
+    "kind": "text",
+    "value": "A body",
+    "original": "A body",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "7ca36eff50fe:1rlpqvs",
+    "kind": "text",
+    "value": "of ",
+    "original": "of ",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "ad24d9b784a3:zeb0ei",
+    "kind": "text",
+    "value": "work.",
+    "original": "work.",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "19cf4e854e55:18gzrrm",
+    "kind": "text",
+    "value": "Identity. Interaction. A little instinct.",
+    "original": "Identity. Interaction. A little instinct.",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "63b4b8bd95a6:817mfp",
+    "kind": "text",
+    "value": "A shared point of view",
+    "original": "A shared point of view",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "7984234a13a4:15zr5p6",
+    "kind": "text",
+    "value": "Built from curiosity.",
+    "original": "Built from curiosity.",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "386e09e25e89:9hljg8",
+    "kind": "text",
+    "value": "Made with intent.",
+    "original": "Made with intent.",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "4f421720009d:13jq2y9",
+    "kind": "text",
+    "value": "Brand identities, interfaces and digital places. Different ways to bring a clear idea into the world.",
+    "original": "Brand identities, interfaces and digital places. Different ways to bring a clear idea into the world.",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "480ce98d7097:href:9kpz61",
+    "kind": "link",
+    "value": "#branding",
+    "original": "#branding",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "660b02ffff46:o8xug3",
+    "kind": "text",
+    "value": "Explore the collection ",
+    "original": "Explore the collection ",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "db8a5e769e2e:tu7xhb",
+    "kind": "text",
+    "value": "Five disciplines. Find your direction.",
+    "original": "Five disciplines. Find your direction.",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "f874eb1b2b0f:epw9f3",
+    "kind": "text",
+    "value": "0",
+    "original": "0",
+    "source": "components/work/WorkGallery.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "acf5a186abb9:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "308a5f17fd13:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "767b0a27fcbb:1pqwyg6",
+    "kind": "text",
+    "value": "Neuvo Haus / Selected project",
+    "original": "Neuvo Haus / Selected project",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "d06b22c95960:rnv8lx",
+    "kind": "text",
+    "value": "Services",
+    "original": "Services",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "494a0aa79a79:w4gp53",
+    "kind": "text",
+    "value": "View project ",
+    "original": "View project ",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "f4199bd018e6:o3agdv",
+    "kind": "text",
+    "value": "FIG. ",
+    "original": "FIG. ",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "9794b247c8a3:1vqhmhm",
+    "kind": "text",
+    "value": " / Neuvo Haus",
+    "original": " / Neuvo Haus",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "95d69647d58c:x8u7n1",
+    "kind": "text",
+    "value": "Next project",
+    "original": "Next project",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "a8cc1f4fb3b4:3ml01c",
+    "kind": "text",
+    "value": " / ",
+    "original": " / ",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "afbe34114cb0:7zmhn8",
+    "kind": "text",
+    "value": "Scroll to explore →",
+    "original": "Scroll to explore →",
+    "source": "components/work/WorkCaseStudy.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "3d54ceb4dead:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "e0345e4c30a4:src:c9vfgz",
+    "kind": "asset",
+    "value": "/images/hero/neuvo-logo.svg",
+    "original": "/images/hero/neuvo-logo.svg",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "577bd9fa1cf7:1ib2rz7",
+    "kind": "text",
+    "value": " All work",
+    "original": " All work",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "a9828dc76dda:uqd80t",
+    "kind": "text",
+    "value": " projects",
+    "original": " projects",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "2ce17f1152b6:1dljrbk",
+    "kind": "text",
+    "value": "Keep exploring",
+    "original": "Keep exploring",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "771ffd35fddc:href:4b5ddv",
+    "kind": "link",
+    "value": "/work",
+    "original": "/work",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "fcc86b55f85a:1ib2rz7",
+    "kind": "text",
+    "value": " All work",
+    "original": " All work",
+    "source": "components/work/WorkCategory.tsx",
+    "route": "/work"
+  },
+  {
+    "id": "99d741718384:bo0mse",
+    "kind": "text",
+    "value": "/",
+    "original": "/",
+    "source": "components/FlexCarousel.tsx",
+    "route": ""
+  },
+  {
+    "id": "80951c25a37a:8w4luo",
+    "kind": "text",
+    "value": "%",
+    "original": "%",
+    "source": "components/3d/scenes/Scene.tsx",
+    "route": ""
+  },
+  {
+    "id": "6d730bee8b30:1krh2ro",
+    "kind": "text",
+    "value": "Loading 3D scene...",
+    "original": "Loading 3D scene...",
+    "source": "components/3d/scenes/Scene.tsx",
+    "route": ""
+  },
+  {
+    "id": "066228ab2a85:1wcoose",
+    "kind": "text",
+    "value": "3D Experience",
+    "original": "3D Experience",
+    "source": "components/3d/scenes/Scene.tsx",
+    "route": ""
+  },
+  {
+    "id": "0b7325237677:1l9o5hw",
+    "kind": "text",
+    "value": "Enable WebGL for the full experience",
+    "original": "Enable WebGL for the full experience",
+    "source": "components/3d/scenes/Scene.tsx",
+    "route": ""
+  },
+  {
+    "id": "618e92cd8af2:7mtahs",
+    "kind": "text",
+    "value": "Tell us what you have in mind.",
+    "original": "Tell us what you have in mind.",
+    "source": "components/contact/ContactCard.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "b04382017b78:k3rrr8",
+    "kind": "text",
+    "value": "A rough idea is a great place to start.",
+    "original": "A rough idea is a great place to start.",
+    "source": "components/contact/ContactCard.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "b7ad434e7239:href:s8dz2o",
+    "kind": "link",
+    "value": "mailto:neuvohaus@gmail.com",
+    "original": "mailto:neuvohaus@gmail.com",
+    "source": "components/contact/ContactCard.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "a4ed29d3eac5:1xaypvv",
+    "kind": "text",
+    "value": "Start a conversation",
+    "original": "Start a conversation",
+    "source": "components/contact/ContactCard.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "84440d1b7349:1yfzh5a",
+    "kind": "text",
+    "value": "neuvohaus@gmail.com",
+    "original": "neuvohaus@gmail.com",
+    "source": "components/contact/ContactCard.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "cedb4bd17b71:14robfs",
+    "kind": "text",
+    "value": "04 / Beyond the inbox",
+    "original": "04 / Beyond the inbox",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "2849421ea486:189i1x3",
+    "kind": "text",
+    "value": "Keep in",
+    "original": "Keep in",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "dda0e15cc33a:yydtur",
+    "kind": "text",
+    "value": "good company.",
+    "original": "good company.",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "362d51e2ecb0:1skyqv2",
+    "kind": "text",
+    "value": "Follow the work, the ideas, and everything in between.",
+    "original": "Follow the work, the ideas, and everything in between.",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "bb83df2b89b6:href:158gda0",
+    "kind": "link",
+    "value": "https://www.instagram.com/neuvohaus/",
+    "original": "https://www.instagram.com/neuvohaus/",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "ed73bd520eec:4bnti3",
+    "kind": "text",
+    "value": "Instagram",
+    "original": "Instagram",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "7be8a34c9d7e:fmmkbe",
+    "kind": "text",
+    "value": " (opens in a new tab)",
+    "original": " (opens in a new tab)",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "cd9a34e13d9e:href:11a5reg",
+    "kind": "link",
+    "value": "https://www.linkedin.com/company/neuvohaus/",
+    "original": "https://www.linkedin.com/company/neuvohaus/",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "4ad095465938:d4yke7",
+    "kind": "text",
+    "value": "LinkedIn",
+    "original": "LinkedIn",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "cc1ca7ab7c75:fmmkbe",
+    "kind": "text",
+    "value": " (opens in a new tab)",
+    "original": " (opens in a new tab)",
+    "source": "components/contact/ContactSocials.tsx",
+    "route": "/contact"
+  },
+  {
+    "id": "3bef233e1088:6rufaa",
+    "kind": "text",
+    "value": "Join Our Community",
+    "original": "Join Our Community",
+    "source": "components/events/CommunityCta.tsx",
+    "route": ""
+  },
+  {
+    "id": "63b20c7c6c41:src:1n3duln",
+    "kind": "asset",
+    "value": "/images/events/discord.svg",
+    "original": "/images/events/discord.svg",
+    "source": "components/events/CommunityCta.tsx",
+    "route": ""
+  },
+  {
+    "id": "1150c6f07629:et527x",
+    "kind": "text",
+    "value": "TODO",
+    "original": "TODO",
+    "source": "components/events/EventQrPanel.tsx",
+    "route": ""
+  },
+  {
+    "id": "f827cdadf6e0:nylcvl",
+    "kind": "text",
+    "value": "QR asset pending",
+    "original": "QR asset pending",
+    "source": "components/events/EventQrPanel.tsx",
+    "route": ""
+  },
+  {
+    "id": "2be29cc853eb:107ze07",
+    "kind": "text",
+    "value": "Scan this QR",
+    "original": "Scan this QR",
+    "source": "components/events/EventQrPanel.tsx",
+    "route": ""
+  },
+  {
+    "id": "da9ea6e21b73:src:1ntekp9",
+    "kind": "asset",
+    "value": "/images/events/arrow-right.svg",
+    "original": "/images/events/arrow-right.svg",
+    "source": "components/events/FeaturedEventCard.tsx",
+    "route": ""
+  },
+  {
+    "id": "19becf33ce39:src:k53vjj",
+    "kind": "asset",
+    "value": "/videos/hero-wave-v2.mp4",
+    "original": "/videos/hero-wave-v2.mp4",
+    "source": "components/hero/HeroShapesV2.tsx",
+    "route": "/"
+  },
+  {
+    "id": "e5f1e77493ec:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "a5eb232f11d0:i48dmg",
+    "kind": "text",
+    "value": "Neuvo",
+    "original": "Neuvo",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "ae08e0d676c9:n0mxf2",
+    "kind": "text",
+    "value": "Home",
+    "original": "Home",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "7b1323a3365c:q3k4g",
+    "kind": "text",
+    "value": "Our Story",
+    "original": "Our Story",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "6677229e7216:1oz7yps",
+    "kind": "text",
+    "value": "Work",
+    "original": "Work",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "a5f4a2ba3f6d:w3fq2r",
+    "kind": "text",
+    "value": "Contact",
+    "original": "Contact",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "03d4c628dadf:n0mxf2",
+    "kind": "text",
+    "value": "Home",
+    "original": "Home",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "4cc03f6a1c77:q3k4g",
+    "kind": "text",
+    "value": "Our Story",
+    "original": "Our Story",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "739d827067f9:1oz7yps",
+    "kind": "text",
+    "value": "Work",
+    "original": "Work",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "16d201adc9d2:w3fq2r",
+    "kind": "text",
+    "value": "Contact",
+    "original": "Contact",
+    "source": "components/layout/Header.tsx",
+    "route": ""
+  },
+  {
+    "id": "93aa7779ca31:src:1lhdhxu",
+    "kind": "asset",
+    "value": "/icons/close.png",
+    "original": "/icons/close.png",
+    "source": "components/layout/MenuTab.tsx",
+    "route": ""
+  },
+  {
+    "id": "751fcafea062:1r4e0rk",
+    "kind": "text",
+    "value": "Site navigation",
+    "original": "Site navigation",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "a6039dbbd0fc:href:bo0mse",
+    "kind": "link",
+    "value": "/",
+    "original": "/",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "21b89306db21:src:1svzhvb",
+    "kind": "asset",
+    "value": "/images/nav/neuvo-logo-light.svg",
+    "original": "/images/nav/neuvo-logo-light.svg",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "c1fd922ad924:src:pg2kyy",
+    "kind": "asset",
+    "value": "/images/nav/nav-visual.png",
+    "original": "/images/nav/nav-visual.png",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "1f83578725c3:y7f03",
+    "kind": "text",
+    "value": "Ready to launch an intelligent experience?",
+    "original": "Ready to launch an intelligent experience?",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "556e33f42648:href:1s0jt2q",
+    "kind": "link",
+    "value": "https://neuvo.ranax.co/",
+    "original": "https://neuvo.ranax.co/",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "a5f154631253:hwrt7o",
+    "kind": "text",
+    "value": "Let’s talk",
+    "original": "Let’s talk",
+    "source": "components/layout/NavOverlay.tsx",
+    "route": ""
+  },
+  {
+    "id": "07c69b18dc86:7065cr",
+    "kind": "text",
+    "value": "“",
+    "original": "“",
+    "source": "components/reviews/ReviewContent.tsx",
+    "route": ""
+  },
+  {
+    "id": "1740fb5a2095:epvmrc",
+    "kind": "text",
+    "value": "Testimonial ",
+    "original": "Testimonial ",
+    "source": "components/reviews/ReviewCarousel.tsx",
+    "route": ""
+  },
+  {
+    "id": "b245540f9eb4:13swzc6",
+    "kind": "text",
+    "value": " of ",
+    "original": " of ",
+    "source": "components/reviews/ReviewCarousel.tsx",
+    "route": ""
+  },
+  {
+    "id": "282e8c36f16f:n8x5r5",
+    "kind": "text",
+    "value": "The Community",
+    "original": "The Community",
+    "source": "components/sections/RecentEvents.tsx",
+    "route": "/"
+  },
+  {
+    "id": "2e889ba00b65:3t3pdq",
+    "kind": "text",
+    "value": "Pulse",
+    "original": "Pulse",
+    "source": "components/sections/RecentEvents.tsx",
+    "route": "/"
+  },
+  {
+    "id": "83e332beaad3:href:corbdx",
+    "kind": "link",
+    "value": "#recent-events",
+    "original": "#recent-events",
+    "source": "components/sections/RecentEvents.tsx",
+    "route": "/"
+  },
+  {
+    "id": "1ae0d5abe868:1hwazhh",
+    "kind": "text",
+    "value": "View Past Events",
+    "original": "View Past Events",
+    "source": "components/sections/RecentEvents.tsx",
+    "route": "/"
+  },
+  {
+    "id": "a47d85c856d8:src:zu8d0a",
+    "kind": "asset",
+    "value": "/images/events/arrow.svg",
+    "original": "/images/events/arrow.svg",
+    "source": "components/sections/RecentEvents.tsx",
+    "route": "/"
+  },
+  {
+    "id": "084557c0a0fe:6kndir",
+    "kind": "text",
+    "value": "Loading...",
+    "original": "Loading...",
+    "source": "components/ui/Button.tsx",
+    "route": ""
+  },
+  {
+    "id": "9d71cab101d4:1l0xxoj",
+    "kind": "text",
+    "value": "Close",
+    "original": "Close",
+    "source": "components/ui/dialog.tsx",
+    "route": ""
+  },
+  {
+    "id": "aebbb5d703fa:1l0xxoj",
+    "kind": "text",
+    "value": "Close",
+    "original": "Close",
+    "source": "components/ui/sheet.tsx",
+    "route": ""
+  },
+  {
+    "id": "3a8b62199ba3:5uaj36",
+    "kind": "text",
+    "value": "Incredible devs",
+    "original": "Incredible devs",
+    "source": "components/why-us/Capabilities.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "92b54aeb3de6:1syn2d4",
+    "kind": "text",
+    "value": "you can count on.",
+    "original": "you can count on.",
+    "source": "components/why-us/Capabilities.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "b9a9eb1a33c9:1wxn2lv",
+    "kind": "text",
+    "value": "We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches.",
+    "original": "We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches.",
+    "source": "components/why-us/Capabilities.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "27de46157ef8:ddzca2",
+    "kind": "text",
+    "value": "03 Client Reviews",
+    "original": "03 Client Reviews",
+    "source": "components/why-us/Reviews.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "d0a88cd7f271:ss6brx",
+    "kind": "text",
+    "value": "Proof that we Deliver,",
+    "original": "Proof that we Deliver,",
+    "source": "components/why-us/Reviews.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "b12cc971e632:xh5z5s",
+    "kind": "text",
+    "value": "Straight Up",
+    "original": "Straight Up",
+    "source": "components/why-us/Reviews.tsx",
+    "route": "/why-us"
+  },
+  {
+    "id": "a868a08c3fb5:1fc3dj1",
+    "kind": "text",
+    "value": "view project",
+    "original": "view project",
+    "source": "components/works/WorksCursor.tsx",
+    "route": ""
+  }
+]

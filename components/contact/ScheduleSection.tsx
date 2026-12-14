@@ -1,3 +1,5 @@
+
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import { BookingCalendar } from './BookingCalendar'
 
@@ -10,16 +12,16 @@ export function ScheduleSection() {
   return (
     <section className="contact-schedule" id="schedule" aria-labelledby="schedule-heading">
       <header className="contact-schedule__heading">
-        <p className="contact-schedule__label">02 / A little face time</p>
-        <h2 id="schedule-heading">Make room for<br /><em>a conversation.</em></h2>
-        <p>Pick a time. Bring your ideas. Let&rsquo;s talk about what comes next.</p>
+        <p className="contact-schedule__label"><SiteText id="98f355e592ad" value={"02 / A little face time"} source="components/contact/ScheduleSection.tsx"/></p>
+        <h2 id="schedule-heading"><SiteText id="91b1ba66f3ea" value={"Make room for"} source="components/contact/ScheduleSection.tsx"/><br /><em><SiteText id="43cc140a5c49" value={"a conversation."} source="components/contact/ScheduleSection.tsx"/></em></h2>
+        <p><SiteText id="7b8b6c1048df" value={"Pick a time. Bring your ideas. Let’s talk about what comes next."} source="components/contact/ScheduleSection.tsx"/></p>
       </header>
       {valid ? <BookingCalendar eventPath={eventPath} /> : (
         <div className="contact-schedule__pending">
           <span className="contact-schedule__icon" aria-hidden="true"><CalendarDays size={32} strokeWidth={1.5} /></span>
-          <h3>A conversation worth making time for.</h3>
-          <p>Online booking is coming soon.<br />For now, email us to arrange a call.</p>
-          <a href="mailto:neuvohaus@gmail.com">Arrange a call <ArrowUpRight size={20} aria-hidden="true" /></a>
+          <h3><SiteText id="5a226da3ab84" value={"A conversation worth making time for."} source="components/contact/ScheduleSection.tsx"/></h3>
+          <p><SiteText id="9eeef30ba013" value={"Online booking is coming soon."} source="components/contact/ScheduleSection.tsx"/><br /><SiteText id="1d02ddc3ca74" value={"For now, email us to arrange a call."} source="components/contact/ScheduleSection.tsx"/></p>
+          <SiteElement component={"a"} cmsId="dac046eeefb3" cmsSource="components/contact/ScheduleSection.tsx" href="mailto:neuvohaus@gmail.com"><SiteText id="3b82c3faa5c3" value={"Arrange a call "} source="components/contact/ScheduleSection.tsx"/><ArrowUpRight size={20} aria-hidden="true" /></SiteElement>
         </div>
       )}
     </section>

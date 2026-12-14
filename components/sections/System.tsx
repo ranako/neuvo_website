@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { SystemBackground } from '@/components/system/SystemBackground'
 import { SystemGraph } from '@/components/system/SystemGraph'
@@ -67,8 +69,7 @@ export function System() {
             BADGE_SIZE
           )}
         >
-          02 Our System
-        </p>
+          <SiteText id="401f8cdff213" value={"02 Our System"} source="components/sections/System.tsx"/></p>
 
         {/*
           Heading left, paragraph right — the approved composition. Below `lg`
@@ -88,9 +89,8 @@ export function System() {
               'leading-[1.1]'
             )}
           >
-            At the Intersection of
-            <br />
-            <span className="text-[var(--neuvo-red)]">Product and Brand</span>
+            <SiteText id="a68bf54bab7d" value={"At the Intersection of"} source="components/sections/System.tsx"/><br />
+            <span className="text-[var(--neuvo-red)]"><SiteText id="7f68632578d1" value={"Product and Brand"} source="components/sections/System.tsx"/></span>
           </h2>
 
           {/* Paragraph (0:384) */}
@@ -101,11 +101,7 @@ export function System() {
               'leading-[1.5]'
             )}
           >
-            With over 15 years of experience in the industry, our offerings have
-            evolved into a set of services that complement each other and allow
-            us to design, develop, implement, maintain, and extend a consistent
-            experience across all touchpoints
-          </p>
+            <SiteText id="b6c57dd85ee9" value={"With over 15 years of experience in the industry, our offerings have evolved into a set of services that complement each other and allow us to design, develop, implement, maintain, and extend a consistent experience across all touchpoints"} source="components/sections/System.tsx"/></p>
         </div>
       </div>
 

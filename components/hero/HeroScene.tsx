@@ -1,4 +1,6 @@
 "use client"
+import { SiteText } from '@/components/studio/SiteContent'
+
 import { useEffect, useRef } from 'react'
 
 export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
@@ -26,6 +28,6 @@ export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
   hero.addEventListener('click',click)
   return()=>{observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);hero.removeEventListener('click',click)}
  },[])
- return <><iframe ref={frame} className={modelOnly ? 'story-intro__model' : 'hero-imported-scene'} src={`/hero-scene/index.html${modelOnly ? '?model-only=1' : ''}`} title="Neuvo Haus champagne chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="scene-spin-access" onClick={spin} aria-label="Spin the Neuvo 3D logo" /><span className="scene-spin-caption" aria-hidden="true">Click to spin</span></>
+ return <><iframe ref={frame} className={modelOnly ? 'story-intro__model' : 'hero-imported-scene'} src={`/hero-scene/index.html${modelOnly ? '?model-only=1' : ''}`} title="Neuvo Haus champagne chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="scene-spin-access" onClick={spin} aria-label="Spin the Neuvo 3D logo" /><span className="scene-spin-caption" aria-hidden="true"><SiteText id="e2fe023a5117" value={"Click to spin"} source="components/hero/HeroScene.tsx"/></span></>
 }
 

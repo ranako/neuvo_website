@@ -1,4 +1,6 @@
 "use client"
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
@@ -76,15 +78,15 @@ export function Capabilities() {
     <section id="capabilities" className="capability-flex" data-fallback={fallback} ref={sectionRef} aria-labelledby="capability-title">
       <div className="capability-flex__stage" ref={stageRef}>
         <header className="capability-flex__heading" ref={headingRef}>
-          <h2 id="capability-title">Incredible devs<br /><span>you can count on.</span></h2>
-          <p>We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches.</p>
+          <h2 id="capability-title"><SiteText id="3a8b62199ba3" value={"Incredible devs"} source="components/why-us/Capabilities.tsx"/><br /><span><SiteText id="92b54aeb3de6" value={"you can count on."} source="components/why-us/Capabilities.tsx"/></span></h2>
+          <p><SiteText id="b9a9eb1a33c9" value={"We step in on high-stakes projects where execution can’t fail, from rebrands and marketing campaigns to product launches."} source="components/why-us/Capabilities.tsx"/></p>
         </header>
         {fallback ? (
           <div className="capability-flex__fallback">
             {capabilities.map((item, index) => (
               <article key={item.image}>
-                <img src={items[index].src} alt={items[index].alt} width={1536} height={1024} loading="lazy" />
-                <div><h3>{item.title}</h3><p>{item.description}</p></div>
+                <SiteElement cmsInstance={item.image} component={"img"} cmsId="7d9cdb4e72c6" cmsSource="components/why-us/Capabilities.tsx" src={items[index].src} alt={items[index].alt} width={1536} height={1024} loading="lazy" />
+                <div><h3><SiteText id="e53fbbe9c0a4" value={item.title} source="components/why-us/Capabilities.tsx"/></h3><p><SiteText id="af1a7672e1fc" value={item.description} source="components/why-us/Capabilities.tsx"/></p></div>
               </article>
             ))}
           </div>
@@ -126,7 +128,7 @@ export function Capabilities() {
             </div>
             <div className="capability-flex__bottom">
               <button type="button" aria-label="Previous capability" onClick={() => controllerRef.current?.previous()}><ChevronLeft size={18} strokeWidth={1.5} /></button>
-              <p id="capability-active-description">{capabilities[active].description}</p>
+              <p id="capability-active-description"><SiteText id="0e32c50cfcb0" value={capabilities[active].description} source="components/why-us/Capabilities.tsx"/></p>
               <button type="button" aria-label="Next capability" onClick={() => controllerRef.current?.next()}><ChevronRight size={18} strokeWidth={1.5} /></button>
             </div>
           </>

@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { forwardRef, useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
@@ -33,11 +35,11 @@ export const ProjectCard = forwardRef<HTMLButtonElement, { project: Project } & 
         <div className="work-glass" ref={surface}>
         <div className="work-art">
           <div className="work-art-drift">
-            <Image src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width: 767px) 90vw, 65vw" className="object-cover" />
+            <SiteElement component={Image} cmsId="4f5a4ba76061" cmsSource="components/works/ProjectCard.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width: 767px) 90vw, 65vw" className="object-cover" />
           </div>
         </div>
         <div className="work-caption">
-          <div><h3>{project.title}</h3><p>{project.subtitle.replace(' - ', ' / ').replace(' ,', ', ')}</p></div>
+          <div><h3><SiteText id="75fea6f51efe" value={project.title} source="components/works/ProjectCard.tsx"/></h3><p><SiteText id="35f861a8832e" value={project.subtitle.replace(' - ', ' / ').replace(' ,', ', ')} source="components/works/ProjectCard.tsx"/></p></div>
           <span className="work-open" aria-hidden="true"><ArrowUpRight size={24} weight="regular" /></span>
         </div>
         </div>

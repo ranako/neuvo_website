@@ -1,4 +1,6 @@
 "use client"
+import { SiteText } from '@/components/studio/SiteContent'
+
 import { useEffect, useRef, useState } from 'react'
 import { services, type ServiceId } from './services'
 
@@ -30,7 +32,7 @@ export function ServicePicker({ active, onSelect }: { active: ServiceId; onSelec
             setInstant(event.detail === 0)
             onSelect(service.id, event.detail === 0)
             if (event.detail > 0) { event.currentTarget.blur(); setExpanded(true) }
-          }}><span>{service.label}</span></button> })}
+          }}><span><SiteText id="d109b9667d53" value={service.label} source="components/pricing/ServicePicker.tsx"/></span></button> })}
       </div>
       <button className="pricing-service-picker__handle" type="button" aria-label="Choose pricing service" aria-expanded={expanded} aria-controls="pricing-service-options"
         onClick={event => { if (event.detail > 0) event.currentTarget.blur(); setExpanded(true) }}>

@@ -1,4 +1,4 @@
-/* Our Story: an editorial counterpart to the ivory homepage. */
+/* Our Story:an editorial counterpart to the ivory homepage. */
 .story-page { background:var(--neuvo-paper); color:var(--neuvo-text); }
 .story-intro,.story-disciplines,.story-page .story-faq { font-family:var(--font-story),sans-serif; }
 .story-kicker { margin:0 0 24px; font-size:11px; line-height:1.4; font-weight:500; letter-spacing:.07em; text-transform:uppercase; color:#4e5348; }
@@ -147,7 +147,7 @@
 .story-intro a:focus-visible { outline:2px solid var(--neuvo-olive); outline-offset:6px; }
 #story-origin-title { scroll-margin-top:96px; }
 /* One precise pointer, with a different mark for each chapter. */
-.story-pointer .story-cursor-hero { width:38px; height:38px; color:#46513a; border:1px solid #46513a88; background:#e8e4dbcc; }
+.story-pointer .story-cursor-hero { width:38px; height:38px; color:var(--neuvo-olive,#46513a); border:1px solid #46513a88; background:#e8e4dbcc; }
 .story-pointer .story-cursor-expertise { width:36px; min-width:36px; height:36px; padding:0; border:1px solid #46513a88; border-radius:7px; background:#30392b; color:#f2d5aa; box-shadow:none; }
 .story-pointer .story-cursor-expertise [data-pointer-label] { position:absolute; left:calc(100% + 12px); top:50%; padding:8px 12px; background:#30392b; color:#eeeae1; border-radius:6px; }
 .story-pointer .story-cursor-founders { width:38px; min-width:38px; height:38px; color:#f2d5aa; border-color:#f2d5aa88; background:#272f23dd; }

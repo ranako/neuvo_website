@@ -1,4 +1,6 @@
 'use client'
+import { SiteElement } from '@/components/studio/SiteContent'
+
 
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
@@ -48,7 +50,7 @@ export function MenuTab({
       >
         {isClose ? (
           // Figma `close 2` (0:80) — 19x19, exported at 512px so it stays crisp.
-          <Image src="/icons/close.png" alt="" width={19} height={19} className="size-[19px]" />
+          <SiteElement component={Image} cmsId="93aa7779ca31" cmsSource="components/layout/MenuTab.tsx" src="/icons/close.png" alt="" width={19} height={19} className="size-[19px]" />
         ) : (
           <>
             <span className="block h-[2px] w-[22px] rounded-full bg-[var(--neuvo-paper)]" />

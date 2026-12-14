@@ -1,4 +1,6 @@
 "use client"
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -90,42 +92,42 @@ export function PricingPlans() {
   return (
     <section ref={section} className="pricing-plans" id="plans" aria-labelledby="plans-heading">
       <div className="pricing-currency">
-        <h2>Select Your Currency</h2>
+        <h2><SiteText id="de0355d01830" value={"Select Your Currency"} source="components/pricing/PricingPlans.tsx"/></h2>
         <div role="group" aria-label="Pricing currency">
           {(['USD', 'INR', 'GBP'] as const).map(code => (
             <button key={code} type="button" aria-pressed={currency === code} onClick={() => setCurrency(code)}>
-              {code === 'USD' ? '$' : code === 'GBP' ? '\u00a3' : '\u20b9'} {code}
+              <SiteText id="492e2930c58e" value={code === 'USD' ? '$' : code === 'GBP' ? '\u00a3' : '\u20b9'} source="components/pricing/PricingPlans.tsx"/> <SiteText id="a11ebbdfb95e" value={code} source="components/pricing/PricingPlans.tsx"/>
             </button>
           ))}
         </div>
       </div>
       <p className="pricing-currency__notice" role="status">
-        {currency === 'INR' ? 'Prices shown in Indian rupees.' : rates[currency] ? `Approximate ${currency} equivalents${rateDate ? ` at reference rates dated ${rateDate}` : ''}. Final quote confirmed before booking.` : rateError ? 'Exchange rates could not load. Choose INR or try again.' : 'Loading reference exchange rates...'}
-        {rateError && currency !== 'INR' && <button type="button" onClick={() => setRetry(value => value + 1)}>Retry</button>}
+        <SiteText id="4ac0d53ff1ea" value={currency === 'INR' ? 'Prices shown in Indian rupees.' : rates[currency] ? `Approximate ${currency} equivalents${rateDate ? ` at reference rates dated ${rateDate}` : ''}. Final quote confirmed before booking.` : rateError ? 'Exchange rates could not load. Choose INR or try again.' : 'Loading reference exchange rates...'} source="components/pricing/PricingPlans.tsx"/>
+        {rateError && currency !== 'INR' && <button type="button" onClick={() => setRetry(value => value + 1)}><SiteText id="c10d3f95896b" value={"Retry"} source="components/pricing/PricingPlans.tsx"/></button>}
       </p>
       <ServicePicker active={serviceId} onSelect={changeService} />
       <div className="pricing-plans__service">
       <header className="pricing-plans__heading">
-        <h2 id="plans-heading" aria-live="polite">{service.title}</h2>
-        <p>{service.description}</p>
-        {service.estimated && <p className="pricing-plans__estimate">Illustrative starting estimates. Scope and final pricing confirmed after consultation.</p>}
+        <h2 id="plans-heading" aria-live="polite"><SiteText id="6cada5beb5e1" value={service.title} source="components/pricing/PricingPlans.tsx"/></h2>
+        <p><SiteText id="a0758a852fcc" value={service.description} source="components/pricing/PricingPlans.tsx"/></p>
+        {service.estimated && <p className="pricing-plans__estimate"><SiteText id="f4a5f1f9a050" value={"Illustrative starting estimates. Scope and final pricing confirmed after consultation."} source="components/pricing/PricingPlans.tsx"/></p>}
       </header>
       <div className="pricing-plans__grid">
         {plans.map((plan, index) => (
           <article className={`pricing-plan ${index === 1 ? 'pricing-plan--recommended' : ''}`} key={plan.name} aria-labelledby={`plan-${index}`}>
-            {index === 1 && <div className="pricing-plan__recommendation"><Zap size={14} aria-hidden="true" />Most Recommended</div>}
+            {index === 1 && <div className="pricing-plan__recommendation"><Zap size={14} aria-hidden="true" /><SiteText id="c38d3d45c3e7" value={"Most Recommended"} source="components/pricing/PricingPlans.tsx"/></div>}
             <div className="pricing-plan__body">
-              <header className="pricing-plan__head"><h3 id={`plan-${index}`}>{plan.name}</h3><p>{plan.description}</p></header>
+              <header className="pricing-plan__head"><h3 id={`plan-${index}`}><SiteText id="15a8ffb3b206" value={plan.name} source="components/pricing/PricingPlans.tsx"/></h3><p><SiteText id="23ab8ac7cb1e" value={plan.description} source="components/pricing/PricingPlans.tsx"/></p></header>
               <div className="pricing-plan__content">
-                <p className="pricing-plan__price">{service.estimated && <span className="pricing-plan__from">From </span>}{formatPrice(plan.price)}</p>
+                <p className="pricing-plan__price">{service.estimated && <span className="pricing-plan__from"><SiteText id="db5307bd9231" value={"From "} source="components/pricing/PricingPlans.tsx"/></span>}<SiteText id="8b96462e7444" value={formatPrice(plan.price)} source="components/pricing/PricingPlans.tsx"/></p>
                 <ul>{service.features.map((feature, featureIndex) => {
                   const included = featureIndex < plan.included
                   return <li key={feature} data-included={included}>
                     {included ? <Check size={16} strokeWidth={2} aria-hidden="true" /> : <Minus size={16} aria-hidden="true" />}
-                    <span>{feature}<span className="sr-only">{included ? ', included' : ', not included'}</span></span>
+                    <span><SiteText id="a9d9cdc34539" value={feature} source="components/pricing/PricingPlans.tsx"/><span className="sr-only"><SiteText id="8587b737b920" value={included ? ', included' : ', not included'} source="components/pricing/PricingPlans.tsx"/></span></span>
                   </li>
                 })}</ul>
-                <Link href={`/contact#schedule`} className="pricing-plan__cta" aria-label={`Get started with ${plan.name}`}><span>Get Started</span><ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></Link>
+                <SiteElement cmsInstance={plan.name} component={Link} cmsId="ce1045f9862f" cmsSource="components/pricing/PricingPlans.tsx" href={`/contact#schedule`} className="pricing-plan__cta" aria-label={`Get started with ${plan.name}`}><span><SiteText id="b33c6e538af3" value={"Get Started"} source="components/pricing/PricingPlans.tsx"/></span><ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></SiteElement>
               </div>
             </div>
           </article>

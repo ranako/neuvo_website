@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 import { useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -28,11 +30,11 @@ export function WorkGallery() {
  },[])
  return <div ref={root} className="work-gallery work-gallery--programmes"><ContactCursor variant="work" />
   <section className="work-hero" aria-labelledby="work-heading">
-   <header className="work-hero__brand"><Link href="/" aria-label="Neuvo Haus home"><Image src="/images/hero/neuvo-logo.svg" alt="Neuvo Haus" width={140} height={42} priority /></Link></header>
-   <div className="work-hero__copy"><p>Neuvo Haus / The work index</p><h1 id="work-heading">A body<br />of <span>work.</span></h1><p className="work-hero__edition">Identity. Interaction. A little instinct.</p></div>
+   <header className="work-hero__brand"><SiteElement component={Link} cmsId="76ea40fc08a0" cmsSource="components/work/WorkGallery.tsx" href="/" aria-label="Neuvo Haus home"><SiteElement component={Image} cmsId="10fe25d1783d" cmsSource="components/work/WorkGallery.tsx" src="/images/hero/neuvo-logo.svg" alt="Neuvo Haus" width={140} height={42} priority /></SiteElement></header>
+   <div className="work-hero__copy"><p><SiteText id="7954f763cb6d" value={"Neuvo Haus / The work index"} source="components/work/WorkGallery.tsx"/></p><h1 id="work-heading"><SiteText id="28608b44298e" value={"A body"} source="components/work/WorkGallery.tsx"/><br /><SiteText id="7ca36eff50fe" value={"of "} source="components/work/WorkGallery.tsx"/><span><SiteText id="ad24d9b784a3" value={"work."} source="components/work/WorkGallery.tsx"/></span></h1><p className="work-hero__edition"><SiteText id="19cf4e854e55" value={"Identity. Interaction. A little instinct."} source="components/work/WorkGallery.tsx"/></p></div>
    <ContactHeroMark />
-   <div className="work-hero__aside"><span>A shared point of view</span><p>Built from curiosity.<br /><em>Made with intent.</em></p><p className="work-hero__description">Brand identities, interfaces and digital places. Different ways to bring a clear idea into the world.</p><a href="#branding">Explore the collection <ArrowDownRight size={18} /></a></div>
-   <nav className="work-hero__disciplines" aria-label="Explore work by programme"><p><span>Five disciplines. Find your direction.</span><WorkRoute /></p><div>{WORK_PROGRAMMES.map((category,index)=>{const Icon=icons[index];return <a href={`#${category.id}`} key={category.id}><span>0{index+1}</span><Icon size={17} aria-hidden="true" /><span>{category.short}</span><ArrowDownRight size={15} aria-hidden="true" /></a>})}</div></nav>
+   <div className="work-hero__aside"><span><SiteText id="63b4b8bd95a6" value={"A shared point of view"} source="components/work/WorkGallery.tsx"/></span><p><SiteText id="7984234a13a4" value={"Built from curiosity."} source="components/work/WorkGallery.tsx"/><br /><em><SiteText id="386e09e25e89" value={"Made with intent."} source="components/work/WorkGallery.tsx"/></em></p><p className="work-hero__description"><SiteText id="4f421720009d" value={"Brand identities, interfaces and digital places. Different ways to bring a clear idea into the world."} source="components/work/WorkGallery.tsx"/></p><SiteElement component={"a"} cmsId="480ce98d7097" cmsSource="components/work/WorkGallery.tsx" href="#branding"><SiteText id="660b02ffff46" value={"Explore the collection "} source="components/work/WorkGallery.tsx"/><ArrowDownRight size={18} /></SiteElement></div>
+   <nav className="work-hero__disciplines" aria-label="Explore work by programme"><p><span><SiteText id="db8a5e769e2e" value={"Five disciplines. Find your direction."} source="components/work/WorkGallery.tsx"/></span><WorkRoute /></p><div>{WORK_PROGRAMMES.map((category,index)=>{const Icon=icons[index];return <SiteElement cmsInstance={category.id} component={"a"} cmsId="bfa021e01aa9" cmsSource="components/work/WorkGallery.tsx" href={`#${category.id}`} key={category.id}><span><SiteText id="f874eb1b2b0f" value={"0"} source="components/work/WorkGallery.tsx"/>{index+1}</span><Icon size={17} aria-hidden="true" /><span><SiteText id="b67224630b75" value={category.short} source="components/work/WorkGallery.tsx"/></span><ArrowDownRight size={15} aria-hidden="true" /></SiteElement>})}</div></nav>
   </section>
   <WorkExhibition />
  </div>

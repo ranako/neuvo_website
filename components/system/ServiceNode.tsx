@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { memo } from 'react'
 import Link from 'next/link'
@@ -80,7 +82,7 @@ function ServiceNodeComponent({ node }: Props) {
             left edge, which would clip the cards away. */}
         {node.tier === 'core' ? <ServiceCards node={node} /> : null}
 
-        {node.tier === 'core' && SERVICE_PATHS[node.id] && <Link className="system-branding-link" href={`/services/${SERVICE_PATHS[node.id]}`} aria-label={`Explore ${node.label}`} />}
+        {node.tier === 'core' && SERVICE_PATHS[node.id] && <SiteElement component={Link} cmsId="b76891cad9fc" cmsSource="components/system/ServiceNode.tsx" className="system-branding-link" href={`/services/${SERVICE_PATHS[node.id]}`} aria-label={`Explore ${node.label}`} />}
         <span className="system-pill">
           {node.tier === 'core' ? (
             <>
@@ -100,7 +102,7 @@ function ServiceNodeComponent({ node }: Props) {
                     transitionDuration: `${TIMING.EXPAND}ms`,
                   }}
                 >
-                  <span className="pill-label">{node.label}</span>
+                  <span className="pill-label"><SiteText id="c21ff836fbc6" value={node.label} source="components/system/ServiceNode.tsx"/></span>
                 </span>
               </span>
 
@@ -111,7 +113,7 @@ function ServiceNodeComponent({ node }: Props) {
               </span>
             </>
           ) : (
-            <span className="pill-label">{node.label}</span>
+            <span className="pill-label"><SiteText id="bef9033da88f" value={node.label} source="components/system/ServiceNode.tsx"/></span>
           )}
         </span>
       </span>

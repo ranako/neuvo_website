@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
@@ -133,29 +135,29 @@ export function Works({variant='section'}:{variant?:'section'|'page'}) {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       {variant==='page'?<section ref={section} id="works" className="work-portfolio font-grotesk" aria-labelledby="portfolio-heading">
         <header className="portfolio-hero">
-          <Link className="portfolio-brand" href="/" aria-label="Neuvo Haus home"><Image src="/images/hero/neuvo-logo.svg" alt="Neuvo Haus" width={140} height={42} priority/></Link>
-          <p className="portfolio-eyebrow">Neuvo Haus / Selected work</p>
+          <SiteElement component={Link} cmsId="40fe4427ef9f" cmsSource="components/sections/Works.tsx" className="portfolio-brand" href="/" aria-label="Neuvo Haus home"><SiteElement component={Image} cmsId="db51217bc86e" cmsSource="components/sections/Works.tsx" src="/images/hero/neuvo-logo.svg" alt="Neuvo Haus" width={140} height={42} priority/></SiteElement>
+          <p className="portfolio-eyebrow"><SiteText id="6227283b655c" value={"Neuvo Haus / Selected work"} source="components/sections/Works.tsx"/></p>
           <div className="portfolio-hero-layout">
-            <h1 id="portfolio-heading"><span className="portfolio-heading-line"><span>Ideas, made</span></span><span className="portfolio-heading-line"><span>tangible.</span></span></h1>
-            <div className="portfolio-hero-note"><span className="portfolio-count">{String(PROJECTS.length).padStart(2,'0')}<small>Selected projects</small></span><p>Identity, digital and motion.<br/>Different expressions.<br/>One considered approach.</p></div>
+            <h1 id="portfolio-heading"><span className="portfolio-heading-line"><span><SiteText id="2bebc9829ee5" value={"Ideas, made"} source="components/sections/Works.tsx"/></span></span><span className="portfolio-heading-line"><span><SiteText id="70510a5f0ec0" value={"tangible."} source="components/sections/Works.tsx"/></span></span></h1>
+            <div className="portfolio-hero-note"><span className="portfolio-count"><SiteText id="80ead76e0572" value={String(PROJECTS.length).padStart(2,'0')} source="components/sections/Works.tsx"/><small><SiteText id="ae53100bf6c3" value={"Selected projects"} source="components/sections/Works.tsx"/></small></span><p><SiteText id="c019416d099f" value={"Identity, digital and motion."} source="components/sections/Works.tsx"/><br/><SiteText id="99102ff73e87" value={"Different expressions."} source="components/sections/Works.tsx"/><br/><SiteText id="905ace37d374" value={"One considered approach."} source="components/sections/Works.tsx"/></p></div>
           </div>
-          <div className="portfolio-directory"><span>From the first idea to the final detail.</span><a href="#work-collection">Explore the collection <ArrowDown size={19} aria-hidden="true"/></a></div>
+          <div className="portfolio-directory"><span><SiteText id="773cbbb0f05c" value={"From the first idea to the final detail."} source="components/sections/Works.tsx"/></span><SiteElement component={"a"} cmsId="59d1bc92a9cc" cmsSource="components/sections/Works.tsx" href="#work-collection"><SiteText id="bd9f486a2aa0" value={"Explore the collection "} source="components/sections/Works.tsx"/><ArrowDown size={19} aria-hidden="true"/></SiteElement></div>
         </header>
         <div id="work-collection" className="portfolio-collection" ref={track}>
           {PROJECTS.map((project,i)=><article className="portfolio-item" key={project.slug}>
-            <p className="portfolio-item-index"><span>{String(i+1).padStart(2,'0')} / {i===0?'In focus':'Selected project'}</span><span>Neuvo Haus</span></p>
+            <p className="portfolio-item-index"><span><SiteText id="525f74abf573" value={String(i+1).padStart(2,'0')} source="components/sections/Works.tsx"/> <SiteText id="c798ef61c955" value={" / "} source="components/sections/Works.tsx"/><SiteText id="c8e42d39dce0" value={i===0?'In focus':'Selected project'} source="components/sections/Works.tsx"/></span><span><SiteText id="5d7bc1d7414b" value={"Neuvo Haus"} source="components/sections/Works.tsx"/></span></p>
             {projectTrigger(project,i)}
           </article>)}
         </div>
-        <div className="portfolio-contact"><div><p className="portfolio-eyebrow">The next idea could be yours.</p><h2>Something in mind?<br/><span>Let’s give it shape.</span></h2></div><Link href="/contact">Start a conversation <ArrowUpRight size={24} aria-hidden="true"/></Link></div>
+        <div className="portfolio-contact"><div><p className="portfolio-eyebrow"><SiteText id="25587e21481b" value={"The next idea could be yours."} source="components/sections/Works.tsx"/></p><h2><SiteText id="11baa904fde9" value={"Something in mind?"} source="components/sections/Works.tsx"/><br/><span><SiteText id="1e20a8fb6f3c" value={"Let’s give it shape."} source="components/sections/Works.tsx"/></span></h2></div><SiteElement component={Link} cmsId="592b16f0ca79" cmsSource="components/sections/Works.tsx" href="/contact"><SiteText id="37cbac580503" value={"Start a conversation "} source="components/sections/Works.tsx"/><ArrowUpRight size={24} aria-hidden="true"/></SiteElement></div>
       </section>:<section ref={section} id="works" className="works-gallery works-depth works-exhibit font-grotesk" aria-labelledby="works-heading">
         <div className="works-sticky-stage">
         <header className="works-header">
-          <p><span className="works-status-dot"/> Selected work <span className="works-edition">/ The collection</span></p>
-          <div className="works-heading-row"><h2 id="works-heading">Ideas made<br/><span>tangible.</span></h2><p className="works-intro">A few different ways{' '}<br/>to make an idea matter.</p></div>
-          <div className="works-exhibit-counter" aria-hidden="true"><span>{String(active+1).padStart(2,'0')}</span><span>/ {String(PROJECTS.length).padStart(2,'0')}</span></div>
+          <p><span className="works-status-dot"/> <SiteText id="fa775e7e88e3" value={" Selected work "} source="components/sections/Works.tsx"/><span className="works-edition"><SiteText id="5f3f684ba644" value={"/ The collection"} source="components/sections/Works.tsx"/></span></p>
+          <div className="works-heading-row"><h2 id="works-heading"><SiteText id="b2e0ea488421" value={"Ideas made"} source="components/sections/Works.tsx"/><br/><span><SiteText id="5a95298a8064" value={"tangible."} source="components/sections/Works.tsx"/></span></h2><p className="works-intro"><SiteText id="17eaa7f40b90" value={"A few different ways"} source="components/sections/Works.tsx"/><SiteText id="fd967b8d688f" value={' '} source="components/sections/Works.tsx"/><br/><SiteText id="d832f99046f1" value={"to make an idea matter."} source="components/sections/Works.tsx"/></p></div>
+          <div className="works-exhibit-counter" aria-hidden="true"><span><SiteText id="6b4826bfab04" value={String(active+1).padStart(2,'0')} source="components/sections/Works.tsx"/></span><span><SiteText id="0f608af5f640" value={"/ "} source="components/sections/Works.tsx"/><SiteText id="113ed11449b4" value={String(PROJECTS.length).padStart(2,'0')} source="components/sections/Works.tsx"/></span></div>
           <nav className="works-exhibit-index" aria-label="Selected project index">
-            {PROJECTS.map((project,i)=><button key={project.slug} onClick={event=>showProject(i,event.detail===0)} aria-current={active===i?'true':undefined}><span>{String(i+1).padStart(2,'0')}</span><span>{project.title}</span><ArrowUpRight size={16} aria-hidden="true"/></button>)}
+            {PROJECTS.map((project,i)=><button key={project.slug} onClick={event=>showProject(i,event.detail===0)} aria-current={active===i?'true':undefined}><span><SiteText id="384e5d1271bf" value={String(i+1).padStart(2,'0')} source="components/sections/Works.tsx"/></span><span><SiteText id="b35ab15f04d7" value={project.title} source="components/sections/Works.tsx"/></span><ArrowUpRight size={16} aria-hidden="true"/></button>)}
           </nav>
         </header>
         <div className="works-depth-viewport"><div ref={track} className="works-track works-camera">
@@ -165,28 +167,28 @@ export function Works({variant='section'}:{variant?:'section'|'page'}) {
             </div>
           ))}
         </div></div>
-        <div className="works-footer"><span className="works-depth-note">Identity, digital & motion<span>Scroll to the next project</span></span><div className="works-depth-navigation"><button aria-label="Previous selected project" disabled={active === 0} onClick={event=>showProject(active-1,event.detail===0)}><ArrowLeft size={18}/></button><span aria-live="polite">{String(active+1).padStart(2,'0')}<small> / {String(PROJECTS.length).padStart(2,'0')}</small></span><button aria-label="Next selected project" disabled={active === PROJECTS.length-1} onClick={event=>showProject(active+1,event.detail===0)}><ArrowRight size={18}/></button></div><Link className="works-exhibit-all" href="/work">All selected work <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
+        <div className="works-footer"><span className="works-depth-note"><SiteText id="f0a5fdf78d11" value={"Identity, digital & motion"} source="components/sections/Works.tsx"/><span><SiteText id="7a4fa52c8f9a" value={"Scroll to the next project"} source="components/sections/Works.tsx"/></span></span><div className="works-depth-navigation"><button aria-label="Previous selected project" disabled={active === 0} onClick={event=>showProject(active-1,event.detail===0)}><ArrowLeft size={18}/></button><span aria-live="polite"><SiteText id="166d82001c2b" value={String(active+1).padStart(2,'0')} source="components/sections/Works.tsx"/><small> <SiteText id="6b293e3cab43" value={" / "} source="components/sections/Works.tsx"/><SiteText id="a426f1d51828" value={String(PROJECTS.length).padStart(2,'0')} source="components/sections/Works.tsx"/></small></span><button aria-label="Next selected project" disabled={active === PROJECTS.length-1} onClick={event=>showProject(active+1,event.detail===0)}><ArrowRight size={18}/></button></div><SiteElement component={Link} cmsId="4a2317889054" cmsSource="components/sections/Works.tsx" className="works-exhibit-all" href="/work"><SiteText id="00e4b5b6f2db" value={"All selected work "} source="components/sections/Works.tsx"/><ArrowUpRight size={18} aria-hidden="true"/></SiteElement></div>
         </div>
       </section>}
       <Dialog.Portal>
         <Dialog.Overlay className="work-overlay" />
         <Dialog.Content className="work-dialog work-detail font-grotesk" data-lenis-prevent onCloseAutoFocus={(event) => { event.preventDefault(); activeTrigger.current?.focus({ preventScroll: true }) }}>
-          <header className="work-detail-header"><span>Neuvo Haus / Selected work</span><span>{selected ? String(PROJECTS.findIndex(project=>project.slug===selected.slug)+1).padStart(2,'0') : '01'} / {String(PROJECTS.length).padStart(2,'0')}</span><Dialog.Close className="work-close" aria-label="Close project"><X size={20} weight="regular" /></Dialog.Close></header>
+          <header className="work-detail-header"><span><SiteText id="5c253f43f7fd" value={"Neuvo Haus / Selected work"} source="components/sections/Works.tsx"/></span><span><SiteText id="9eeb4044c568" value={selected ? String(PROJECTS.findIndex(project=>project.slug===selected.slug)+1).padStart(2,'0') : '01'} source="components/sections/Works.tsx"/> <SiteText id="2b1174eec2fc" value={" / "} source="components/sections/Works.tsx"/><SiteText id="1d8395f25d6e" value={String(PROJECTS.length).padStart(2,'0')} source="components/sections/Works.tsx"/></span><Dialog.Close className="work-close" aria-label="Close project"><X size={20} weight="regular" /></Dialog.Close></header>
           {selected && <div className="work-detail-layout">
-            <div className="work-dialog-art"><Image src={selected.image} alt={`${selected.title} project artwork`} fill sizes="(max-width: 767px) 94vw, 60vw" className="object-contain" /></div>
+            <div className="work-dialog-art"><SiteElement component={Image} cmsId="8957d4f962d6" cmsSource="components/sections/Works.tsx" src={selected.image} alt={`${selected.title} project artwork`} fill sizes="(max-width: 767px) 94vw, 60vw" className="object-contain" /></div>
             <div className="work-dialog-info">
-              <p className="work-detail-eyebrow">Project overview</p>
-              <Dialog.Title>{selected.title}</Dialog.Title>
-              <Dialog.Description>{selected.subtitle.replace(' - ', ' / ').replace(' ,', ', ')}</Dialog.Description>
+              <p className="work-detail-eyebrow"><SiteText id="06027e824a69" value={"Project overview"} source="components/sections/Works.tsx"/></p>
+              <Dialog.Title><SiteText id="7333a03f4705" value={selected.title} source="components/sections/Works.tsx"/></Dialog.Title>
+              <Dialog.Description><SiteText id="90a85ae43577" value={selected.subtitle.replace(' - ', ' / ').replace(' ,', ', ')} source="components/sections/Works.tsx"/></Dialog.Description>
               <div className="work-links">
                 {([
                   { label: 'GitHub', url: selected.githubUrl, icon: <GithubLogo size={20} /> },
                   { label: 'Behance', url: selected.behanceUrl, icon: <BehanceLogo size={20} /> },
                   { label: 'Live site', url: selected.liveUrl, icon: <Globe size={20} /> },
-                ]).filter(link => Boolean(link.url)).map(({ label, url, icon }) => url ? <a key={label} data-cursor-label={label === 'Live site' ? 'Site' : label} href={url} target="_blank" rel="noopener noreferrer">{label}<span className="work-link-icon" aria-hidden="true">{icon}</span></a> : <button key={label} type="button" aria-disabled="true" data-cursor-label={label === 'Live site' ? 'Site' : label} title={`${label} link has not been added`}>{label}<span className="work-link-icon" aria-hidden="true">{icon}</span></button>)}
+                ]).filter(link => Boolean(link.url)).map(({ label, url, icon }) => url ? <SiteElement cmsInstance={label} component={"a"} cmsId="e38107f2a989" cmsSource="components/sections/Works.tsx" key={label} data-cursor-label={label === 'Live site' ? 'Site' : label} href={url} target="_blank" rel="noopener noreferrer"><SiteText id="ef78283a6b18" value={label} source="components/sections/Works.tsx"/><span className="work-link-icon" aria-hidden="true">{icon}</span></SiteElement> : <button key={label} type="button" aria-disabled="true" data-cursor-label={label === 'Live site' ? 'Site' : label} title={`${label} link has not been added`}><SiteText id="fafc00a97830" value={label} source="components/sections/Works.tsx"/><span className="work-link-icon" aria-hidden="true">{icon}</span></button>)}
               </div>
-              {(!selected.githubUrl && !selected.behanceUrl && !selected.liveUrl) && <p className="work-link-note">External project links have not been added yet.</p>}
-              <div className="work-detail-navigation"><button aria-label="Previous project detail" disabled={PROJECTS.findIndex(project=>project.slug===selected.slug)===0} onClick={()=>setSelected(PROJECTS[PROJECTS.findIndex(project=>project.slug===selected.slug)-1])}><ArrowLeft size={18}/>Previous</button><button aria-label="Next project detail" disabled={PROJECTS.findIndex(project=>project.slug===selected.slug)===PROJECTS.length-1} onClick={()=>setSelected(PROJECTS[PROJECTS.findIndex(project=>project.slug===selected.slug)+1])}>Next<ArrowRight size={18}/></button></div>
+              {(!selected.githubUrl && !selected.behanceUrl && !selected.liveUrl) && <p className="work-link-note"><SiteText id="ffb9fa71b5c6" value={"External project links have not been added yet."} source="components/sections/Works.tsx"/></p>}
+              <div className="work-detail-navigation"><button aria-label="Previous project detail" disabled={PROJECTS.findIndex(project=>project.slug===selected.slug)===0} onClick={()=>setSelected(PROJECTS[PROJECTS.findIndex(project=>project.slug===selected.slug)-1])}><ArrowLeft size={18}/><SiteText id="2b5dd3dbc18c" value={"Previous"} source="components/sections/Works.tsx"/></button><button aria-label="Next project detail" disabled={PROJECTS.findIndex(project=>project.slug===selected.slug)===PROJECTS.length-1} onClick={()=>setSelected(PROJECTS[PROJECTS.findIndex(project=>project.slug===selected.slug)+1])}><SiteText id="60984fa02b43" value={"Next"} source="components/sections/Works.tsx"/><ArrowRight size={18}/></button></div>
             </div>
           </div>}
         </Dialog.Content>

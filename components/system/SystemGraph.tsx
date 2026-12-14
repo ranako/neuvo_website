@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GraphAxisLabels } from '@/components/system/GraphAxisLabels'
@@ -151,12 +153,12 @@ export function SystemGraph() {
         stacked layout, which is why they are real elements rather than
         aria-label text alone.
       */}
-      <h3 className="sr-only">Our services</h3>
+      <h3 className="sr-only"><SiteText id="308b7f8c5b7e" value={"Our services"} source="components/system/SystemGraph.tsx"/></h3>
 
       {groups.map((group) => (
         <div key={group.key} className="system-group" data-side={group.key}>
           <p className="system-group-label font-grotesk font-medium" aria-hidden>
-            {group.label}
+            <SiteText id="b10d65872678" value={group.label} source="components/system/SystemGraph.tsx"/>
           </p>
           <ul aria-label={group.label} className="system-list">
             {group.nodes.map((node) => (
@@ -169,8 +171,7 @@ export function SystemGraph() {
       {/* Related domains outside the studio's service offering. */}
       <div className="system-group system-group--context" data-side="context">
         <p className="system-group-label font-grotesk font-medium" aria-hidden>
-          Outside our focus
-        </p>
+          <SiteText id="0d9b0d779378" value={"Outside our focus"} source="components/system/SystemGraph.tsx"/></p>
         <ul aria-label="Related domains outside our services" className="system-list">
           {context.map((node) => (
             <ServiceNode key={node.id} node={node} />

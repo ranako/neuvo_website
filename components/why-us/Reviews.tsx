@@ -1,3 +1,5 @@
+
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { useEffect, useState } from "react"
 import { reviews } from "./data"
 import { prefersReducedMotion } from "./hooks"
@@ -26,12 +28,11 @@ export function Reviews() {
   return (
     <section className="reviews" id="reviews">
       <Reveal className="reviews__head section-shell">
-        <p className="pill">03 Client Reviews</p>
+        <p className="pill"><SiteText id="27de46157ef8" value={"03 Client Reviews"} source="components/why-us/Reviews.tsx"/></p>
         <h2>
           <Words>
-            Proof that we Deliver,
-            <br />
-            <em>Straight Up</em>
+            <SiteText id="d0a88cd7f271" value={"Proof that we Deliver,"} source="components/why-us/Reviews.tsx"/><br />
+            <em><SiteText id="b12cc971e632" value={"Straight Up"} source="components/why-us/Reviews.tsx"/></em>
           </Words>
         </h2>
       </Reveal>
@@ -59,9 +60,9 @@ export function Reviews() {
                 key={i}
               >
                 {r.image ? (
-                  <img alt={r.name} draggable={false} src={r.image} />
+                  <SiteElement cmsInstance={i} component={"img"} cmsId="7bece22c12cf" cmsSource="components/why-us/Reviews.tsx" alt={r.name} draggable={false} src={r.image} />
                 ) : (
-                  <span>{initials(r.name)}</span>
+                  <span><SiteText id="3723421a3a6b" value={initials(r.name)} source="components/why-us/Reviews.tsx"/></span>
                 )}
               </div>
             ))}
@@ -93,10 +94,10 @@ export function Reviews() {
                 }`}
                 key={i}
               >
-                <blockquote>{r.quote}</blockquote>
+                <blockquote><SiteText id="005717499f4c" value={r.quote} source="components/why-us/Reviews.tsx"/></blockquote>
                 <figcaption>
-                  <b>{r.name}</b>
-                  <span>{r.role}</span>
+                  <b><SiteText id="4ac401a27c57" value={r.name} source="components/why-us/Reviews.tsx"/></b>
+                  <span><SiteText id="a00c9b7b76e7" value={r.role} source="components/why-us/Reviews.tsx"/></span>
                 </figcaption>
               </figure>
             ))}

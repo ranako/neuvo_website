@@ -1,4 +1,6 @@
 'use client'
+import { SiteText } from '@/components/studio/SiteContent'
+
 
 import { GRAPH, MASTERY, VENN, VENN_SHAPE, lensPath, silhouette } from '@/lib/system'
 
@@ -61,17 +63,15 @@ export function GraphVenn() {
       */}
       <g className="system-venn-labels" data-venn-labels>
         <text data-venn-pole x={VENN.labelBrandX} y={GRAPH.CY} className="system-venn-label">
-          Brand
-        </text>
+          <SiteText svg id="910ba34f353b" value={"Brand"} source="components/system/GraphVenn.tsx"/></text>
         <text data-venn-pole x={VENN.labelProductX} y={GRAPH.CY} className="system-venn-label">
-          Product
-        </text>
+          <SiteText svg id="8304883e2e4f" value={"Product"} source="components/system/GraphVenn.tsx"/></text>
         <g data-venn-mastery>
           <text x={GRAPH.CX} y={GRAPH.CY - 14} className="system-venn-label">
-            {MASTERY.line1}
+            <SiteText svg id="a8db715c1539" value={MASTERY.line1} source="components/system/GraphVenn.tsx"/>
           </text>
           <text x={GRAPH.CX} y={GRAPH.CY + 14} className="system-venn-label">
-            {MASTERY.line2}
+            <SiteText svg id="c79e628b5a31" value={MASTERY.line2} source="components/system/GraphVenn.tsx"/>
           </text>
         </g>
       </g>

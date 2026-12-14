@@ -7,27 +7,27 @@ body.neuvo-studio .contact-page--renewed { --contact-accent:var(--neuvo-olive); 
 .neuvo-studio .contact-page--renewed .contact-hero__content { position:relative; z-index:2; width:65%; max-width:900px; margin:auto 0; padding:38px 0 48px; text-align:left; }
 .neuvo-studio .contact-page--renewed .contact-hero__kicker { margin:0 0 28px; color:#59664b; font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
 .neuvo-studio .contact-page--renewed .contact-hero h1 { max-width:13ch; font:500 clamp(52px,6.2vw,108px)/.99 var(--font-hero-v2),sans-serif; letter-spacing:-.065em; }
-.neuvo-studio .contact-page--renewed .contact-hero h1 em { display:block; font-style:normal; font-weight:500; color:#687650; }
-.neuvo-studio .contact-page--renewed .contact-hero__content>p:not(.contact-hero__kicker) { margin:28px 0 24px; max-width:39ch; font-size:clamp(15px,1.3vw,20px); line-height:1.6; color:#50584a; }
-.neuvo-studio .contact-page--renewed .contact-hero__email { min-height:44px; background:transparent; padding:10px 0; border-radius:0; border:0; border-bottom:1px solid #68765080; color:#293424; font-size:clamp(14px,1.2vw,20px); gap:28px; }
+.neuvo-studio .contact-page--renewed .contact-hero h1 em { display:block; font-style:normal; font-weight:500; color:var(--neuvo-olive-highlight,#687650); }
+.neuvo-studio .contact-page--renewed .contact-hero__content>p:not(.contact-hero__kicker) { margin:28px 0 24px; max-width:39ch; font-size:clamp(15px,1.3vw,20px); line-height:1.6; color:var(--neuvo-text-muted,#50584a); }
+.neuvo-studio .contact-page--renewed .contact-hero__email { min-height:44px; background:transparent; padding:10px 0; border-radius:0; border:0; border-bottom:1px solid #68765080; color:var(--neuvo-olive-ink,#293424); font-size:clamp(14px,1.2vw,20px); gap:28px; }
 .contact-page--renewed .contact-hero__mark { position:absolute; z-index:1; right:1%; top:18%; width:46%; height:63%; pointer-events:none; transform-origin:50% 65%; }
 .contact-hero__mark iframe { position:relative; z-index:1; width:100%; height:100%; border:0; background:transparent; pointer-events:none; }
 .contact-hero__mark-control { position:absolute; z-index:3; inset:8% 5% 10%; border:0; border-radius:20px; background:transparent; pointer-events:auto; cursor:grab; touch-action:pan-y; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
 .contact-hero__mark-control[data-dragging=true] { cursor:grabbing; }
-.contact-hero__mark-control:focus-visible { outline:2px solid #687650; outline-offset:-4px; }
+.contact-hero__mark-control:focus-visible { outline:2px solid var(--neuvo-olive-highlight,#687650); outline-offset:-4px; }
 .contact-hero__mark-light { position:absolute; inset:8%; background:radial-gradient(ellipse,#f4f1dd88,transparent 68%); border-radius:50%; }
 .contact-hero__mark-caption { position:absolute; z-index:2; bottom:2%; left:0; width:100%; text-align:center; color:#626d55; font-size:11px; letter-spacing:.03em; }
 .contact-hero__directory { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:auto; }
-.contact-hero__directory a { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; border-top:1px solid #48543c4d; padding:20px 0 8px; color:#293424; font-size:18px; letter-spacing:-.025em; }
+.contact-hero__directory a { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; border-top:1px solid #48543c4d; padding:20px 0 8px; color:var(--neuvo-olive-ink,#293424); font-size:18px; letter-spacing:-.025em; }
 .contact-hero__directory a>span { grid-column:1/-1; font-size:10px; letter-spacing:.05em; color:#606b54; text-transform:uppercase; }
 .contact-hero__directory svg { transition:transform 220ms var(--ease-out); }
 .neuvo-studio .contact-page--renewed .contact-sections { padding:0; }
 .neuvo-studio .contact-page--renewed .contact-sections>section { box-sizing:border-box; width:calc(100% - 11vw); max-width:1440px; margin:0 auto; padding:clamp(64px,8vw,128px) 0; scroll-margin-top:80px; }
-.neuvo-studio .contact-page--renewed :is(.contact-message,.contact-schedule,.contact-faq) { display:grid; grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr); gap:32px clamp(36px,7vw,112px); }
-.neuvo-studio .contact-page--renewed :is(.contact-message__intro,.contact-schedule__heading,.contact-faq__heading) { position:sticky; top:112px; align-self:start; margin:0; padding:0; border:0; }
-.neuvo-studio .contact-page--renewed :is(.contact-message,.contact-schedule,.contact-faq) h2 { font:500 clamp(32px,3.4vw,56px)/1.06 var(--font-hero-v2),sans-serif; letter-spacing:-.055em; text-wrap:pretty; }
+.neuvo-studio .contact-page--renewed:is(.contact-message,.contact-schedule,.contact-faq) { display:grid; grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr); gap:32px clamp(36px,7vw,112px); }
+.neuvo-studio .contact-page--renewed:is(.contact-message__intro,.contact-schedule__heading,.contact-faq__heading) { position:sticky; top:112px; align-self:start; margin:0; padding:0; border:0; }
+.neuvo-studio .contact-page--renewed:is(.contact-message,.contact-schedule,.contact-faq) h2 { font:500 clamp(32px,3.4vw,56px)/1.06 var(--font-hero-v2),sans-serif; letter-spacing:-.055em; text-wrap:pretty; }
 .neuvo-studio .contact-page--renewed .contact-schedule__label { margin:0 0 24px; font-size:10px; }
-.neuvo-studio .contact-page--renewed :is(.contact-message__intro,.contact-schedule__heading)>p:last-child { margin-top:24px; font-size:15px; line-height:1.65; }
+.neuvo-studio .contact-page--renewed:is(.contact-message__intro,.contact-schedule__heading)>p:last-child { margin-top:24px; font-size:15px; line-height:1.65; }
 .neuvo-studio .contact-page--renewed .contact-message__form { min-width:0; margin:0; border-radius:12px; background:#e8e8dc; box-shadow:0 20px 56px -40px #29342455; }
 .neuvo-studio .contact-page--renewed .contact-message__recipient { padding:24px; gap:12px; flex-wrap:wrap; }
 .neuvo-studio .contact-page--renewed .contact-message__recipient>a { font-size:12px; margin-left:auto; }
@@ -46,7 +46,7 @@ body.neuvo-studio .contact-page--renewed { --contact-accent:var(--neuvo-olive); 
 .neuvo-studio .contact-page--renewed .contact-faq__answer p { font-size:15px; line-height:1.7; }
 .neuvo-studio .contact-page--renewed .contact-faq__ask { grid-column:2; padding:0; margin:0; align-items:center; gap:24px; }
 .neuvo-studio .contact-page--renewed .contact-faq__ask h3 { font-size:18px; font-weight:500; }
-.neuvo-studio .contact-page--renewed .contact-faq__ask a { padding:10px 0; border-radius:0; background:none; color:#48543c; border-bottom:1px solid #687650; }
+.neuvo-studio .contact-page--renewed .contact-faq__ask a { padding:10px 0; border-radius:0; background:none; color:var(--neuvo-olive,#48543c); border-bottom:1px solid var(--neuvo-olive-highlight,#687650); }
 .neuvo-studio .contact-page--renewed .contact-sections>.contact-socials { max-width:none; width:100%; padding:clamp(56px,7vw,100px) 5.5vw; display:grid; grid-template-columns:1fr 1fr; gap:8vw; background:#33422d; color:#edf0df; }
 .neuvo-studio .contact-page--renewed .contact-socials h2 { color:#edf0df; font:500 clamp(40px,5vw,76px)/1.02 var(--font-hero-v2),sans-serif; letter-spacing:-.06em; }
 .neuvo-studio .contact-page--renewed .contact-socials h2 em { color:#c5d0ad; }
@@ -57,7 +57,7 @@ body.neuvo-studio .contact-page--renewed { --contact-accent:var(--neuvo-olive); 
 .contact-socials__links a>svg:last-child { margin-left:auto; }
 .contact-socials__links a>svg:last-of-type { margin-left:auto; transition:transform 220ms var(--ease-out); }
 .neuvo-studio .contact-page--renewed .contact-socials .contact-socials__intro>p:last-child { color:#d1d9c4; }
-.neuvo-studio .contact-page--renewed .contact-faq__toggle { color:#48543c; border-color:#a4ae96; }
+.neuvo-studio .contact-page--renewed .contact-faq__toggle { color:var(--neuvo-olive,#48543c); border-color:#a4ae96; }
 .neuvo-studio .contact-page--renewed .contact-schedule { display:block; }
 .neuvo-studio .contact-page--renewed .contact-schedule .contact-schedule__heading { position:static; display:grid; grid-template-columns:1fr 1fr; gap:0 8vw; max-width:none; margin-bottom:48px; }
 .neuvo-studio .contact-page--renewed .contact-schedule__heading .contact-schedule__label { grid-column:1/-1; }
@@ -68,10 +68,10 @@ body.neuvo-studio .contact-page--renewed { --contact-accent:var(--neuvo-olive); 
  .contact-socials__links a:hover { color:#c5d0ad; }
 }
 @media(max-width:1023px) {
- .neuvo-studio .contact-page--renewed :is(.contact-message,.contact-schedule,.contact-faq) { grid-template-columns:1fr; gap:36px; }
- .neuvo-studio .contact-page--renewed :is(.contact-message__intro,.contact-schedule__heading,.contact-faq__heading) { position:static; grid-row:auto; max-width:600px; }
- .neuvo-studio .contact-page--renewed :is(.contact-schedule__calendar,.contact-schedule__fallback,.contact-faq__list,.contact-faq__ask) { grid-column:1; }
- .neuvo-studio .contact-page--renewed :is(.contact-message,.contact-schedule,.contact-faq) h2 { font-size:clamp(36px,5vw,50px); }
+ .neuvo-studio .contact-page--renewed:is(.contact-message,.contact-schedule,.contact-faq) { grid-template-columns:1fr; gap:36px; }
+ .neuvo-studio .contact-page--renewed:is(.contact-message__intro,.contact-schedule__heading,.contact-faq__heading) { position:static; grid-row:auto; max-width:600px; }
+ .neuvo-studio .contact-page--renewed:is(.contact-schedule__calendar,.contact-schedule__fallback,.contact-faq__list,.contact-faq__ask) { grid-column:1; }
+ .neuvo-studio .contact-page--renewed:is(.contact-message,.contact-schedule,.contact-faq) h2 { font-size:clamp(36px,5vw,50px); }
 }
 @media(max-width:767px) {
  .neuvo-studio .contact-page--renewed .contact-hero { min-height:auto; padding:0 20px 28px; }

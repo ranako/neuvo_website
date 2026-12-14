@@ -1,0 +1,6 @@
+// Local server-console recovery only. Never exposed as an HTTP endpoint.
+const {DatabaseSync}=require('node:sqlite');const {randomBytes,scryptSync}=require('node:crypto');const path=require('node:path');const fs=require('node:fs');
+const email=process.argv[2]?.trim().toLowerCase();if(!email){console.error('Usage: node scripts/studio-recover-owner.cjs owner@example.com');process.exit(1)}
+const location=path.join(process.env.STUDIO_DATA_DIR||path.join(process.cwd(),'.studio'),'studio.sqlite');if(!fs.existsSync(location)){console.error('No studio database found. Check STUDIO_DATA_DIR.');process.exit(1)}
+const db=new DatabaseSync(location);const user=db.prepare('SELECT id FROM users WHERE email=?').get(email);if(!user){console.error('Owner not found. No changes made.');process.exit(1)}
+const password=randomBytes(24).toString('base64url'),salt=randomBytes(32).toString('hex');db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET password=? WHERE id=?').run(salt+':'+scryptSync(password,salt,64).toString('hex'),user.id);db.prepare('DELETE FROM sessions WHERE user_id=?').run(user.id);db.exec('COMMIT');console.log('Owner password reset. Existing sessions revoked. Store this password privately:\n'+password)}catch(error){db.exec('ROLLBACK');throw error}finally{db.close()}

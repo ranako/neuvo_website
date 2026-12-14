@@ -31,7 +31,7 @@
 @media(hover:none),(pointer:coarse) { .contact-pointer { display:none!important; } }
 @media(prefers-reduced-motion:reduce) { .contact-pointer * { transition:none!important; } }
 
-/* Why Us: precision, process, layers, a viewfinder, and conversation. */
+/* Why Us:precision, process, layers, a viewfinder, and conversation. */
 .contact-pointer[data-section=approach] [data-shape=approach],.contact-pointer[data-section=capabilities] [data-shape=capabilities],.contact-pointer[data-section=works] [data-shape=works],.contact-pointer[data-section=ribbon] [data-shape=ribbon] { display:block; }
 .contact-pointer__orbit,.contact-pointer__layers,.contact-pointer__brackets,.contact-pointer__slide { transform-origin:20px 20px; transition:transform 220ms var(--ease-out); }
 .contact-pointer[data-hover=true] .contact-pointer__orbit { transform:rotate(45deg); }

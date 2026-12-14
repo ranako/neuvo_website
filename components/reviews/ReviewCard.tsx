@@ -1,4 +1,6 @@
 'use client'
+import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+
 
 import Image from 'next/image'
 import { useState } from 'react'
@@ -44,7 +46,7 @@ export function ReviewCard({
       aria-hidden
     >
       {src ? (
-        <Image
+        <SiteElement component={Image} cmsId="478ec312dace" cmsSource="components/reviews/ReviewCard.tsx"
           src={src}
           alt=""
           fill
@@ -59,7 +61,7 @@ export function ReviewCard({
         />
       ) : (
         <span className="review-card-monogram font-grotesk">
-          {cardLabel(review, index)}
+          <SiteText id="d71ff8087017" value={cardLabel(review, index)} source="components/reviews/ReviewCard.tsx"/>
         </span>
       )}
     </div>
