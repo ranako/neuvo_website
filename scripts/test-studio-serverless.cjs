@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');const {spawn}=require('node:child_process');const fs=require('node:fs');const path=require('node:path');const {randomUUID}=require('node:crypto');
 const base='http://localhost:3011';const probe=path.join(process.cwd(),'.studio','serverless-probe-'+randomUUID());
-const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--port','3011'],{cwd:process.cwd(),env:{...process.env,VERCEL:'1',STUDIO_DATA_DIR:probe},stdio:['ignore','pipe','pipe'],windowsHide:true});
+const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--port','3011'],{cwd:process.cwd(),env:{...process.env,SUPABASE_URL:'',SUPABASE_SECRET_KEY:'',SUPABASE_SERVICE_ROLE_KEY:'',VERCEL:'1',STUDIO_DATA_DIR:probe},stdio:['ignore','pipe','pipe'],windowsHide:true});
 let output='';server.stdout.on('data',chunk=>output+=chunk);server.stderr.on('data',chunk=>output+=chunk);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 (async()=>{

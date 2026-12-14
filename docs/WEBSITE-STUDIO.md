@@ -4,16 +4,16 @@ Open `/admin` on the running website. The public design and original content rem
 
 ## First sign-in
 
-Opening `/admin` creates a random one-time setup key at `.studio/setup-key`. Read that local file, enter its value in the setup screen, and choose your owner email and a password with at least 12 characters. There is no default password. Only the first owner can be created through setup. The key is never included in a browser bundle or public response.
+For local SQLite storage, opening `/admin` creates a random one-time setup key at `.studio/setup-key`. Hosted Supabase sign-in uses confirmed **Supabase Authentication users** and `STUDIO_ADMIN_EMAILS`; see [Supabase setup](SUPABASE-SETUP.md). The following setup-key instructions apply only to local SQLite. Read that local file, enter its value in the setup screen, and choose your owner email and a password with at least 12 characters. There is no default password. Only the first owner can be created through setup. The key is never included in a browser bundle or public response.
 
-When `STUDIO_DATA_DIR` is configured, the setup key is at `<STUDIO_DATA_DIR>/setup-key` instead. This version has one owner account, no email verification, and no additional-user or email-change interface. For password recovery, run `node scripts/studio-recover-owner.cjs owner@example.com` in a private server terminal with the same `STUDIO_DATA_DIR` as the website. It replaces that existing owner's password with a generated one shown only in that terminal and revokes all sessions. It does not delete content or media. Treat the displayed password as a secret.
+When `STUDIO_DATA_DIR` is configured, the setup key is at `<STUDIO_DATA_DIR>/setup-key` instead. The local SQLite fallback has one owner account, no email verification, and no additional-user or email-change interface. Hosted accounts are managed in Supabase Authentication. For password recovery, run `node scripts/studio-recover-owner.cjs owner@example.com` in a private server terminal with the same `STUDIO_DATA_DIR` as the website. It replaces that existing owner's password with a generated one shown only in that terminal and revokes all sessions. It does not delete content or media. Treat the displayed password as a secret.
 
 ## Editing
 
 - **Pages & content:** pick a route. The preview registers the actual React-rendered text, media, and links. Select mode lets you pick content; interact mode preserves tabs, navigation and scrolling. Search or enable inactive states to find fallback/error copy. Edit paragraphs as text, not HTML. SiteText renders a fragment on the live site, without adding wrapper elements.
 - **Brand Studio:** shared logo, favicon, brand name, semantic colors, and the font families already loaded by the site. Empty overrides preserve the existing design. Global branding is a default; baked image/video artwork must be replaced separately.
 - **3D & background:** material color, roughness, metalness, exposure, size, rotation speed, pointer response, ambient trails, self-contained GLB model and sculptural background. Settings are sent to all existing scene iframes. Original assets are retained when override fields are empty.
-- **Media:** validated PNG/JPG/WebP/AVIF/GIF/SVG, MP4/WebM and GLB uploads, up to 30 MB. SVG must be self-contained; scripts and external references are rejected. GLB textures and buffers must be embedded. Existing source assets remain in `public`; uploaded assets are stored in the private data directory and served through the media route. Uploaded media URLs are public, so do not upload confidential material.
+- **Media:** validated PNG/JPG/WebP/AVIF/GIF/SVG, MP4/WebM and GLB uploads, up to 30 MB. SVG must be self-contained; scripts and external references are rejected. GLB textures and buffers must be embedded. Existing source assets remain in `public`; uploaded assets are stored in the private local data directory or private Supabase bucket and served through stable media URLs. Uploaded media URLs are public, so do not upload confidential material.
 - **Brush lettering:** authored handwriting paths are artwork. Upload replacement lettering through its Story media field; changing words does not automatically generate new pen-stroke paths. Original drawing animation stays intact when no replacement is selected. Replacements display as supplied artwork.
 - **Publish history:** save a draft, preview, then publish one combined document. Each publish retains the previous live document. Restore a release to draft, inspect, then publish it. Retained media is intentionally not deleted because releases may still reference it.
 
@@ -23,7 +23,7 @@ The editor changes existing content, media and brand/scene settings. New page la
 
 ## Storage and hosting
 
-Requires Node.js 22.13+ with `node:sqlite` support; developed and tested on Node 24.18. The admin uses SQLite WAL, transactions for publishing, optimistic revisions for draft conflicts, scrypt password hashes, hashed expiring HttpOnly sessions, same-origin write checks and sign-in rate limits.
+Requires Node.js 22.13+ with `node:sqlite` support; developed and tested on Node 24.18. The local fallback uses SQLite WAL, transactions for publishing, optimistic revisions for draft conflicts, scrypt password hashes, hashed expiring HttpOnly sessions, same-origin write checks and sign-in rate limits.
 
 `STUDIO_DATA_DIR` can set an absolute persistent directory; default is `.studio` in the project. Keep that directory outside Git. Back up the database using SQLite's backup facilities and include the media files. Restore the whole data directory together. A release rollback restores content; it is not a database disaster-recovery backup.
 
@@ -51,3 +51,8 @@ npm run start -- --port 3010
 ```
 
 In a second terminal, run `node scripts/test-studio.cjs`. Stop the fixture server when finished. The fixture account is not created in the real website database.
+
+
+For Supabase/Vercel storage, see [SUPABASE-SETUP.md](SUPABASE-SETUP.md).
+
+Hosted authentication tests: `STUDIO_LIVE_AUTH_TEST=1 node scripts/test-studio-supabase-auth.cjs` creates temporary Auth test users in the configured project, sends no emails, checks approved and unapproved sessions without editing site content, and deletes its test users. Run only against a project you administer.

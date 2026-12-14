@@ -6,6 +6,8 @@ import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/sch
 type Field={id:string;kind:'text'|'asset'|'link';value:string;original:string;source:string;route:string}
 type Context={document:StudioDocument;preview:boolean;register:(field:Field)=>void}
 const SiteContext=createContext<Context>({document:defaultDocument,preview:false,register:()=>{}})
+export function useSiteIdentity(){return useContext(SiteContext).document.brand}
+export function useSiteScene(){return useContext(SiteContext).document.scene}
 export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
  const [document,setDocument]=useState(initial);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false)
  const pathname=usePathname();const fields=useRef(new Map<string,Field>());const timer=useRef<ReturnType<typeof setTimeout>>()

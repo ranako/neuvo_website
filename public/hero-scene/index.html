@@ -40,14 +40,17 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 {
   const modelOnly = new URLSearchParams(location.search).has('model-only');
   const contactMode = new URLSearchParams(location.search).has('contact');
+  const handoffMode = new URLSearchParams(location.search).has('handoff');
+  let handoff=null, handoffPlan=null, handoffDirect=false, handoffEpoch=0;
+  const handoffReplies=new Map();
   let contactTurn = -.32, contactTilt = -.16, contactRoll = -.16, contactLight = 0, contactSpread = 0, contactReduced = false, contactDragging = false;
   if (modelOnly) document.documentElement.style.background = document.body.style.background = 'transparent';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stage = document.getElementById('stage');
   // Contact uses a clean direct render so hardware MSAA actually reaches the
   // final image. Other scenes retain their authored film/relief composite.
-  const renderer = new THREE.WebGLRenderer({ alpha: modelOnly, antialias: contactMode, powerPreference: 'high-performance', stencil: false });
-  let PR = contactMode ? Math.min(Math.max(devicePixelRatio, 2), 2.25) : Math.min(devicePixelRatio, 2);
+  const renderer = new THREE.WebGLRenderer({ alpha: modelOnly, antialias: contactMode || handoffMode, powerPreference: 'high-performance', stencil: false });
+  let PR = handoffMode ? Math.min(devicePixelRatio,1.25) : contactMode ? Math.min(Math.max(devicePixelRatio, 2), 2.25) : Math.min(devicePixelRatio, 2);
   renderer.setPixelRatio(PR);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = contactMode ? 1.2 : 1.05;
@@ -97,10 +100,11 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   });
   const pivot = new THREE.Group(); scene.add(pivot);
   const contactParts = [];
-  if(contactMode){
+  const handoffLights=[];
+  if(contactMode || handoffMode){
     const key=new THREE.DirectionalLight(0xfff7e8,3);key.position.set(4,6,7);scene.add(key);
     const fill=new THREE.DirectionalLight(0xe5ecdf,1.8);fill.position.set(-4,2,4);scene.add(fill);
-    const rim=new THREE.DirectionalLight(0xffffff,2.5);rim.position.set(0,4,-5);scene.add(rim);
+    const rim=new THREE.DirectionalLight(0xffffff,2.5);rim.position.set(0,4,-5);scene.add(rim);handoffLights.push(key,fill,rim);handoffLights.forEach(light=>light.visible=contactMode);
   }
   function makeLogo(svgText, width) {
     // whole logo: pillowy chrome
@@ -115,8 +119,8 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         const bs = THREE.MathUtils.clamp(Math.max(1, area / per) * 0.85, 1.2, 7);
         src.push({ shape, bs });
         const g = new THREE.ExtrudeGeometry(shape, {
-          depth: 0.05, curveSegments: 48,
-          bevelEnabled: true, bevelThickness: bs * 1.05, bevelSize: bs, bevelOffset: -bs * 0.8, bevelSegments: 20
+          depth: 0.05, curveSegments: handoffMode ? 24 : 48,
+          bevelEnabled: true, bevelThickness: bs * 1.05, bevelSize: bs, bevelOffset: -bs * 0.8, bevelSegments: handoffMode ? 8 : 20
         });
         g.deleteAttribute('normal'); g.deleteAttribute('uv');
         geos.push(mergeVertices(g, 1e-3));
@@ -129,7 +133,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     const S = width / Math.max(size.x, size.y);
     geo.scale(S, S, S);
     const mesh = new THREE.Mesh(geo, chrome);
-    if(contactMode){
+    if(contactMode || handoffMode){
       // Keep the brand silhouette intact at rest, but give its five actual
       // strokes independent depth during the scroll-controlled turn.
       geos.forEach((source,index)=>{
@@ -345,7 +349,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 
   // Transparent Contact scenes do not need the large relief image.
   const blankRelief = document.createElement('canvas'); blankRelief.width = blankRelief.height = 2;
-  const flowerTexture = contactMode ? new THREE.CanvasTexture(blankRelief) : await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.png');
+  const flowerTexture = (contactMode || handoffMode) ? new THREE.CanvasTexture(blankRelief) : await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.png');
   flowerTexture.colorSpace = THREE.NoColorSpace;
   flowerTexture.wrapS = flowerTexture.wrapT = THREE.ClampToEdgeWrapping;
   // Smooth the depth source so petals read as carved forms, without photo noise.
@@ -432,13 +436,13 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   let anchorY=0, scenePaused=false;
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setPixelRatio(PR); renderer.setSize(w, h, false);
+    renderer.setPixelRatio(PR); renderer.setSize(w, h, false);stage.dataset.renderScale=String(PR);
     if(!contactMode){composer.setPixelRatio(PR); composer.setSize(w, h);}
     const W = Math.round(w * PR), H = Math.round(h * PR);
     film.material.uniforms.res.value.set(W, H);
     relief.material.uniforms.res.value.set(W, H);
     dustMat.uniforms.uScale.value = H / 2;
-    if(!contactMode){
+    if(!contactMode && !handoffMode){
       if (stoneRT) stoneRT.dispose();
       stoneRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
       stoneMat.uniforms.res.value.set(W, H);
@@ -476,12 +480,70 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     lastMove = clock.elapsedTime;
   }, { passive: true });
 
+  // Route handoff shares the actual hero camera, geometry and material.
+  const copyPose=()=>({position:pivot.position.toArray(),rotation:[pivot.rotation.x,pivot.rotation.y,pivot.rotation.z],scale:pivot.scale.toArray()});
+  function setPose(pose){pivot.position.fromArray(pose.position);pivot.rotation.set(...pose.rotation,'YXZ');pivot.scale.fromArray(pose.scale);}
+  function snapshot(){
+    pivot.updateWorldMatrix(true,true);camera.updateMatrixWorld();
+    const box=new THREE.Box3();pivot.traverse(object=>{if(object.isMesh&&object.visible)box.expandByObject(object)});
+    const points=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])points.push(new THREE.Vector3(x,y,z).project(camera));
+    const xs=points.map(p=>(p.x+1)*stage.clientWidth/2),ys=points.map(p=>(1-p.y)*stage.clientHeight/2);
+    return {pose:copyPose(),camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far},
+      bounds:{x:Math.min(...xs),y:Math.min(...ys),width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)},
+      material:{color:'#'+chrome.color.getHexString(),roughness:chrome.roughness,metalness:chrome.metalness,environment:chrome.envMapIntensity,exposure:renderer.toneMappingExposure},
+      contact:contactMode,lights:{spot:spot.position.toArray(),directional:contactMode},settings:{...studioSettings},
+      parts:contactParts.map(part=>({position:part.position.toArray(),rotation:[part.rotation.x,part.rotation.y,part.rotation.z],scale:part.scale.toArray()}))};
+  }
+  function easeHandoff(x){
+    const cubic=(t,a,b)=>3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*b+t*t*t;
+    let lo=0,hi=1;for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(cubic(mid,.45,.2)<x)lo=mid;else hi=mid;}
+    return cubic((lo+hi)/2,0,1);
+  }
+  async function handleHandoff(data){
+    if(data.action==='ping')return {};
+    if(data.action==='capture'){
+      scenePaused=false;if(handoff&&!handoffPlan)setPose(handoff.pose);const result=snapshot();wakeScene();
+      if(data.freeze)handoff={pose:result.pose,hidden:true,appearance:result};
+      return result;
+    }
+    if(data.action==='configure' && handoffMode){
+      const epoch=++handoffEpoch;
+      await applyStudio({...data.snapshot.settings,...data.settings});
+      if(epoch!==handoffEpoch)return {};
+      const state=data.snapshot;handoffDirect=state.contact;
+      camera.position.fromArray(state.camera.position);camera.quaternion.fromArray(state.camera.quaternion);
+      for(const key of ['fov','aspect','near','far'])camera[key]=state.camera[key];camera.updateProjectionMatrix();
+      chrome.color.set(state.material.color);chrome.roughness=state.material.roughness;chrome.metalness=state.material.metalness;chrome.envMapIntensity=state.material.environment;
+      renderer.toneMappingExposure=state.material.exposure;film.uniforms.exposure.value=state.material.exposure;
+      spot.position.fromArray(state.lights.spot);handoffLights.forEach(light=>light.visible=state.lights.directional);
+      (state.parts||[]).forEach((pose,index)=>{const part=contactParts[index];if(part){part.position.fromArray(pose.position);part.rotation.set(...pose.rotation);part.scale.fromArray(pose.scale);}});
+      handoff={pose:data.pose,hidden:false,camera:state.camera,appearance:state};handoffPlan=null;scenePaused=false;wakeScene();
+      return {};
+    }
+    if(data.action==='plan' && handoffMode){handoffPlan=data;scenePaused=false;wakeScene();return {};}
+    if(data.action==='show'){
+      handoff={pose:data.pose,hidden:false,appearance:handoff?.appearance};scenePaused=false;wakeScene();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));return {};
+    }
+    if(data.action==='release'){
+      if(handoff){const r=handoff.pose.rotation;spinAngle=r[1]-clickTurn-(contactMode?contactTurn:cur.y);cur.x=r[0];}
+      handoff=null;handoffPlan=null;scenePaused=false;wakeScene();return {};
+    }
+    if(data.action==='idle' && handoffMode){++handoffEpoch;handoff=null;handoffPlan=null;parkScene();return {};}
+    return {};
+  }
+
   // ================= Loop =================
   const clock = new THREE.Clock();
   let ftSum = 0, ftN = 0, lastNow = performance.now();
+  let sceneRaf=0;
+  function wakeScene(){
+    if(!sceneRaf&&!scenePaused&&!document.hidden){stage.dataset.animationActive='true';sceneRaf=requestAnimationFrame(frame);}
+  }
+  function parkScene(){scenePaused=true;cancelAnimationFrame(sceneRaf);sceneRaf=0;stage.dataset.animationActive='false';}
   function frame() {
-    requestAnimationFrame(frame);
-    if(scenePaused || document.hidden){clock.getDelta();lastNow=performance.now();return;}
+    sceneRaf=0;
+    if(scenePaused || document.hidden){clock.getDelta();lastNow=performance.now();stage.dataset.animationActive="false";return;}
     const dt = Math.min(clock.getDelta(), 1 / 30), t = clock.elapsedTime;
     const idle = t - lastMove > 4;
     const ty = idle || !studioSettings.pointer ? 0 : aim.y, tx = (idle || !studioSettings.pointer ? 0 : aim.x) + Math.sin(t * 0.31) * 0.1;
@@ -507,25 +569,48 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     pivot.position.y = anchorY + (reduce || (contactMode && contactReduced) ? 0 : Math.sin(t * 0.9) * 0.04) + exitCurve*7;
     pivot.position.x = -exitCurve*3;
     pivot.scale.setScalar((1-exitCurve*.25)*studioSettings.scale);
+    if(handoff){
+      if(handoffPlan){
+        const progress=Math.min(1,Math.max(0,(Date.now()-handoffPlan.start)/handoffPlan.duration));const eased=easeHandoff(progress);
+        handoff.pose=Object.fromEntries(['position','rotation','scale'].map(key=>[key,handoffPlan.from[key].map((value,index)=>THREE.MathUtils.lerp(value,handoffPlan.to[key][index],eased))]));
+        if(progress===1)handoffPlan=null;
+      }
+      if(handoff.camera){camera.position.fromArray(handoff.camera.position);camera.quaternion.fromArray(handoff.camera.quaternion);camera.aspect=handoff.camera.aspect;camera.updateProjectionMatrix();}
+      if(handoff.appearance){const state=handoff.appearance;
+        chrome.roughness=state.material.roughness;chrome.envMapIntensity=state.material.environment;spot.position.fromArray(state.lights.spot);
+        (state.parts||[]).forEach((pose,index)=>{const part=contactParts[index];if(part){part.position.fromArray(pose.position);part.rotation.set(...pose.rotation);part.scale.fromArray(pose.scale);}});
+      }
+      setPose(handoff.pose);pivot.visible=!handoff.hidden;
+    }
     beamMat.uniforms.uTime.value = t;
     dustMat.uniforms.uT.value = t;
 
     if (!modelOnly) stampTrail(dt, t);
     // The white surface remains fixed; only the light and relief trails evolve.
     film.material.uniforms.time.value = t;
-    if(contactMode)renderer.render(scene,camera);else composer.render();
+    if(contactMode || (handoffMode && handoffDirect))renderer.render(scene,camera);else composer.render();
 
     // safety net for weak devices only: if frames stay slow, render at a slightly lower pixel ratio
     const now = performance.now(); ftSum += Math.min(now - lastNow,100); lastNow = now;
-    const qualityFloor=contactMode?1.5:1;
-    if (++ftN === 90) { if (ftSum / ftN > (contactMode?32:26) && PR > qualityFloor) { PR = Math.max(qualityFloor, PR - .25); resize(); } ftSum = 0; ftN = 0; }
+    const qualityFloor=handoffMode?1:contactMode?1.5:1;
+    if (!handoffMode && ++ftN === 90) { if (ftSum / ftN > (contactMode?32:26) && PR > qualityFloor) { PR = Math.max(qualityFloor, PR - .25); resize(); } ftSum = 0; ftN = 0; }
+    if(handoff?.hidden)parkScene();else wakeScene();
   }
   addEventListener('message',event=>{
     if(event.source!==parent || event.origin!==location.origin)return
-    if(event.data?.type==='studio-scene'){applyStudio(event.data.scene);return;}
+    if(event.data?.type==='neuvo-handoff'){
+      const data=event.data;
+      if(!data.id){void handleHandoff(data);return;}
+      if(!handoffReplies.has(data.id)){
+        const response=handleHandoff(data).then(snapshot=>({snapshot}),error=>({error:String(error)}));handoffReplies.set(data.id,response);
+        if(handoffReplies.size>40)handoffReplies.delete(handoffReplies.keys().next().value);
+      }
+      handoffReplies.get(data.id).then(result=>parent.postMessage({type:'neuvo-handoff-reply',id:data.id,...result},location.origin));return;
+    }
+    if(event.data?.type==='studio-scene'){if(!handoffMode)applyStudio(event.data.scene);return;}
     if(event.data?.type==='neuvo-scene-pointer'&&studioSettings.pointer)dispatchEvent(new PointerEvent('pointermove',{clientX:event.data.x,clientY:event.data.y,pointerType:'mouse'}))
     if(event.data?.type==='neuvo-scene-leave'){ptr.active=false;}
-    if(event.data?.type==='neuvo-scene-visible')scenePaused=!event.data.visible
+    if(event.data?.type==='neuvo-scene-visible'&&!handoff){if(event.data.visible){scenePaused=false;wakeScene()}else parkScene()}
     if(event.data?.type==='neuvo-scene-transition')sceneExit=Math.max(0,Math.min(1,Number(event.data.progress)||0))
     if(!contactMode && event.data?.type==='neuvo-scene-spin' && !scenePaused && sceneExit<.1){
       if(event.data.force)spinLogo();
@@ -541,7 +626,8 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     if(contactMode && event.data?.type==='neuvo-contact-pose'){contactTurn=Number(event.data.turn)||0;contactTilt=Number(event.data.tilt)||0;contactRoll=Number(event.data.roll)||0;contactLight=Number(event.data.light)||0;contactSpread=Math.max(0,Math.min(1,Number(event.data.spread)||0));contactReduced=Boolean(event.data.reduced);contactDragging=Boolean(event.data.dragging);}
   })
   parent.postMessage({type:'neuvo-scene-ready'},location.origin)
-  frame();
+  addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(sceneRaf);sceneRaf=0;stage.dataset.animationActive='false'}else wakeScene()});
+  wakeScene();
 }
 </script>
 </body>
