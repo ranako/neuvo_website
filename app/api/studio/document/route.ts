@@ -3,10 +3,12 @@ import { requireUser,checkOrigin } from '@/lib/studio/auth'
 import { readDocument,saveDraft,publish,history,db } from '@/lib/studio/store'
 import { validateDocument } from '@/lib/studio/schema'
 import { revalidatePath } from 'next/cache'
+import { studioStorageIssue } from '@/lib/studio/environment'
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export async function GET(){try{await requireUser();return NextResponse.json({...readDocument('draft'),history:history()},{headers:{'Cache-Control':'no-store'}})}catch{return NextResponse.json({error:'Sign in to continue.'},{status:401})}}
+export async function GET(){const issue=studioStorageIssue();if(issue)return NextResponse.json({error:issue},{status:503});try{await requireUser();return NextResponse.json({...readDocument('draft'),history:history()},{headers:{'Cache-Control':'no-store'}})}catch{return NextResponse.json({error:'Sign in to continue.'},{status:401})}}
 export async function POST(request:Request){
+ const issue=studioStorageIssue();if(issue)return NextResponse.json({error:issue},{status:503})
  try{
   await requireUser();checkOrigin(request)
   if(Number(request.headers.get('content-length')||0)>4_500_000)throw new Error('Document is too large.')

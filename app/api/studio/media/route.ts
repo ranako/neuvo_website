@@ -4,10 +4,12 @@ import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { requireUser,checkOrigin } from '@/lib/studio/auth'
 import { db,studioDirectory } from '@/lib/studio/store'
+import { studioStorageIssue } from '@/lib/studio/environment'
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export async function GET(){try{await requireUser();return NextResponse.json(db().prepare('SELECT * FROM media ORDER BY created DESC').all(),{headers:{'Cache-Control':'no-store'}})}catch{return NextResponse.json({error:'Sign in to continue.'},{status:401})}}
+export async function GET(){const issue=studioStorageIssue();if(issue)return NextResponse.json({error:issue},{status:503});try{await requireUser();return NextResponse.json(db().prepare('SELECT * FROM media ORDER BY created DESC').all(),{headers:{'Cache-Control':'no-store'}})}catch{return NextResponse.json({error:'Sign in to continue.'},{status:401})}}
 export async function POST(request:Request){
+ const issue=studioStorageIssue();if(issue)return NextResponse.json({error:issue},{status:503})
  try{
   await requireUser();checkOrigin(request)
   if(Number(request.headers.get('content-length')||0)>31*1024*1024)throw new Error('Maximum upload size is 30 MB.')

@@ -1,13 +1,18 @@
 import 'server-only'
-import { DatabaseSync } from 'node:sqlite'
+import type { DatabaseSync } from 'node:sqlite'
+import { createRequire } from 'node:module'
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { defaultDocument, type StudioDocument } from './schema'
+import { studioStorageIssue } from './environment'
 
 export const studioDirectory = process.env.STUDIO_DATA_DIR || path.join(process.cwd(),'.studio')
 let connection: DatabaseSync | undefined
 export function db(){
+ const issue=studioStorageIssue();if(issue)throw new Error(issue)
  if(connection)return connection
+ // Load only on supported persistent hosts, never during Vercel page rendering.
+ const {DatabaseSync}=createRequire(import.meta.url)('node:sqlite') as typeof import('node:sqlite')
  mkdirSync(studioDirectory,{recursive:true})
  connection=new DatabaseSync(path.join(studioDirectory,'studio.sqlite'))
  connection.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
@@ -20,6 +25,16 @@ export function db(){
  const now=new Date().toISOString()
  for(const id of ['draft','published'])connection.prepare('INSERT OR IGNORE INTO documents(id,body,updated) VALUES(?,?,?)').run(id,JSON.stringify(defaultDocument),now)
  return connection
+}
+/** Public pages must never depend on the availability of the editing database. */
+export function readPublicDocument(){
+ const fallback={document:defaultDocument,revision:0,updated:'1970-01-01T00:00:00.000Z'}
+ if(studioStorageIssue())return fallback
+ try{return readDocument('published')}catch(error){
+  // Log the actual failure on persistent hosts; preserve the original site.
+  console.error('Website Studio published document unavailable:',error)
+  return fallback
+ }
 }
 export function readDocument(id='published'):{document:StudioDocument;revision:number;updated:string}{
  const row=db().prepare('SELECT body,revision,updated FROM documents WHERE id=?').get(id) as {body:string;revision:number;updated:string}

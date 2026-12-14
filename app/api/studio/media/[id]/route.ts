@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { db,studioDirectory } from '@/lib/studio/store'
+import { studioStorageIssue } from '@/lib/studio/environment'
 export const runtime='nodejs'
 export async function GET(request:Request,{params}:{params:Promise<{id:string}>}){
+ const issue=studioStorageIssue();if(issue)return new Response('Media storage is not configured on this deployment.',{status:503})
  const {id}=await params;if(!/^[\da-f-]{36}$/.test(id))return new Response('Not found',{status:404})
  const media=db().prepare('SELECT mime,size FROM media WHERE id=?').get(id) as {mime:string;size:number}|undefined
  if(!media)return new Response('Not found',{status:404})

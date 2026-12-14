@@ -89,15 +89,15 @@ export const viewport: Viewport = {
 
 import { WebsiteShell } from '@/components/studio/WebsiteShell'
 import { SiteContentProvider } from '@/components/studio/SiteContent'
-import { readDocument } from '@/lib/studio/store'
+import { readPublicDocument } from '@/lib/studio/store'
 export const dynamic='force-dynamic'
 export async function generateMetadata():Promise<Metadata>{
- const {document}=readDocument();const name=document.brand.name==='Neuvo Haus'?'Neuvo':document.brand.name
+ const {document}=readPublicDocument();const name=document.brand.name==='Neuvo Haus'?'Neuvo':document.brand.name
  return {...baseMetadata,title:{default:name,template:`%s | ${name}`},description:document.brand.description||baseMetadata.description,applicationName:name,creator:name,authors:[{name}],openGraph:{...baseMetadata.openGraph,siteName:name,title:name,description:document.brand.description||'Neuvo - Premium digital experience'},twitter:{...baseMetadata.twitter,title:name,description:document.brand.description||'Neuvo - Premium digital experience'}}
 }
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
- const {document}=readDocument()
+ const {document}=readPublicDocument()
  return <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
  <head><script dangerouslySetInnerHTML={{__html:"if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}"}}/></head>
  <body className="antialiased neuvo-studio" suppressHydrationWarning><SiteContentProvider initial={document}><WebsiteShell>{children}</WebsiteShell></SiteContentProvider></body></html>

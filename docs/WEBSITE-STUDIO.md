@@ -29,6 +29,8 @@ Requires Node.js 22.13+ with `node:sqlite` support; developed and tested on Node
 
 Deploy on a **single Node server with a persistent writable disk**. Ephemeral/serverless filesystems such as ordinary Vercel function storage are not supported by this storage adapter. Multiple replicas require a shared database/object-storage adapter before deployment. HTTPS is required for production; session cookies are Secure when served over HTTPS. When using a reverse proxy, preserve the canonical Host and Origin consistently. Do not serve `.studio` as static files.
 
+On Vercel, the public website renders its original content without opening SQLite. `/admin` shows a storage-configuration notice and admin data endpoints return 503 until a hosted storage adapter is implemented and connected. This is a public-site availability safeguard, not a cloud database implementation. Local draft/published changes and uploads are not transferred to Vercel by Git. Do not point `STUDIO_DATA_DIR` at `/tmp`; that would not make sessions, content or uploads durable.
+
 ## Development
 
 `npm run dev -- --port 3001`
