@@ -56,3 +56,5 @@ In a second terminal, run `node scripts/test-studio.cjs`. Stop the fixture serve
 For Supabase/Vercel storage, see [SUPABASE-SETUP.md](SUPABASE-SETUP.md).
 
 Hosted authentication tests: `STUDIO_LIVE_AUTH_TEST=1 node scripts/test-studio-supabase-auth.cjs` creates temporary Auth test users in the configured project, sends no emails, checks approved and unapproved sessions without editing site content, and deletes its test users. Run only against a project you administer.
+
+Signed-in preview regression: `scripts/test-studio-preview.cjs` uses a disposable Supabase Auth account on an isolated local server (3010), checks all Studio panels, switches preview pages, edits founder-story text without saving, and checks reload/mobile preview. Set `STUDIO_LIVE_AUTH_TEST=1`; install Playwright for testing or set `STUDIO_PLAYWRIGHT_MODULE` to its module path. Optionally set `STUDIO_BROWSER_EXECUTABLE` to an installed Chromium executable. The test removes its temporary Auth user.

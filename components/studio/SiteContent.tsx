@@ -2,6 +2,7 @@
 import React,{createContext,useContext,useEffect,useMemo,useState,useCallback,useRef,type ElementType,type ReactNode} from 'react'
 import { usePathname } from 'next/navigation'
 import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/schema'
+import { WordRevealContext,WordRevealText } from '@/components/animations/WordRevealText'
 
 type Field={id:string;kind:'text'|'asset'|'link';value:string;original:string;source:string;route:string}
 type Context={document:StudioDocument;preview:boolean;register:(field:Field)=>void}
@@ -54,9 +55,11 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
  return <SiteContext.Provider value={{document,preview,register}}>{css&&<style>{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>
 }
 export function SiteText({id,value,source,svg=false}:{id:string;value:ReactNode;source:string;svg?:boolean}){
+ const revealWords=useContext(WordRevealContext)
  const {document,preview,register}=useContext(SiteContext);const route=usePathname();const original=typeof value==='string'?value:'';const key=contentKey(id,original);let text=document.text[key]?.value??value
  if(typeof text==='string'&&document.brand.name!=='Neuvo Haus')text=text.replace(/Neuvo Haus|NEUVO HAUS|NEUVO|Neuvo/g,document.brand.name)
  useEffect(()=>{if(preview&&original.trim())register({id:key,kind:'text',value:typeof text==='string'?text:original,original,source,route})},[preview,key,text,original,source,route,register])
+ if(revealWords&&!svg&&typeof text==='string')return <WordRevealText text={text} studioId={preview?key:undefined}/>
  if(!preview||!original.trim())return <>{text}</>
  if(svg)return <tspan data-studio-id={key} data-studio-kind="text">{text}</tspan>
  return <span data-studio-id={key} data-studio-kind="text" style={{display:'contents'}}>{text}</span>

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { WordRevealScope } from '@/components/animations/WordRevealText'
 
 export function FounderJourney({children}:{children:ReactNode}) {
  const root=useRef<HTMLElement>(null)
@@ -35,7 +36,6 @@ export function FounderPath({children}:{children:ReactNode}) {
   let leadY=0
   let pathLength=0
   let pathSamples:Array<{x:number;y:number}>=[]
-  const splits:Array<{original:Text;inserted:Node[]}>=[]
   const measure=()=>{
    const rect=element.getBoundingClientRect()
    points=nodes.map(node=>{const r=node.getBoundingClientRect();return {x:r.left+r.width/2-rect.left,y:r.top+r.height/2-rect.top}})
@@ -72,23 +72,7 @@ export function FounderPath({children}:{children:ReactNode}) {
     const strokes=group.flatMap(block=>Array.from(block.querySelectorAll<SVGPathElement>('[data-ink-stroke]')))
     group.forEach(block=>{
      if(block.querySelector('[data-handwriting]'))return
-     const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT)
-     const texts:Text[]=[]
-     let node:Node|null
-     while((node=walker.nextNode()))if(node.textContent?.trim())texts.push(node as Text)
-     texts.forEach(original=>{
-      const fragment=document.createDocumentFragment()
-      const inserted:Node[]=[]
-      original.textContent!.split(/(\s+)/).filter(Boolean).forEach(token=>{
-       if(/^\s+$/.test(token)){
-        const space=document.createTextNode(token);fragment.append(space);inserted.push(space);return
-       }
-       const mask=document.createElement('span'),word=document.createElement('span')
-       mask.className='founder-word-mask';word.className='founder-word'
-       word.textContent=token;mask.append(word);fragment.append(mask);inserted.push(mask);words.push(word)
-      })
-      original.replaceWith(fragment);splits.push({original,inserted})
-     })
+     words.push(...Array.from(block.querySelectorAll<HTMLElement>('.founder-word')))
     })
     const reveal=gsap.timeline({paused:true})
     // One pen at a time, at a consistent travel speed through each curve.
@@ -135,11 +119,10 @@ export function FounderPath({children}:{children:ReactNode}) {
   document.fonts.ready.then(()=>{if(alive){measure();ScrollTrigger.refresh()}})
   return()=>{
    alive=false;cancelAnimationFrame(frame);observer.disconnect();context.revert()
-   splits.forEach(({original,inserted})=>{const first=inserted[0];if(first?.parentNode){first.parentNode.insertBefore(original,first);inserted.forEach(node=>node.parentNode?.removeChild(node))}})
   }
  },[reduced])
  return <div ref={root} className="founder-origin-route">
   <svg className="founder-thread" aria-hidden="true"><path className="founder-thread__base"/><path className="founder-thread__fill"/><circle className="founder-thread__head" r="4"/></svg>
-  {children}
+  <WordRevealScope>{children}</WordRevealScope>
  </div>
 }
