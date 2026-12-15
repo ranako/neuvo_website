@@ -10,7 +10,7 @@ When `STUDIO_DATA_DIR` is configured, the setup key is at `<STUDIO_DATA_DIR>/set
 
 ## Editing
 
-- **Pages & content:** pick a route. The preview registers the actual React-rendered text, media, and links. Select mode lets you pick content; interact mode preserves tabs, navigation and scrolling. Search or enable inactive states to find fallback/error copy. Edit paragraphs as text, not HTML. SiteText renders a fragment on the live site, without adding wrapper elements.
+- **Pages & content:** choose a page, find its section, then edit its media, text or links. See the workflow below.
 - **Brand Studio:** shared logo, favicon, brand name, semantic colors, and the font families already loaded by the site. Empty overrides preserve the existing design. Global branding is a default; baked image/video artwork must be replaced separately.
 - **3D & background:** material color, roughness, metalness, exposure, size, rotation speed, pointer response, ambient trails, self-contained GLB model and sculptural background. Settings are sent to all existing scene iframes. Original assets are retained when override fields are empty.
 - **Media:** validated PNG/JPG/WebP/AVIF/GIF/SVG, MP4/WebM and GLB uploads, up to 30 MB. SVG must be self-contained; scripts and external references are rejected. GLB textures and buffers must be embedded. Existing source assets remain in `public`; uploaded assets are stored in the private local data directory or private Supabase bucket and served through stable media URLs. Uploaded media URLs are public, so do not upload confidential material.
@@ -20,6 +20,17 @@ When `STUDIO_DATA_DIR` is configured, the setup key is at `<STUDIO_DATA_DIR>/set
 The history screen lists the latest 50 previous releases. Older release rows remain in the database.
 
 The editor changes existing content, media and brand/scene settings. New page layouts, new animation mechanics, new programme routes and new project records remain code-defined. Cal.com/EmailJS credentials and account settings remain in their existing integrations; the studio does not expose secrets or create an inbox.
+
+### Pages & content workflow
+
+1. Choose a **Page** from Main pages, Programmes, Project collections or Projects. **Images & video** opens first; switch to **Text** or **Links** as needed. Wait for the preview to register the page's content.
+2. Find a section in the thumbnail directory, or search by section name, item label or current value within the selected content type. Open a section to see its fields; **All sections** returns to the directory. Section names come from the rendered page's headings or familiar labels such as Introduction, Selected work, Navigation and Footer, with source-based labels as a fallback.
+3. For an image or video, inspect its preview and choose **Replace media**. Choose **Use this asset** for an existing upload, or upload a new file to select it immediately. Expand **Media address** to inspect or enter its URL directly. Edit paragraphs as plain text and links as page paths, website addresses, email or phone links. **Restore original** removes that field's override in the draft.
+4. Use the media field's **Show in preview** arrow to scroll to and highlight its visible item. Alternatively, turn on **Choose directly in preview** (or the preview's selection checkbox), then click an editable item: its content type, section and field open automatically, and selection mode turns off. Leave selection off to browse menus, tabs and internal pages. Hidden items must be opened in the preview before they can be located there.
+5. Expand **More content → Include hidden content** to include catalogued menu, tab and other page-state fields. A missing thumbnail or empty content type does not mean the page has no editable content; try another type or open the relevant state in the preview.
+6. Inspect the live draft in desktop or mobile preview, then click **Save draft** to retain changes. Nothing is autosaved or published by editing or selecting media. Click **Publish changes**, optionally add a release note, and confirm **Publish website** to publish the combined content, branding and scene settings. Publishing also saves any unsaved draft changes.
+
+The embedded Studio preview skips the loading intro so content is accessible immediately; the public site's intro remains unchanged. The editor retains the existing Studio's Archivo typography, olive actions, paper panels and bordered controls. It does not redefine the public site's design system. `SiteText` keeps the public text structure without adding wrapper elements.
 
 ## Storage and hosting
 

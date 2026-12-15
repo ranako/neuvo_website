@@ -15,15 +15,19 @@ body.neuvo-studio {
 .neuvo-studio main:is(input,textarea,select) { accent-color:var(--neuvo-olive); }
 .neuvo-studio:is(a,button,input,textarea,summary):focus-visible { outline:2px solid var(--neuvo-olive-highlight,#687650); outline-offset:5px; }
 
-/* A floating navigation object replaces the heavy attached notch. */
-.neuvo-studio .v2-nav { top:18px; --nav-shell:#293424; --nav-ink:#f0eddf; --nav-gold:#d7dfc1; }
-.neuvo-studio .v2-nav__shell { border-radius:28px; background:rgba(39,49,34,.94); border:1px solid #f0eddf24; box-shadow:0 4px 8px #1920190a,0 16px 36px -20px #19201966; backdrop-filter:blur(18px); }
-.neuvo-studio .v2-nav__shell::before,.neuvo-studio .v2-nav__shell::after { display:none; }
-.neuvo-studio .v2-nav__sheen { background:linear-gradient(145deg,#f2f1e50c,transparent 55%); }
-.neuvo-studio .v2-nav__toggle { height:46px; font-weight:500; letter-spacing:-.025em; }
+/* A top-attached tab with concave shoulders flowing into its rounded base. */
+.neuvo-studio .v2-nav { top:0; --nav-shell:#293424; --nav-ink:#f0eddf; --nav-gold:#d7dfc1; }
+.neuvo-studio .v2-nav__shell { --nav-shoulder:24px; --nav-shoulder-height:24px; border-radius:0 0 24px 24px; background:var(--nav-shell); border:0; box-shadow:0 10px 24px -16px #19201955; }
+.neuvo-studio .v2-nav__shell::before,.neuvo-studio .v2-nav__shell::after { display:block; width:var(--nav-shoulder); height:var(--nav-shoulder-height); top:0; background:inherit; pointer-events:none; }
+.neuvo-studio .v2-nav__shell::before { left:calc(-1 * var(--nav-shoulder)); mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 0 100%,transparent calc(100% - .5px),#000 100%); -webkit-mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 0 100%,transparent calc(100% - .5px),#000 100%); }
+.neuvo-studio .v2-nav__shell::after { right:calc(-1 * var(--nav-shoulder)); mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 100% 100%,transparent calc(100% - .5px),#000 100%); -webkit-mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 100% 100%,transparent calc(100% - .5px),#000 100%); }
+.neuvo-studio .v2-nav__sheen { background:none; }
+.neuvo-studio .v2-nav__toggle { height:48px; padding-top:0; font-weight:500; letter-spacing:-.025em; }
 .neuvo-studio .v2-nav__menu { padding-inline:2px; }
-.neuvo-studio .v2-nav .v2-nav__directory ul { border-radius:12px; background:#e4e5d522; }
-.neuvo-studio .v2-nav .v2-nav__directory a { background:#eef1df08; color:#f0eddf; border-color:#d7dfc11f; box-shadow:none; }
+.neuvo-studio .v2-nav__primary>li { opacity:1; transform:none; transition:none; }
+.neuvo-studio .v2-nav__directory>div { position:relative; left:50%; transform:translateX(-50%); }
+.neuvo-studio .v2-nav .v2-nav__directory ul { border-radius:12px; background:transparent; }
+.neuvo-studio .v2-nav .v2-nav__directory a { background:var(--neuvo-olive,#48543c); color:#f0eddf; border-color:#d7dfc11f; box-shadow:none; }
 .neuvo-studio .v2-nav .v2-nav__directory a[aria-current=page] { background:#d7dfc1; color:var(--neuvo-olive-ink,#293424); border-color:#d7dfc1; }
 .neuvo-studio .v2-nav__directory .v2-nav__service-mark { color:#c7d2ae; }
 .neuvo-studio .v2-nav__directory p { color:#e1e7d2; }
@@ -92,7 +96,7 @@ body.neuvo-studio {
 .neuvo-studio .contact-logo-journey__shadow { opacity:.6; }
 
 @media(hover:hover) and (pointer:fine) {
- .neuvo-studio .v2-nav .v2-nav__directory a:hover { background:#d7dfc120; border-color:#d7dfc166; box-shadow:none; }
+ .neuvo-studio .v2-nav .v2-nav__directory a:not([aria-current=page]):hover { background:color-mix(in srgb,var(--neuvo-olive,#48543c) 85%,var(--neuvo-olive-highlight,#687650)); border-color:#d7dfc166; box-shadow:none; }
  .neuvo-studio .v2-nav__cta a:hover { background:#edf0df; }
  .neuvo-studio:is(.brand-link,.story-text-link,.portfolio-contact>a,.hero-v2__work-link) svg { transition:transform 220ms var(--ease-out); }
  .neuvo-studio:is(.brand-link,.story-text-link,.portfolio-contact>a,.hero-v2__work-link):hover svg { transform:translate(4px,-4px); }
@@ -104,8 +108,8 @@ body.neuvo-studio {
  .neuvo-studio .contact-schedule__heading,.neuvo-studio .contact-message__intro,.neuvo-studio .contact-faq__heading { padding-top:24px; border-top:1px solid var(--studio-rule); }
 }
 @media(max-width:767px) {
- .neuvo-studio .v2-nav { top:12px; }
- .neuvo-studio .v2-nav__toggle { height:42px; }
+ .neuvo-studio .v2-nav__shell { --nav-shoulder:min(18px,3vw); --nav-shoulder-height:24px; border-radius:0 0 22px 22px; }
+ .neuvo-studio .v2-nav__toggle { height:46px; }
  .neuvo-studio .contact-page:is(.contact-schedule,.contact-message,.contact-faq,.contact-socials) h2 { font-size:clamp(32px,8.7vw,44px); }
  .neuvo-studio .contact-message__step-nav button { border-radius:5px; }
 }

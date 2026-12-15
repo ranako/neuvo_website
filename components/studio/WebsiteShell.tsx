@@ -10,5 +10,6 @@ import { PageTransitions } from '@/components/layout/PageTransitions'
 export function WebsiteShell({children}:{children:ReactNode}){
  const pathname=usePathname()
  if(pathname.startsWith('/admin'))return <>{children}</>
- return <><LoadingScreen/><SmoothScrollProvider><PageTransitions/><main>{children}</main><div className="footer-reveal"><div aria-hidden className="footer-reveal-track"/><Footer/></div><HeaderContact/><FloatingNav/></SmoothScrollProvider></>
+ const isProjectPage=/^\/work\/(?!category(?:\/|$))[^/]+\/?$/.test(pathname)
+ return <><LoadingScreen/><SmoothScrollProvider><PageTransitions/><main>{children}</main>{!isProjectPage&&<div className="footer-reveal"><div aria-hidden className="footer-reveal-track"/><Footer/></div>}<HeaderContact/><FloatingNav/></SmoothScrollProvider></>
 }

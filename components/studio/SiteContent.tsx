@@ -3,8 +3,19 @@ import React,{createContext,useContext,useEffect,useMemo,useState,useCallback,us
 import { usePathname } from 'next/navigation'
 import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/schema'
 import { WordRevealContext,WordRevealText } from '@/components/animations/WordRevealText'
+import { sourceSection,type ContentField } from '@/lib/studio/content-navigation'
 
-type Field={id:string;kind:'text'|'asset'|'link';value:string;original:string;source:string;route:string}
+type Field=ContentField
+function describeField(field:Field):Field{
+ const node=window.document.querySelector<HTMLElement>(`[data-studio-id="${CSS.escape(field.id)}"]`)
+ const section=node?.closest<HTMLElement>('section,footer,nav,header')
+ const names:Record<string,string>={hero:'Introduction',works:'Selected work',system:'Services','client-reviews':'Testimonials',footer:'Footer','founder-introduction':'Founders','v2-site-menu':'Navigation'}
+ const fallback=sourceSection(field.source)
+ const heading=section?.querySelector('h1,h2')?.textContent?.replace(/\s+/g,' ').trim().slice(0,64)
+ const sectionLabel=section?.id&&names[section.id]||(/Navigation|Footer|Loading intro|Pointer interactions/.test(fallback)?fallback:heading||fallback)
+ const sectionOrder=fallback==='Navigation'?900:fallback==='Footer'?950:fallback==='Loading intro'?980:fallback==='Pointer interactions'?990:fallback==='Introduction'?0:section?Math.max(1,Array.from(window.document.querySelectorAll('section,footer,nav,header')).indexOf(section))*10:100
+ return {...field,sectionLabel,sectionOrder}
+}
 type Context={document:StudioDocument;preview:boolean;register:(field:Field)=>void}
 const SiteContext=createContext<Context>({document:defaultDocument,preview:false,register:()=>{}})
 export function useSiteIdentity(){return useContext(SiteContext).document.brand}
@@ -12,13 +23,20 @@ export function useSiteScene(){return useContext(SiteContext).document.scene}
 export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
  const [document,setDocument]=useState(initial);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false)
  const pathname=usePathname();const fields=useRef(new Map<string,Field>());const timer=useRef<ReturnType<typeof setTimeout>>()
- const register=useCallback((field:Field)=>{fields.current.set(field.id,field);clearTimeout(timer.current);timer.current=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'studio-fields',fields:[...fields.current.values()],route:location.pathname},location.origin)},150)},[])
+ const register=useCallback((field:Field)=>{fields.current.set(field.id,describeField(field));clearTimeout(timer.current);timer.current=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'studio-fields',fields:[...fields.current.values()],route:location.pathname},location.origin)},150)},[])
  useEffect(()=>{if(!new URLSearchParams(location.search).has('studio-preview'))setDocument(initial)},[initial])
  useEffect(()=>{
   const active=new URLSearchParams(location.search).has('studio-preview')&&window.parent!==window
   setPreview(active)
   if(!active)return
-  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setDocument(event.data.document);setSelecting(Boolean(event.data.selecting))}}
+  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setDocument(event.data.document);setSelecting(Boolean(event.data.selecting))}
+   if(event.data?.type==='studio-focus'&&typeof event.data.id==='string'){
+    const candidates=Array.from(window.document.querySelectorAll<HTMLElement>(`[data-studio-id="${CSS.escape(event.data.id)}"]`))
+    const target=candidates.find(element=>Array.from(element.getClientRects()).some(rect=>rect.width>0&&rect.height>0))
+    if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.animate([{outline:'2px solid #637548',outlineOffset:'4px'},{outline:'2px solid transparent',outlineOffset:'7px'}],{duration:900,easing:'ease-out'})}
+    window.parent.postMessage({type:'studio-focus-result',visible:Boolean(target)},location.origin)
+   }
+  }
   window.addEventListener('message',receive);window.parent.postMessage({type:'studio-ready',route:location.pathname},location.origin)
   return()=>{window.removeEventListener('message',receive);clearTimeout(timer.current)}
  },[])
@@ -74,7 +92,7 @@ export const SiteElement=React.forwardRef<unknown,{component:ElementType;cmsId:s
   if(preview){output['data-studio-id']=key;output['data-studio-kind']=kind}
  }
  for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original!=='string'||!original)continue;const key=contentKey(`${cmsId}:${attr}`,original);output[attr]=document.text[key]?.value??original;if(document.brand.name!=='Neuvo Haus')output[attr]=output[attr].replace(/Neuvo Haus|NEUVO HAUS|NEUVO|Neuvo/g,document.brand.name)}
- useEffect(()=>{if(!preview)return;for(const attr of ['src','poster','href']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}${instance}:${attr}`,original),kind:attr==='href'?'link':'asset',value:output[attr],original,source:cmsSource,route})}},[preview,cmsId,cmsSource,instance,route,register,props.src,props.poster,props.href,output.src,output.poster,output.href]) // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{if(!preview)return;for(const attr of ['src','poster','href']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}${instance}:${attr}`,original),kind:attr==='href'?'link':'asset',value:output[attr],original,source:cmsSource,route,label:attr==='poster'?'Video cover':props.alt||props['aria-label']||undefined})}},[preview,cmsId,cmsSource,instance,route,register,props.src,props.poster,props.href,output.src,output.poster,output.href]) // eslint-disable-line react-hooks/exhaustive-deps
  useEffect(()=>{if(!preview)return;for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}:${attr}`,original),kind:'text',value:output[attr],original,source:cmsSource,route})}},[preview,cmsId,cmsSource,route,register,props.alt,props.title,props.placeholder,props['aria-label'],document.text]) // eslint-disable-line react-hooks/exhaustive-deps
  if(typeof output.src==='string'&&typeof Component!=='string'&&(output.src.startsWith('/api/studio/media/')||output.src!==props.src))output.unoptimized=true
  if(ref)output.ref=ref

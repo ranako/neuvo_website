@@ -78,6 +78,7 @@ export function LoadingScreen() {
 
   const [checkedIntro, setCheckedIntro] = useState(false)
   useLayoutEffect(() => {
+    if(window.parent!==window&&new URLSearchParams(location.search).has('studio-preview')){setLoading(false);setCheckedIntro(true);return}
     try { if (sessionStorage.getItem('neuvo:intro-seen') === 'true') setLoading(false) } catch { /* Storage can be unavailable in private contexts. */ }
     setCheckedIntro(true)
   }, [setLoading])
