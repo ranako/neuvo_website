@@ -5,10 +5,11 @@ import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { forwardRef, useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import type { Project } from '@/lib/works'
 
-export const ProjectCard = forwardRef<HTMLButtonElement, { project: Project } & React.ButtonHTMLAttributes<HTMLButtonElement>>(
+export const ProjectCard = forwardRef<HTMLAnchorElement, { project: Project } & React.AnchorHTMLAttributes<HTMLAnchorElement>>(
   function ProjectCard({ project, ...props }, ref) {
     const surface = useRef<HTMLDivElement>(null)
     const tilt = useRef<{ x: (value:number)=>void; y: (value:number)=>void } | null>(null)
@@ -25,7 +26,7 @@ export const ProjectCard = forwardRef<HTMLButtonElement, { project: Project } & 
       return ()=>{media.removeEventListener('change',sync);gsap.killTweensOf(element);tilt.current=null}
     },[])
     return (
-      <button ref={ref} {...props} type="button" className="work-tile group" onPointerMove={event=>{
+      <Link ref={ref} {...props} href={`/work/${project.slug}?from=home`} className="work-tile group" data-project-expand="true" onPointerMove={event=>{
         props.onPointerMove?.(event)
         if(event.pointerType!=='mouse' || !tilt.current)return
         const bounds=event.currentTarget.getBoundingClientRect()
@@ -43,7 +44,7 @@ export const ProjectCard = forwardRef<HTMLButtonElement, { project: Project } & 
           <span className="work-open" aria-hidden="true"><ArrowUpRight size={24} weight="regular" /></span>
         </div>
         </div>
-      </button>
+      </Link>
     )
   }
 )

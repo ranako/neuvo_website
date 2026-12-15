@@ -2,14 +2,12 @@
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import * as Dialog from '@radix-ui/react-dialog'
-import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight, GithubLogo, BehanceLogo, Globe, X } from '@phosphor-icons/react'
+import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from '@phosphor-icons/react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { ProjectCard } from '@/components/works/ProjectCard'
-import { ProjectCursor } from '@/components/works/ProjectCursor'
 import { PROJECTS, type Project } from '@/lib/works'
 import './works.css'
 import './work-portfolio.css'
@@ -20,19 +18,7 @@ export function Works({variant='section'}:{variant?:'section'|'page'}) {
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const activeIndex = useRef(0)
-  const modalOpen = useRef(false)
   const navigateProject = useRef<(index: number, instant?: boolean) => void>(() => {})
-  const activeTrigger = useRef<HTMLButtonElement | null>(null)
-  const [selected, setSelected] = useState<Project | null>(null)
-  const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    modalOpen.current = open
-    if (!open) return
-    window.dispatchEvent(new CustomEvent('neuvo:scroll-lock', { detail: true }))
-    return () => { window.dispatchEvent(new CustomEvent('neuvo:scroll-lock', { detail: false })) }
-  }, [open])
-
   useLayoutEffect(() => {
     if (!section.current || !track.current) return
     if(variant==='page'){
@@ -88,13 +74,13 @@ export function Works({variant='section'}:{variant?:'section'|'page'}) {
         window.dispatchEvent(new CustomEvent('neuvo:scroll-lock', { detail: true }))
         transition = gsap.to(window, { scrollTo: { y: target, autoKill: false }, duration: instant ? 0 : .65, ease: 'power3.inOut', onComplete: () => {
           moving = false
-          window.dispatchEvent(new CustomEvent('neuvo:scroll-lock', { detail: modalOpen.current }))
+          window.dispatchEvent(new CustomEvent('neuvo:scroll-lock', { detail: false }))
         } })
       }
       navigateProject.current = go
       ScrollTrigger.create({ trigger: area, start: 'top top', end: 'bottom bottom', onUpdate: self => draw(self.progress), onRefresh: self => draw(self.progress) })
       const onWheel = (event: WheelEvent) => {
-        if (modalOpen.current || event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return
+        if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return
         const { top, distance } = bounds()
         const y = window.scrollY
         const direction = Math.sign(event.deltaY)
@@ -127,12 +113,10 @@ export function Works({variant='section'}:{variant?:'section'|'page'}) {
     navigateProject.current(index, instant)
   }
 
-  const projectTrigger=(project:Project,i:number)=><Dialog.Trigger asChild>
-    <ProjectCard project={project} onFocus={event => { if (variant==='section' && event.currentTarget.matches(':focus-visible') && activeIndex.current !== i) showProject(i, true) }} onClick={(event) => { activeTrigger.current = event.currentTarget; setSelected(project) }} />
-  </Dialog.Trigger>
+  const projectTrigger=(project:Project,i:number)=><ProjectCard project={project} onFocus={event => { if (variant==='section' && event.currentTarget.matches(':focus-visible') && activeIndex.current !== i) showProject(i, true) }} />
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <>
       {variant==='page'?<section ref={section} id="works" className="work-portfolio font-grotesk" aria-labelledby="portfolio-heading">
         <header className="portfolio-hero">
           <SiteElement component={Link} cmsId="40fe4427ef9f" cmsSource="components/sections/Works.tsx" className="portfolio-brand" href="/" aria-label="Neuvo Haus home"><SiteElement component={Image} cmsId="db51217bc86e" cmsSource="components/sections/Works.tsx" src="/images/hero/neuvo-logo.svg" alt="Neuvo Haus" width={140} height={42} priority/></SiteElement>
@@ -170,31 +154,7 @@ export function Works({variant='section'}:{variant?:'section'|'page'}) {
         <div className="works-footer"><span className="works-depth-note"><SiteText id="f0a5fdf78d11" value={"Identity, digital & motion"} source="components/sections/Works.tsx"/><span><SiteText id="7a4fa52c8f9a" value={"Scroll to the next project"} source="components/sections/Works.tsx"/></span></span><div className="works-depth-navigation"><button aria-label="Previous selected project" disabled={active === 0} onClick={event=>showProject(active-1,event.detail===0)}><ArrowLeft size={18}/></button><span aria-live="polite"><SiteText id="166d82001c2b" value={String(active+1).padStart(2,'0')} source="components/sections/Works.tsx"/><small> <SiteText id="6b293e3cab43" value={" / "} source="components/sections/Works.tsx"/><SiteText id="a426f1d51828" value={String(PROJECTS.length).padStart(2,'0')} source="components/sections/Works.tsx"/></small></span><button aria-label="Next selected project" disabled={active === PROJECTS.length-1} onClick={event=>showProject(active+1,event.detail===0)}><ArrowRight size={18}/></button></div><SiteElement component={Link} cmsId="4a2317889054" cmsSource="components/sections/Works.tsx" className="works-exhibit-all" href="/work"><SiteText id="00e4b5b6f2db" value={"All selected work "} source="components/sections/Works.tsx"/><ArrowUpRight size={18} aria-hidden="true"/></SiteElement></div>
         </div>
       </section>}
-      <Dialog.Portal>
-        <Dialog.Overlay className="work-overlay" />
-        <Dialog.Content className="work-dialog work-detail font-grotesk" data-lenis-prevent onCloseAutoFocus={(event) => { event.preventDefault(); activeTrigger.current?.focus({ preventScroll: true }) }}>
-          <header className="work-detail-header"><span><SiteText id="5c253f43f7fd" value={"Neuvo Haus / Selected work"} source="components/sections/Works.tsx"/></span><span><SiteText id="9eeb4044c568" value={selected ? String(PROJECTS.findIndex(project=>project.slug===selected.slug)+1).padStart(2,'0') : '01'} source="components/sections/Works.tsx"/> <SiteText id="2b1174eec2fc" value={" / "} source="components/sections/Works.tsx"/><SiteText id="1d8395f25d6e" value={String(PROJECTS.length).padStart(2,'0')} source="components/sections/Works.tsx"/></span><Dialog.Close className="work-close" aria-label="Close project"><X size={20} weight="regular" /></Dialog.Close></header>
-          {selected && <div className="work-detail-layout">
-            <div className="work-dialog-art"><SiteElement component={Image} cmsId="8957d4f962d6" cmsSource="components/sections/Works.tsx" src={selected.image} alt={`${selected.title} project artwork`} fill sizes="(max-width: 767px) 94vw, 60vw" className="object-contain" /></div>
-            <div className="work-dialog-info">
-              <p className="work-detail-eyebrow"><SiteText id="06027e824a69" value={"Project overview"} source="components/sections/Works.tsx"/></p>
-              <Dialog.Title><SiteText id="7333a03f4705" value={selected.title} source="components/sections/Works.tsx"/></Dialog.Title>
-              <Dialog.Description><SiteText id="90a85ae43577" value={selected.subtitle.replace(' - ', ' / ').replace(' ,', ', ')} source="components/sections/Works.tsx"/></Dialog.Description>
-              <div className="work-links">
-                {([
-                  { label: 'GitHub', url: selected.githubUrl, icon: <GithubLogo size={20} /> },
-                  { label: 'Behance', url: selected.behanceUrl, icon: <BehanceLogo size={20} /> },
-                  { label: 'Live site', url: selected.liveUrl, icon: <Globe size={20} /> },
-                ]).filter(link => Boolean(link.url)).map(({ label, url, icon }) => url ? <SiteElement cmsInstance={label} component={"a"} cmsId="e38107f2a989" cmsSource="components/sections/Works.tsx" key={label} data-cursor-label={label === 'Live site' ? 'Site' : label} href={url} target="_blank" rel="noopener noreferrer"><SiteText id="ef78283a6b18" value={label} source="components/sections/Works.tsx"/><span className="work-link-icon" aria-hidden="true">{icon}</span></SiteElement> : <button key={label} type="button" aria-disabled="true" data-cursor-label={label === 'Live site' ? 'Site' : label} title={`${label} link has not been added`}><SiteText id="fafc00a97830" value={label} source="components/sections/Works.tsx"/><span className="work-link-icon" aria-hidden="true">{icon}</span></button>)}
-              </div>
-              {(!selected.githubUrl && !selected.behanceUrl && !selected.liveUrl) && <p className="work-link-note"><SiteText id="ffb9fa71b5c6" value={"External project links have not been added yet."} source="components/sections/Works.tsx"/></p>}
-              <div className="work-detail-navigation"><button aria-label="Previous project detail" disabled={PROJECTS.findIndex(project=>project.slug===selected.slug)===0} onClick={()=>setSelected(PROJECTS[PROJECTS.findIndex(project=>project.slug===selected.slug)-1])}><ArrowLeft size={18}/><SiteText id="2b5dd3dbc18c" value={"Previous"} source="components/sections/Works.tsx"/></button><button aria-label="Next project detail" disabled={PROJECTS.findIndex(project=>project.slug===selected.slug)===PROJECTS.length-1} onClick={()=>setSelected(PROJECTS[PROJECTS.findIndex(project=>project.slug===selected.slug)+1])}><SiteText id="60984fa02b43" value={"Next"} source="components/sections/Works.tsx"/><ArrowRight size={18}/></button></div>
-            </div>
-          </div>}
-        </Dialog.Content>
-      </Dialog.Portal>
-      <ProjectCursor open={open} />
-    </Dialog.Root>
+    </>
   )
 }
 
