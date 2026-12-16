@@ -84,13 +84,59 @@ export function PageTransitions(){
     if(!history){moveToDestination();const heading=document.querySelector<HTMLElement>('main h1,main h2');if(heading){const old=heading.getAttribute('tabindex');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.addEventListener('blur',()=>{if(old===null)heading.removeAttribute('tabindex');else heading.setAttribute('tabindex',old)},{once:true})}}
    }catch{cleanup()}})()
   }
+  function beginProject(url:URL,anchor:HTMLAnchorElement){
+   if(flight.current||disposed)return
+   const source=anchor.querySelector('img')
+   if(!source)return
+   const art=source.closest<HTMLElement>('.exhibit-art,.category-art,.featured-project,.work-tile,.case-study__next')||source
+   const rect=art.getBoundingClientRect()
+   if(!rect.width||!rect.height)return
+   let resolveRoute=()=>{},ended=false
+   const ready=new Promise<void>(resolve=>{resolveRoute=resolve})
+   const root=document.createElement('div');root.className='project-flight';root.setAttribute('aria-hidden','true')
+   const veil=document.createElement('div');veil.className='project-flight__veil'
+   const panel=document.createElement('div');panel.className='project-flight__art'
+   const image=document.createElement('img');image.src=source.currentSrc||source.src;image.alt='';panel.append(image)
+   const surface=getComputedStyle(art).backgroundColor
+   panel.style.backgroundColor=surface==='rgba(0, 0, 0, 0)'?'var(--neuvo-paper)':surface
+   Object.assign(panel.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',borderRadius:getComputedStyle(art).borderRadius})
+   root.append(veil,panel);document.body.append(root)
+   const animations=new Set<Animation>()
+   const lock=(value:boolean)=>window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:value}))
+   const cleanup=()=>{if(ended)return;ended=true;clearTimeout(watchdog);animations.forEach(animation=>animation.cancel());resolveRoute();root.remove();lock(false);if(flight.current===current)flight.current=null}
+   const current:Flight={from:route.current,resolve:resolveRoute,cancel:cleanup};flight.current=current;lock(true)
+   const animate=(element:Element,frames:Keyframe[],duration:number)=>{const animation=element.animate(frames,{duration,easing:inOut,fill:'forwards'});animations.add(animation);return animation.finished}
+   const frame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+   const watchdog=setTimeout(()=>{cleanup();if(!disposed&&location.pathname!==url.pathname)location.assign(url.href)},12000)
+   router.prefetch(url.pathname)
+   void(async()=>{try{
+    void animate(veil,[{opacity:0},{opacity:1}],180).catch(()=>{})
+    const expanded={left:innerWidth*.04,top:innerHeight*.08,width:innerWidth*.92,height:innerHeight*.84}
+    await animate(panel,[{transform:'translate3d(0,0,0) scale(1,1)'},{transform:`translate3d(${expanded.left-rect.left}px,${expanded.top-rect.top}px,0) scale(${expanded.width/rect.width},${expanded.height/rect.height})`}],360)
+    if(ended)return
+    router.push(url.pathname+url.search+url.hash,{scroll:false});await ready;if(ended)return
+    window.dispatchEvent(new CustomEvent('neuvo:scroll-to-target',{detail:0}));window.scrollTo({top:0,behavior:'instant'})
+    await frame();await frame();if(ended)return
+    const landing=document.querySelector<HTMLElement>('[data-project-landing="true"]')
+    const destination=landing?.getBoundingClientRect()
+    root.dataset.phase='landing'
+    if(destination&&destination.width&&destination.height){
+     await animate(panel,[{transform:`translate3d(${expanded.left-rect.left}px,${expanded.top-rect.top}px,0) scale(${expanded.width/rect.width},${expanded.height/rect.height})`},{transform:`translate3d(${destination.left-rect.left}px,${destination.top-rect.top}px,0) scale(${destination.width/rect.width},${destination.height/rect.height})`}],420)
+    }
+    if(ended)return
+    await Promise.all([animate(veil,[{opacity:1},{opacity:0}],160),animate(panel,[{opacity:1},{opacity:0}],160)])
+    cleanup()
+    const heading=document.querySelector<HTMLElement>('.case-study h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.addEventListener('blur',()=>heading.removeAttribute('tabindex'),{once:true})}
+   }catch{cleanup()}})()
+  }
   const onClick=(event:MouseEvent)=>{
    if(event.defaultPrevented||event.button!==0||event.detail===0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduced.matches)return
    const anchor=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a[href]'):null
    if(!anchor||anchor.hasAttribute('download')||anchor.hasAttribute('data-no-transition')||(anchor.target&&anchor.target!=='_self'))return
    const url=new URL(anchor.href)
    if(url.origin!==location.origin||url.pathname===location.pathname||url.pathname.startsWith('/admin')||url.pathname.startsWith('/api/')||/\.(pdf|mp4|webm|png|jpe?g|svg|glb|zip)$/i.test(url.pathname))return
-   event.preventDefault();if(!flight.current)begin(url)
+   const project=/^\/work\/(?!category(?:\/|$))[^/]+\/?$/.test(url.pathname)&&anchor.hasAttribute('data-project-expand')&&anchor.querySelector('img')
+   event.preventDefault();if(!flight.current){if(project)beginProject(url,anchor);else begin(url)}
   }
   const history=()=>{if(location.pathname!==route.current&&!flight.current&&!reduced.matches)begin(new URL(location.href),true)}
   const interrupt=(event:KeyboardEvent)=>{if(!flight.current)return;if(event.key==='Escape')flight.current.cancel();else if(['Tab','PageDown','PageUp','ArrowDown','ArrowUp',' '].includes(event.key))event.preventDefault()}

@@ -1,0 +1,8 @@
+# Complete editable colors and project handoff
+Mode: Operate (Brand Studio), Experience (project handoff). Scoped extension; preserve root design and page layouts.
+THESIS: Every authored CSS paint has an editable binding; shared identity stays in the existing palette while page details are discoverable by section and preview selection.
+OWN-WORLD: Existing Studio controls, typography, published palette and original site layout. Added colors default to their original paint, including transparency.
+STORY: Pick a page, choose a section or click a painted element, edit a named swatch, locate it in preview, reset or save/publish using existing workflow. Category pages and inline project backgrounds participate. Project clicks expand the artwork into the case study with no page-name curtain.
+FIRST VIEWPORT: Existing editor unchanged; additional Page & section colors panel grouped by section and searchable, focus routed from preview selection.
+FORM: Stable safe CSS custom-property IDs from selector/property/original color; CSSOM binds local author styles, inline paint uses stable structural identity; validation accepts only hex values under dedicated token prefixes. No arbitrary CSS input. Responsive 44px controls, reduced motion and keyboard navigation preserved. References: Webflow variable editing, shared artwork case-study transitions.
+FINISH: Scope review and docs; test real preview draft changes across routes/sections, restoration, saved-document validation, public reload overrides, project/collection transitions, reduced motion/keyboard/mobile, build. No published data changes during checks.

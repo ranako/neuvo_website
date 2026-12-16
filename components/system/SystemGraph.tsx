@@ -8,6 +8,8 @@ import { GraphField } from '@/components/system/GraphField'
 import { GraphVenn } from '@/components/system/GraphVenn'
 import { MasteryLabel } from '@/components/system/MasteryLabel'
 import { ServiceNode } from '@/components/system/ServiceNode'
+import { useSystemOrbit,useContextPerimeter } from '@/components/system/useSystemOrbit'
+import './system-orbit.css'
 import { useSystemEntry } from '@/components/system/useSystemEntry'
 import { POLAR_MIN_WIDTH, SERVICE_NODES } from '@/lib/system'
 
@@ -45,6 +47,8 @@ export function SystemGraph() {
   const rootRef = useRef<HTMLDivElement>(null)
   const [revealed, setRevealed] = useState(false)
   const [settled, setSettled] = useState(false)
+  useSystemOrbit(rootRef,settled)
+  useContextPerimeter(rootRef,settled)
 
   // Reduced motion lands straight in the final state, so the reveal is the
   // first paint and there is nothing to suppress. Read in an effect rather

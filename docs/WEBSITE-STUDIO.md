@@ -35,6 +35,18 @@ The editor changes existing content, media and brand/scene settings. New page la
 
 The embedded Studio preview skips the loading intro so content is accessible immediately; the public site's intro remains unchanged. The editor retains the existing Studio's Archivo typography, olive actions, paper panels and bordered controls. It does not redefine the public site's design system. `SiteText` keeps the public text structure without adding wrapper elements.
 
+### Page and section color workflow
+
+1. Open **Brand Studio**, choose a **Preview page**, and wait for its draft to load. Shared colors remain in Surfaces, Text, Accents and Work & navigation. **Page & section colors** lists the additional paints used on that page, including programme pages, Works categories and project artwork backgrounds.
+2. Choose a **Section**, or search for a background, text or border. Keep **Find colors in preview** on and click a painted area to open its matching color. For menus and links, switch to **Browse preview**, open the state, then turn Find colors back on.
+3. Hover or focus a color row to outline matching areas. Open its info button and choose **Show in preview** to locate the section. One control can affect repeated lettering, matching elements in a section, or a selector shared by several pages; inspect affected pages before publishing.
+4. Use the swatch or enter a six-digit hex value. Valid values update the live draft; incomplete text returns to the current value on blur. Transparent paints retain their original transparency. **Reset** removes the override and restores the original authored paint.
+5. Check desktop and mobile preview, **Save draft**, then use the existing publish workflow when ready. Finding, highlighting, editing and resetting colors do not publish changes.
+
+Image and video pixels require **Replace media** in Pages & content. A project background is separate from its image. Scene material and sculptural settings remain in **3D & background**. See [color coverage and implementation boundaries](STUDIO-COLOR-COVERAGE.md) for persistence, maintenance and verification details.
+
+Works artwork links expand the selected artwork and dock it into the project detail view. They bypass the page-name curtain; ordinary page navigation retains that curtain using the shared brand palette. Keyboard activation and reduced-motion navigation open the destination immediately. The Studio preview continues to browse without public route transitions.
+
 ## Storage and hosting
 
 Requires Node.js 22.13+ with `node:sqlite` support; developed and tested on Node 24.18. The local fallback uses SQLite WAL, transactions for publishing, optimistic revisions for draft conflicts, scrypt password hashes, hashed expiring HttpOnly sessions, same-origin write checks and sign-in rate limits.
@@ -72,3 +84,19 @@ For Supabase/Vercel storage, see [SUPABASE-SETUP.md](SUPABASE-SETUP.md).
 Hosted authentication tests: `STUDIO_LIVE_AUTH_TEST=1 node scripts/test-studio-supabase-auth.cjs` creates temporary Auth test users in the configured project, sends no emails, checks approved and unapproved sessions without editing site content, and deletes its test users. Run only against a project you administer.
 
 Signed-in preview regression: `scripts/test-studio-preview.cjs` uses a disposable Supabase Auth account on an isolated local server (3010), checks all Studio panels, switches preview pages, edits founder-story text without saving, and checks reload/mobile preview. Set `STUDIO_LIVE_AUTH_TEST=1`; install Playwright for testing or set `STUDIO_PLAYWRIGHT_MODULE` to its module path. Optionally set `STUDIO_BROWSER_EXECUTABLE` to an installed Chromium executable. The test removes its temporary Auth user.
+
+
+### Navigation highlights and service-pill colors
+
+In **Brand Studio → Colors → Work & navigation**, **Active navigation background** and **Active navigation text** independently control the selected main-navigation item and the active programme card. The menu background remains separate. In **Accents**, **Brand service pills** controls Branding, Web, Logo and Graphic & Motion; **Product service pills** controls UI/UX and App. Empty overrides inherit the existing raised paper, primary text and deep accent colors.
+
+Programme cards use translucent surfaces and an 18px backdrop blur, with a light, readable active state and an opaque fallback when backdrop filters are unavailable. The six homepage service anchors make one clockwise circuit every 48 seconds on desktop after the existing entrance settles. Labels remain upright; their existing previews and links remain intact. Hover or keyboard focus pauses the circuit, and offscreen/hidden-page animation stops. Tablet, phone and reduced-motion layouts retain their static presentation. No document is saved or published by these changes.
+
+Validation: production build passed; full-cycle spacing/bounds checked at 1024, 1440 and 1920px, with clockwise movement, hover/focus pause, tablet/mobile/reduced-motion fallback, programme-card blur, active contrast and menu close behavior tested in the browser. Four new color variables were independently changed and restored against their live elements.
+
+
+### Transparent programme links and perimeter labels
+
+Programme cards now have no background fill or decorative wash in normal, hover, current-page or focus states. They remain native links with descriptive names, an internal-navigation arrow, `aria-current` plus a check mark/stronger outline for the current programme, and a visible inset keyboard-focus outline. The directory is a labelled region with a real heading and named list; decorative navigation numbers are hidden from assistive technology.
+
+Desktop outside-focus labels sit near the outer ellipse. Placement measures the labels and the largest service pill, then leaves clearance for the moving pills throughout their full orbit. The labels use a light 0.5px blur which clears on hover. Mobile keeps the readable, static list without blur; reduced motion positions the labels without transition. Viewport/font-size changes recalculate spacing without changing the surrounding section layout.

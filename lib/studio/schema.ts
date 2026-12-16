@@ -20,6 +20,8 @@ export const colorRoles = [
  ['--neuvo-text-muted','Secondary text','#50584a'],['--neuvo-ink','Ink','#0c0c0c'],
  ['--neuvo-olive','Accent','#48543c'],['--neuvo-olive-ink','Deep accent','#293424'],
  ['--neuvo-olive-highlight','Highlighted text','#687650'],['--studio-gallery','Works background','#3f4d33'],
+ ['--studio-nav-active','Active navigation background','#e5e1d9'],['--studio-nav-active-text','Active navigation text','#192019'],
+ ['--studio-service-brand','Brand service pills','#293424'],['--studio-service-product','Product service pills','#293424'],
  ['--studio-on-dark','Text on dark sections','#f0eee5'],['--studio-nav','Navigation background','#293424']
 ] as const
 export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/pricing',
@@ -33,7 +35,7 @@ export function validateDocument(input:unknown):StudioDocument {
  if(!d || d.version!==1 || !d.brand || !d.scene || !d.text || !d.assets || !d.links)throw new Error('Invalid website document.')
  if(typeof d.brand.name!=='string'||d.brand.name.length>120)throw new Error('Brand name is too long.')
  if(d.brand.description!==undefined&&(typeof d.brand.description!=='string'||d.brand.description.length>500))throw new Error('Keep the site description under 500 characters.')
- for(const [key,value] of Object.entries(d.brand.colors))if(!colorRoles.some(r=>r[0]===key)||!/^#[0-9a-f]{6}$/i.test(value))throw new Error('Choose a six-digit hex color.')
+ for(const [key,value] of Object.entries(d.brand.colors))if((!colorRoles.some(r=>r[0]===key)&&!/^--studio-paint-[a-z0-9]+$/.test(key)&&!/^--studio-project-[a-z0-9-]+$/.test(key))||!/^#[0-9a-f]{6}$/i.test(value))throw new Error('Choose a six-digit hex color.')
  if(!/^#[0-9a-f]{6}$/i.test(d.scene.color))throw new Error('Invalid model color.')
  for(const [key,min,max] of [['roughness',0,1],['metalness',0,1],['exposure',.2,3],['scale',.3,1.8],['speed',0,4]] as const)if(!Number.isFinite(d.scene[key])||d.scene[key]<min||d.scene[key]>max)throw new Error(`Invalid ${key}.`)
  if(d.brand.fonts!==undefined){

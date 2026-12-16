@@ -1,0 +1,23 @@
+/* The orbit owns anchor positions; labels and hover cards remain upright. */
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+ .system-graph[data-orbit] .system-node[data-tier=core]{left:50%;top:50%;will-change:transform}
+ .system-graph[data-orbit] .system-node[data-tier=core] .system-pill{font-size:clamp(12px,1.1cqw,18px)}
+ .system-graph .system-node[data-tier=context][data-side=brand]{left:13%}
+ .system-graph .system-node[data-tier=context][data-side=product]{left:87%}
+ .system-graph .system-node[data-service=context-6]{top:40%}
+}
+/* One shared, editable tone replaces the unrelated gold product pills. */
+body.neuvo-studio .system-graph .system-node[data-tier=core] .system-pill{background-color:var(--neuvo-olive-ink,#293424);color:var(--studio-on-dark,#f0eee5)}
+@media(hover:hover) and (pointer:fine){
+ body.neuvo-studio .system-graph[data-settled] .system-node[data-tier=core][data-side]:is(:hover,:focus-within) .system-pill{background-color:var(--neuvo-olive,#48543c)}
+}
+
+body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=brand] .system-pill{background-color:var(--studio-service-brand,var(--neuvo-olive-ink,#293424))}
+body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=product] .system-pill{background-color:var(--studio-service-product,var(--neuvo-olive-ink,#293424))}
+
+@media(min-width:1024px){
+ .system-graph .system-node[data-tier=context]{transition:transform 420ms cubic-bezier(.23,1,.32,1)}
+ .system-graph .system-node[data-tier=context] .system-pill{filter:blur(.5px);transition:filter 160ms ease}
+ .system-graph .system-node[data-tier=context]:hover .system-pill{filter:none}
+}
+@media(prefers-reduced-motion:reduce){.system-graph .system-node[data-tier=context]{transition:none}}

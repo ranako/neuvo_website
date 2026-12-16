@@ -65,6 +65,7 @@ function ServiceNodeComponent({ node }: Props) {
     <li
       className="system-node"
       data-tier={node.tier}
+      data-service={node.id}
       data-side={node.side}
       style={
         {

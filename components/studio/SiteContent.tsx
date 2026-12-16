@@ -1,9 +1,10 @@
 'use client'
-import React,{createContext,useContext,useEffect,useMemo,useState,useCallback,useRef,type ElementType,type ReactNode} from 'react'
+import React,{createContext,useContext,useEffect,useLayoutEffect,useMemo,useState,useCallback,useRef,type ElementType,type ReactNode} from 'react'
 import { usePathname } from 'next/navigation'
 import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/schema'
 import { WordRevealContext,WordRevealText } from '@/components/animations/WordRevealText'
 import { fontFaceCss } from '@/lib/studio/fonts'
+import { createPaintColors } from '@/lib/studio/paint-colors'
 import { createColorPreview } from '@/lib/studio/color-preview'
 import { sourceSection,type ContentField } from '@/lib/studio/content-navigation'
 
@@ -23,7 +24,8 @@ const SiteContext=createContext<Context>({document:defaultDocument,preview:false
 export function useSiteIdentity(){return useContext(SiteContext).document.brand}
 export function useSiteScene(){return useContext(SiteContext).document.scene}
 export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
- const [document,setDocument]=useState(initial);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false);const [colorPicking,setColorPicking]=useState(false);const colorTools=useRef<ReturnType<typeof createColorPreview>|null>(null)
+ const [document,setDocument]=useState(initial);const [previewDraftReady,setPreviewDraftReady]=useState(false);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false);const [colorPicking,setColorPicking]=useState(false);const colorTools=useRef<ReturnType<typeof createColorPreview>|null>(null)
+ const paints=useRef<ReturnType<typeof createPaintColors>|null>(null)
  const pathname=usePathname();const fields=useRef(new Map<string,Field>());const timer=useRef<ReturnType<typeof setTimeout>>()
  const register=useCallback((field:Field)=>{fields.current.set(field.id,describeField(field));clearTimeout(timer.current);timer.current=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'studio-fields',fields:[...fields.current.values()],route:location.pathname},location.origin)},150)},[])
  useEffect(()=>{if(!new URLSearchParams(location.search).has('studio-preview'))setDocument(initial)},[initial])
@@ -31,8 +33,9 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   const active=new URLSearchParams(location.search).has('studio-preview')&&window.parent!==window
   setPreview(active)
   if(!active)return
-  const colorPreview=createColorPreview();colorTools.current=colorPreview
-  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setDocument(event.data.document);setSelecting(Boolean(event.data.selecting));setColorPicking(Boolean(event.data.colorPicking))}
+  const colorPreview=createColorPreview(target=>paints.current?.candidates(target)||[]);colorTools.current=colorPreview
+  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setPreviewDraftReady(true);setDocument(event.data.document);setSelecting(Boolean(event.data.selecting));setColorPicking(Boolean(event.data.colorPicking))}
+   if(event.data?.type==='studio-paint-focus'&&typeof event.data.selector==='string'){try{window.document.querySelector(event.data.selector)?.scrollIntoView({block:'center',behavior:'instant'})}catch{}}
    if(event.data?.type==='studio-color-focus')colorPreview.show(event.data.token)
    if(event.data?.type==='studio-focus'&&typeof event.data.id==='string'){
     const candidates=Array.from(window.document.querySelectorAll<HTMLElement>(`[data-studio-id="${CSS.escape(event.data.id)}"]`))
@@ -48,7 +51,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   if(!preview)return
   const click=(event:MouseEvent)=>{
    const target=event.target as Element
-   if(colorPicking){event.preventDefault();event.stopPropagation();const matches=colorTools.current?.pick(target,event.clientX,event.clientY)||[];window.parent.postMessage({type:'studio-color-select',matches},location.origin);return}
+   if(colorPicking){event.preventDefault();event.stopPropagation();paints.current?.refresh();const matches=colorTools.current?.pick(target,event.clientX,event.clientY)||[];window.parent.postMessage({type:'studio-color-select',matches,roles:paints.current?.candidates(target)||[]},location.origin);return}
    if(selecting){
     let element=target.closest<HTMLElement>('[data-studio-id]')
     if(!element){for(const candidate of Array.from(target.querySelectorAll<HTMLElement>('[data-studio-kind="text"]'))){const range=window.document.createRange();range.selectNodeContents(candidate);if(Array.from(range.getClientRects()).some(rect=>event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom)){element=candidate;break}}}
@@ -63,6 +66,17 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   const send=()=>window.document.querySelectorAll<HTMLIFrameElement>('iframe[src*="hero-scene"]').forEach(frame=>frame.contentWindow?.postMessage({type:'studio-scene',scene:{...document.scene,paper:document.brand.colors['--neuvo-paper']||''}},location.origin))
   send();const ready=(event:MessageEvent)=>{if(event.origin!==location.origin)return;if(event.data?.type==='neuvo-scene-ready')send();if(event.data?.type==='studio-scene-error'&&preview)window.parent.postMessage(event.data,location.origin)};window.addEventListener('message',ready);return()=>window.removeEventListener('message',ready)
  },[document.scene,document.brand.colors,pathname,preview])
+ const paintEnabled=preview||Object.keys(document.brand.colors).some(key=>key.startsWith('--studio-paint-'))
+ useLayoutEffect(()=>{
+  if(!paintEnabled||(preview&&!previewDraftReady))return
+  const manager=paints.current||(paints.current=createPaintColors())
+  let timer:ReturnType<typeof setTimeout>
+  const refresh=()=>{clearTimeout(timer);timer=setTimeout(()=>{manager.refresh();if(preview)window.parent.postMessage({type:'studio-paint-roles',roles:manager.candidates(),route:location.pathname},location.origin)},100)}
+  manager.refresh();refresh()
+  const observer=new MutationObserver(entries=>{if(entries.some(entry=>!(entry.target instanceof Element&&entry.target.closest('[data-studio-brand]'))&&![...Array.from(entry.addedNodes),...Array.from(entry.removedNodes)].every(node=>node instanceof Element&&node.hasAttribute('data-studio-brand'))))refresh()});observer.observe(window.document.head,{childList:true,subtree:true})
+  window.document.addEventListener('load',refresh,true)
+  return()=>{clearTimeout(timer);observer.disconnect();window.document.removeEventListener('load',refresh,true)}
+ },[preview,pathname,paintEnabled,previewDraftReady])
  const css=useMemo(()=>{
   const font=(value:string)=>({'Archivo, sans-serif':'var(--font-grotesk)','Inter Tight, sans-serif':'var(--font-hero-v2)','Kodchasan, sans-serif':'var(--font-display)'}[value]||value)
   let value='';for(const [key,color]of Object.entries(document.brand.colors))value+=`${key}:${color}!important;`
@@ -75,7 +89,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   if(preview&&selecting)result+='[data-studio-id]:hover{outline:2px solid #637548!important;outline-offset:3px;cursor:crosshair!important} [data-studio-kind="text"]:hover{background:#c7d5b555}'
   return result
  },[document.brand,preview,selecting])
- return <SiteContext.Provider value={{document,preview,register}}>{css&&<style>{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>
+ return <SiteContext.Provider value={{document,preview,register}}>{css&&<style data-studio-brand="true">{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>
 }
 export function SiteText({id,value,source,svg=false}:{id:string;value:ReactNode;source:string;svg?:boolean}){
  const revealWords=useContext(WordRevealContext)

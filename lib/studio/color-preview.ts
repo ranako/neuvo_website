@@ -1,8 +1,9 @@
 import { colorRoles } from './schema'
+import { isPaintToken,type PaintRole } from './paint-colors'
 
 // Runs only inside the private embedded editor. Compare computed paint values
 // with a temporary variable probe; restore it before the browser paints.
-export function createColorPreview(){
+export function createColorPreview(getPaintRoles:(target?:Element)=>PaintRole[]=()=>[]){
  let targets:Element[]=[],root:HTMLDivElement|null=null,task=0,renderFrame=0
  const properties=['backgroundColor','backgroundImage','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','boxShadow','color','fill','stroke'] as const
  const read=(element:Element)=>{
@@ -39,10 +40,10 @@ export function createColorPreview(){
  const scheduleDraw=()=>{if(root&&!renderFrame)renderFrame=requestAnimationFrame(draw)}
  window.addEventListener('scroll',scheduleDraw,true);window.addEventListener('resize',scheduleDraw)
  const show=(token:unknown)=>{
-  clear();if(typeof token!=='string'||!colorRoles.some(role=>role[0]===token))return
+  clear();if(typeof token!=='string'||!colorRoles.some(role=>role[0]===token)&&!isPaintToken(token)&&!token.startsWith('--studio-project-'))return
   task=window.setTimeout(()=>{
    const nodes=Array.from(document.querySelectorAll('body,body main *,body header *,body footer *,body .v2-nav *')).filter(node=>!node.closest('script,style,iframe,canvas,[aria-hidden="true"]'))
-   const freeze=document.createElement('style'),probe=document.createElement('style')
+   const freeze=document.createElement('style'),probe=document.createElement('style');freeze.dataset.studioBrand='true';probe.dataset.studioBrand='true'
    let hits:Element[]=[]
    try{
     freeze.textContent='body,body *{transition:none!important}';document.head.append(freeze)
@@ -70,12 +71,14 @@ export function createColorPreview(){
    if(Array.from(range.getClientRects()).some(rect=>x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom)){lettering=candidate;break}
   }
   const elements=lettering?[lettering,...chain]:chain
-  const freeze=document.createElement('style'),probe=document.createElement('style')
+  const freeze=document.createElement('style'),probe=document.createElement('style');freeze.dataset.studioBrand='true';probe.dataset.studioBrand='true'
   const matches:{token:string;part:string}[]=[]
   try{
    freeze.textContent='body,body *{transition:none!important}';document.head.append(freeze)
    const before=elements.map(read)
-   for(const [token] of colorRoles){
+   const extra=getPaintRoles(target).map(role=>[role.token])
+   if(target.closest('[style*="--studio-project-"]')){const match=target.closest('[style*="--studio-project-"]')!.getAttribute('style')!.match(/--studio-project-[a-z0-9-]+/);if(match)extra.push([match[0]])}
+   for(const [token] of [...colorRoles,...extra]){
     probe.textContent=probeCss(token);document.head.append(probe)
     const after=elements.map(read)
     const text=lettering&&after[0][7]!==before[0][7]
