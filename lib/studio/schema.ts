@@ -1,7 +1,8 @@
+import type { StudioFont } from './fonts'
 export type TextEntry = { value: string; original: string; source: string; route?: string }
 export type StudioDocument = {
   version: 1
-  brand: { name: string; logo: string; favicon: string; colors: Record<string,string>; headingFont: string; bodyFont: string; description?:string }
+  brand: { name: string; logo: string; favicon: string; colors: Record<string,string>; headingFont: string; bodyFont: string; description?:string; fonts?:StudioFont[] }
   scene: { color: string; roughness: number; metalness: number; exposure: number; scale: number; speed: number; pointer: boolean; ambient: boolean; model: string; background: string }
   text: Record<string,TextEntry>
   assets: Record<string,string>
@@ -35,6 +36,11 @@ export function validateDocument(input:unknown):StudioDocument {
  for(const [key,value] of Object.entries(d.brand.colors))if(!colorRoles.some(r=>r[0]===key)||!/^#[0-9a-f]{6}$/i.test(value))throw new Error('Choose a six-digit hex color.')
  if(!/^#[0-9a-f]{6}$/i.test(d.scene.color))throw new Error('Invalid model color.')
  for(const [key,min,max] of [['roughness',0,1],['metalness',0,1],['exposure',.2,3],['scale',.3,1.8],['speed',0,4]] as const)if(!Number.isFinite(d.scene[key])||d.scene[key]<min||d.scene[key]>max)throw new Error(`Invalid ${key}.`)
+ if(d.brand.fonts!==undefined){
+  if(!Array.isArray(d.brand.fonts)||d.brand.fonts.length>30)throw new Error('Keep up to 30 uploaded fonts in your brand.')
+  const ids=new Set<string>()
+  for(const font of d.brand.fonts){if(!font||typeof font.id!=='string'||!/^[a-f0-9-]{36}$/i.test(font.id)||font.url!==`/api/studio/media/${font.id}`||typeof font.name!=='string'||!font.name.trim()||font.name.length>120||typeof font.variable!=='boolean'||ids.has(font.id))throw new Error('Invalid uploaded font.');ids.add(font.id)}
+ }
  if(typeof d.scene.pointer!=='boolean'||typeof d.scene.ambient!=='boolean')throw new Error('Invalid scene controls.')
  for(const value of [d.brand.logo,d.brand.favicon,d.scene.model,d.scene.background,...Object.values(d.assets),...Object.values(d.links)])if(typeof value!=='string'||value.length>2048||!safeUrl(value))throw new Error('Use a local path or a valid web, email or telephone link.')
  for(const font of [d.brand.headingFont,d.brand.bodyFont])if(typeof font!=='string'||!/^[\w\s,\-]*$/.test(font)||font.length>150)throw new Error('Invalid font family.')

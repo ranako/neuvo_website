@@ -8,12 +8,16 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from '@phosphor-icons/react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { ProjectCard } from '@/components/works/ProjectCard'
+import { SelectedWorkShowcase } from './SelectedWorkShowcase'
 import { PROJECTS, type Project } from '@/lib/works'
 import './works.css'
 import './work-portfolio.css'
 import './home-work-exhibit.css'
 
 export function Works({variant='section'}:{variant?:'section'|'page'}) {
+  return variant==='section'?<SelectedWorkShowcase/>:<LegacyWorks variant={variant}/>
+}
+function LegacyWorks({variant}:{variant:'section'|'page'}) {
   const section = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)

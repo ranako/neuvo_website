@@ -156,7 +156,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     chrome.color.set(studioSettings.color);chrome.metalness=studioSettings.metalness;chrome.roughness=studioSettings.roughness;
     renderer.toneMappingExposure=(contactMode?1.2:1.05)*studioSettings.exposure/1.05;
     film.uniforms.exposure.value=renderer.toneMappingExposure;
-    if(settings.paper&&/^#[0-9a-f]{6}$/i.test(settings.paper))relief.material.uniforms.baseTone.value.copy(new THREE.Color(settings.paper));
+    if(settings.paper&&/^#[0-9a-f]{6}$/i.test(settings.paper)){const tone=new THREE.Color(settings.paper);relief.material.uniforms.baseTone.value.set(tone.r,tone.g,tone.b);}
     else relief.material.uniforms.baseTone.value.set(.770806,.671408,.526044);
     if(studioSettings.model!==modelUrl){
       modelUrl=studioSettings.model;const serial=++modelSerial;

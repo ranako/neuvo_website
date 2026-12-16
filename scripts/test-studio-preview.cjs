@@ -8,6 +8,7 @@ if(process.env.STUDIO_LIVE_AUTH_TEST!=='1')throw Error('Set STUDIO_LIVE_AUTH_TES
 const base='http://localhost:3010',tag=randomUUID(),email=`studio-preview-${tag}@example.com`,password=randomBytes(30).toString('hex');
 const client=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 let userId,server,browser;
+const fontTestName=`studio-font-test-${tag}.woff2`,fontTestIds=[];
 (async()=>{
  const made=await client.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{studio_preview_test:tag}});
  if(made.error)throw made.error;userId=made.data.user.id;
@@ -22,6 +23,107 @@ let userId,server,browser;
  await page.goto(base+'/admin');await page.getByLabel('Email address',{exact:true}).fill(email);await page.getByLabel('Password',{exact:true}).fill(password);await page.getByRole('button',{name:'Sign in',exact:true}).click();
  await page.getByRole('heading',{name:'Page content',exact:true}).waitFor();
  await page.frameLocator('iframe[title="Website draft preview"]').locator('[data-studio-id]').first().waitFor();
+ if(process.env.STUDIO_FONT_TEST==='1'){
+  page.on('response',async response=>{try{if(response.url().endsWith('/api/studio/media')&&response.request().method()==='POST'&&response.request().postDataJSON()?.action==='prepare'){const data=await response.json();if(data.id)fontTestIds.push(data.id)}}catch{}});
+  await page.getByRole('button',{name:'Brand Studio',exact:true}).click();
+  const input=page.getByLabel('Upload a font',{exact:true});
+  await input.setInputFiles({name:'not-a-font.txt',mimeType:'text/plain',buffer:Buffer.from('not font data')});
+  await page.getByRole('alert').filter({hasText:'Plain text files cannot be used as fonts'}).waitFor();
+  const fs=require('node:fs'),buffer=fs.readFileSync('public/why-us/fonts/pixelify-sans-latin-500-normal.woff2');
+  await page.locator('.studio-font-drop').scrollIntoViewIfNeeded();
+  await page.evaluate(({name,bytes})=>{const data=new DataTransfer();data.items.add(new File([Uint8Array.from(atob(bytes),c=>c.charCodeAt(0))],name,{type:'font/woff2'}));document.querySelector('.studio-font-drop').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:data}))},{name:fontTestName,bytes:buffer.toString('base64')});
+  await page.getByRole('status').filter({hasText:'Font added.'}).waitFor({timeout:45000});
+  const heading=page.getByRole('combobox',{name:'Heading font',exact:true}),body=page.getByRole('combobox',{name:'Body font',exact:true});
+  const value=await heading.locator('option').filter({hasText:fontTestName.replace('.woff2','')}).getAttribute('value'),family=value.split(',')[0];
+  await heading.selectOption(value);await body.selectOption(value);
+  const preview=page.frameLocator('iframe[title="Website draft preview"]');
+  await page.waitForFunction(family=>getComputedStyle(document.querySelector('iframe').contentDocument.querySelector('h1')).fontFamily.includes(family),family,{timeout:15000});
+  const loaded=await preview.locator('h1').evaluate(async(element,family)=>{const faces=await document.fonts.load(`500 30px ${family}`);return faces.length>0&&faces.every(face=>face.status==='loaded')},family);
+  assert(loaded,'Uploaded font must actually load through the private media endpoint and render in preview');
+  fs.mkdirSync('.impeccable/review',{recursive:true});await page.screenshot({path:'.impeccable/review/admin-font-upload.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});await page.locator('.studio-typography').evaluate(element=>element.scrollIntoView({block:'start'}));await page.screenshot({path:'.impeccable/review/admin-font-mobile.png',fullPage:true});
+  await page.getByRole('button',{name:`Remove ${fontTestName.replace('.woff2','')} from brand`,exact:true}).click();
+  assert.equal(await heading.inputValue(),'');assert.equal(await body.inputValue(),'');
+  assert.equal(await heading.locator('optgroup[label="Your uploaded fonts"] option').count(),0);
+  assert.equal(errors.length,0,errors.join('\n'));
+  console.log('Passed real font drag/drop upload, text rejection, heading/body selection, remote font loading, mobile layout and removal/reset. No website content was saved.');return;
+ }
+ if(process.env.STUDIO_COLOR_TEST==='1'){
+  await page.getByRole('button',{name:'Brand Studio',exact:true}).click();
+  const preview=page.frameLocator('iframe[title="Website draft preview"]');
+  const card=page.locator('.studio-color-card').filter({hasText:'Page background'});
+  const rowHeight=(await card.boundingBox()).height;
+  const before=await preview.locator('body').evaluate(element=>getComputedStyle(element).backgroundColor);
+  await card.hover();
+  await preview.locator('[data-studio-color-highlight="--neuvo-paper"]>div').first().waitFor();
+  assert.equal((await card.boundingBox()).height,rowHeight,'Hover should not expand the color row');
+  assert(await page.getByRole('button',{name:'Save draft',exact:true}).isDisabled(),'Hover must not dirty the draft');
+  assert.equal(await preview.locator('body').evaluate(element=>getComputedStyle(element).backgroundColor),before,'Probe must restore the original paint before rendering');
+  await page.getByRole('heading',{name:'A brand, everywhere.'}).hover();
+  await preview.locator('[data-studio-color-highlight]').waitFor({state:'detached'});
+  await page.getByRole('button',{name:'Work & navigation',exact:true}).click();
+  const info=page.getByRole('button',{name:'About Navigation background',exact:true});
+  await info.click();await page.getByRole('heading',{name:'A brand, everywhere.'}).hover();
+  await preview.locator('[data-studio-color-highlight="--studio-nav"]>div').first().waitFor();
+  assert.equal(await info.getAttribute('aria-expanded'),'true','Info stays open after pointer leaves');
+  await page.getByRole('combobox',{name:'Preview page',exact:true}).selectOption('/contact');
+  await preview.locator('.contact-page').waitFor();
+  await preview.locator('[data-studio-color-highlight="--studio-nav"]>div').first().waitFor();
+  await page.getByRole('combobox',{name:'Preview page',exact:true}).selectOption('/');
+  await preview.locator('#works').waitFor({state:'attached'});
+  await preview.locator('[data-studio-color-highlight="--studio-nav"]>div').first().waitFor();
+  require('node:fs').mkdirSync('.impeccable/review',{recursive:true});
+  await page.screenshot({path:'.impeccable/review/admin-color-preview.png',fullPage:true});
+  await page.keyboard.press('Escape');await preview.locator('[data-studio-color-highlight]').waitFor({state:'detached'});
+  await page.getByRole('button',{name:'Text',exact:true}).click();
+  await page.getByRole('button',{name:'About Primary text',exact:true}).focus();
+  await preview.locator('[data-studio-color-highlight="--neuvo-text"]>div').first().waitFor();
+  await page.getByRole('button',{name:'Accents',exact:true}).click();
+  await page.getByRole('button',{name:'About Accent',exact:true}).focus();
+  await preview.locator('[data-studio-color-highlight="--neuvo-olive"]').waitFor();
+  await page.getByRole('button',{name:'Pages & content',exact:true}).click();
+  await preview.locator('[data-studio-color-highlight]').waitFor({state:'detached'});
+  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Brand Studio',exact:true}).click();
+  await page.getByRole('button',{name:'About Page background',exact:true}).click();
+  assert.equal(await page.getByRole('button',{name:'About Page background',exact:true}).getAttribute('aria-expanded'),'true');
+  await page.screenshot({path:'.impeccable/review/admin-color-mobile.png',fullPage:true});
+  const hex=page.getByRole('textbox',{name:'Page background hex',exact:true}),original=await hex.inputValue();
+  await page.getByRole('button',{name:/Edit hero background/}).click();
+  assert.equal(await page.locator(':focus').getAttribute('aria-label'),'Page background hex');
+  // Real light/blue WebGL pixels are verified separately in the standalone
+  // scene; this authenticated check covers editing and preview delivery.
+  await hex.fill('#eeeeee');
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('iframe').contentDocument.body).getPropertyValue('--neuvo-paper').trim()==='#eeeeee',null,{timeout:15000});
+  assert.equal(await page.locator(':focus').getAttribute('aria-label'),'Page background hex','Valid hex editing must keep focus');
+  await hex.fill('#224466');
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('iframe').contentDocument.body).getPropertyValue('--neuvo-paper').trim()==='#224466',null,{timeout:15000});
+  await hex.fill(original);await page.waitForTimeout(500);
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('.studio-color-system').evaluate(element=>element.scrollIntoView({block:'start'}));
+  await page.screenshot({path:'.impeccable/review/admin-brand-surfaces.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:'.impeccable/review/admin-brand-mobile.png',fullPage:true});
+  await page.setViewportSize({width:1440,height:1000});
+  await page.waitForTimeout(500);
+  await preview.locator('.hero-v2__editorial-copy h1').click({position:{x:20,y:20},force:true});
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Primary text hex',null,{timeout:15000});
+  await page.getByText('Selected from preview',{exact:true}).waitFor();
+  assert((await page.locator('.studio-color-card.is-active').innerText()).includes('Primary text'),'Clicking text finds its actual color token');
+  await preview.locator('.hero-v2__work-link').click();
+  await page.waitForTimeout(200);assert.equal(new URL(await preview.locator('body').evaluate(()=>location.href)).pathname,'/','Brand color selection prevents link navigation');
+  await preview.locator('.v2-nav__toggle').click({position:{x:8,y:8}});
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Navigation background hex',null,{timeout:15000});
+  await page.getByRole('checkbox',{name:'Find colors in preview',exact:true}).uncheck();
+  await preview.locator('.v2-nav__toggle').click();
+  assert.equal(await preview.locator('.v2-nav__toggle').getAttribute('aria-expanded'),'true','Browse mode must allow opening navigation');
+  await preview.locator('.v2-nav__toggle').click();
+  await page.getByRole('checkbox',{name:'Find colors in preview',exact:true}).check();
+  await preview.locator('.hero-v2__top img').first().click();
+  await page.getByRole('status').filter({hasText:'This element has no shared brand color'}).waitFor();
+  await page.screenshot({path:'.impeccable/review/admin-click-color.png',fullPage:true});
+  assert.equal(errors.length,0,errors.join('\n'));
+  console.log('Passed color hover, click-to-color text and navigation selection, link interception, artwork handling, real paint restoration, no draft mutation, pinned info, keyboard/Escape, cleanup and mobile info checks.');return;
+ }
  const choose=async route=>{
   await page.getByRole('combobox',{name:'Preview page',exact:true}).selectOption(route);
   await page.waitForFunction(path=>{const frame=document.querySelector('iframe[title="Website draft preview"]');return frame?.contentWindow?.location.pathname===path&&frame.contentDocument?.readyState!=='loading'},route);
@@ -87,5 +189,6 @@ let userId,server,browser;
  console.log('Passed authenticated Studio browser checks: preview routes, live founder text edits, all panels, reload and mobile preview. No content was saved.');
 })().catch(error=>{console.error(error.stack);process.exitCode=1}).finally(async()=>{
  if(browser)await browser.close();if(server)server.kill();
+ for(const id of fontTestIds){const record=await client.from('studio_media').select('name').eq('id',id).maybeSingle();const pending=await client.from('studio_uploads').select('name').eq('id',id).maybeSingle();if(record.data?.name===fontTestName||pending.data?.name===fontTestName){const removed=await client.storage.from(process.env.SUPABASE_MEDIA_BUCKET||'studio-media').remove([id]);if(removed.error){console.error('Disposable font cleanup failed');process.exitCode=1}else{await client.from('studio_media').delete().eq('id',id);await client.from('studio_uploads').delete().eq('id',id)}}}
  if(userId){const user=await client.auth.admin.getUserById(userId);if(user.data.user?.user_metadata.studio_preview_test===tag){const removed=await client.auth.admin.deleteUser(userId);if(removed.error){console.error('Disposable Auth user cleanup failed');process.exitCode=1}}}
 });

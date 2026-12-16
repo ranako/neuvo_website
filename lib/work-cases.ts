@@ -14,3 +14,5 @@ export function findWorkCase(slug:string):WorkCase|undefined {
  const legacy=PROJECTS.find(project=>project.slug===slug)
  return legacy ? {slug:legacy.slug,title:legacy.title,description:legacy.subtitle,image:legacy.image,frames:PROJECTS.map(project=>project.image),services:['Visual identity','Art direction','Typography']} : undefined
 }
+
+export const HOME_WORK_CASES=['move-on','medontime','beanstalk','vapor-verse','rnkd'].map(slug=>WORK_CASES.find(project=>project.slug===slug)!)

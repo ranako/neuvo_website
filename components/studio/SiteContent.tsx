@@ -3,6 +3,8 @@ import React,{createContext,useContext,useEffect,useMemo,useState,useCallback,us
 import { usePathname } from 'next/navigation'
 import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/schema'
 import { WordRevealContext,WordRevealText } from '@/components/animations/WordRevealText'
+import { fontFaceCss } from '@/lib/studio/fonts'
+import { createColorPreview } from '@/lib/studio/color-preview'
 import { sourceSection,type ContentField } from '@/lib/studio/content-navigation'
 
 type Field=ContentField
@@ -21,7 +23,7 @@ const SiteContext=createContext<Context>({document:defaultDocument,preview:false
 export function useSiteIdentity(){return useContext(SiteContext).document.brand}
 export function useSiteScene(){return useContext(SiteContext).document.scene}
 export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
- const [document,setDocument]=useState(initial);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false)
+ const [document,setDocument]=useState(initial);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false);const [colorPicking,setColorPicking]=useState(false);const colorTools=useRef<ReturnType<typeof createColorPreview>|null>(null)
  const pathname=usePathname();const fields=useRef(new Map<string,Field>());const timer=useRef<ReturnType<typeof setTimeout>>()
  const register=useCallback((field:Field)=>{fields.current.set(field.id,describeField(field));clearTimeout(timer.current);timer.current=setTimeout(()=>{if(window.parent!==window)window.parent.postMessage({type:'studio-fields',fields:[...fields.current.values()],route:location.pathname},location.origin)},150)},[])
  useEffect(()=>{if(!new URLSearchParams(location.search).has('studio-preview'))setDocument(initial)},[initial])
@@ -29,7 +31,9 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   const active=new URLSearchParams(location.search).has('studio-preview')&&window.parent!==window
   setPreview(active)
   if(!active)return
-  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setDocument(event.data.document);setSelecting(Boolean(event.data.selecting))}
+  const colorPreview=createColorPreview();colorTools.current=colorPreview
+  const receive=(event:MessageEvent)=>{if(event.origin!==location.origin||event.source!==window.parent)return;if(event.data?.type==='studio-draft'){setDocument(event.data.document);setSelecting(Boolean(event.data.selecting));setColorPicking(Boolean(event.data.colorPicking))}
+   if(event.data?.type==='studio-color-focus')colorPreview.show(event.data.token)
    if(event.data?.type==='studio-focus'&&typeof event.data.id==='string'){
     const candidates=Array.from(window.document.querySelectorAll<HTMLElement>(`[data-studio-id="${CSS.escape(event.data.id)}"]`))
     const target=candidates.find(element=>Array.from(element.getClientRects()).some(rect=>rect.width>0&&rect.height>0))
@@ -38,12 +42,13 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
    }
   }
   window.addEventListener('message',receive);window.parent.postMessage({type:'studio-ready',route:location.pathname},location.origin)
-  return()=>{window.removeEventListener('message',receive);clearTimeout(timer.current)}
+  return()=>{colorPreview.dispose();colorTools.current=null;window.removeEventListener('message',receive);clearTimeout(timer.current)}
  },[])
  useEffect(()=>{
   if(!preview)return
   const click=(event:MouseEvent)=>{
    const target=event.target as Element
+   if(colorPicking){event.preventDefault();event.stopPropagation();const matches=colorTools.current?.pick(target,event.clientX,event.clientY)||[];window.parent.postMessage({type:'studio-color-select',matches},location.origin);return}
    if(selecting){
     let element=target.closest<HTMLElement>('[data-studio-id]')
     if(!element){for(const candidate of Array.from(target.querySelectorAll<HTMLElement>('[data-studio-kind="text"]'))){const range=window.document.createRange();range.selectNodeContents(candidate);if(Array.from(range.getClientRects()).some(rect=>event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom)){element=candidate;break}}}
@@ -53,7 +58,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
    if(anchor){const url=new URL(anchor.href);if(url.origin!==location.origin){event.preventDefault();return}url.searchParams.set('studio-preview','1');if(url.pathname!==location.pathname){event.preventDefault();location.assign(url.href)}}
   }
   window.addEventListener('click',click,true);return()=>window.removeEventListener('click',click,true)
- },[preview,selecting])
+ },[preview,selecting,colorPicking])
  useEffect(()=>{
   const send=()=>window.document.querySelectorAll<HTMLIFrameElement>('iframe[src*="hero-scene"]').forEach(frame=>frame.contentWindow?.postMessage({type:'studio-scene',scene:{...document.scene,paper:document.brand.colors['--neuvo-paper']||''}},location.origin))
   send();const ready=(event:MessageEvent)=>{if(event.origin!==location.origin)return;if(event.data?.type==='neuvo-scene-ready')send();if(event.data?.type==='studio-scene-error'&&preview)window.parent.postMessage(event.data,location.origin)};window.addEventListener('message',ready);return()=>window.removeEventListener('message',ready)
@@ -61,7 +66,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
  const css=useMemo(()=>{
   const font=(value:string)=>({'Archivo, sans-serif':'var(--font-grotesk)','Inter Tight, sans-serif':'var(--font-hero-v2)','Kodchasan, sans-serif':'var(--font-display)'}[value]||value)
   let value='';for(const [key,color]of Object.entries(document.brand.colors))value+=`${key}:${color}!important;`
-  let result=value?`:root,body.neuvo-studio{${value}}`:''
+  let result=fontFaceCss(document.brand.fonts)+(value?`:root,body.neuvo-studio{${value}}`:'')
   if(document.brand.headingFont)result+=`body:not(:has(.studio-app)) :is(h1,h2,h3,h4){font-family:${font(document.brand.headingFont)}!important}`
   if(document.brand.bodyFont)result+=`body:not(:has(.studio-app)),body:not(:has(.studio-app)) :is(p,a,button,input,textarea,select,label,li,small){font-family:${font(document.brand.bodyFont)}!important}`
   if(document.brand.colors['--studio-gallery'])result+=`.works-exhibit,.category-intro,.exhibit-nav{background:var(--studio-gallery)!important}`
