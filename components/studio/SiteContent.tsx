@@ -87,7 +87,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   if(document.brand.headingFont)result+=`body:not(:has(.studio-app)) :is(h1,h2,h3,h4){font-family:${font(document.brand.headingFont)}!important}`
   if(document.brand.bodyFont)result+=`body:not(:has(.studio-app)),body:not(:has(.studio-app)) :is(p,a,button,input,textarea,select,label,li,small){font-family:${font(document.brand.bodyFont)}!important}`
   if(document.brand.colors['--studio-gallery'])result+=`.works-exhibit,.category-intro,.exhibit-nav{background:var(--studio-gallery)!important}`
-  if(document.brand.colors['--studio-nav'])result+=`.v2-nav__shell{background:var(--studio-nav)!important}`
+  if(document.brand.colors['--studio-nav'])result+=`.v2-nav__shell{background:var(--nav-glass,var(--studio-nav))!important}`
   if(document.brand.colors['--studio-gallery-text']||document.brand.colors['--studio-on-dark'])result+=`.works-exhibit,.category-intro{color:var(--studio-gallery-text)!important}`
   if(preview&&selecting)result+='[data-studio-id]:hover{outline:2px solid #777166!important;outline-offset:3px;cursor:crosshair!important} [data-studio-kind="text"]:hover{background:#E9E1D355}'
   return result

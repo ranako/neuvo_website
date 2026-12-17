@@ -17,11 +17,18 @@ body.neuvo-studio {
 
 /* A top-attached tab with concave shoulders flowing into its rounded base. */
 .neuvo-studio .v2-nav { top:0; --nav-shell:var(--studio-nav); --nav-ink:var(--studio-nav-text); --nav-gold:var(--studio-nav-active); }
-.neuvo-studio .v2-nav__shell { --nav-shoulder:24px; --nav-shoulder-height:24px; border-radius:0 0 24px 24px; background:var(--nav-shell); border:0; box-shadow:0 10px 24px -16px color-mix(in srgb,var(--neuvo-ink) 33.333%,transparent); }
+.neuvo-studio .v2-nav__shell { --nav-shoulder:24px; --nav-shoulder-height:24px; border-radius:0 0 24px 24px; background:var(--nav-glass,var(--nav-shell)); border:0; box-shadow:0 10px 24px -16px color-mix(in srgb,var(--neuvo-ink) 33.333%,transparent); }
 .neuvo-studio .v2-nav__shell::before,.neuvo-studio .v2-nav__shell::after { display:block; width:var(--nav-shoulder); height:var(--nav-shoulder-height); top:0; background:inherit; pointer-events:none; }
 .neuvo-studio .v2-nav__shell::before { left:calc(-1 * var(--nav-shoulder)); mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 0 100%,transparent calc(100% - .5px),#000 100%); -webkit-mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 0 100%,transparent calc(100% - .5px),#000 100%); }
 .neuvo-studio .v2-nav__shell::after { right:calc(-1 * var(--nav-shoulder)); mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 100% 100%,transparent calc(100% - .5px),#000 100%); -webkit-mask:radial-gradient(ellipse var(--nav-shoulder) var(--nav-shoulder-height) at 100% 100%,transparent calc(100% - .5px),#000 100%); }
 .neuvo-studio .v2-nav__sheen { background:none; }
+/* One shared tint across the tab and curved shoulders, including Studio preview. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+ /* Keep the transition name on the glass itself: an ancestor would block backdrop sampling. */
+ .neuvo-studio .v2-nav { --nav-glass:color-mix(in srgb,var(--studio-nav) 78%,transparent); view-transition-name:none; }
+ .neuvo-studio .v2-nav__shell { view-transition-name:site-navigation; backdrop-filter:blur(22px) saturate(115%); -webkit-backdrop-filter:blur(22px) saturate(115%); box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--studio-nav-border) 50%,transparent),0 10px 24px -16px color-mix(in srgb,var(--neuvo-ink) 33.333%,transparent); }
+ .neuvo-studio .v2-nav__shell::before,.neuvo-studio .v2-nav__shell::after { backdrop-filter:inherit; -webkit-backdrop-filter:inherit; }
+}
 .neuvo-studio .v2-nav__toggle { height:48px; padding-top:0; font-weight:500; letter-spacing:-.025em; }
 .neuvo-studio .v2-nav__menu { padding-inline:2px; }
 .neuvo-studio .v2-nav__primary>li { opacity:1; transform:none; transition:none; }
