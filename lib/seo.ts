@@ -7,7 +7,7 @@ export type SearchPage = {path:string; title:string; description:string; image?:
 export async function pageMetadata(page:SearchPage):Promise<Metadata> {
   const {document}=await readPublicDocument()
   const name=document.brand.name
-  const description=page.description.replaceAll('Neuvo Haus',name)
+  const description=(page.path==='/'&&document.brand.description?document.brand.description:page.description).replaceAll('Neuvo Haus',name)
   const title=page.path==='/'?`${name} | ${page.title}`:`${page.title} | ${name}`
   const url=absoluteUrl(page.path)
   const image=absoluteUrl(page.image||'/images/search/neuvo-social.png')
