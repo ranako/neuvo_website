@@ -1,0 +1,50 @@
+[
+  {
+    "route": "/",
+    "violations": []
+  },
+  {
+    "route": "/work",
+    "violations": []
+  },
+  {
+    "route": "/work/category/branding",
+    "violations": []
+  },
+  {
+    "route": "/work/move-on",
+    "violations": []
+  },
+  {
+    "route": "/our-story",
+    "violations": []
+  },
+  {
+    "route": "/why-us",
+    "violations": []
+  },
+  {
+    "route": "/contact",
+    "violations": []
+  },
+  {
+    "route": "/services/branding",
+    "violations": []
+  },
+  {
+    "route": "/services/ui-ux-design",
+    "violations": []
+  },
+  {
+    "route": "/pricing",
+    "violations": []
+  },
+  {
+    "route": "/privacy",
+    "violations": []
+  },
+  {
+    "route": "/terms",
+    "violations": []
+  }
+]

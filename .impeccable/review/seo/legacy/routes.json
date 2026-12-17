@@ -1,0 +1,14 @@
+[
+  "/",
+  "/aboutus",
+  "/whyus",
+  "/projects",
+  "/events",
+  "/contactus",
+  "/pricing",
+  "/privacypolicy",
+  "/termsandconditions",
+  "/admin",
+  "/admin/dashboard",
+  "*"
+]

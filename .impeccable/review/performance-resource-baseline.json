@@ -1,0 +1,431 @@
+[
+  {
+    "frame": "/",
+    "resources": [
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/054a967404426e92-s.p.woff2",
+        "bytes": 15364,
+        "decoded": 15064,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/0ee6a7cd925cf7e5-s.p.woff2",
+        "bytes": 48380,
+        "decoded": 48080,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/103fc5fac08dcb15-s.p.woff2",
+        "bytes": 45216,
+        "decoded": 44916,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/83d84ca3562cf579-s.p.woff2",
+        "bytes": 15520,
+        "decoded": 15220,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/a990303e6fa76b90-s.p.woff2",
+        "bytes": 14448,
+        "decoded": 14148,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/1a4aa50920b5315c-s.p.woff2",
+        "bytes": 35240,
+        "decoded": 34940,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/d38dd3a93f59421d-s.p.woff2",
+        "bytes": 39432,
+        "decoded": 39132,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/css/d237117f1a66cf68.css",
+        "bytes": 1770,
+        "decoded": 31231,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/media/8760c4774489e4ba-s.p.woff2",
+        "bytes": 24736,
+        "decoded": 24436,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/css/c09591dc9b11e746.css",
+        "bytes": 5358,
+        "decoded": 24281,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/css/dc5b785e32eb717a.css",
+        "bytes": 3672,
+        "decoded": 14248,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/css/33e572ab3c77bf26.css",
+        "bytes": 21097,
+        "decoded": 98071,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/images/hero/neuvo-logo.svg",
+        "bytes": 3565,
+        "decoded": 7881,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/css/1695056e455fbef7.css",
+        "bytes": 14540,
+        "decoded": 70404,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 5867,
+        "decoded": 5567,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/webpack-85953d58831011fe.js",
+        "bytes": 2514,
+        "decoded": 4101,
+        "type": "link"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+        "bytes": 55914,
+        "decoded": 173025,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/main-app-75cc6aed6161149c.js",
+        "bytes": 872,
+        "decoded": 572,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/1255-a509c433b1e211e8.js",
+        "bytes": 46499,
+        "decoded": 173913,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/2619-04bc32f026a0d946.js",
+        "bytes": 3847,
+        "decoded": 8564,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/3647-cf67583df346d3dc.js",
+        "bytes": 31682,
+        "decoded": 76366,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/6168-fe9b683eff2ea648.js",
+        "bytes": 12279,
+        "decoded": 25669,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/2009-37804ef658afd610.js",
+        "bytes": 7318,
+        "decoded": 20299,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/c15bf2b0-bfa95b308e62c6cc.js",
+        "bytes": 21312,
+        "decoded": 51545,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/3445-de484f6a5a106c24.js",
+        "bytes": 39905,
+        "decoded": 118115,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/6140-6c7da5ed62c1fb64.js",
+        "bytes": 10756,
+        "decoded": 28753,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/2821-1a8915b96aed4963.js",
+        "bytes": 5044,
+        "decoded": 13730,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/ee560e2c-a513f5ec1484fc64.js",
+        "bytes": 924,
+        "decoded": 2681,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/app/not-found-c3f968101a0c2807.js",
+        "bytes": 554,
+        "decoded": 254,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/app/page-5e583835915de1e5.js",
+        "bytes": 25889,
+        "decoded": 88649,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/6422-baf5bd2cfc5fe6a2.js",
+        "bytes": 8722,
+        "decoded": 24883,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/static/chunks/app/layout-591e318e6d43e39d.js",
+        "bytes": 145907,
+        "decoded": 397642,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/hero-scene/index.html",
+        "bytes": 16742,
+        "decoded": 44014,
+        "type": "iframe"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/why-us/assets/night-lit.webp",
+        "bytes": 86162,
+        "decoded": 85862,
+        "type": "css"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 4041,
+        "decoded": 3741,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/videos/showreel-v2.mp4",
+        "bytes": 300,
+        "decoded": 0,
+        "type": "video"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/hero-scene/index.html",
+        "bytes": 16742,
+        "decoded": 44014,
+        "type": "iframe"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/why-us/assets/night-unlit.webp",
+        "bytes": 91758,
+        "decoded": 91458,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 7588,
+        "decoded": 7288,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 2582,
+        "decoded": 2282,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 6453,
+        "decoded": 6153,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 740,
+        "decoded": 440,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 711,
+        "decoded": 411,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 874,
+        "decoded": 574,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/_next/image",
+        "bytes": 1016,
+        "decoded": 716,
+        "type": "img"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/work",
+        "bytes": 414,
+        "decoded": 128,
+        "type": "fetch"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/contact",
+        "bytes": 415,
+        "decoded": 134,
+        "type": "fetch"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/videos/showreel-v2.mp4",
+        "bytes": 300,
+        "decoded": 0,
+        "type": "video"
+      }
+    ]
+  },
+  {
+    "frame": "/hero-scene/index.html",
+    "resources": [
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "bytes": 201166,
+        "decoded": 1272972,
+        "type": "other"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js",
+        "bytes": 19820,
+        "decoded": 108522,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+        "bytes": 6301,
+        "decoded": 31906,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/SVGLoader.js",
+        "bytes": 13550,
+        "decoded": 69558,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js",
+        "bytes": 1361,
+        "decoded": 4651,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js",
+        "bytes": 868,
+        "decoded": 1576,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js",
+        "bytes": 836,
+        "decoded": 1915,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js",
+        "bytes": 907,
+        "decoded": 1706,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js",
+        "bytes": 607,
+        "decoded": 571,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js",
+        "bytes": 872,
+        "decoded": 2231,
+        "type": "script"
+      },
+      {
+        "url": "https://neuvo-website-three.vercel.app/hero-scene/ivory-bird-relief.png",
+        "bytes": 3064769,
+        "decoded": 3064469,
+        "type": "img"
+      }
+    ]
+  },
+  {
+    "frame": "/hero-scene/index.html",
+    "resources": [
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "bytes": 0,
+        "decoded": 1272972,
+        "type": "other"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js",
+        "bytes": 0,
+        "decoded": 108522,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/SVGLoader.js",
+        "bytes": 0,
+        "decoded": 69558,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+        "bytes": 0,
+        "decoded": 31906,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js",
+        "bytes": 0,
+        "decoded": 4651,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/RenderPass.js",
+        "bytes": 0,
+        "decoded": 1915,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js",
+        "bytes": 0,
+        "decoded": 1576,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/shaders/CopyShader.js",
+        "bytes": 0,
+        "decoded": 571,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/MaskPass.js",
+        "bytes": 0,
+        "decoded": 2231,
+        "type": "script"
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/Pass.js",
+        "bytes": 0,
+        "decoded": 1706,
+        "type": "script"
+      }
+    ]
+  }
+]

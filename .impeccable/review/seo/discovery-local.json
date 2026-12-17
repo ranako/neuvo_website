@@ -1,0 +1,377 @@
+[
+  {
+    "path": "/",
+    "title": "Neuvo Haus | Branding, UI/UX & Web Design Studio",
+    "serverH1": "Design.With feeling.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/our-story",
+    "title": "Our Story & Creative Team | Neuvo Haus",
+    "serverH1": "Different minds.Shared instinct.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "AboutPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/why-us",
+    "title": "Our Approach to Branding & Digital Design | Neuvo Haus",
+    "serverH1": "Built on trust.Designed for impact.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/work",
+    "title": "Selected Branding & Digital Design Projects | Neuvo Haus",
+    "serverH1": "A bodyof work.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/contact",
+    "title": "Contact the Studio | Neuvo Haus",
+    "serverH1": "Good things startwith a conversation.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "ContactPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/pricing",
+    "title": "Design & Development Pricing | Neuvo Haus",
+    "serverH1": "The cost of beingRemembered",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/services/branding",
+    "title": "Brand Strategy & Identity Design | Neuvo Haus",
+    "serverH1": "OurBrandingThat feels like you.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ]
+  },
+  {
+    "path": "/services/ui-ux-design",
+    "title": "UI/UX & Digital Product Design | Neuvo Haus",
+    "serverH1": "OurUI/UX DesignEasy to use. Hard to forget.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ]
+  },
+  {
+    "path": "/services/web-design-development",
+    "title": "Website Design & Development | Neuvo Haus",
+    "serverH1": "OurWeb Design & DevelopmentYour best first impression.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ]
+  },
+  {
+    "path": "/services/app-design-development",
+    "title": "App Design & Development | Neuvo Haus",
+    "serverH1": "OurApp Design & DevelopmentA place in everyday life.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ]
+  },
+  {
+    "path": "/services/logo-design",
+    "title": "Logo & Visual Identity Design | Neuvo Haus",
+    "serverH1": "OurLogo DesignA small mark. A clear idea.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ]
+  },
+  {
+    "path": "/services/graphic-motion-design",
+    "title": "Graphic & Motion Design | Neuvo Haus",
+    "serverH1": "OurGraphic & MotionMake your message move.",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ]
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy | Neuvo Haus",
+    "serverH1": "PRIVACY POLICY",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/terms",
+    "title": "Terms & Conditions | Neuvo Haus",
+    "serverH1": "TERMS & CONDITIONS",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/work/category/branding",
+    "title": "Branding Projects | Neuvo Haus",
+    "serverH1": "Branding",
+    "types": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/work/category/ui-ux-design",
+    "title": "UI/UX Design Projects | Neuvo Haus",
+    "serverH1": "UI/UX Design",
+    "types": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/work/category/web-design-development",
+    "title": "Web Design / Development Projects | Neuvo Haus",
+    "serverH1": "Web Design / Development",
+    "types": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/work/category/app-design-development",
+    "title": "App Design / Development Projects | Neuvo Haus",
+    "serverH1": "App Design / Development",
+    "types": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/work/category/logo-design",
+    "title": "Logo Design Projects | Neuvo Haus",
+    "serverH1": "Logo Design",
+    "types": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/work/move-on",
+    "title": "Move On Project | Neuvo Haus",
+    "serverH1": "Move On",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/medontime",
+    "title": "MedonTime Project | Neuvo Haus",
+    "serverH1": "MedonTime",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/paytm",
+    "title": "Paytm Project | Neuvo Haus",
+    "serverH1": "Paytm",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/vapor-verse",
+    "title": "Vapor & Verse Project | Neuvo Haus",
+    "serverH1": "Vapor & Verse",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/encurn-studio",
+    "title": "Encurn Studio Project | Neuvo Haus",
+    "serverH1": "Encurn Studio",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/beanstalk",
+    "title": "Beanstalk Project | Neuvo Haus",
+    "serverH1": "Beanstalk",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/tarang",
+    "title": "Tarang Project | Neuvo Haus",
+    "serverH1": "Tarang",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/rnkd",
+    "title": "RNKD Project | Neuvo Haus",
+    "serverH1": "RNKD",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/meridian",
+    "title": "Meridian Project | Neuvo Haus",
+    "serverH1": "Meridian",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/olan-25",
+    "title": "Olan/25 Project | Neuvo Haus",
+    "serverH1": "Olan/25",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/olan-25-editorial",
+    "title": "Olan/25 Editorial Study Project | Neuvo Haus",
+    "serverH1": "Olan/25",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/olan-25-motion",
+    "title": "Olan/25 Motion Study Project | Neuvo Haus",
+    "serverH1": "Olan/25",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  },
+  {
+    "path": "/work/olan-25-print",
+    "title": "Olan/25 Print Study Project | Neuvo Haus",
+    "serverH1": "Olan/25",
+    "types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "CreativeWork"
+    ]
+  }
+]

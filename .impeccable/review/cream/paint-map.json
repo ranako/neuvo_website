@@ -1,0 +1,226 @@
+[
+  {
+    "file": "app/globals.css",
+    "literals": 0
+  },
+  {
+    "file": "app/layout.tsx",
+    "literals": 2
+  },
+  {
+    "file": "app/manifest.ts",
+    "literals": 2
+  },
+  {
+    "file": "app/studio-revision.css",
+    "literals": 15
+  },
+  {
+    "file": "app/contact/contact-redesign.css",
+    "literals": 8
+  },
+  {
+    "file": "app/contact/contact.css",
+    "literals": 0
+  },
+  {
+    "file": "app/our-story/founder-flow.css",
+    "literals": 1
+  },
+  {
+    "file": "app/our-story/story-redesign.css",
+    "literals": 2
+  },
+  {
+    "file": "app/our-story/story.css",
+    "literals": 0
+  },
+  {
+    "file": "app/pricing/pricing.css",
+    "literals": 0
+  },
+  {
+    "file": "app/why-us/why-us.css",
+    "literals": 6
+  },
+  {
+    "file": "app/services/branding/branding.css",
+    "literals": 0
+  },
+  {
+    "file": "components/FlexCarousel.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/cursor/EventsCursor.tsx",
+    "literals": 2
+  },
+  {
+    "file": "components/cursor/NeuvoCursor.tsx",
+    "literals": 4
+  },
+  {
+    "file": "components/cursor/SystemCursor.tsx",
+    "literals": 7
+  },
+  {
+    "file": "components/events/EventQrPanel.tsx",
+    "literals": 2
+  },
+  {
+    "file": "components/layout/floating-nav.css",
+    "literals": 9
+  },
+  {
+    "file": "components/layout/Footer.tsx",
+    "literals": 5
+  },
+  {
+    "file": "components/layout/GooeyNav.tsx",
+    "literals": 20
+  },
+  {
+    "file": "components/layout/NavOverlay.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/layout/page-transitions.css",
+    "literals": 6
+  },
+  {
+    "file": "components/layout/PageTransitions.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/layout/PillNav.tsx",
+    "literals": 46
+  },
+  {
+    "file": "components/loading/LoadingScreen.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/reviews/ReviewCard.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/sections/client-reviews-editorial.css",
+    "literals": 0
+  },
+  {
+    "file": "components/sections/hero-v2.css",
+    "literals": 0
+  },
+  {
+    "file": "components/sections/home-work-exhibit.css",
+    "literals": 0
+  },
+  {
+    "file": "components/sections/RecentEvents.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/sections/selected-work-showcase.css",
+    "literals": 14
+  },
+  {
+    "file": "components/sections/System.tsx",
+    "literals": 5
+  },
+  {
+    "file": "components/sections/work-portfolio.css",
+    "literals": 0
+  },
+  {
+    "file": "components/sections/works.css",
+    "literals": 1
+  },
+  {
+    "file": "components/services/branding-showcase.css",
+    "literals": 0
+  },
+  {
+    "file": "components/story/ExpertiseIllustration.tsx",
+    "literals": 3
+  },
+  {
+    "file": "components/story/story-bring.css",
+    "literals": 1
+  },
+  {
+    "file": "components/story/StoryExpertise.tsx",
+    "literals": 4
+  },
+  {
+    "file": "components/studio/SiteContent.tsx",
+    "literals": 3
+  },
+  {
+    "file": "components/studio/studio.css",
+    "literals": 0
+  },
+  {
+    "file": "components/system/GraphField.tsx",
+    "literals": 3
+  },
+  {
+    "file": "components/system/system-orbit.css",
+    "literals": 5
+  },
+  {
+    "file": "components/system/SystemBackground.tsx",
+    "literals": 1
+  },
+  {
+    "file": "components/why-us/capabilities-slides.css",
+    "literals": 0
+  },
+  {
+    "file": "components/why-us/capabilities.css",
+    "literals": 0
+  },
+  {
+    "file": "components/why-us/faq-studio.css",
+    "literals": 1
+  },
+  {
+    "file": "components/why-us/process-studio.css",
+    "literals": 0
+  },
+  {
+    "file": "components/work/work-category.css",
+    "literals": 6
+  },
+  {
+    "file": "components/work/work-collection.css",
+    "literals": 3
+  },
+  {
+    "file": "components/work/work-exhibition.css",
+    "literals": 2
+  },
+  {
+    "file": "components/work/work-gallery.css",
+    "literals": 5
+  },
+  {
+    "file": "components/work/work-programmes.css",
+    "literals": 7
+  },
+  {
+    "file": "components/works/WorksBackground.tsx",
+    "literals": 9
+  },
+  {
+    "file": "components/works/WorksCursor.tsx",
+    "literals": 1
+  },
+  {
+    "file": "lib/system.ts",
+    "literals": 2
+  },
+  {
+    "file": "lib/studio/color-preview.ts",
+    "literals": 4
+  }
+]

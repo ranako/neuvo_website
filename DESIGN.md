@@ -154,3 +154,7 @@ The canonical palette is `lib/studio/brand-palette.json`; `app/brand-palette.css
 ## Warm ivory migration — 17 December 2026
 
 Only paint and material color are updated. See `docs/cream-theme.md` for the mapping and QA. Geometry, content, fonts and motion remain unchanged. The saved draft and published documents receive the palette independently; all non-color content and media remain intact. Publish history is preserved, with a checkpoint before the theme update.
+
+## Shared sculptural footer — 17 December 2026
+
+The footer inherits the warm ivory identity and existing Archivo/grotesk font. It uses the supplied bird/blossom relief over `--neuvo-paper`, charcoal foreground, readable secondary text and neutral borders. It replaces the night-scene composition only; project detail pages still omit the shared footer. Closing type scales 40–106px on desktop and 35–52px on phones; contact type scales 22–50px (19–28px on phones). Controls scale 13–18px with 44px minimum targets. Copy feedback uses a small circular utility control. Newsletter is an inline replacement with reserved space, not a modal; it explicitly reports that subscriptions are unavailable. Scroll and pointer depth stop under reduced motion. Full comparison, functional boundaries and verification: `docs/footer-experience.md`.

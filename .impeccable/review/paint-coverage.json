@@ -1,0 +1,304 @@
+[
+  {
+    "route": "/",
+    "roles": 107,
+    "working": 107,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "At the Intersection ofProduct and Brand",
+      "cur root",
+      "Design.With feeling.",
+      "Good words.Better together.",
+      "reviews editorial  footer",
+      "showreel",
+      "hero showreel",
+      "home work cover",
+      "Ideas made tangible.",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/our-story",
+    "roles": 117,
+    "working": 117,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "Different minds.Shared instinct.",
+      "Three minds.One direction.",
+      "story pointer",
+      "Beforewe begin.",
+      "The right minds.Around one idea."
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/why-us",
+    "roles": 97,
+    "working": 97,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "Different.By design.",
+      "Good questions.Clear answers.",
+      "ys page",
+      "The LatestDelivery",
+      "Have Design Projectand need help ?",
+      "Built on trust.Designed for impact.",
+      "capabilities",
+      "cap slides  navigation"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/contact",
+    "roles": 61,
+    "working": 61,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "contact arrival",
+      "Tell us whatyou have in mind.",
+      "Make room fora conversation.",
+      "contact hero  header",
+      "Good things startwith a conversation.",
+      "contact hero  directory",
+      "A littlemore clarity."
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/services/branding",
+    "roles": 84,
+    "working": 84,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "brand page",
+      "brand top",
+      "OurBrandingThat feels like you.",
+      "brand capabilities",
+      "A little character.A lot of possibility.",
+      "Good branding does more thanlook good.",
+      "brand shell",
+      "brand closing",
+      "One idea. Everywhere.",
+      "brand showcase  nav"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/services/ui-ux-design",
+    "roles": 83,
+    "working": 83,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "brand page",
+      "brand top",
+      "OurUI/UX DesignEasy to use. Hard to forget.",
+      "brand capabilities",
+      "Clearer journeys.Considered details.",
+      "Good interfaces make room forreal people.",
+      "brand shell",
+      "brand closing",
+      "Less friction. More flow.",
+      "brand showcase  nav"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/services/web-design-development",
+    "roles": 91,
+    "working": 91,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "brand page",
+      "brand top",
+      "OurWeb Design & DevelopmentYour best first impression.",
+      "brand capabilities",
+      "Made for the screen.Built around your story.",
+      "A website should do more thanjust exist.",
+      "brand shell",
+      "brand closing",
+      "Your story. Built for the web.",
+      "brand showcase  nav"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/services/app-design-development",
+    "roles": 89,
+    "working": 89,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "brand page",
+      "brand top",
+      "OurApp Design & DevelopmentA place in everyday life.",
+      "brand capabilities",
+      "Small screens.Thoughtful experiences.",
+      "Built to fit intoeveryday life.",
+      "brand shell",
+      "brand closing",
+      "From an idea. Into everyday.",
+      "brand showcase  nav"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/services/logo-design",
+    "roles": 98,
+    "working": 98,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "brand page",
+      "brand top",
+      "OurLogo DesignA small mark. A clear idea.",
+      "brand capabilities",
+      "Less noise.More character.",
+      "Simple in form.Distinct in character.",
+      "brand shell",
+      "brand closing",
+      "One mark. Many possibilities.",
+      "brand showcase  nav"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/services/graphic-motion-design",
+    "roles": 85,
+    "working": 85,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "Page details",
+      "v2 site menu",
+      "brand page",
+      "brand top",
+      "OurGraphic & MotionMake your message move.",
+      "brand capabilities",
+      "Still has character.Motion has rhythm.",
+      "More than movement.A message that lands.",
+      "brand shell",
+      "brand closing",
+      "A clear message. Set in motion.",
+      "brand showcase  nav"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work",
+    "roles": 44,
+    "working": 44,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "v2 site menu",
+      "Page details",
+      "Branding.",
+      "A bodyof work.",
+      "work hero  disciplines",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work/category/branding",
+    "roles": 41,
+    "working": 41,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "v2 site menu",
+      "Page details",
+      "Branding",
+      "category nav",
+      "category next",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work/category/ui-ux-design",
+    "roles": 40,
+    "working": 40,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "v2 site menu",
+      "Page details",
+      "UI/UX Design",
+      "category nav",
+      "category next",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work/category/web-design-development",
+    "roles": 40,
+    "working": 40,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "v2 site menu",
+      "Page details",
+      "Web Design / Development",
+      "category nav",
+      "category next",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work/category/app-design-development",
+    "roles": 40,
+    "working": 40,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "v2 site menu",
+      "Page details",
+      "App Design / Development",
+      "category nav",
+      "category next",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work/category/logo-design",
+    "roles": 40,
+    "working": 40,
+    "sections": [
+      "Let’s make something quiet but unforgettable",
+      "v2 site menu",
+      "Page details",
+      "Logo Design",
+      "category nav",
+      "category next",
+      "Project artwork"
+    ],
+    "inactive": []
+  },
+  {
+    "route": "/work/move-on",
+    "roles": 34,
+    "working": 34,
+    "sections": [
+      "v2 site menu",
+      "Page details",
+      "Move On",
+      "case study  header"
+    ],
+    "inactive": []
+  }
+]
