@@ -61,11 +61,11 @@ export function System() {
         <p
           className={cn(
             'font-grotesk inline-flex w-fit items-center rounded-[37px]',
-            'border border-[#B8323C] bg-[rgba(148,115,73,0.04)] px-[12px] py-[8px]',
-            // Figma sets #B8323C at regular weight, which is ~4.0:1 on white
+            'border border-[#B49A72] bg-[rgba(148,115,73,0.04)] px-[12px] py-[8px]',
+            // Figma sets #B49A72 at regular weight, which is ~4.0:1 on white
             // and under AA at 20px. Medium closes the gap without moving off
             // the Figma colour.
-            'font-medium text-[#B8323C]',
+            'font-medium text-[#B49A72]',
             BADGE_SIZE
           )}
         >
@@ -84,7 +84,7 @@ export function System() {
               // 64% of the row, not half: "At the Intersection of" needs ~820px
               // at 78px in Archivo, and an even split wrapped it onto a third
               // line.
-              'font-grotesk font-bold text-[#191416] lg:shrink-0 lg:basis-[64%]',
+              'font-grotesk font-bold text-[#292822] lg:shrink-0 lg:basis-[64%]',
               HEADING_SIZE,
               'leading-[1.1]'
             )}
@@ -96,7 +96,7 @@ export function System() {
           {/* Paragraph (0:384) */}
           <p
             className={cn(
-              'font-grotesk font-light text-[#191416] lg:flex-1 lg:pb-[0.55em]',
+              'font-grotesk font-light text-[#292822] lg:flex-1 lg:pb-[0.55em]',
               BODY_SIZE,
               'leading-[1.5]'
             )}

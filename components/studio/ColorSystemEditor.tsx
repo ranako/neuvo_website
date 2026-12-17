@@ -5,8 +5,13 @@ import { colorRoles } from '@/lib/studio/schema'
 import './color-system.css'
 
 const descriptions:Record<string,string>={
- '--neuvo-brand':'The primary deep-crimson brand color and strong branded surfaces.',
- '--neuvo-crimson':'The secondary crimson tone in branded artwork and supporting surfaces.',
+ '--neuvo-border':'Muted stone borders and dividers around light surfaces.',
+ '--neuvo-hover':'Dusty beige hover and selected surfaces.',
+ '--studio-gallery-text':'Headings and navigation text around the project artwork.',
+ '--studio-nav-text':'Text and icons in the light navigation menu.',
+ '--studio-footer':'The charcoal footer background, independent from navigation.',
+ '--neuvo-brand':'The primary charcoal brand color and strong branded controls.',
+ '--neuvo-crimson':'The soft sand tone in supporting surfaces.',
  '--studio-nav-border':'The border around programme links and the edge of the navigation menu.',
  '--neuvo-paper':'The main page surfaces and the tone behind the 3D hero logo. The sculpture texture and trails remain visible; model material is set in 3D & background.',
  '--neuvo-paper-raised':'Lighter panels and raised surfaces that use the raised paper color.',
@@ -14,18 +19,18 @@ const descriptions:Record<string,string>={
  '--neuvo-text':'Main headings and body copy using the primary text color.',
  '--neuvo-text-muted':'Supporting copy, captions and descriptions using the secondary text color.',
  '--neuvo-ink':'Dark typography, controls and graphic details using the ink color.',
- '--neuvo-olive':'Accent buttons, links and crimson details across the site.',
- '--neuvo-olive-ink':'Deeper crimson controls and details, including some active and hover states.',
+ '--neuvo-olive':'Champagne accents for fine details and decorative elements.',
+ '--neuvo-olive-ink':'Charcoal controls and details, including some active and hover states.',
  '--neuvo-olive-highlight':'Emphasized words, highlighted headings and focus details.',
  '--studio-gallery':'The background of the selected work gallery and project collection introduction.',
- '--studio-on-dark':'Text in the Works gallery and project collection introduction.',
- '--studio-nav-active':'The selected main-navigation item and the outline around the current programme. Independent from the menu background.',
+ '--studio-on-dark':'Light text on the charcoal footer, strong controls and artwork captions.',
+ '--studio-nav-active':'The selected main-navigation surface, independent from the menu background.',
  '--studio-nav-active-text':'Text and icons inside the active navigation highlight.',
  '--studio-service-brand':'The Branding, Web, Logo and Graphic & Motion pills in the homepage services diagram.',
  '--studio-service-product':'The UI/UX and App pills in the homepage services diagram. Independent from Brand service pills.',
  '--studio-nav':'The navigation menu background, including its curved shoulders.'
 }
-const groups=[{id:'surfaces',label:'Surfaces',tokens:['--neuvo-paper','--neuvo-paper-raised','--neuvo-paper-muted']},{id:'text',label:'Text',tokens:['--neuvo-text','--neuvo-text-muted','--neuvo-ink']},{id:'accents',label:'Accents',tokens:['--neuvo-brand','--neuvo-crimson','--neuvo-olive','--neuvo-olive-ink','--neuvo-olive-highlight','--studio-service-brand','--studio-service-product']},{id:'work',label:'Work & navigation',tokens:['--studio-gallery','--studio-on-dark','--studio-nav','--studio-nav-border','--studio-nav-active','--studio-nav-active-text']}]
+const groups=[{id:'surfaces',label:'Surfaces',tokens:['--neuvo-paper','--neuvo-paper-raised','--neuvo-paper-muted','--neuvo-border']},{id:'text',label:'Text',tokens:['--neuvo-text','--neuvo-text-muted','--neuvo-ink']},{id:'accents',label:'Accents',tokens:['--neuvo-hover','--neuvo-brand','--neuvo-crimson','--neuvo-olive','--neuvo-olive-ink','--neuvo-olive-highlight','--studio-service-brand','--studio-service-product']},{id:'work',label:'Work & navigation',tokens:['--studio-gallery','--studio-gallery-text','--studio-nav-text','--studio-footer','--studio-on-dark','--studio-nav','--studio-nav-border','--studio-nav-active','--studio-nav-active-text']}]
 const groupFor=(token:string)=>groups.find(group=>group.tokens.includes(token))!.id
 export type ColorSelection={id:number;matches:{token:string;part:string}[]}
 function focusColorField(token:string){const card=document.querySelector<HTMLElement>(`[data-color-token="${CSS.escape(token)}"]`);card?.scrollIntoView({block:'nearest',behavior:'auto'});card?.querySelector<HTMLInputElement>('input:not([type=color])')?.focus({preventScroll:true})}

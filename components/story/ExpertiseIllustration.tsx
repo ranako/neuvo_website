@@ -24,13 +24,13 @@ export function ExpertiseIllustration({index,reduced}:{index:number;reduced:bool
    <path d="M52 74H388M52 250H388M82 48V274M358 48V274" opacity=".24"/>
    <text x="220" y="241" textAnchor="middle" fill="currentColor" stroke="none" fontFamily="inherit" fontSize="210" letterSpacing="-15"><SiteText svg id="05717f220f01" value={"Aa"} source="components/story/ExpertiseIllustration.tsx"/></text>
    <motion.path d="M52 250H388" strokeWidth="2" {...draw}/>
-   <rect x="82" y="292" width="84" height="27" fill="#B8323C" stroke="none"/><rect x="178" y="292" width="84" height="27" fill="#777074" stroke="none"/><rect x="274" y="292" width="84" height="27" fill="#d7c7aa" stroke="none"/>
+   <rect x="82" y="292" width="84" height="27" fill="#B49A72" stroke="none"/><rect x="178" y="292" width="84" height="27" fill="#777166" stroke="none"/><rect x="274" y="292" width="84" height="27" fill="#d7c7aa" stroke="none"/>
    <g fill="currentColor" stroke="none" fontSize="10" letterSpacing="1"><text x="52" y="28"><SiteText svg id="137ecced8b3c" value={"FORM / TYPE / COLOUR"} source="components/story/ExpertiseIllustration.tsx"/></text><text x="388" y="342" textAnchor="end"><SiteText svg id="351c09392c7f" value={"ONE VISUAL LANGUAGE"} source="components/story/ExpertiseIllustration.tsx"/></text></g>
   </>}
   {index===2 && <>
    <g opacity=".18">{[70,130,190,250,310,370].map(x=><path key={x} d={`M${x} 45V305`}/>)}{[55,115,175,235,295].map(y=><path key={y} d={`M60 ${y}H380`}/>)}</g>
    <motion.path d="M90 85H170V130M350 85H270V130M90 265H170V220M350 265H270V220" strokeWidth="2" {...draw}/>
-   <rect x="147" y="128" width="146" height="94" rx="10" fill="#F0EEE5" strokeWidth="1.5"/>
+   <rect x="147" y="128" width="146" height="94" rx="10" fill="#F3EFE6" strokeWidth="1.5"/>
    <path d="M200 153L180 175L200 197M240 153L260 175L240 197M228 150L211 200" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
    {[[90,85],[350,85],[90,265],[350,265]].map(([x,y])=><circle key={`${x}-${y}`} cx={x} cy={y} r="7" fill="currentColor" stroke="none"/>)}
    <g fill="currentColor" stroke="none" fontSize="10" letterSpacing="1"><text x="60" y="28"><SiteText svg id="0074f0082bd5" value={"THINK / BUILD / CONNECT"} source="components/story/ExpertiseIllustration.tsx"/></text><text x="380" y="342" textAnchor="end"><SiteText svg id="59ed3beadf13" value={"MADE TO WORK TOGETHER"} source="components/story/ExpertiseIllustration.tsx"/></text></g>

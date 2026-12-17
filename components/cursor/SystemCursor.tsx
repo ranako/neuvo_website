@@ -46,7 +46,7 @@ export function SystemCursor() {
             cx="32"
             cy="32"
             r="15"
-            stroke="#B8323C57"
+            stroke="#B49A7257"
             strokeWidth="1.6"
             strokeDasharray="1.6 6.4"
             strokeLinecap="round"
@@ -62,7 +62,7 @@ export function SystemCursor() {
             cx="32"
             cy="32"
             r="15"
-            stroke="#B8323C80"
+            stroke="#B49A7280"
             strokeWidth="1.6"
             vectorEffect="non-scaling-stroke"
             opacity="0"
@@ -79,7 +79,7 @@ export function SystemCursor() {
               y1="32"
               x2="13"
               y2="32"
-              stroke="#B8323C66"
+              stroke="#B49A7266"
               strokeWidth="1.6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -89,13 +89,13 @@ export function SystemCursor() {
               y1="32"
               x2="57"
               y2="32"
-              stroke="#B8323C66"
+              stroke="#B49A7266"
               strokeWidth="1.6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-            <circle cx="7" cy="32" r="1.25" fill="#19141666" />
-            <circle cx="57" cy="32" r="1.25" fill="#19141666" />
+            <circle cx="7" cy="32" r="1.25" fill="#29282266" />
+            <circle cx="57" cy="32" r="1.25" fill="#29282266" />
           </g>
         </svg>
       </div>
@@ -113,7 +113,7 @@ export function SystemCursor() {
             cx="32"
             cy="32"
             r="8"
-            stroke="#B8323C47"
+            stroke="#B49A7247"
             strokeWidth="1.6"
             vectorEffect="non-scaling-stroke"
           />

@@ -106,7 +106,7 @@ export function WorksCursor({
         // Figma 0:408 — rgba(148,115,73,0.07), radius 78, px37 py17. Given the
         // same glass treatment as the cards so it belongs to the surface.
         'rounded-[78px] bg-[rgba(148,115,73,0.07)] backdrop-blur-md backdrop-saturate-[120%]',
-        'border border-white/[0.09] shadow-[0_18px_50px_-24px_#191416e6]',
+        'border border-white/[0.09] shadow-[0_18px_50px_-24px_#292822e6]',
         'h-4 w-4 opacity-0'
       )}
     >

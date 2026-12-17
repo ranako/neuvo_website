@@ -20,7 +20,7 @@ const expertise = [
  {name:'Partnership',hint:'Keep the conversation open.',icon:UsersThree,title:'Your perspective belongs here.',description:'The best work comes from a shared understanding. We keep you close to the process, from the first conversation to the final handover.',items:['Discovery','Consultation','Collaboration','Partnership','Growth'],href:'/contact',cta:'Start a conversation'},
 ]
 
-const studyColors=['#F0EEE5','#F0EEE5','#F0EEE5','#F0EEE5']
+const studyColors=['#F3EFE6','#F3EFE6','#F3EFE6','#F3EFE6']
 type StudyMotion={direction:number;instant:boolean}
 const artworkTransition={
  enter:({direction}:StudyMotion)=>({opacity:0,y:direction*28,scale:.965}),

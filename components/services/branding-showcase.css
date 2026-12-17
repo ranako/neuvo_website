@@ -18,18 +18,18 @@
 .brand-showcase__copy { position:absolute; left:33%; right:7%; top:75%; }
 .brand-showcase__copy>span { color:var(--neuvo-text-accent); font-size:12px; }
 .brand-page .brand-showcase__copy h3 { font-size:clamp(20px,2.4vw,34px); line-height:1.15; letter-spacing:-.045em; font-weight:500; margin:10px 0; }
-.brand-showcase__copy p { max-width:60ch; color:var(--neuvo-text-muted); font-size:clamp(13px,1.1vw,16px); line-height:1.55; }
+.brand-showcase__copy p { max-width:60ch; color:var(--neuvo-text-readable); font-size:clamp(13px,1.1vw,16px); line-height:1.55; }
 .brand-showcase__nav { position:absolute; inset:0; z-index:12; pointer-events:none; }
 .brand-showcase__count { position:absolute; top:22%; right:7%; font-size:42px; letter-spacing:-.05em; font-variant-numeric:tabular-nums; border-bottom:3px solid var(--studio-nav-border); padding-bottom:10px; }
-.brand-showcase__count small { font-size:12px; letter-spacing:0; color:var(--neuvo-text-muted); }
+.brand-showcase__count small { font-size:12px; letter-spacing:0; color:var(--neuvo-text-readable); }
 .brand-showcase__dots { position:absolute; left:5.5%; bottom:16%; display:flex; pointer-events:auto; }
 .brand-showcase__dots button { width:36px; height:44px; border:0; background:transparent; display:grid; place-items:center; }
 .brand-showcase__dots button>span { height:5px; width:18px; border-radius:5px; background:var(--neuvo-paper-muted); transition:background-color 180ms ease; }
 .brand-showcase__dots button[aria-pressed=true]>span { background:var(--neuvo-brand); }
 .brand-showcase__arrows { position:absolute; bottom:16%; left:5.5%; display:flex; gap:8px; transform:translateY(-50px); pointer-events:auto; }
-.brand-showcase__arrows button { display:grid; place-items:center; border:1px solid var(--neuvo-paper-muted); width:44px; height:44px; border-radius:50%; background:transparent; color:var(--neuvo-text); transition:background-color 180ms ease; }
+.brand-showcase__arrows button { display:grid; place-items:center; border:1px solid var(--neuvo-border); width:44px; height:44px; border-radius:50%; background:transparent; color:var(--neuvo-text); transition:background-color 180ms ease; }
 .brand-showcase__arrows button:disabled { opacity:.3; cursor:default; }
-.brand-showcase__hint { position:absolute; left:5.5%; bottom:12%; z-index:12; font-size:10px; color:var(--neuvo-text-muted); max-width:20ch; line-height:1.5; }
+.brand-showcase__hint { position:absolute; left:5.5%; bottom:12%; z-index:12; font-size:10px; color:var(--neuvo-text-readable); max-width:20ch; line-height:1.5; }
 @media (hover:hover) and (pointer:fine) { .brand-showcase__arrows button:hover:not(:disabled) { background:var(--neuvo-paper); } }
 @media (max-width:700px) {
  .brand-showcase__stage { min-height:740px; }

@@ -12,11 +12,13 @@ export type StudioDocument = {
 export const defaultDocument: StudioDocument = {
  version:1,
  brand:{name:'Neuvo Haus',logo:'',favicon:'',colors:{...brandPalette},headingFont:'',bodyFont:''},
- scene:{color:brandPalette['--neuvo-brand'],roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''},
+ scene:{color:brandPalette['--neuvo-border'],roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''},
  text:{},assets:{},links:{}
 }
 export const colorRoles = [
- ['--neuvo-brand','Primary brand',brandPalette['--neuvo-brand']],['--neuvo-crimson','Secondary crimson',brandPalette['--neuvo-crimson']],['--studio-nav-border','Navigation border',brandPalette['--studio-nav-border']],
+ ['--neuvo-border','Borders and dividers',brandPalette['--neuvo-border']],['--neuvo-hover','Hover surfaces',brandPalette['--neuvo-hover']],
+ ['--studio-gallery-text','Works text',brandPalette['--studio-gallery-text']],['--studio-nav-text','Navigation text',brandPalette['--studio-nav-text']],['--studio-footer','Footer background',brandPalette['--studio-footer']],
+ ['--neuvo-brand','Primary brand',brandPalette['--neuvo-brand']],['--neuvo-crimson','Secondary surface',brandPalette['--neuvo-crimson']],['--studio-nav-border','Navigation border',brandPalette['--studio-nav-border']],
  ['--neuvo-paper','Page background',brandPalette['--neuvo-paper']],['--neuvo-paper-raised','Raised background',brandPalette['--neuvo-paper-raised']],
  ['--neuvo-paper-muted','Muted background',brandPalette['--neuvo-paper-muted']],['--neuvo-text','Primary text',brandPalette['--neuvo-text']],
  ['--neuvo-text-muted','Secondary text',brandPalette['--neuvo-text-muted']],['--neuvo-ink','Ink',brandPalette['--neuvo-ink']],

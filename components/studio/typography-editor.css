@@ -3,7 +3,7 @@
 .studio-font-drop span{font-size:13px}.studio-font-drop small{flex-basis:100%;font-size:11px;color:var(--s-muted);font-weight:400}
 .studio-font-drop.is-dragging{background:var(--neuvo-paper-muted);border-style:solid;border-color:var(--s-olive)}
 .studio-font-drop.is-disabled{opacity:.6;cursor:wait!important}
-.studio-font-drop:focus-within{outline:2px solid var(--neuvo-olive);outline-offset:3px}
+.studio-font-drop:focus-within{outline:2px solid var(--neuvo-text);outline-offset:3px}
 .studio-app .studio-font-variable{font-size:12px;font-weight:400;line-height:1.5}
 .studio-font-list{margin:20px 0}.studio-font-list>div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--s-line)}
 .studio-font-list>div>span{min-width:0;flex:1}.studio-font-list strong{display:block;font-size:12px;overflow-wrap:anywhere;font-weight:500}

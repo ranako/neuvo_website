@@ -108,26 +108,26 @@ interface Pipeline {
 
 const THEMES: Record<Palette, Record<string, string>> = {
   dark: {
-    '--gn-frame': '#191416a8',
-    '--gn-frame-edge': '#F0EEE514',
-    '--gn-frame-highlight': '#F0EEE512',
-    '--gn-frame-shadow': '0 22px 44px -20px #191416cc, 0 6px 16px -8px #19141680',
-    '--gn-ink': '#F0EEE5',
-    '--gn-muted': '#F0EEE59e'
+    '--gn-frame': '#292822a8',
+    '--gn-frame-edge': '#F3EFE614',
+    '--gn-frame-highlight': '#F3EFE612',
+    '--gn-frame-shadow': '0 22px 44px -20px #292822cc, 0 6px 16px -8px #29282280',
+    '--gn-ink': '#F3EFE6',
+    '--gn-muted': '#F3EFE69e'
   },
   light: {
-    '--gn-frame': '#F0EEE5cc',
-    '--gn-frame-edge': '#19141612',
-    '--gn-frame-highlight': '#F0EEE5f2',
-    '--gn-frame-shadow': '0 22px 44px -22px #1914164c, 0 6px 16px -10px #19141629',
-    '--gn-ink': '#191416',
-    '--gn-muted': '#1914169e'
+    '--gn-frame': '#F3EFE6cc',
+    '--gn-frame-edge': '#29282212',
+    '--gn-frame-highlight': '#F3EFE6f2',
+    '--gn-frame-shadow': '0 22px 44px -22px #2928224c, 0 6px 16px -10px #29282229',
+    '--gn-ink': '#292822',
+    '--gn-muted': '#2928229e'
   }
 };
 
 const PILLS: Record<Palette, { color: string; hover: string; shadow: number }> = {
-  dark: { color: '#F0EEE5', hover: '#F0EEE514', shadow: 0.4 },
-  light: { color: '#191416', hover: '#1914160f', shadow: 0.2 }
+  dark: { color: '#F3EFE6', hover: '#F3EFE614', shadow: 0.4 },
+  light: { color: '#292822', hover: '#2928220f', shadow: 0.2 }
 };
 
 const SIZES: Record<Size, Record<string, string>> = {
@@ -261,7 +261,7 @@ const parse = (value: string): Rgba => {
   return [1, 1, 1, 1];
 };
 
-const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#191416' : '#F0EEE5');
+const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#292822' : '#F3EFE6');
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 

@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
  * One card in the review stack — Figma `Rectangle 98` (0:86) and its siblings.
  *
  * Figma's cards are 233x233 with a 38px radius, `overflow: clip` and a fill of
- * `#F0EEE503`: transparent windows waiting for a portrait, not
+ * `#F3EFE603`: transparent windows waiting for a portrait, not
  * decorative boxes. The pink cast in the design comes from the section's own
  * glow behind them, which is why the card itself only carries the radius, the
  * clip and a hairline edge.

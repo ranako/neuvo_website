@@ -1,23 +1,23 @@
 /* One full-width scene behind the existing footer content. */
-.footer-night-host { isolation:isolate; background:var(--studio-nav); color:var(--studio-on-dark); }
-.footer-night { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:var(--studio-nav) url('/why-us/assets/night-lit.webp') center bottom / contain no-repeat; }
+.footer-night-host { isolation:isolate; background:var(--studio-footer); color:var(--studio-on-dark); }
+.footer-night { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:var(--studio-footer) url('/why-us/assets/night-lit.webp') center bottom / contain no-repeat; }
 .footer-night__scene { position:absolute; inset:0; width:100%; height:100%; }
-.footer-night__fade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(20,28,44,.94), rgba(20,28,44,.82) 38%, rgba(20,28,44,.54) 72%, color-mix(in srgb,var(--studio-nav) 70.000%,transparent)); }
+.footer-night__fade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, color-mix(in srgb,var(--studio-footer) 94%,transparent), color-mix(in srgb,var(--studio-footer) 82%,transparent) 38%, color-mix(in srgb,var(--studio-footer) 70%,transparent) 72%, color-mix(in srgb,var(--studio-footer) 70.000%,transparent)); }
 .footer-night-host > div:not(.footer-night) { position:relative; }
 .footer-night-host > div:nth-child(2) { background:transparent; border-color:transparent; box-shadow:none; padding-block:24px; }
 .footer-night-host > div:nth-child(2) > div:first-child { gap:32px; }
-.footer-night-host > div:nth-child(2) > div:last-child { margin-top:24px; padding-top:20px; color:color-mix(in srgb,var(--studio-on-dark) 78.000%,transparent); border-color:color-mix(in srgb,var(--neuvo-paper-muted) 20.000%,transparent); }
+.footer-night-host > div:nth-child(2) > div:last-child { margin-top:24px; padding-top:20px; color:color-mix(in srgb,var(--studio-on-dark) 78.000%,transparent); border-color:color-mix(in srgb,var(--neuvo-border) 20.000%,transparent); }
 .footer-night-host #footer-heading, .footer-night-host h3 { color:var(--studio-on-dark); }
 .footer-night-host #footer-heading { text-shadow:0 2px 24px color-mix(in srgb,var(--neuvo-ink) 40.000%,transparent); }
-.footer-night-host .footer-link { color:color-mix(in srgb,var(--studio-on-dark) 85.000%,transparent); }
+.footer-night-host .footer-link { color:var(--neuvo-hover); }
 .footer-night-host .footer-link:hover, .footer-night-host .footer-link:focus-visible { color:var(--studio-on-dark); }
 .footer-night-host img { filter:brightness(0) invert(1); }
-.footer-night-host .footer-link:focus-visible { outline:2px solid var(--neuvo-paper-muted); outline-offset:5px; }
+.footer-night-host .footer-link:focus-visible { outline:2px solid var(--neuvo-border); outline-offset:5px; }
 .footer-night-host .footer-night__lamp { position:absolute; z-index:3; pointer-events:auto; border:0; padding:0; background:transparent; cursor:pointer; touch-action:manipulation; }
 .footer-night-host .footer-night__lamp:disabled { cursor:default; }
 .footer-night-host .footer-night__lamp:focus-visible { outline:2px dashed var(--studio-on-dark); outline-offset:4px; }
 /* The rounded page slides over the footer; no extra scenery height is added. */
-body .footer-reveal:has(#footer.footer-night-host) { margin-top:calc(var(--footer-h, 0px) * -1); padding-bottom:0; background:var(--studio-nav); }
+body .footer-reveal:has(#footer.footer-night-host) { margin-top:calc(var(--footer-h, 0px) * -1); padding-bottom:0; background:var(--studio-footer); }
 body .footer-reveal:has(#footer.footer-night-host) > .footer-reveal-track { display:block; height:var(--footer-h, 0px); }
 body #footer.footer-night-host { position:sticky; bottom:min(0px, calc(100svh - var(--footer-h, 0px))); min-height:46svh; padding-block:24px; margin-inline:0; border-radius:0; }
 @media (prefers-reduced-motion:reduce) {
@@ -26,3 +26,7 @@ body #footer.footer-night-host { position:sticky; bottom:min(0px, calc(100svh - 
   body #footer.footer-night-host { position:relative; bottom:auto; }
 }
 .footer-night-host #footer-heading .text-neuvo-red { color:var(--neuvo-champagne); }
+
+.footer-night-host :is(p,a,button,svg){color:var(--studio-on-dark)}
+.footer-night-host .footer-link,.footer-night-host>div>div:last-child{color:var(--neuvo-hover)}
+.footer-night-host .footer-link:is(:hover,:focus-visible){color:var(--neuvo-olive)}

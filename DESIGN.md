@@ -1,20 +1,15 @@
 ---
 name: Neuvo Haus
-description: Established crimson and paper identity, documented through the Works exhibition and collections.
+description: Established warm ivory and paper identity, documented through the Works exhibition and collections.
 colors:
-  neuvo-paper: "#FFF9F7"
-  neuvo-paper-raised: "#FFFFFF"
-  neuvo-paper-muted: "#F4E9E8"
-  neuvo-crimson: "#B8323C"
-  exhibition-crimson: "#3F0005"
-  exhibition-link-hover: "#B8323C"
-  exhibition-ink: "#f0eee5"
-  collection-ink: "#191416"
-  exhibition-light: "#F0EEE5"
-  collection-label: "#777074"
-  exhibition-current: "#F0EEE5"
-  exhibition-current-ink: "#3F0005"
-  app-ground: "#F4E9E8"
+  warm-ivory: "#F3EFE6"
+  porcelain: "#FAF8F3"
+  soft-sand: "#E9E1D3"
+  soft-charcoal: "#292822"
+  warm-grey: "#777166"
+  champagne-bronze: "#B49A72"
+  muted-stone: "#DED5C6"
+  dusty-beige: "#D8CBB8"
 typography:
   exhibition-heading:
     fontFamily: "Inter Tight, sans-serif"
@@ -43,13 +38,13 @@ spacing:
   works-mobile-gutter: "24px"
 components:
   collection-link:
-    textColor: "#F0EEE5"
+    textColor: "{colors.soft-charcoal}"
     padding: "12px 0"
   collection-link-hover:
-    textColor: "{colors.exhibition-link-hover}"
+    textColor: "{colors.soft-charcoal}"
   discipline-current:
-    backgroundColor: "{colors.exhibition-current}"
-    textColor: "{colors.exhibition-current-ink}"
+    backgroundColor: "{colors.dusty-beige}"
+    textColor: "{colors.soft-charcoal}"
     rounded: "{rounded.pill}"
     padding: "10px 16px"
   artwork-plate:
@@ -60,36 +55,33 @@ components:
 
 ## Overview
 
-**Creative North Star: "The crimson project catalogue"**
+**Creative North Star: "The warm ivory project catalogue"**
 
-This name describes the revised Works direction: a continuous crimson gallery with one featured project per discipline, native sticky headings and full-width image fields. Complete category collections use an crimson introduction followed by a stable project index on paper. The established typography, crimson and paper palette carry the studio identity.
+This name describes the revised Works direction: a continuous warm ivory gallery with one featured project per discipline, native sticky headings and full-width image fields. Complete category collections use a warm ivory introduction followed by a stable project index on paper. The established typography, warm ivory and paper palette carry the studio identity.
 
 This is a source-based record of the existing brand and completed Works surface, not a site-wide audit or a new visual world. The original `/work` hero, its copy, model and interactions remain unchanged; page strategy lives in `.impeccable/briefs/work.md`.
 
 **Key Characteristics:**
 
 - One featured artwork field per discipline with visible project captions.
-- Paper and crimson surfaces with flat tonal separation.
+- Paper and warm ivory surfaces with flat tonal separation.
 - Stable desktop index rows and a single-column phone layout.
 - Scroll motion with reduced-motion alternatives and visible keyboard focus.
 
 ## Colors
 
-The palette pairs warm paper archives with one continuous crimson exhibition ground.
+The approved warm editorial palette lives in `lib/studio/brand-palette.json`; `app/brand-palette.css` defines the matching runtime roles. Legacy role names containing `olive`, `red` or `crimson` are compatibility identifiers, not literal colors.
 
-### Primary
+- Warm Ivory #F3EFE6: page ground.
+- Porcelain #FAF8F3: raised surfaces, navigation and gallery ground.
+- Soft Sand #E9E1D3: alternate surfaces and testimonials.
+- Soft Charcoal #292822: primary type, strong controls and footer ground.
+- Warm Grey #777166: source for secondary copy. Small text uses a darker palette-derived mix for contrast on ivory/sand.
+- Champagne Bronze #B49A72: restrained decorative accents and fine details.
+- Muted Stone #DED5C6: dividers and the warm chrome material base.
+- Dusty Beige #D8CBB8: selected/hover surfaces and light secondary footer copy.
 
-- **Brand Crimson** (`--neuvo-olive`, retained as a compatibility name): shared accent from `app/brand-palette.css`.
-- **Exhibition Crimson** (`exhibition-crimson`): the main gallery and category introduction. Category navigation uses it for its active pill. Exhibition collection links use `exhibition-link-hover` on fine-pointer hover.
-
-### Neutral
-
-- **Paper**, **Raised Paper**, **Muted Paper**: shared root surface tokens; category archives and the Works closing section use Paper.
-- **Exhibition Ink**: light text on the crimson gallery. **Collection Ink**: dark category text on paper. **Exhibition Light**: category introduction and active category navigation text.
-- **Collection Label**: category project notes and the continuation label.
-- **Exhibition Current** and **Exhibition Current Ink**: pale active exhibition navigation pill and its dark label. **App Ground**: the category continuation surface.
-
-Artwork grounds are project-specific values in `lib/work-presentation.ts`; do not replace them with a uniform panel color. The sidecar's synthesized tonal ramps are panel metadata, not additional shipping CSS tokens.
+`--studio-nav`, `--studio-nav-text`, `--studio-gallery`, `--studio-gallery-text` and `--studio-footer` are independent editable roles. The footer keeps ivory text; small over-art captions keep ivory on their existing neutral charcoal scrim. Project images, client-specific surface values and photos are not recolored or filtered.
 
 ## Typography
 
@@ -119,17 +111,17 @@ When motion is allowed, exhibition artwork opens from `inset(5% 4% 5% 4% round 1
 
 ## Shapes
 
-Artwork fields clip to 12px corners and use `object-fit: cover` without internal padding. The crimson exhibition shell has 28px top corners, reducing to 20px on phones. Discipline navigation retains 999px pills; collection actions are underlined text links. Hairline separators organize navigation, project captions, archive rows and category metadata.
+Artwork fields clip to 12px corners and use `object-fit: cover` without internal padding. The warm ivory exhibition shell has 28px top corners, reducing to 20px on phones. Discipline navigation retains 999px pills; collection actions are underlined text links. Hairline separators organize navigation, project captions, archive rows and category metadata.
 
 ## Components
 
-- **Discipline navigation:** compact round text links, minimum 44px hit height. Exhibition links use 10px 16px padding; category links use 10px 18px. `aria-current` gives exhibition links a pale `#F0EEE5` fill with `#3F0005` text; category links use crimson with light text. Inactive hover fills are `#F0EEE520` and `#B8323C25` respectively. Exhibition links press to scale .97.
-- **Collection link:** “Explore more projects” pairs text and a northeast arrow in a minimum 44px underlined link, with 12px 0 padding and a 24px gap. Fine-pointer hover changes text to `#B8323C` and translates the arrow `(3px,-3px)`. Phone links use 13px text with a 20px gap.
+- **Discipline navigation:** existing round links retain their size and spacing. Current and hover surfaces use Dusty Beige with Charcoal text; the gallery ground is Porcelain. Native link semantics and keyboard focus remain intact.
+- **Collection link:** existing underlined text and northeast arrow use Charcoal. Arrow travel, press effects and responsive typography are unchanged.
 - **Artwork field:** a linked cover image with a caption and project action. Exhibition images use `grayscale(1) sepia(.18)` and return to original color over 350ms on fine-pointer hover or keyboard focus. Phone artwork is always in original color. Category artwork stays in original color; its caption arrow translates `(3px,-3px)` on fine-pointer hover.
 - **Collection return:** a 44px minimum-height text link with a left arrow. Category pages link back to `/work#<category>`; details opened from archives carry `from=<category>&collection=1` so back/next navigation retains the source collection.
 - **Closing invitation:** a paper field with oversized dark text and an underlined contact link.
 
-Exhibition links show a 2px `#B8323C` focus outline at 6px offset; the paper closing section and category links use 2px `#B8323C` at the same offset. Links in crimson category introductions use the pale outline. Do not rely on the custom cursor to communicate clickability.
+Exhibition and category links retain their existing focus outline geometry, now in Charcoal on pale surfaces. Do not rely on the custom cursor to communicate clickability.
 
 Shipping raster provenance: `public/images/work-import/p-1.jpg` through `p-8.jpg` were imported from the user's `neuvo-worksds.zip`. Existing project identities and assignments are data, not placeholder content. No catalog seed, generated comp or fabricated project claims underpin this surface.
 
@@ -139,7 +131,7 @@ Source record: `app/globals.css`, `app/layout.tsx`, `components/work/WorkGallery
 
 ### Do:
 
-- **Do** retain the paper ground, crimson accents and Inter Tight Works typography.
+- **Do** retain the paper ground, warm ivory accents and Inter Tight Works typography.
 - **Do** present supplied artwork in full-size cover fields with visible captions and original color on phones.
 - **Do** keep 44px navigation targets, visible focus and reduced-motion alternatives.
 - **Do** use the existing category assignments and preserve collection context through project details.
@@ -157,4 +149,8 @@ At widths of 1024px and above with motion allowed, project previews within each 
 
 ## Approved default identity — 17 December 2026
 
-The canonical palette is `lib/studio/brand-palette.json`; `app/brand-palette.css` supplies the matching CSS defaults and contrast roles. Primary burgundy is #5D0007; accent #B8323C; secondary crimson #8A111B. Navigation uses #290306 with #3D171C borders. Saved draft and published themes are updated independently, preserving their respective content, assets, fonts and links. Previous Publish history is cleared after a private recovery backup. Git history and project artwork remain intact.
+The canonical palette is `lib/studio/brand-palette.json`; `app/brand-palette.css` supplies the matching CSS defaults and contrast roles. Primary burgundy is #5D0007; accent #B8323C; secondary warm ivory #8A111B. Navigation uses #290306 with #3D171C borders. Saved draft and published themes are updated independently, preserving their respective content, assets, fonts and links. Previous Publish history is cleared after a private recovery backup. Git history and project artwork remain intact.
+
+## Warm ivory migration — 17 December 2026
+
+Only paint and material color are updated. See `docs/cream-theme.md` for the mapping and QA. Geometry, content, fonts and motion remain unchanged. The saved draft and published documents receive the palette independently; all non-color content and media remain intact. Publish history is preserved, with a checkpoint before the theme update.

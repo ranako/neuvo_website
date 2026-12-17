@@ -1,84 +1,81 @@
-/* Approved crimson identity. Generated from lib/studio/brand-palette.json. */
+/* Warm ivory identity. Palette values match lib/studio/brand-palette.json. */
 :root,body.neuvo-studio{
- --neuvo-brand:#5D0007;
- --neuvo-olive:#B8323C;
- --neuvo-olive-ink:#5D0007;
- --neuvo-crimson:#8A111B;
- --neuvo-paper:#FFF9F7;
- --neuvo-paper-raised:#FFFFFF;
- --neuvo-paper-muted:#F4E9E8;
- --neuvo-text:#191416;
- --neuvo-text-muted:#777074;
- --neuvo-ink:#250B0E;
- --neuvo-olive-highlight:#B8323C;
- --studio-gallery:#3F0005;
- --studio-on-dark:#F0EEE5;
- --studio-nav:#290306;
- --studio-nav-border:#3D171C;
- --studio-nav-active:#B8323C;
- --studio-nav-active-text:#F0EEE5;
- --studio-service-brand:#5D0007;
- --studio-service-product:#8A111B;
+ --neuvo-brand:#292822;
+ --neuvo-olive:#B49A72;
+ --neuvo-olive-ink:#292822;
+ --neuvo-crimson:#E9E1D3;
+ --neuvo-paper:#F3EFE6;
+ --neuvo-paper-raised:#FAF8F3;
+ --neuvo-paper-muted:#E9E1D3;
+ --neuvo-text:#292822;
+ --neuvo-text-muted:#777166;
+ --neuvo-ink:#292822;
+ --neuvo-olive-highlight:#292822;
+ --studio-gallery:#FAF8F3;
+ --studio-on-dark:#F3EFE6;
+ --studio-nav:#FAF8F3;
+ --studio-nav-border:#DED5C6;
+ --studio-nav-active:#D8CBB8;
+ --studio-nav-active-text:#292822;
+ --studio-service-brand:#FAF8F3;
+ --studio-service-product:#FAF8F3;
+ --neuvo-border:#DED5C6;
+ --neuvo-hover:#D8CBB8;
+ --studio-gallery-text:#292822;
+ --studio-nav-text:#292822;
+ --studio-footer:#292822;
  --color-primary:var(--neuvo-brand);
  --color-secondary:var(--neuvo-crimson);
  --color-accent:var(--neuvo-olive);
- --neuvo-text-accent:var(--neuvo-brand);
+ --neuvo-text-accent:var(--neuvo-text);
  --neuvo-red:var(--neuvo-olive-highlight);
  --neuvo-red-aa:var(--neuvo-brand);
- --neuvo-champagne:var(--neuvo-paper-muted);
- --neuvo-bronze:var(--neuvo-brand);
+ --neuvo-champagne:var(--neuvo-olive);
+ --neuvo-bronze:var(--neuvo-olive);
  --neuvo-green:var(--neuvo-olive);
  --neuvo-green-soft:var(--neuvo-paper-muted);
- --neuvo-green-line:var(--neuvo-olive);
+ --neuvo-green-line:var(--neuvo-border);
  --neuvo-ground:var(--neuvo-paper-muted);
- --system-ring:color-mix(in srgb,var(--neuvo-olive) 46%,transparent);
- --studio-rule:color-mix(in srgb,var(--neuvo-ink) 18%,transparent);
- --studio-elevation:0 2px 3px #250B0E05,0 16px 40px -28px #250B0E40;
+ --neuvo-text-readable:color-mix(in srgb,var(--neuvo-text-muted) 80%,var(--neuvo-ink));
+ --system-ring:var(--neuvo-olive);
+ --studio-rule:var(--neuvo-border);
+ --studio-elevation:0 2px 3px #29282205,0 16px 40px -28px #29282225;
 }
 :root{
- --background:15.0000 100.0000% 98.4314%;
- --foreground:336.0000 11.1111% 8.8235%;
- --card:0.0000 0.0000% 100.0000%;
- --card-foreground:336.0000 11.1111% 8.8235%;
- --popover:0.0000 0.0000% 100.0000%;
- --popover-foreground:336.0000 11.1111% 8.8235%;
- --primary:355.4839 100.0000% 18.2353%;
- --primary-foreground:49.0909 26.8293% 91.9608%;
- --secondary:5.0000 35.2941% 93.3333%;
- --secondary-foreground:336.0000 11.1111% 8.8235%;
- --muted:5.0000 35.2941% 93.3333%;
- --muted-foreground:325.7143 3.0303% 45.2941%;
- --accent:355.5224 57.2650% 45.8824%;
- --accent-foreground:49.0909 26.8293% 91.9608%;
- --border:5.0000 35.2941% 93.3333%;
- --input:5.0000 35.2941% 93.3333%;
- --ring:355.5224 57.2650% 45.8824%;
+ --background:41.5385 35.1351% 92.7451%;
+ --foreground:51.4286 9.3333% 14.7059%;
+ --card:42.8571 41.1765% 96.6667%;
+ --card-foreground:51.4286 9.3333% 14.7059%;
+ --popover:42.8571 41.1765% 96.6667%;
+ --popover-foreground:51.4286 9.3333% 14.7059%;
+ --primary:51.4286 9.3333% 14.7059%;
+ --primary-foreground:41.5385 35.1351% 92.7451%;
+ --secondary:38.1818 33.3333% 87.0588%;
+ --secondary-foreground:51.4286 9.3333% 14.7059%;
+ --muted:38.1818 33.3333% 87.0588%;
+ --muted-foreground:41.2500 8.4211% 37.2549%;
+ --accent:35.6250 29.0909% 78.4314%;
+ --accent-foreground:51.4286 9.3333% 14.7059%;
+ --border:37.5000 26.6667% 82.3529%;
+ --input:37.5000 26.6667% 82.3529%;
+ --ring:51.4286 9.3333% 14.7059%;
 }
-/* Paint-only contrast corrections for intentionally dark gallery surfaces. */
-body.neuvo-studio .work-exhibition{--chapter-ink:var(--studio-on-dark)}
-body.neuvo-studio .selected-work :is(.selected-work__stage,.selected-work__header,.selected-work__all,.selected-work__controls,.selected-work__index button){color:var(--studio-on-dark)}
-body.neuvo-studio .selected-work__index button[aria-current=true]{color:var(--neuvo-text)}
-body.neuvo-studio .selected-work__header h2>span{color:var(--studio-on-dark)}
-body.neuvo-studio .v2-nav .v2-nav__directory a[href]{border-color:var(--studio-nav-border)}
-body.neuvo-studio .v2-nav .v2-nav__directory a[href]:is([aria-current=page],:focus-visible,:hover){border-color:var(--neuvo-olive)}
-body.neuvo-studio .v2-nav__shell{box-shadow:0 10px 24px -16px #250B0E55,inset 0 -1px 0 var(--studio-nav-border)}
-
 .dark{
- --background:355.2632 86.3636% 8.6275%;
- --foreground:49.0909 26.8293% 91.9608%;
- --card:355.2381 100.0000% 12.3529%;
- --card-foreground:49.0909 26.8293% 91.9608%;
- --popover:355.2632 86.3636% 8.6275%;
- --popover-foreground:49.0909 26.8293% 91.9608%;
- --primary:355.5224 57.2650% 45.8824%;
- --primary-foreground:49.0909 26.8293% 91.9608%;
- --secondary:355.2381 100.0000% 12.3529%;
- --secondary-foreground:49.0909 26.8293% 91.9608%;
- --muted:355.2381 100.0000% 12.3529%;
- --muted-foreground:49.0909 26.8293% 91.9608%;
- --accent:355.5224 57.2650% 45.8824%;
- --accent-foreground:49.0909 26.8293% 91.9608%;
- --border:352.1053 45.2381% 16.4706%;
- --input:352.1053 45.2381% 16.4706%;
- --ring:355.5224 57.2650% 45.8824%;
+ --background:51.4286 9.3333% 14.7059%;
+ --foreground:41.5385 35.1351% 92.7451%;
+ --card:51.4286 9.3333% 14.7059%;
+ --card-foreground:41.5385 35.1351% 92.7451%;
+ --popover:51.4286 9.3333% 14.7059%;
+ --popover-foreground:41.5385 35.1351% 92.7451%;
+ --primary:35.6250 29.0909% 78.4314%;
+ --primary-foreground:51.4286 9.3333% 14.7059%;
+ --secondary:51.4286 9.3333% 14.7059%;
+ --secondary-foreground:41.5385 35.1351% 92.7451%;
+ --muted:51.4286 9.3333% 14.7059%;
+ --muted-foreground:35.6250 29.0909% 78.4314%;
+ --accent:35.6250 29.0909% 78.4314%;
+ --accent-foreground:51.4286 9.3333% 14.7059%;
+ --border:37.5000 26.6667% 82.3529%;
+ --input:37.5000 26.6667% 82.3529%;
+ --ring:35.6250 29.0909% 78.4314%;
 }

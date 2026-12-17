@@ -11,7 +11,7 @@
 .studio-color-card__heading,.studio-app .studio-color-card__controls{display:contents}
 .studio-app .studio-color-card__heading label{grid-column:2;grid-row:1;margin:0 0 4px;font-size:12px;line-height:1.4}
 .studio-app .studio-color-card__heading button{grid-column:3;grid-row:1/3;width:34px;min-height:40px;padding:7px;border:0;color:var(--s-muted)}
-.studio-app .studio-color-card__controls input[type=color]{grid-column:1;grid-row:1/3;width:40px;height:44px;padding:2px;border-color:var(--neuvo-paper-muted);background:var(--s-panel)}
+.studio-app .studio-color-card__controls input[type=color]{grid-column:1;grid-row:1/3;width:40px;height:44px;padding:2px;border-color:var(--neuvo-border);background:var(--s-panel)}
 .studio-app .studio-color-card__controls input:not([type=color]){grid-column:2;grid-row:2;width:100%!important;min-height:30px;margin:0!important;padding:4px 6px!important;font-size:12px!important;background:var(--s-panel)}
 .studio-app .studio-color-card__controls button{grid-column:4;grid-row:1/3;width:34px;min-height:40px;padding:7px}
 .studio-color-card__info{grid-column:1/-1;border-top:1px solid var(--s-line);padding-top:12px;margin-top:12px}

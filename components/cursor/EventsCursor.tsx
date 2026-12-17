@@ -21,7 +21,7 @@
  * WHY IT CANNOT BE MISTAKEN FOR THE OTHER TWO. System is concentric and
  * stroked; Reviews is paired and filled. This is LINEAR and directional: a
  * horizontal axis, a vertical marker across it, and two dots trailing behind.
- * It is also the only one that is light — the band is #191416.
+ * It is also the only one that is light — the band is #292822.
  *
  * The wake is emergent, not authored: each layer follows the pointer with more
  * latency than the last, so the group stretches into a trail while moving and
@@ -53,7 +53,7 @@ export function EventsCursor() {
           <path
             data-cur="ev-perf"
             d="M10 14 H14 A2.2 2.2 0 0 0 18.4 14 H22.4 A2.2 2.2 0 0 0 26.8 14 H30.8 A2.2 2.2 0 0 0 35.2 14 H39.2 A2.2 2.2 0 0 0 43.6 14 H47.6 A2.2 2.2 0 0 0 52 14 H56"
-            stroke="#F4E9E857"
+            stroke="#E9E1D357"
             strokeWidth="1.2"
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"

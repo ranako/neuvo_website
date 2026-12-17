@@ -6,7 +6,7 @@
 <title>Neuvo Haus</title>
 <meta name="claude:search" content="A liquid-silver chrome mark over ivory plaster, with cursor-revealed bird and blossom sculpture, liquid light and fine film grain.">
 <style>
-html,body{margin:0;height:100%;background:#FFF9F7;overflow:hidden}
+html,body{margin:0;height:100%;background:#F3EFE6;overflow:hidden}
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 </style>
@@ -58,7 +58,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = modelOnly ? null : new THREE.Color(0xa8a8a8);
+  scene.background = modelOnly ? null : new THREE.Color(0xf3efe6);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const quad = new THREE.PlaneGeometry(2, 2), oCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const VQ = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
@@ -96,7 +96,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 
   // ================= Logos (they take turns: each shatter reforms as the next one) =================
   const chrome = new THREE.MeshPhysicalMaterial({
-    color: 0x5d0007, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.2
+    color: 0xded5c6, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.2
   });
   const pivot = new THREE.Group(); scene.add(pivot);
   const contactParts = [];
@@ -147,7 +147,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   }
   const logos = [makeLogo(SVG, 3.6)];
   const originalParts=[...pivot.children];
-  let studioSettings={color:'#5D0007',roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''};
+  let studioSettings={color:'#DED5C6',roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''};
   let modelUrl='',backgroundUrl='/hero-scene/ivory-bird-relief.png',modelSerial=0,backgroundSerial=0,customModel=null;
   function disposeModel(model){model?.traverse(object=>{if(object.isMesh){object.geometry.dispose();if(object.material!==chrome){const materials=Array.isArray(object.material)?object.material:[object.material];materials.forEach(material=>material.dispose());}}});}
   async function applyStudio(settings){
@@ -157,7 +157,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     renderer.toneMappingExposure=(contactMode?1.2:1.05)*studioSettings.exposure/1.05;
     film.uniforms.exposure.value=renderer.toneMappingExposure;
     if(settings.paper&&/^#[0-9a-f]{6}$/i.test(settings.paper)){const tone=new THREE.Color(settings.paper);relief.material.uniforms.baseTone.value.set(tone.r,tone.g,tone.b);}
-    else relief.material.uniforms.baseTone.value.set(1,.9473065367,.9301108584);
+    else relief.material.uniforms.baseTone.value.set(.8962693534,.8631572135,.7912979403);
     if(studioSettings.model!==modelUrl){
       modelUrl=studioSettings.model;const serial=++modelSerial;
       if(!modelUrl){if(customModel){pivot.remove(customModel);disposeModel(customModel);customModel=null;}originalParts.forEach(part=>part.visible=true);}
@@ -362,7 +362,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   flowerDepth.colorSpace=THREE.NoColorSpace;
   const relief = new THREE.Mesh(quad, new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { baseTone:{value:new THREE.Vector3(1,.9473065367,.9301108584)},flowerDepth: { value: flowerDepth }, flowers: { value: flowerTexture }, imageAspect: { value: flowerTexture.image.width / flowerTexture.image.height }, mask: { value: trailTex }, uVel: { value: tVel }, stoneT: { value: null }, res: { value: new THREE.Vector2(1, 1) } },
+    uniforms: { baseTone:{value:new THREE.Vector3(.8962693534,.8631572135,.7912979403)},flowerDepth: { value: flowerDepth }, flowers: { value: flowerTexture }, imageAspect: { value: flowerTexture.image.width / flowerTexture.image.height }, mask: { value: trailTex }, uVel: { value: tVel }, stoneT: { value: null }, res: { value: new THREE.Vector2(1, 1) } },
     vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, .9999, 1.); }`,
     fragmentShader: `uniform vec3 baseTone; uniform sampler2D flowerDepth, flowers, mask, stoneT; uniform vec2 res, uVel; uniform float imageAspect; varying vec2 vUv;
       vec2 cover(vec2 uv){
