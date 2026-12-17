@@ -1,3 +1,4 @@
+import brandPalette from './brand-palette.json'
 import type { StudioFont } from './fonts'
 export type TextEntry = { value: string; original: string; source: string; route?: string }
 export type StudioDocument = {
@@ -10,19 +11,20 @@ export type StudioDocument = {
 }
 export const defaultDocument: StudioDocument = {
  version:1,
- brand:{name:'Neuvo Haus',logo:'',favicon:'',colors:{},headingFont:'',bodyFont:''},
- scene:{color:'#f2d5aa',roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''},
+ brand:{name:'Neuvo Haus',logo:'',favicon:'',colors:{...brandPalette},headingFont:'',bodyFont:''},
+ scene:{color:brandPalette['--neuvo-brand'],roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''},
  text:{},assets:{},links:{}
 }
 export const colorRoles = [
- ['--neuvo-paper','Page background','#dbd6cd'],['--neuvo-paper-raised','Raised background','#e5e1d9'],
- ['--neuvo-paper-muted','Muted background','#cfc9bd'],['--neuvo-text','Primary text','#192019'],
- ['--neuvo-text-muted','Secondary text','#50584a'],['--neuvo-ink','Ink','#0c0c0c'],
- ['--neuvo-olive','Accent','#48543c'],['--neuvo-olive-ink','Deep accent','#293424'],
- ['--neuvo-olive-highlight','Highlighted text','#687650'],['--studio-gallery','Works background','#3f4d33'],
- ['--studio-nav-active','Active navigation background','#e5e1d9'],['--studio-nav-active-text','Active navigation text','#192019'],
- ['--studio-service-brand','Brand service pills','#293424'],['--studio-service-product','Product service pills','#293424'],
- ['--studio-on-dark','Text on dark sections','#f0eee5'],['--studio-nav','Navigation background','#293424']
+ ['--neuvo-brand','Primary brand',brandPalette['--neuvo-brand']],['--neuvo-crimson','Secondary crimson',brandPalette['--neuvo-crimson']],['--studio-nav-border','Navigation border',brandPalette['--studio-nav-border']],
+ ['--neuvo-paper','Page background',brandPalette['--neuvo-paper']],['--neuvo-paper-raised','Raised background',brandPalette['--neuvo-paper-raised']],
+ ['--neuvo-paper-muted','Muted background',brandPalette['--neuvo-paper-muted']],['--neuvo-text','Primary text',brandPalette['--neuvo-text']],
+ ['--neuvo-text-muted','Secondary text',brandPalette['--neuvo-text-muted']],['--neuvo-ink','Ink',brandPalette['--neuvo-ink']],
+ ['--neuvo-olive','Accent',brandPalette['--neuvo-olive']],['--neuvo-olive-ink','Deep accent',brandPalette['--neuvo-olive-ink']],
+ ['--neuvo-olive-highlight','Highlighted text',brandPalette['--neuvo-olive-highlight']],['--studio-gallery','Works background',brandPalette['--studio-gallery']],
+ ['--studio-nav-active','Active navigation background',brandPalette['--studio-nav-active']],['--studio-nav-active-text','Active navigation text',brandPalette['--studio-nav-active-text']],
+ ['--studio-service-brand','Brand service pills',brandPalette['--studio-service-brand']],['--studio-service-product','Product service pills',brandPalette['--studio-service-product']],
+ ['--studio-on-dark','Text on dark sections',brandPalette['--studio-on-dark']],['--studio-nav','Navigation background',brandPalette['--studio-nav']]
 ] as const
 export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/pricing',
  '/services/branding','/services/ui-ux-design','/services/web-design-development','/services/app-design-development','/services/logo-design','/services/graphic-motion-design',

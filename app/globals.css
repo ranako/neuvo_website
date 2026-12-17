@@ -5,51 +5,51 @@
 @layer base {
   :root {
     /* Shared ivory surfaces across every route. */
-    --neuvo-paper: hsl(39, 16%, 83%);
-    --neuvo-paper-raised: hsl(39, 16%, 88%);
-    --neuvo-paper-muted: hsl(39, 14%, 78%);
+
+
+
     /* shadcn/ui CSS Variables */
-    --background: 39 16% 83%;
-    --foreground: 35 18% 14%;
-    --card: 39 16% 88%;
-    --card-foreground: 35 18% 14%;
-    --popover: 39 16% 88%;
-    --popover-foreground: 35 18% 14%;
-    --primary: 88 17% 27%;
-    --primary-foreground: 39 22% 94%;
-    --secondary: 39 16% 88%;
-    --secondary-foreground: 35 18% 14%;
-    --muted: 39 14% 78%;
-    --muted-foreground: 35 12% 36%;
-    --accent: 39 16% 88%;
-    --accent-foreground: 35 18% 14%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 39 12% 72%;
-    --input: 39 12% 72%;
-    --ring: 33 39% 33%;
-    --radius: 0.5rem;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    --destructive:0 84.2% 60.2%;
+    --destructive-foreground:210 40% 98%;
+
+
+
+    --radius:0.5rem;
 
     /* Brand Colors (from Figma) */
-    --color-primary: #0c0a08;
-    --color-secondary: #2d271b;
-    --color-accent: #765634;
+    --color-primary:var(--neuvo-brand);
+    --color-secondary:var(--neuvo-brand);
+    --color-accent:var(--neuvo-brand);
 
     /* Neuvo palette — Figma `Home Page` (0:81) */
-    --neuvo-ink: #0e0d0a;
-    --neuvo-champagne: #f2d5aa;
-    --neuvo-bronze: #765634;
-    --neuvo-olive: #46513a;
-    --neuvo-olive-ink: #30392b;
-    --neuvo-text-accent: var(--neuvo-olive);
-    --neuvo-olive-highlight: #68754f;
-    --neuvo-text: #181a16;
-    --neuvo-text-muted: #4b4d47;
-    --neuvo-red: var(--neuvo-olive);
-    --neuvo-green: #9e875d; /* Figma variable Accents/Green */
-    --neuvo-green-soft: #f1ede6;
-    --neuvo-green-line: #84714e;
-    --neuvo-dot: rgba(12, 12, 12, 0.13);
+
+    --neuvo-champagne:var(--studio-on-dark);
+    --neuvo-bronze:var(--neuvo-brand);
+
+
+    --neuvo-text-accent:var(--neuvo-olive);
+
+
+
+    --neuvo-red:var(--neuvo-olive);
+    --neuvo-green:var(--neuvo-brand); /* Figma variable Accents/Green */
+    --neuvo-green-soft:var(--neuvo-paper);
+    --neuvo-green-line:var(--neuvo-olive);
+    --neuvo-dot:color-mix(in srgb,var(--neuvo-brand) 13.000%,transparent);
 
     /*
      * The ground the page's closing sections sit on.
@@ -65,68 +65,68 @@
      */
     --neuvo-ground: var(--neuvo-paper-muted);
     /* Recent Events' two bottom corners, and all four of the footer's. */
-    --neuvo-shell-radius: clamp(1.25rem, 2.6vw, 2.25rem);
+    --neuvo-shell-radius:clamp(1.25rem, 2.6vw, 2.25rem);
     /* The float between Recent Events' bottom edge and the footer card. */
-    --footer-gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    --footer-gap:clamp(0.75rem, 1.4vw, 1.25rem);
     /*
      * Accessible red. White 16px text on Figma's pure red measures ~4.0:1,
      * below AA for body copy; on this it is 5.3:1. Used wherever red carries
      * small white text (the System service pills). Display type stays on
      * --neuvo-red, which passes AA at large sizes.
      */
-    --neuvo-red-aa: #765634;
+    --neuvo-red-aa: var(--neuvo-brand);
 
     /* Our System (0:310) — dotted rings and axis, red on white */
     /* Tuned for the white ground, and deliberately assertive: at 0.5/0.34 with
        a 1px hairline the orbits read as a faint smudge rather than as the
        structure the nodes are arranged on. */
-    --system-ring: rgba(148, 115, 73, 0.72);
+    --system-ring: color-mix(in srgb,var(--neuvo-olive) 72.000%,transparent);
 
     /* Semantic Colors */
-    --color-success: 142 76% 36%;
-    --color-warning: 38 92% 50%;
-    --color-error: 0 84% 60%;
+    --color-success:142 76% 36%;
+    --color-warning:38 92% 50%;
+    --color-error:0 84% 60%;
 
     /* Spacing */
-    --spacing-section: 6rem;
-    --spacing-container: 1280px;
+    --spacing-section:6rem;
+    --spacing-container:1280px;
 
     /* Easing Curves */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
 
     /* Z-Index Scale */
-    --z-base: 0;
-    --z-dropdown: 100;
-    --z-sticky: 200;
-    --z-fixed: 300;
-    --z-modal-backdrop: 400;
-    --z-modal: 500;
-    --z-popover: 600;
-    --z-tooltip: 700;
+    --z-base:0;
+    --z-dropdown:100;
+    --z-sticky:200;
+    --z-fixed:300;
+    --z-modal-backdrop:400;
+    --z-modal:500;
+    --z-popover:600;
+    --z-tooltip:700;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    --destructive:0 62.8% 30.6%;
+    --destructive-foreground:210 40% 98%;
+
+
+
   }
 }
 
@@ -164,14 +164,14 @@
    * glass reading while staying ~85% dark.
    */
   .glass-card {
-    background:rgba(255, 255, 255, 0.07);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 7.000%,transparent);
     backdrop-filter:blur(7px) saturate(125%);
     -webkit-backdrop-filter:blur(7px) saturate(125%);
-    border:1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:0 8px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-      inset 0 0 16px 8px rgba(255, 255, 255, 0.05);
+    border:1px solid color-mix(in srgb,var(--neuvo-paper-muted) 16.000%,transparent);
+    box-shadow:0 8px 32px color-mix(in srgb,var(--neuvo-ink) 45.000%,transparent),
+      inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 30.000%,transparent),
+      inset 0 -1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 6.000%,transparent),
+      inset 0 0 16px 8px color-mix(in srgb,var(--neuvo-paper-raised) 5.000%,transparent);
     transition:background-color 500ms var(--ease-out),
       border-color 500ms var(--ease-out),
       box-shadow 500ms var(--ease-out);
@@ -179,14 +179,14 @@
 
   @media (hover:hover) and (pointer: fine) {
     .group:hover .glass-card {
-      background:rgba(255, 255, 255, 0.1);
-      border-color:rgba(255, 255, 255, 0.24);
-      box-shadow:0 18px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-        inset 0 0 18px 9px rgba(255, 255, 255, 0.07),
+      background:color-mix(in srgb,var(--neuvo-paper-raised) 10.000%,transparent);
+      border-color:color-mix(in srgb,var(--neuvo-paper-muted) 24.000%,transparent);
+      box-shadow:0 18px 50px color-mix(in srgb,var(--neuvo-ink) 55.000%,transparent),
+        inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 42.000%,transparent),
+        inset 0 -1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 8.000%,transparent),
+        inset 0 0 18px 9px color-mix(in srgb,var(--neuvo-paper-raised) 7.000%,transparent),
         /* Environmental red picked up off the glass, not a glow. */
-        inset 0 0 60px 10px rgba(148, 115, 73, 0.05);
+        inset 0 0 60px 10px color-mix(in srgb,var(--neuvo-olive) 5.000%,transparent);
     }
   }
 
@@ -281,7 +281,7 @@
     position:absolute;
     top:0;
     height:100%;
-    background:#000;
+    background:var(--neuvo-ink);
     transform-origin:top center;
     will-change:transform;
   }
@@ -298,7 +298,7 @@
     width:100%;
     height:100%;
     object-fit:contain;
-    background:#000;
+    background:var(--neuvo-ink);
   }
 
   @media (min-aspect-ratio:1 / 1) {
@@ -337,10 +337,10 @@
 
   .loading-sound-chip {
     padding:0.5rem 0.875rem;
-    border:1px solid rgba(255, 255, 255, 0.35);
+    border:1px solid color-mix(in srgb,var(--neuvo-paper-muted) 35.000%,transparent);
     border-radius:999px;
-    background:rgba(0, 0, 0, 0.4);
-    color:#fff;
+    background:color-mix(in srgb,var(--neuvo-ink) 40.000%,transparent);
+    color:var(--studio-on-dark);
     font-family:var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
     font-size:0.8125rem;
     line-height:1;
@@ -350,7 +350,7 @@
 
   .loading-sound:hover .loading-sound-chip,
   .loading-sound:focus-visible .loading-sound-chip {
-    border-color:rgba(255, 255, 255, 0.7);
+    border-color:color-mix(in srgb,var(--neuvo-paper-muted) 70.000%,transparent);
   }
 
   /*
@@ -417,7 +417,7 @@
     color:var(--neuvo-text-accent);
   }
   .system-group[data-side='context'] .system-group-label {
-    color:rgba(12, 12, 12, 0.45);
+    color:color-mix(in srgb,var(--neuvo-text) 45.000%,transparent);
   }
 
   /* Stacked layout:cqw would track the full-width column rather than a field,
@@ -460,10 +460,10 @@
    * reading as glass rather than as flat fills.
    */
   .system-node[data-tier='core'] .system-pill {
-    color:#ffffff;
+    color:var(--studio-on-dark);
     border:1px solid transparent;
-    box-shadow:0 4px 14px rgba(12, 12, 12, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow:0 4px 14px color-mix(in srgb,var(--neuvo-ink) 16.000%,transparent),
+      inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 16.000%,transparent);
   }
 
   .system-node[data-tier='core'][data-side='brand'] .system-pill {
@@ -479,9 +479,9 @@
   /* Context:an outline rather than a fill, so it recedes without vanishing.
      Text at ~4.7:1, where the reference's #d2cec6-on-#fbfaf9 is ~1.6:1. */
   .system-node[data-tier='context'] .system-pill {
-    color:rgba(12, 12, 12, 0.52);
-    background-color:rgba(12, 12, 12, 0.02);
-    border:1px solid rgba(12, 12, 12, 0.16);
+    color:color-mix(in srgb,var(--neuvo-text) 52.000%,transparent);
+    background-color:color-mix(in srgb,var(--neuvo-ink) 2.000%,transparent);
+    border:1px solid color-mix(in srgb,var(--neuvo-olive) 16.000%,transparent);
     box-shadow:none;
     font-weight:400;
   }
@@ -498,8 +498,8 @@
    * is feedback, not an entrance: gentler start, shorter, done.
    */
   .system-pill {
-    --pill-hover-dur: 180ms;
-    --pill-hover-ease: ease;
+    --pill-hover-dur:180ms;
+    --pill-hover-ease:ease;
   }
 
   .pill-track {
@@ -781,11 +781,11 @@
 
     /* Node type and padding scale with the FIELD, not the viewport. */
     .system-pill {
-      --pill-icon: 1.05em;
+      --pill-icon:1.05em;
       /* 0.62em, not 0.5:the label nudges 5px left on hover, and at a 0.5em gap
          that closed onto the icon and read as a clipped first glyph. */
       --pill-gap: 0.62em;
-      --pill-pad-x: 1.32cqw;
+      --pill-pad-x:1.32cqw;
       padding:0.8cqw var(--pill-pad-x);
       /* 19px against a 1367-wide field @ 1440. */
       font-size:clamp(0.8125rem, 1.39cqw, 1.25rem);
@@ -900,7 +900,7 @@
      animation_match_loop_pack/reference_100ms:at 26px our labels came out
      about 18% larger than the reference's. */
   .system-venn-label {
-    fill:#ffffff;
+    fill:var(--studio-on-dark);
     font-family:var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
     font-size:23px;
     font-weight:600;
@@ -936,8 +936,8 @@
 
   .review-section {
     /* Card radius as a share of the card, from Figma's 38 on 233. */
-    --review-radius: 16.3%;
-    --review-ink: #0e0d0a;
+    --review-radius:16.3%;
+    --review-ink:var(--neuvo-text);
   }
 
   /*
@@ -951,13 +951,13 @@
     pointer-events:none;
     background:radial-gradient(
         58% 48% at 24% 60%,
-        rgba(148, 115, 73, 0.05) 0%,
-        rgba(148, 115, 73, 0.018) 45%,
+        color-mix(in srgb,var(--neuvo-olive) 5.000%,transparent) 0%,
+        color-mix(in srgb,var(--neuvo-olive) 1.800%,transparent) 45%,
         transparent 72%
       ),
       radial-gradient(
         46% 40% at 84% 26%,
-        rgba(148, 115, 73, 0.03) 0%,
+        color-mix(in srgb,var(--neuvo-olive) 3.000%,transparent) 0%,
         transparent 70%
       );
   }
@@ -974,9 +974,9 @@
     pointer-events:none;
     background:radial-gradient(
       58% 70% at 78% 52%,
-      rgba(255, 255, 255, 0.97) 0%,
-      rgba(255, 255, 255, 0.9) 40%,
-      rgba(255, 255, 255, 0) 76%
+      color-mix(in srgb,var(--neuvo-paper-raised) 97.000%,transparent) 0%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 90.000%,transparent) 40%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 0.000%,transparent) 76%
     );
   }
 
@@ -1006,7 +1006,7 @@
       to bottom,
       var(--neuvo-paper) 0%,
       var(--neuvo-paper) 88%,
-      rgba(255, 255, 255, 0) 100%
+      color-mix(in srgb,var(--neuvo-paper-raised) 0.000%,transparent) 100%
     );
   }
 
@@ -1099,10 +1099,10 @@
   .review-stack-slot--decor {
     background:linear-gradient(
       158deg,
-      rgba(148, 115, 73, 0.075) 0%,
-      rgba(12, 12, 12, 0.045) 100%
+      color-mix(in srgb,var(--neuvo-olive) 7.500%,transparent) 0%,
+      color-mix(in srgb,var(--neuvo-ink) 4.500%,transparent) 100%
     );
-    box-shadow:inset 0 0 0 1px rgba(12, 12, 12, 0.05);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neuvo-ink) 5.000%,transparent);
   }
 
   .review-card {
@@ -1119,9 +1119,9 @@
      */
     background:linear-gradient(
       158deg,
-      rgba(148, 115, 73, 0.075) 0%,
-      rgba(12, 12, 12, 0.05) 62%,
-      rgba(12, 12, 12, 0.065) 100%
+      color-mix(in srgb,var(--neuvo-olive) 7.500%,transparent) 0%,
+      color-mix(in srgb,var(--neuvo-ink) 5.000%,transparent) 62%,
+      color-mix(in srgb,var(--neuvo-ink) 6.500%,transparent) 100%
     );
     display:grid;
     place-items:center;
@@ -1130,7 +1130,7 @@
   /* An empty card needs an edge to read as a card at all. One holding a
      picture does not, and the picture covers this anyway. */
   .review-card:has(.review-card-monogram) {
-    box-shadow:inset 0 0 0 1px rgba(12, 12, 12, 0.05);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neuvo-ink) 5.000%,transparent);
   }
 
   /*
@@ -1144,8 +1144,8 @@
      * read as the lattice overlapping itself, when the boxes actually clear
      * each other by a few pixels.
      */
-    box-shadow:0 16px 36px -18px rgba(12, 12, 12, 0.22),
-      0 2px 8px -4px rgba(12, 12, 12, 0.08);
+    box-shadow:0 16px 36px -18px color-mix(in srgb,var(--neuvo-ink) 22.000%,transparent),
+      0 2px 8px -4px color-mix(in srgb,var(--neuvo-ink) 8.000%,transparent);
   }
 
   /*
@@ -1176,7 +1176,7 @@
     font-size:clamp(1.25rem, 3.2vh, 2.5rem);
     font-weight:600;
     letter-spacing:0.06em;
-    color:rgba(12, 12, 12, 0.22);
+    color:color-mix(in srgb,var(--neuvo-text) 22.000%,transparent);
     user-select:none;
   }
 
@@ -1198,7 +1198,7 @@
     font-size:clamp(2.5rem, 4vw, 4.5rem);
     font-weight:700;
     line-height:0.7;
-    color:rgba(12, 12, 12, 0.22);
+    color:color-mix(in srgb,var(--neuvo-text) 22.000%,transparent);
     /* The glyph carries its own left side bearing; this pulls it back onto the
        text column's edge. */
     margin-left:-0.06em;
@@ -1223,7 +1223,7 @@
   }
 
   .review-role {
-    color:rgba(12, 12, 12, 0.55);
+    color:color-mix(in srgb,var(--neuvo-text) 55.000%,transparent);
   }
 
   /* --- arrows ------------------------------------------------------------- */
@@ -1242,13 +1242,13 @@
     width:clamp(2.75rem, 4.2vw, 3.6875rem);
     aspect-ratio:1;
     border-radius:999px;
-    border:1px solid rgba(12, 12, 12, 0.14);
-    background:rgba(255, 255, 255, 0.72);
+    border:1px solid color-mix(in srgb,var(--neuvo-olive) 14.000%,transparent);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 72.000%,transparent);
     color:var(--review-ink);
     cursor:pointer;
     /* The section's fill colour. Without this the fill inherits nothing and
        renders transparent, which is exactly what it did on the first pass. */
-    --hv-fill: var(--review-ink);
+    --hv-fill:var(--review-ink);
     /* Only the press response transitions here. The hover is the centre fill
        from `.hv`, whose own transition lives inside:hover. */
     transition: transform 160ms var(--ease-out);
@@ -1272,7 +1272,7 @@
    */
   @media (hover: hover) and (pointer: fine) {
     .review-arrow:hover {
-      color:#ffffff;
+      color:var(--studio-on-dark);
       border-color:var(--review-ink);
       transition:color var(--hv-dur) var(--hv-ease),
         border-color var(--hv-dur) var(--hv-ease);
@@ -1280,7 +1280,7 @@
   }
 
   .review-arrow:focus-visible {
-    color:#ffffff;
+    color:var(--studio-on-dark);
     border-color:var(--review-ink);
   }
 
@@ -1319,7 +1319,7 @@
     width:9px;
     height:9px;
     border-radius:999px;
-    background:rgba(12, 12, 12, 0.2);
+    background:color-mix(in srgb,var(--neuvo-ink) 20.000%,transparent);
     transition:width 320ms var(--ease-out),
       background-color 320ms var(--ease-out);
   }
@@ -1504,8 +1504,8 @@
   .ev-section {
     /* Not flat #000. Figma layers a large ellipse inside the panel (`0:143`);
        this is the base it sits on. */
-    background:#060504;
-    color:#ffffff;
+    background:var(--neuvo-ink);
+    color:var(--studio-on-dark);
   }
 
   /*
@@ -1519,13 +1519,13 @@
     pointer-events:none;
     background:radial-gradient(
         72% 58% at 42% 74%,
-        rgba(255, 255, 255, 0.075) 0%,
-        rgba(255, 255, 255, 0.022) 46%,
+        color-mix(in srgb,var(--neuvo-paper-raised) 7.500%,transparent) 0%,
+        color-mix(in srgb,var(--neuvo-paper-raised) 2.200%,transparent) 46%,
         transparent 74%
       ),
       radial-gradient(
         38% 34% at 88% 6%,
-        rgba(255, 255, 255, 0.04) 0%,
+        color-mix(in srgb,var(--neuvo-paper-raised) 4.000%,transparent) 0%,
         transparent 72%
       );
   }
@@ -1544,12 +1544,12 @@
     pointer-events:none;
     background:radial-gradient(
         34% 46% at 24% 56%,
-        rgba(255, 255, 255, 0.11) 0%,
+        color-mix(in srgb,var(--neuvo-paper-raised) 11.000%,transparent) 0%,
         transparent 70%
       ),
       radial-gradient(
         26% 38% at 72% 62%,
-        rgba(148, 115, 73, 0.07) 0%,
+        color-mix(in srgb,var(--neuvo-olive) 7.000%,transparent) 0%,
         transparent 72%
       );
   }
@@ -1625,8 +1625,8 @@
   .ev-sphere[data-tone='light'] {
     background:radial-gradient(
       circle at 34% 30%,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.05) 46%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 16.000%,transparent) 0%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 5.000%,transparent) 46%,
       transparent 72%
     );
   }
@@ -1634,8 +1634,8 @@
   .ev-sphere[data-tone='warm'] {
     background:radial-gradient(
       circle at 36% 32%,
-      rgba(148, 115, 73, 0.2) 0%,
-      rgba(148, 115, 73, 0.06) 48%,
+      color-mix(in srgb,var(--neuvo-olive) 20.000%,transparent) 0%,
+      color-mix(in srgb,var(--neuvo-olive) 6.000%,transparent) 48%,
       transparent 74%
     );
   }
@@ -1648,8 +1648,8 @@
     background:linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.22) 22%,
-      rgba(255, 255, 255, 0.22) 78%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 22.000%,transparent) 22%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 22.000%,transparent) 78%,
       transparent 100%
     );
     /* Slower than the spheres — a line crossing the frame is far more legible
@@ -1689,7 +1689,7 @@
     background-image:linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.95) 50%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 95.000%,transparent) 50%,
       transparent 100%
     );
     background-size:22% 100%;
@@ -1725,8 +1725,8 @@
     background:radial-gradient(
       circle,
       var(--neuvo-paper) 0%,
-      rgba(255, 255, 255, 0.7) 42%,
-      rgba(255, 255, 255, 0) 72%
+      color-mix(in srgb,var(--neuvo-paper-raised) 70.000%,transparent) 42%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 0.000%,transparent) 72%
     );
     animation:ev-line-run var(--ball-dur) var(--ball-delay) linear infinite;
   }
@@ -1766,8 +1766,8 @@
     background:radial-gradient(
       circle,
       var(--neuvo-paper) 0%,
-      rgba(255, 255, 255, 0.55) 40%,
-      rgba(255, 255, 255, 0) 70%
+      color-mix(in srgb,var(--neuvo-paper-raised) 55.000%,transparent) 40%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 0.000%,transparent) 70%
     );
     /*
      * Cancels the wrapper's rotation so the ball itself never spins. Invisible
@@ -1786,7 +1786,7 @@
   }
 
   .ev-label {
-    color:rgba(255, 255, 255, 0.72);
+    color:color-mix(in srgb,var(--studio-on-dark) 72.000%,transparent);
     font-weight:400;
     letter-spacing:0.01em;
   }
@@ -1803,14 +1803,14 @@
    * to one colour.
    */
   .ev-title-fade {
-    background:linear-gradient(96deg, var(--neuvo-paper) 0%, #a59d8d 100%);
+    background:linear-gradient(96deg, var(--neuvo-paper) 0%, var(--neuvo-brand) 100%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
   }
 
   .ev-title-solid {
-    color:#ffffff;
+    color:var(--studio-on-dark);
   }
 
   /* Figma `0:187` — white pill, radius 66, generous horizontal padding, and
@@ -1824,7 +1824,7 @@
 
   .ev-standfirst {
     max-width:30rem;
-    color:rgba(255, 255, 255, 0.6);
+    color:color-mix(in srgb,var(--studio-on-dark) 60.000%,transparent);
     line-height:1.55;
   }
 
@@ -1843,7 +1843,7 @@
     padding-left:clamp(1.25rem, 2vw, 1.75rem);
     border-radius:66px;
     background:var(--neuvo-paper);
-    color:#000000;
+    color:var(--neuvo-text);
   }
 
   /* Figma rotates its "Arrow down" vector -90deg rather than shipping a second
@@ -1859,7 +1859,7 @@
      both fought the inversion. */
 
   .ev-past:focus-visible {
-    outline:2px solid #ffffff;
+    outline:2px solid var(--neuvo-paper-muted);
     outline-offset:3px;
   }
 
@@ -1942,13 +1942,13 @@
   .cur-rev-shape--front {
     width:22px;
     height:22px;
-    background:rgba(12, 12, 12, 0.3);
+    background:color-mix(in srgb,var(--neuvo-ink) 30.000%,transparent);
   }
 
   .cur-rev-shape--rear {
     width:22px;
     height:22px;
-    background:rgba(12, 12, 12, 0.14);
+    background:color-mix(in srgb,var(--neuvo-ink) 14.000%,transparent);
   }
 
   /*
@@ -1986,7 +1986,7 @@
    * it, an 80px ring is the same confident hairline as a 40px one.
    */
   [data-cur='hero-halo'] {
-    stroke:rgba(255, 255, 255, 0.92);
+    stroke:color-mix(in srgb,var(--neuvo-paper-muted) 92.000%,transparent);
   }
 
   [data-cur='hero-line'] {
@@ -2004,7 +2004,7 @@
     border-radius:999px;
     background:var(--neuvo-ink);
     /* The core's own halo, for the same reason as the ring's. */
-    box-shadow:0 0 0 1px rgba(255, 255, 255, 0.85);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--neuvo-paper-raised) 85.000%,transparent);
   }
 
   /*
@@ -2031,7 +2031,7 @@
     letter-spacing:0.12em;
     text-transform:uppercase;
     white-space:nowrap;
-    color:#ffffff;
+    color:var(--studio-on-dark);
     opacity:0;
     will-change:transform, opacity;
   }
@@ -2043,20 +2043,20 @@
    * shape and its states across the swap.
    */
   .cur-root[data-cur-tone='dark'] [data-cur='hero-halo'] {
-    stroke:rgba(12, 12, 12, 0.5);
+    stroke:color-mix(in srgb,var(--neuvo-olive) 50.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] [data-cur='hero-line'] {
-    stroke:#ffffff;
+    stroke:var(--neuvo-paper-muted);
   }
 
   .cur-root[data-cur-tone='dark'] [data-cur='hero-fill'] {
-    fill:#ffffff;
+    fill:var(--studio-on-dark);
   }
 
   .cur-root[data-cur-tone='dark'] .cur-hero-dot {
     background:var(--neuvo-paper);
-    box-shadow:0 0 0 1px rgba(12, 12, 12, 0.5);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--neuvo-ink) 50.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] .cur-hero-label {
@@ -2086,7 +2086,7 @@
     width:2px;
     height:11px;
     border-radius:999px;
-    background:rgba(255, 255, 255, 0.92);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 92.000%,transparent);
   }
 
   .cur-ev-trail {
@@ -2097,13 +2097,13 @@
   .cur-ev-trail--near {
     width:3px;
     height:3px;
-    background:rgba(255, 255, 255, 0.5);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 50.000%,transparent);
   }
 
   .cur-ev-trail--far {
     width:2.5px;
     height:2.5px;
-    background:rgba(255, 255, 255, 0.26);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 26.000%,transparent);
   }
 
   /*
@@ -2112,19 +2112,19 @@
    * matching weights. Same geometry, same motion, same states.
    */
   .cur-root[data-cur-tone='light'] .cur-ev-core {
-    background:rgba(12, 12, 12, 0.92);
+    background:color-mix(in srgb,var(--neuvo-ink) 92.000%,transparent);
   }
 
   .cur-root[data-cur-tone='light'] .cur-ev-trail--near {
-    background:rgba(12, 12, 12, 0.5);
+    background:color-mix(in srgb,var(--neuvo-ink) 50.000%,transparent);
   }
 
   .cur-root[data-cur-tone='light'] .cur-ev-trail--far {
-    background:rgba(12, 12, 12, 0.26);
+    background:color-mix(in srgb,var(--neuvo-ink) 26.000%,transparent);
   }
 
   .cur-root[data-cur-tone='light'] [data-cur='ev-perf'] {
-    stroke:rgba(12, 12, 12, 0.34);
+    stroke:color-mix(in srgb,var(--neuvo-olive) 34.000%,transparent);
   }
 
   /*
@@ -2143,41 +2143,41 @@
   }
 
   .cur-root[data-cur-tone='dark'] .cur-sys-dot {
-    background:rgba(255, 255, 255, 0.92);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 92.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] [data-cur='sys-ring-dotted'] {
-    stroke:rgba(255, 255, 255, 0.46);
+    stroke:color-mix(in srgb,var(--neuvo-paper-muted) 46.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] [data-cur='sys-ring-solid'] {
-    stroke:rgba(255, 255, 255, 0.62);
+    stroke:color-mix(in srgb,var(--neuvo-paper-muted) 62.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] [data-cur='sys-mid'] circle {
-    stroke:rgba(255, 255, 255, 0.4);
+    stroke:color-mix(in srgb,var(--neuvo-paper-muted) 40.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] [data-cur='sys-axis'] line,
   .cur-root[data-cur-tone='dark'] [data-cur='sys-axis'] circle {
-    stroke:rgba(255, 255, 255, 0.52);
-    fill:rgba(255, 255, 255, 0.52);
+    stroke:color-mix(in srgb,var(--neuvo-paper-muted) 52.000%,transparent);
+    fill:color-mix(in srgb,var(--studio-on-dark) 52.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] .cur-rev-shape--front {
-    background:rgba(255, 255, 255, 0.42);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 42.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'] .cur-rev-shape--rear {
-    background:rgba(255, 255, 255, 0.2);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 20.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'][data-cur-rev='card'] .cur-rev-shape--front {
-    background:rgba(255, 255, 255, 0.5);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 50.000%,transparent);
   }
 
   .cur-root[data-cur-tone='dark'][data-cur-rev='card'] .cur-rev-shape--rear {
-    background:rgba(255, 255, 255, 0.28);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 28.000%,transparent);
   }
 
   /* The colour itself eases, so crossing onto a dark shape is a fade rather
@@ -2203,11 +2203,11 @@
   /* Over a card the pair overlaps, so both weights lift a little to keep the
      merged form from reading as one flat block. */
   .cur-root[data-cur-rev='card'] .cur-rev-shape--front {
-    background:rgba(12, 12, 12, 0.38);
+    background:color-mix(in srgb,var(--neuvo-ink) 38.000%,transparent);
   }
 
   .cur-root[data-cur-rev='card'] .cur-rev-shape--rear {
-    background:rgba(12, 12, 12, 0.2);
+    background:color-mix(in srgb,var(--neuvo-ink) 20.000%,transparent);
   }
 
   /* --- button hover:one recipe, one direction per section ----------------- */
@@ -2246,8 +2246,8 @@
    * and `isolation: isolate`, so a negative z cannot drop behind the button.
    */
   .hv {
-    --hv-dur: 280ms;
-    --hv-ease: cubic-bezier(0.25, 0.5, 0.35, 0.9);
+    --hv-dur:280ms;
+    --hv-ease:cubic-bezier(0.25, 0.5, 0.35, 0.9);
     position:relative;
     isolation:isolate;
     /* Clips the fill to the button's own radius, so the fill needs none. */
@@ -2477,15 +2477,15 @@
      * 280ms is the mean of the three measured cycles.
      *
      * The bezier is fitted to the measured edge positions and is NOT
-     * --ease-out: that token is cubic-bezier(0.23, 1, 0.32, 1), which has the
+     * --ease-out:that token is cubic-bezier(0.23, 1, 0.32, 1), which has the
      * edge 65% of the way across by a fifth of the duration where the
      * reference is at 38%. It overshoots badly enough to read as a different
      * move, so this one gets its own curve.
      */
     --wipe-in: width 280ms cubic-bezier(0.25, 0.5, 0.35, 0.9);
     /* The roll runs on the wipe's clock, so the pair reads as one gesture. */
-    --roll-dur: 280ms;
-    --roll-ease: cubic-bezier(0.25, 0.5, 0.35, 0.9);
+    --roll-dur:280ms;
+    --roll-ease:cubic-bezier(0.25, 0.5, 0.35, 0.9);
     position:relative;
     /* Confines the blend to this button. Without it the difference would
        reach through to the section behind and invert the band itself. */
@@ -2628,9 +2628,9 @@
    * each other's holes back in.
    */
   .ev-card {
-    --notch-r: 15px;
-    --notch-cap: 40px;
-    --notch-pitch: calc(100% / 9);
+    --notch-r:15px;
+    --notch-cap:40px;
+    --notch-pitch:calc(100% / 9);
     position:relative;
     /* Trimmed from 4.5rem:the section is one viewport now, and the header,
        the card and the CTA group all have to fit inside it. */
@@ -2670,10 +2670,10 @@
     );
     backdrop-filter:blur(18px) saturate(135%);
     -webkit-backdrop-filter:blur(18px) saturate(135%);
-    box-shadow:0 18px 50px -12px rgba(0, 0, 0, 0.55),
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    box-shadow:0 18px 50px -12px color-mix(in srgb,var(--neuvo-ink) 55.000%,transparent),
+      inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 14.000%,transparent),
+      inset 0 -1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 5.000%,transparent),
+      inset 0 0 0 1px color-mix(in srgb,var(--neuvo-paper-raised) 7.000%,transparent);
 
     /*
      * A floor rather than a fixed height, so the card keeps its proportions
@@ -2683,25 +2683,25 @@
      */
     min-height:clamp(19rem, 34vw, 30.5rem);
 
-    --notch-side-l: radial-gradient(
+    --notch-side-l:radial-gradient(
       circle var(--notch-r) at 0 50%,
       transparent 99%,
-      #000 100%
+      var(--neuvo-brand) 100%
     );
-    --notch-side-r: radial-gradient(
+    --notch-side-r:radial-gradient(
       circle var(--notch-r) at 100% 50%,
       transparent 99%,
-      #000 100%
+      var(--neuvo-brand) 100%
     );
-    --notch-cap-t: radial-gradient(
+    --notch-cap-t:radial-gradient(
       circle var(--notch-cap) at 73.2% 0,
       transparent 99%,
-      #000 100%
+      var(--neuvo-brand) 100%
     );
-    --notch-cap-b: radial-gradient(
+    --notch-cap-b:radial-gradient(
       circle var(--notch-cap) at 73.2% 100%,
       transparent 99%,
-      #000 100%
+      var(--neuvo-brand) 100%
     );
 
     -webkit-mask-image:var(--notch-side-l), var(--notch-side-r),
@@ -2744,14 +2744,14 @@
       transform:translateY(-4px);
       background:linear-gradient(
         158deg,
-        rgba(255, 255, 255, 0.105) 0%,
-        rgba(255, 255, 255, 0.045) 46%,
-        rgba(255, 255, 255, 0.08) 100%
+        color-mix(in srgb,var(--neuvo-paper-raised) 10.500%,transparent) 0%,
+        color-mix(in srgb,var(--neuvo-paper-raised) 4.500%,transparent) 46%,
+        color-mix(in srgb,var(--neuvo-paper-raised) 8.000%,transparent) 100%
       );
-      box-shadow:0 26px 64px -14px rgba(0, 0, 0, 0.62),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.07),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+      box-shadow:0 26px 64px -14px color-mix(in srgb,var(--neuvo-ink) 62.000%,transparent),
+        inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 20.000%,transparent),
+        inset 0 -1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 7.000%,transparent),
+        inset 0 0 0 1px color-mix(in srgb,var(--neuvo-paper-raised) 11.000%,transparent);
     }
   }
 
@@ -2805,7 +2805,7 @@
        lines, 38rem to four. At 46rem it holds three, which is what keeps the
        taller ticket inside a single viewport. */
     max-width: 46rem;
-    color:rgba(255, 255, 255, 0.62);
+    color:color-mix(in srgb,var(--studio-on-dark) 62.000%,transparent);
   }
 
   /* Figma `0:219` — the two metadata columns, 21px apart. */
@@ -2832,7 +2832,7 @@
     height:clamp(1rem, 1.6vw, 1.375rem);
     flex:0 0 auto;
     margin-top:0.35em;
-    color:rgba(255, 255, 255, 0.55);
+    color:color-mix(in srgb,var(--studio-on-dark) 55.000%,transparent);
   }
 
   /*
@@ -2854,7 +2854,7 @@
     margin-top:clamp(0.375rem, 0.8vw, 0.625rem);
     padding:clamp(0.5rem, 0.8vw, 0.625rem) clamp(0.875rem, 1.4vw, 1.125rem);
     border-radius:46px;
-    background:#000000;
+    background:var(--neuvo-ink);
   }
 
   .ev-time-arrow {
@@ -2884,8 +2884,8 @@
     border-radius:21px;
     background:linear-gradient(
       143.5deg,
-      rgba(93, 93, 93, 0.2) 3.6%,
-      rgba(195, 195, 195, 0.2) 96.4%
+      color-mix(in srgb,var(--neuvo-brand) 20.000%,transparent) 3.6%,
+      color-mix(in srgb,var(--neuvo-paper-muted) 20.000%,transparent) 96.4%
     );
   }
 
@@ -2894,7 +2894,7 @@
     display:flex;
     flex-direction:column;
     gap:5px;
-    border:1px dashed rgba(255, 255, 255, 0.85);
+    border:1px dashed color-mix(in srgb,var(--neuvo-paper-muted) 85.000%,transparent);
     border-radius:21px;
     overflow:hidden;
   }
@@ -2905,7 +2905,7 @@
     display:grid;
     place-items:center;
     padding:7%;
-    background:rgba(255, 255, 255, 0.06);
+    background:color-mix(in srgb,var(--neuvo-paper-raised) 6.000%,transparent);
   }
 
   .ev-qr-code img {
@@ -2927,9 +2927,9 @@
     position:absolute;
     inset:4%;
     pointer-events:none;
-    --b: 2px;
-    --len: 20%;
-    --arm: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+    --b:2px;
+    --len:20%;
+    --arm:linear-gradient(color-mix(in srgb,var(--studio-on-dark) 90.000%,transparent), color-mix(in srgb,var(--studio-on-dark) 90.000%,transparent));
     background-image:var(--arm), var(--arm), var(--arm), var(--arm),
       var(--arm), var(--arm), var(--arm), var(--arm);
     background-repeat:no-repeat;
@@ -2961,7 +2961,7 @@
     font-size:clamp(0.625rem, 1vw, 0.8125rem);
     font-weight:600;
     letter-spacing:0.08em;
-    color:rgba(255, 255, 255, 0.5);
+    color:color-mix(in srgb,var(--studio-on-dark) 50.000%,transparent);
   }
 
   .ev-qr-todo em {
@@ -2969,14 +2969,14 @@
     font-style:normal;
     font-weight:400;
     letter-spacing:0.02em;
-    color:rgba(255, 255, 255, 0.32);
+    color:color-mix(in srgb,var(--studio-on-dark) 32.000%,transparent);
   }
 
   /* Figma `0:237` — a white pill filling the panel's bottom edge. */
   .ev-qr-caption {
     padding:clamp(0.375rem, 0.8vw, 0.625rem);
     background:var(--neuvo-paper);
-    color:#000000;
+    color:var(--neuvo-text);
     text-align:center;
     font-weight:500;
     font-size:clamp(0.8125rem, 1.5625vw, 1.25rem);
@@ -3005,11 +3005,11 @@
     min-height:clamp(3.25rem, 6.2vw, 5rem);
     padding:0 clamp(1.75rem, 4vw, 3.25rem);
     border-radius:44px;
-    background:#000000;
-    color:#ffffff;
+    background:var(--neuvo-ink);
+    color:var(--studio-on-dark);
     font-size:clamp(0.9375rem, 1.875vw, 1.5rem);
     /* The pill is black on a near-black band, so it needs an edge to exist. */
-    box-shadow:inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neuvo-paper-raised) 10.000%,transparent);
   }
 
   .ev-cta-discord {
@@ -3018,8 +3018,8 @@
     width:clamp(3.25rem, 6.2vw, 5rem);
     height:clamp(3.25rem, 6.2vw, 5rem);
     border-radius:46px;
-    background:#000000;
-    box-shadow:inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    background:var(--neuvo-ink);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neuvo-paper-raised) 10.000%,transparent);
   }
 
   .ev-cta-discord-mark {
@@ -3033,7 +3033,7 @@
 
   .ev-cta-primary:focus-visible,
   .ev-cta-discord:focus-visible {
-    outline:2px solid #ffffff;
+    outline:2px solid var(--neuvo-paper-muted);
     outline-offset:3px;
   }
 
@@ -3130,7 +3130,7 @@
      * the same shape.
      */
     .ev-card {
-      --notch-cap: 0px;
+      --notch-cap:0px;
     }
 
     .ev-blurb {
@@ -3233,9 +3233,9 @@
     overflow:hidden;
     border-radius:12px;
     background-color:var(--neuvo-paper);
-    border:1px solid rgba(12, 12, 12, 0.1);
-    box-shadow:0 18px 40px rgba(12, 12, 12, 0.26),
-      0 2px 6px rgba(12, 12, 12, 0.1);
+    border:1px solid color-mix(in srgb,var(--neuvo-olive) 10.000%,transparent);
+    box-shadow:0 18px 40px color-mix(in srgb,var(--neuvo-ink) 26.000%,transparent),
+      0 2px 6px color-mix(in srgb,var(--neuvo-ink) 10.000%,transparent);
     opacity:0;
   }
 
@@ -3248,7 +3248,7 @@
     border-radius:inherit;
     background-image:linear-gradient(
       160deg,
-      rgba(255, 255, 255, 0.45) 0%,
+      color-mix(in srgb,var(--neuvo-paper-raised) 45.000%,transparent) 0%,
       transparent 38%
     );
   }
@@ -3272,7 +3272,7 @@
     z-index:1;
     /* A flatter shadow than the front card, so the pair reads as stacked depth
        rather than two cards at the same height. */
-    box-shadow:0 10px 24px rgba(12, 12, 12, 0.2);
+    box-shadow:0 10px 24px color-mix(in srgb,var(--neuvo-ink) 20.000%,transparent);
     transform:translate(-16px, 16px) scale(0.78) rotate(-6deg);
     /* 60ms behind the front card — the fan opens rather than snapping flat. */
     transition:transform 290ms var(--ease-out) 60ms,
@@ -3299,18 +3299,18 @@
       .system-node[data-tier='core']:hover
       .system-pill {
       transform:translateY(-2px);
-      background-color:#221f19;
-      box-shadow:0 10px 26px rgba(12, 12, 12, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      background-color:var(--neuvo-ink);
+      box-shadow:0 10px 26px color-mix(in srgb,var(--neuvo-ink) 30.000%,transparent),
+        inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 24.000%,transparent);
     }
 
     .system-graph[data-settled]
       .system-node[data-tier='core'][data-side='product']:hover
       .system-pill {
       background-color:var(--neuvo-red);
-      box-shadow:0 10px 26px rgba(12, 12, 12, 0.28),
-        0 0 24px rgba(148, 115, 73, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow:0 10px 26px color-mix(in srgb,var(--neuvo-ink) 28.000%,transparent),
+        0 0 24px color-mix(in srgb,var(--neuvo-olive) 30.000%,transparent),
+        inset 0 1px 0 color-mix(in srgb,var(--neuvo-paper-raised) 28.000%,transparent);
     }
 
     /*
@@ -3365,8 +3365,8 @@
     .system-graph[data-settled]
       .system-node[data-tier='context']:hover
       .system-pill {
-      background-color:rgba(12, 12, 12, 0.05);
-      border-color:rgba(12, 12, 12, 0.26);
+      background-color:color-mix(in srgb,var(--neuvo-ink) 5.000%,transparent);
+      border-color:color-mix(in srgb,var(--neuvo-olive) 26.000%,transparent);
       transform:translateY(-1px);
     }
   }
@@ -3506,11 +3506,11 @@
 
 /* Branding opens its service page while preserving the existing pill previews. */
 .system-branding-link { position:absolute; inset:0; z-index:10; border-radius:999px; }
-.system-branding-link:focus-visible { outline:2px solid #765634; outline-offset:5px; }
+.system-branding-link:focus-visible { outline:2px solid var(--neuvo-olive); outline-offset:5px; }
 
 
 /* One shared header contact action across every route. */
-.site-talk-link { position:absolute; top:28px; right:5.5%; z-index:61; display:flex; align-items:center; gap:clamp(14px,1vw,26px); min-height:clamp(40px,3vw,64px); padding:0 0 clamp(7px,.5vw,12px); border-bottom:1px solid #ffffff70; color:#fff; mix-blend-mode:difference; text-decoration:none; font:500 clamp(14px,1.1vw,28px) var(--font-hero-v2),sans-serif; }
+.site-talk-link { position:absolute; top:28px; right:5.5%; z-index:61; display:flex; align-items:center; gap:clamp(14px,1vw,26px); min-height:clamp(40px,3vw,64px); padding:0 0 clamp(7px,.5vw,12px); border-bottom:1px solid color-mix(in srgb,var(--neuvo-paper-muted) 43.922%,transparent); color:var(--studio-on-dark); mix-blend-mode:difference; text-decoration:none; font:500 clamp(14px,1.1vw,28px) var(--font-hero-v2),sans-serif; }
 .site-talk-link svg { width:1.25em; height:1.25em; flex-shrink:0; transition:transform 180ms cubic-bezier(.23,1,.32,1); }
 .site-talk-link:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
 .hero-v2__hello,.brand-top>a:last-child,.site-header .hello-button,.story-hello,.contact-hero__social { display:none!important; }
@@ -3522,12 +3522,12 @@
  .site-talk-link[data-custom-cursor],.site-talk-link[data-custom-cursor] * { cursor:none!important; }
 }
 .site-talk-cursor { position:fixed; top:0; left:0; width:0; height:0; z-index:10001; pointer-events:none; }
-.site-talk-cursor>span { display:grid; place-items:center; width:38px; height:38px; margin:-19px; border:1px solid #ffffffa0; border-radius:50%; color:#fff; background:#1f1c17; box-shadow:0 3px 12px #0002; transition:scale 130ms cubic-bezier(.23,1,.32,1); animation:talk-cursor-enter 160ms cubic-bezier(.23,1,.32,1) both; }
+.site-talk-cursor>span { display:grid; place-items:center; width:38px; height:38px; margin:-19px; border:1px solid color-mix(in srgb,var(--neuvo-paper-muted) 62.745%,transparent); border-radius:50%; color:var(--studio-on-dark); background:var(--neuvo-ink); box-shadow:0 3px 12px color-mix(in srgb,var(--neuvo-ink) 13.333%,transparent); transition:scale 130ms cubic-bezier(.23,1,.32,1); animation:talk-cursor-enter 160ms cubic-bezier(.23,1,.32,1) both; }
 .site-talk-cursor[data-pressed=true]>span { scale:.88; }
 @keyframes talk-cursor-enter { from { opacity:0; scale:.85; } to { opacity:1; scale:1; } }
 .loading-video { filter:sepia(1) saturate(.65); }
 
 /* Keyboard access to the same precise, mesh-tested logo interaction. */
 .scene-spin-access { position:absolute; z-index:3; left:50%; bottom:8%; transform:translateX(-50%); width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-.scene-spin-caption { position:absolute; z-index:3; left:50%; bottom:8%; transform:translateX(-50%); color:#626d55; font:400 11px/1.5 var(--font-hero-v2),sans-serif; letter-spacing:.03em; white-space:nowrap; pointer-events:none; }
+.scene-spin-caption { position:absolute; z-index:3; left:50%; bottom:8%; transform:translateX(-50%); color:var(--neuvo-text-muted); font:400 11px/1.5 var(--font-hero-v2),sans-serif; letter-spacing:.03em; white-space:nowrap; pointer-events:none; }
 .scene-spin-access:focus-visible + .scene-spin-caption { text-decoration:underline; text-underline-offset:4px; }

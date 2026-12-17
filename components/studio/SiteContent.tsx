@@ -40,7 +40,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
    if(event.data?.type==='studio-focus'&&typeof event.data.id==='string'){
     const candidates=Array.from(window.document.querySelectorAll<HTMLElement>(`[data-studio-id="${CSS.escape(event.data.id)}"]`))
     const target=candidates.find(element=>Array.from(element.getClientRects()).some(rect=>rect.width>0&&rect.height>0))
-    if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.animate([{outline:'2px solid #637548',outlineOffset:'4px'},{outline:'2px solid transparent',outlineOffset:'7px'}],{duration:900,easing:'ease-out'})}
+    if(target){target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});target.animate([{outline:'2px solid #777074',outlineOffset:'4px'},{outline:'2px solid transparent',outlineOffset:'7px'}],{duration:900,easing:'ease-out'})}
     window.parent.postMessage({type:'studio-focus-result',visible:Boolean(target)},location.origin)
    }
   }
@@ -86,7 +86,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   if(document.brand.colors['--studio-gallery'])result+=`.works-exhibit,.category-intro,.exhibit-nav{background:var(--studio-gallery)!important}`
   if(document.brand.colors['--studio-nav'])result+=`.v2-nav__shell{background:var(--studio-nav)!important}`
   if(document.brand.colors['--studio-on-dark'])result+=`.works-exhibit,.category-intro{color:var(--studio-on-dark)!important}`
-  if(preview&&selecting)result+='[data-studio-id]:hover{outline:2px solid #637548!important;outline-offset:3px;cursor:crosshair!important} [data-studio-kind="text"]:hover{background:#c7d5b555}'
+  if(preview&&selecting)result+='[data-studio-id]:hover{outline:2px solid #777074!important;outline-offset:3px;cursor:crosshair!important} [data-studio-kind="text"]:hover{background:#F4E9E855}'
   return result
  },[document.brand,preview,selecting])
  return <SiteContext.Provider value={{document,preview,register}}>{css&&<style data-studio-brand="true">{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>

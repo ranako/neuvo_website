@@ -6,7 +6,7 @@ import { SiteText, SiteElement } from '@/components/studio/SiteContent'
  * The QR panel — Figma `0:234`.
  *
  * Figma values, kept: 222px wide, `px-19 py-17`, radius 21, a
- * `linear-gradient(143.5deg, rgba(93,93,93,0.2), rgba(195,195,195,0.2))`
+ * `linear-gradient(143.5deg, #77707433, #F0EEE533)`
  * surface, an inner block with a DASHED WHITE border, a square QR area, and a
  * full-width white pill reading "Scan this QR" tucked into the bottom corners.
  *

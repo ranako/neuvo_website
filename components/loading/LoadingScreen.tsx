@@ -26,7 +26,7 @@ const SRC = '/videos/loading.mp4'
  * Reversed, that is: each column's panel retracts upward, and the columns fire
  * RIGHT to LEFT — the last one to close is the first one to open.
  *
- * The handover is seamless because the video's final frames are pure #000000
+ * The handover is seamless because the video's final frames are pure #191416
  * and so are these columns: when the video is swapped out for them at `ended`,
  * nothing changes on screen. The retraction then reveals the site underneath.
  */

@@ -33,7 +33,7 @@ export function createColorPreview(getPaintRoles:(target?:Element)=>PaintRole[]=
    if(rect.bottom<=0||rect.top>=innerHeight||rect.right<=0||rect.left>=innerWidth)continue
    const box=document.createElement('div'),top=Math.max(3,rect.top),left=Math.max(3,rect.left),right=Math.min(innerWidth-3,rect.right),bottom=Math.min(innerHeight-3,rect.bottom)
    if(right<=left||bottom<=top)continue
-   box.style.cssText=`position:fixed;pointer-events:none;left:${left}px;top:${top}px;width:${right-left}px;height:${bottom-top}px;border:2px dashed #617744;border-radius:3px;box-shadow:0 0 0 2px #fff9;background:#8da86114;`
+   box.style.cssText=`position:fixed;pointer-events:none;left:${left}px;top:${top}px;width:${right-left}px;height:${bottom-top}px;border:2px dashed #777074;border-radius:3px;box-shadow:0 0 0 2px #F0EEE599;background:#5D000714;`
    root.append(box)
   }}
  }
@@ -84,7 +84,7 @@ export function createColorPreview(getPaintRoles:(target?:Element)=>PaintRole[]=
     const text=lettering&&after[0][7]!==before[0][7]
     const graphic=target instanceof SVGElement&&after[0].slice(8).some((v,i)=>v!==before[0][i+8])
     // A transparent child inherits the visible surface of its nearest ancestor.
-    const surface=before.findIndex(values=>values[0]!=='rgba(0, 0, 0, 0)'||values[1]!=='none')
+    const surface=before.findIndex(values=>values[0]!=='#19141600'||values[1]!=='none')
     const background=surface>=0&&(after[surface][0]!==before[surface][0]||after[surface][1]!==before[surface][1])
     const border=after[0].slice(2,6).some((v,i)=>v!==before[0][i+2])
     if(text||graphic||background||border)matches.push({token,part:text?'Text':graphic?'Graphic':background?'Background':'Border'})

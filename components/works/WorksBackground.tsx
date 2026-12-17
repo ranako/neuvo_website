@@ -55,7 +55,7 @@ export function WorksBackground() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {/* Base — black space */}
-      <div className="absolute inset-0 bg-[#060504]" />
+      <div className="absolute inset-0 bg-[#250B0E]" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#080808_0%,#050505_45%,#0b0b0b_100%)]" />
 
       {/* Light sources. Drifting slowly, and lagging the scroll. */}
@@ -89,7 +89,7 @@ export function WorksBackground() {
         <span
           className={cn(
             'absolute left-[8%] top-[68%] h-[520px] w-[520px] rounded-full',
-            'bg-[rgba(18,0,2,0.85)] blur-[110px]',
+            'bg-[#250B0Ed9] blur-[110px]',
             'animate-[works-drift-b_25s_ease-in-out_infinite] motion-reduce:animate-none'
           )}
         />
@@ -111,7 +111,7 @@ export function WorksBackground() {
       ].map((line, i) => (
         <span
           key={i}
-          className="absolute h-px bg-gradient-to-r from-transparent via-[#765634] to-transparent blur-[0.5px]"
+          className="absolute h-px bg-gradient-to-r from-transparent via-[#5D0007] to-transparent blur-[0.5px]"
           style={{
             top: line.top,
             left: line.left,
@@ -131,14 +131,14 @@ export function WorksBackground() {
       >
         <defs>
           <linearGradient id="works-trail-a" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#765634" stopOpacity="0" />
-            <stop offset="45%" stopColor="#765634" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#765634" stopOpacity="0" />
+            <stop offset="0%" stopColor="#B8323C" stopOpacity="0" />
+            <stop offset="45%" stopColor="#B8323C" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#B8323C" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="works-trail-b" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#765634" stopOpacity="0" />
-            <stop offset="55%" stopColor="#765634" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#765634" stopOpacity="0" />
+            <stop offset="0%" stopColor="#B8323C" stopOpacity="0" />
+            <stop offset="55%" stopColor="#B8323C" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#B8323C" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d="M-120 520 C 340 320, 800 720, 1560 380" stroke="url(#works-trail-a)" strokeWidth="1.5" />
@@ -147,7 +147,7 @@ export function WorksBackground() {
       </svg>
 
       {/* Vignette — keeps the atmosphere from competing with the cards */}
-      <div className="absolute inset-0 bg-[radial-gradient(125%_85%_at_50%_50%,transparent_38%,rgba(3,3,3,0.7)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(125%_85%_at_50%_50%,transparent_38%,#250B0Eb2_100%)]" />
     </div>
   )
 }

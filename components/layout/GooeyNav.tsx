@@ -108,26 +108,26 @@ interface Pipeline {
 
 const THEMES: Record<Palette, Record<string, string>> = {
   dark: {
-    '--gn-frame': 'rgba(38, 35, 46, 0.66)',
-    '--gn-frame-edge': 'rgba(255, 255, 255, 0.08)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.07)',
-    '--gn-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--gn-ink': '#f6f5f3',
-    '--gn-muted': 'rgba(244, 244, 245, 0.62)'
+    '--gn-frame': '#191416a8',
+    '--gn-frame-edge': '#F0EEE514',
+    '--gn-frame-highlight': '#F0EEE512',
+    '--gn-frame-shadow': '0 22px 44px -20px #191416cc, 0 6px 16px -8px #19141680',
+    '--gn-ink': '#F0EEE5',
+    '--gn-muted': '#F0EEE59e'
   },
   light: {
-    '--gn-frame': 'rgba(240, 240, 243, 0.8)',
-    '--gn-frame-edge': 'rgba(24, 24, 27, 0.07)',
-    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.95)',
-    '--gn-frame-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
-    '--gn-ink': '#2f2a22',
-    '--gn-muted': 'rgba(39, 39, 42, 0.62)'
+    '--gn-frame': '#F0EEE5cc',
+    '--gn-frame-edge': '#19141612',
+    '--gn-frame-highlight': '#F0EEE5f2',
+    '--gn-frame-shadow': '0 22px 44px -22px #1914164c, 0 6px 16px -10px #19141629',
+    '--gn-ink': '#191416',
+    '--gn-muted': '#1914169e'
   }
 };
 
 const PILLS: Record<Palette, { color: string; hover: string; shadow: number }> = {
-  dark: { color: '#f6f5f3', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
-  light: { color: '#2f2a22', hover: 'rgba(24, 24, 27, 0.06)', shadow: 0.2 }
+  dark: { color: '#F0EEE5', hover: '#F0EEE514', shadow: 0.4 },
+  light: { color: '#191416', hover: '#1914160f', shadow: 0.2 }
 };
 
 const SIZES: Record<Size, Record<string, string>> = {
@@ -261,7 +261,7 @@ const parse = (value: string): Rgba => {
   return [1, 1, 1, 1];
 };
 
-const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#1e1b15' : '#ffffff');
+const contrastInk = (rgb: Rgba) => (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.55 ? '#191416' : '#F0EEE5');
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 

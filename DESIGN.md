@@ -1,20 +1,20 @@
 ---
 name: Neuvo Haus
-description: Established olive and paper identity, documented through the Works exhibition and collections.
+description: Established crimson and paper identity, documented through the Works exhibition and collections.
 colors:
-  neuvo-paper: "hsl(39, 16%, 83%)"
-  neuvo-paper-raised: "hsl(39, 16%, 88%)"
-  neuvo-paper-muted: "hsl(39, 14%, 78%)"
-  neuvo-olive: "#46513a"
-  exhibition-olive: "#3f4d33"
-  exhibition-link-hover: "#d1dda8"
+  neuvo-paper: "#FFF9F7"
+  neuvo-paper-raised: "#FFFFFF"
+  neuvo-paper-muted: "#F4E9E8"
+  neuvo-crimson: "#B8323C"
+  exhibition-crimson: "#3F0005"
+  exhibition-link-hover: "#B8323C"
   exhibition-ink: "#f0eee5"
-  collection-ink: "#252e21"
-  exhibition-light: "#eeeee3"
-  collection-label: "#4c5c3e"
-  exhibition-current: "#dce0ce"
-  exhibition-current-ink: "#2c3824"
-  app-ground: "#c5cdb7"
+  collection-ink: "#191416"
+  exhibition-light: "#F0EEE5"
+  collection-label: "#777074"
+  exhibition-current: "#F0EEE5"
+  exhibition-current-ink: "#3F0005"
+  app-ground: "#F4E9E8"
 typography:
   exhibition-heading:
     fontFamily: "Inter Tight, sans-serif"
@@ -43,7 +43,7 @@ spacing:
   works-mobile-gutter: "24px"
 components:
   collection-link:
-    textColor: "#edf0e0"
+    textColor: "#F0EEE5"
     padding: "12px 0"
   collection-link-hover:
     textColor: "{colors.exhibition-link-hover}"
@@ -60,32 +60,32 @@ components:
 
 ## Overview
 
-**Creative North Star: "The olive project catalogue"**
+**Creative North Star: "The crimson project catalogue"**
 
-This name describes the revised Works direction: a continuous olive gallery with one featured project per discipline, native sticky headings and full-width image fields. Complete category collections use an olive introduction followed by a stable project index on paper. The established typography, olive and paper palette carry the studio identity.
+This name describes the revised Works direction: a continuous crimson gallery with one featured project per discipline, native sticky headings and full-width image fields. Complete category collections use an crimson introduction followed by a stable project index on paper. The established typography, crimson and paper palette carry the studio identity.
 
 This is a source-based record of the existing brand and completed Works surface, not a site-wide audit or a new visual world. The original `/work` hero, its copy, model and interactions remain unchanged; page strategy lives in `.impeccable/briefs/work.md`.
 
 **Key Characteristics:**
 
 - One featured artwork field per discipline with visible project captions.
-- Paper and olive surfaces with flat tonal separation.
+- Paper and crimson surfaces with flat tonal separation.
 - Stable desktop index rows and a single-column phone layout.
 - Scroll motion with reduced-motion alternatives and visible keyboard focus.
 
 ## Colors
 
-The palette pairs warm paper archives with one continuous olive exhibition ground.
+The palette pairs warm paper archives with one continuous crimson exhibition ground.
 
 ### Primary
 
-- **Brand Olive** (`neuvo-olive`): shared brand accent from `app/globals.css`.
-- **Exhibition Olive** (`exhibition-olive`): the main gallery and category introduction. Category navigation uses it for its active pill. Exhibition collection links use `exhibition-link-hover` on fine-pointer hover.
+- **Brand Crimson** (`--neuvo-olive`, retained as a compatibility name): shared accent from `app/brand-palette.css`.
+- **Exhibition Crimson** (`exhibition-crimson`): the main gallery and category introduction. Category navigation uses it for its active pill. Exhibition collection links use `exhibition-link-hover` on fine-pointer hover.
 
 ### Neutral
 
 - **Paper**, **Raised Paper**, **Muted Paper**: shared root surface tokens; category archives and the Works closing section use Paper.
-- **Exhibition Ink**: light text on the olive gallery. **Collection Ink**: dark category text on paper. **Exhibition Light**: category introduction and active category navigation text.
+- **Exhibition Ink**: light text on the crimson gallery. **Collection Ink**: dark category text on paper. **Exhibition Light**: category introduction and active category navigation text.
 - **Collection Label**: category project notes and the continuation label.
 - **Exhibition Current** and **Exhibition Current Ink**: pale active exhibition navigation pill and its dark label. **App Ground**: the category continuation surface.
 
@@ -119,17 +119,17 @@ When motion is allowed, exhibition artwork opens from `inset(5% 4% 5% 4% round 1
 
 ## Shapes
 
-Artwork fields clip to 12px corners and use `object-fit: cover` without internal padding. The olive exhibition shell has 28px top corners, reducing to 20px on phones. Discipline navigation retains 999px pills; collection actions are underlined text links. Hairline separators organize navigation, project captions, archive rows and category metadata.
+Artwork fields clip to 12px corners and use `object-fit: cover` without internal padding. The crimson exhibition shell has 28px top corners, reducing to 20px on phones. Discipline navigation retains 999px pills; collection actions are underlined text links. Hairline separators organize navigation, project captions, archive rows and category metadata.
 
 ## Components
 
-- **Discipline navigation:** compact round text links, minimum 44px hit height. Exhibition links use 10px 16px padding; category links use 10px 18px. `aria-current` gives exhibition links a pale `#dce0ce` fill with `#2c3824` text; category links use olive with light text. Inactive hover fills are `#e1e8cc20` and `#68765025` respectively. Exhibition links press to scale .97.
-- **Collection link:** “Explore more projects” pairs text and a northeast arrow in a minimum 44px underlined link, with 12px 0 padding and a 24px gap. Fine-pointer hover changes text to `#d1dda8` and translates the arrow `(3px,-3px)`. Phone links use 13px text with a 20px gap.
+- **Discipline navigation:** compact round text links, minimum 44px hit height. Exhibition links use 10px 16px padding; category links use 10px 18px. `aria-current` gives exhibition links a pale `#F0EEE5` fill with `#3F0005` text; category links use crimson with light text. Inactive hover fills are `#F0EEE520` and `#B8323C25` respectively. Exhibition links press to scale .97.
+- **Collection link:** “Explore more projects” pairs text and a northeast arrow in a minimum 44px underlined link, with 12px 0 padding and a 24px gap. Fine-pointer hover changes text to `#B8323C` and translates the arrow `(3px,-3px)`. Phone links use 13px text with a 20px gap.
 - **Artwork field:** a linked cover image with a caption and project action. Exhibition images use `grayscale(1) sepia(.18)` and return to original color over 350ms on fine-pointer hover or keyboard focus. Phone artwork is always in original color. Category artwork stays in original color; its caption arrow translates `(3px,-3px)` on fine-pointer hover.
 - **Collection return:** a 44px minimum-height text link with a left arrow. Category pages link back to `/work#<category>`; details opened from archives carry `from=<category>&collection=1` so back/next navigation retains the source collection.
 - **Closing invitation:** a paper field with oversized dark text and an underlined contact link.
 
-Exhibition links show a 2px `#d4dfa8` focus outline at 6px offset; the paper closing section and category links use 2px `#687650` at the same offset. Links in olive category introductions use the pale outline. Do not rely on the custom cursor to communicate clickability.
+Exhibition links show a 2px `#B8323C` focus outline at 6px offset; the paper closing section and category links use 2px `#B8323C` at the same offset. Links in crimson category introductions use the pale outline. Do not rely on the custom cursor to communicate clickability.
 
 Shipping raster provenance: `public/images/work-import/p-1.jpg` through `p-8.jpg` were imported from the user's `neuvo-worksds.zip`. Existing project identities and assignments are data, not placeholder content. No catalog seed, generated comp or fabricated project claims underpin this surface.
 
@@ -139,7 +139,7 @@ Source record: `app/globals.css`, `app/layout.tsx`, `components/work/WorkGallery
 
 ### Do:
 
-- **Do** retain the paper ground, olive accents and Inter Tight Works typography.
+- **Do** retain the paper ground, crimson accents and Inter Tight Works typography.
 - **Do** present supplied artwork in full-size cover fields with visible captions and original color on phones.
 - **Do** keep 44px navigation targets, visible focus and reduced-motion alternatives.
 - **Do** use the existing category assignments and preserve collection context through project details.
@@ -154,3 +154,7 @@ Source record: `app/globals.css`, `app/layout.tsx`, `components/work/WorkGallery
 ### Desktop project stacks
 
 At widths of 1024px and above with motion allowed, project previews within each Works category and full category archive use native sticky cards. Incoming cards cover the previous project, which scales to .96 and dims to .5 through ScrollTrigger. The overview computes card offsets from the sticky category heading; archives use a 110px top offset. Keyboard focus brings the focused card above adjacent cards at full scale and opacity. Mobile and reduced-motion layouts remain ordinary vertical lists.
+
+## Approved default identity — 17 December 2026
+
+The canonical palette is `lib/studio/brand-palette.json`; `app/brand-palette.css` supplies the matching CSS defaults and contrast roles. Primary burgundy is #5D0007; accent #B8323C; secondary crimson #8A111B. Navigation uses #290306 with #3D171C borders. Saved draft and published themes are updated independently, preserving their respective content, assets, fonts and links. Previous Publish history is cleared after a private recovery backup. Git history and project artwork remain intact.

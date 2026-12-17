@@ -63,7 +63,7 @@ const HEADING_SIZE = 'text-[clamp(0.8125rem,1.17vw,0.9375rem)]'
  * use it for the same reason — and it measures 5.5:1.
  */
 const LINK_TONE =
-  'text-[rgba(12,12,12,0.66)] hover:text-[var(--neuvo-red-aa)] focus-visible:text-[var(--neuvo-red-aa)]'
+  'text-[#191416a8] hover:text-[var(--neuvo-red-aa)] focus-visible:text-[var(--neuvo-red-aa)]'
 
 /*
  * A usable tap target below `sm`, and nothing at all above it. Measured at 390
@@ -190,8 +190,8 @@ export function Footer() {
       */}
       <motion.div
         className={cn(
-          'rounded-[clamp(1rem,1.8vw,1.75rem)] border border-[rgba(12,12,12,0.09)]',
-          'shadow-[0_1px_2px_rgba(12,12,12,0.03)]',
+          'rounded-[clamp(1rem,1.8vw,1.75rem)] border border-[#19141617]',
+          'shadow-[0_1px_2px_#19141608]',
           'px-[clamp(1.5rem,3.4vw,3rem)] py-[clamp(2rem,3.6vw,3.25rem)]'
         )}
         {...rise(0)}
@@ -344,10 +344,10 @@ export function Footer() {
         {/* The hairline, then the legal rule beneath it. */}
         <div
           className={cn(
-            'font-grotesk mt-[clamp(2rem,3.6vw,3.25rem)] border-t border-[rgba(12,12,12,0.09)]',
+            'font-grotesk mt-[clamp(2rem,3.6vw,3.25rem)] border-t border-[#19141617]',
             'pt-[clamp(1.25rem,2.2vw,1.75rem)]',
             'flex flex-col gap-[clamp(0.5rem,1.2vw,0.875rem)]',
-            'text-[rgba(12,12,12,0.66)]',
+            'text-[#191416a8]',
             BODY_SIZE,
             'md:flex-row md:items-center md:justify-between'
           )}

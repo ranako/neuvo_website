@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Archivo, Kodchasan, Inter_Tight } from 'next/font/google'
 import './globals.css'
 import './studio-revision.css'
+import './brand-palette.css'
 
 const interTight = Inter_Tight({ subsets:['latin'], weight:['400','500','600','700','800'], style:['normal','italic'], display:'swap', variable:'--font-hero-v2' })
 
@@ -79,8 +80,8 @@ const baseMetadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#dbd6cd' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0a08' },
+    { media: '(prefers-color-scheme: light)', color: '#FFF9F7' },
+    { media: '(prefers-color-scheme: dark)', color: '#191416' },
   ],
   width: 'device-width',
   initialScale: 1,

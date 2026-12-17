@@ -5,14 +5,17 @@ import { colorRoles } from '@/lib/studio/schema'
 import './color-system.css'
 
 const descriptions:Record<string,string>={
+ '--neuvo-brand':'The primary deep-crimson brand color and strong branded surfaces.',
+ '--neuvo-crimson':'The secondary crimson tone in branded artwork and supporting surfaces.',
+ '--studio-nav-border':'The border around programme links and the edge of the navigation menu.',
  '--neuvo-paper':'The main page surfaces and the tone behind the 3D hero logo. The sculpture texture and trails remain visible; model material is set in 3D & background.',
  '--neuvo-paper-raised':'Lighter panels and raised surfaces that use the raised paper color.',
  '--neuvo-paper-muted':'Quieter background panels and sections using the muted paper surface.',
  '--neuvo-text':'Main headings and body copy using the primary text color.',
  '--neuvo-text-muted':'Supporting copy, captions and descriptions using the secondary text color.',
  '--neuvo-ink':'Dark typography, controls and graphic details using the ink color.',
- '--neuvo-olive':'Accent buttons, links and olive details across the site.',
- '--neuvo-olive-ink':'Deeper olive controls and details, including some active and hover states.',
+ '--neuvo-olive':'Accent buttons, links and crimson details across the site.',
+ '--neuvo-olive-ink':'Deeper crimson controls and details, including some active and hover states.',
  '--neuvo-olive-highlight':'Emphasized words, highlighted headings and focus details.',
  '--studio-gallery':'The background of the selected work gallery and project collection introduction.',
  '--studio-on-dark':'Text in the Works gallery and project collection introduction.',
@@ -22,7 +25,7 @@ const descriptions:Record<string,string>={
  '--studio-service-product':'The UI/UX and App pills in the homepage services diagram. Independent from Brand service pills.',
  '--studio-nav':'The navigation menu background, including its curved shoulders.'
 }
-const groups=[{id:'surfaces',label:'Surfaces',tokens:['--neuvo-paper','--neuvo-paper-raised','--neuvo-paper-muted']},{id:'text',label:'Text',tokens:['--neuvo-text','--neuvo-text-muted','--neuvo-ink']},{id:'accents',label:'Accents',tokens:['--neuvo-olive','--neuvo-olive-ink','--neuvo-olive-highlight','--studio-service-brand','--studio-service-product']},{id:'work',label:'Work & navigation',tokens:['--studio-gallery','--studio-on-dark','--studio-nav','--studio-nav-active','--studio-nav-active-text']}]
+const groups=[{id:'surfaces',label:'Surfaces',tokens:['--neuvo-paper','--neuvo-paper-raised','--neuvo-paper-muted']},{id:'text',label:'Text',tokens:['--neuvo-text','--neuvo-text-muted','--neuvo-ink']},{id:'accents',label:'Accents',tokens:['--neuvo-brand','--neuvo-crimson','--neuvo-olive','--neuvo-olive-ink','--neuvo-olive-highlight','--studio-service-brand','--studio-service-product']},{id:'work',label:'Work & navigation',tokens:['--studio-gallery','--studio-on-dark','--studio-nav','--studio-nav-border','--studio-nav-active','--studio-nav-active-text']}]
 const groupFor=(token:string)=>groups.find(group=>group.tokens.includes(token))!.id
 export type ColorSelection={id:number;matches:{token:string;part:string}[]}
 function focusColorField(token:string){const card=document.querySelector<HTMLElement>(`[data-color-token="${CSS.escape(token)}"]`);card?.scrollIntoView({block:'nearest',behavior:'auto'});card?.querySelector<HTMLInputElement>('input:not([type=color])')?.focus({preventScroll:true})}

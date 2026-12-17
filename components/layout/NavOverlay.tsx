@@ -287,7 +287,7 @@ export function NavOverlay() {
                         // A fixed aspect would outgrow the band on wide
                         // viewports, where the row height is capped.
                         'absolute inset-y-0 z-20 hidden',
-                        'overflow-hidden border border-[#aba293] bg-black md:block'
+                        'overflow-hidden border border-[#777074] bg-black md:block'
                       )}
                       style={{ left: COL_VISUAL, width: COL_VISUAL_W }}
                     >

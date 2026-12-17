@@ -107,9 +107,9 @@ export const VENN = {
    */
   offset: 52,
   /** The circle body. Lighter than the pills, as in the reference. */
-  fill: '#4b453b',
+  fill: '#5D0007',
   /** The overlap. Our existing ink, standing in for the reference's #2c2820. */
-  lensFill: '#2a261e',
+  lensFill: '#250B0E',
   /** Label centres, in canvas units — inside each crescent, and the lens. */
   labelBrandX: 600,
   labelProductX: 840,

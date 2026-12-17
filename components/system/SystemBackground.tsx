@@ -8,7 +8,7 @@
  *
  * There is deliberately no seam gradient. An earlier pass faded the dark Works
  * section above into this one across the section's top padding; it was removed
- * on request, so the two sections meet as a hard edge — Works' `#080706`
+ * on request, so the two sections meet as a hard edge — Works' `#191416`
  * straight into white. The section's top padding is kept so the badge is not
  * crowded against that edge.
  *

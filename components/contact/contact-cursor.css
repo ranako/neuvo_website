@@ -1,4 +1,4 @@
-.contact-pointer { position:fixed; left:0; top:0; width:0; height:0; z-index:9998; pointer-events:none; color:#fff; mix-blend-mode:difference; opacity:0; }
+.contact-pointer { position:fixed; left:0; top:0; width:0; height:0; z-index:9998; pointer-events:none; color:var(--studio-on-dark); mix-blend-mode:difference; opacity:0; }
 .contact-pointer[data-visible=true] { opacity:1; }
 .contact-pointer__face { position:absolute; width:0; height:0; transform-origin:0 0; }
 .contact-pointer__glyph { position:absolute; width:34px; height:34px; left:-17px; top:-17px; transition:transform 220ms var(--ease-out); }

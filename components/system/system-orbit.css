@@ -7,13 +7,13 @@
  .system-graph .system-node[data-service=context-6]{top:40%}
 }
 /* One shared, editable tone replaces the unrelated gold product pills. */
-body.neuvo-studio .system-graph .system-node[data-tier=core] .system-pill{background-color:var(--neuvo-olive-ink,#293424);color:var(--studio-on-dark,#f0eee5)}
+body.neuvo-studio .system-graph .system-node[data-tier=core] .system-pill{background-color:var(--neuvo-olive-ink,#5D0007);color:var(--studio-on-dark,#f0eee5)}
 @media(hover:hover) and (pointer:fine){
- body.neuvo-studio .system-graph[data-settled] .system-node[data-tier=core][data-side]:is(:hover,:focus-within) .system-pill{background-color:var(--neuvo-olive,#48543c)}
+ body.neuvo-studio .system-graph[data-settled] .system-node[data-tier=core][data-side]:is(:hover,:focus-within) .system-pill{background-color:var(--neuvo-olive,#5D0007)}
 }
 
-body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=brand] .system-pill{background-color:var(--studio-service-brand,var(--neuvo-olive-ink,#293424))}
-body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=product] .system-pill{background-color:var(--studio-service-product,var(--neuvo-olive-ink,#293424))}
+body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=brand] .system-pill{background-color:var(--studio-service-brand,var(--neuvo-olive-ink,#5D0007))}
+body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=product] .system-pill{background-color:var(--studio-service-product,var(--neuvo-olive-ink,#5D0007))}
 
 @media(min-width:1024px){
  .system-graph .system-node[data-tier=context]{transition:transform 420ms cubic-bezier(.23,1,.32,1)}

@@ -98,7 +98,7 @@ export function PageTransitions(){
    const panel=document.createElement('div');panel.className='project-flight__art'
    const image=document.createElement('img');image.src=source.currentSrc||source.src;image.alt='';panel.append(image)
    const surface=getComputedStyle(art).backgroundColor
-   panel.style.backgroundColor=surface==='rgba(0, 0, 0, 0)'?'var(--neuvo-paper)':surface
+   panel.style.backgroundColor=surface==='#250B0E00'?'var(--neuvo-paper)':surface
    Object.assign(panel.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',borderRadius:getComputedStyle(art).borderRadius})
    root.append(veil,panel);document.body.append(root)
    const animations=new Set<Animation>()

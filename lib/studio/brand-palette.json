@@ -1,0 +1,21 @@
+{
+  "--neuvo-brand": "#5D0007",
+  "--neuvo-olive": "#B8323C",
+  "--neuvo-olive-ink": "#5D0007",
+  "--neuvo-crimson": "#8A111B",
+  "--neuvo-paper": "#FFF9F7",
+  "--neuvo-paper-raised": "#FFFFFF",
+  "--neuvo-paper-muted": "#F4E9E8",
+  "--neuvo-text": "#191416",
+  "--neuvo-text-muted": "#777074",
+  "--neuvo-ink": "#250B0E",
+  "--neuvo-olive-highlight": "#B8323C",
+  "--studio-gallery": "#3F0005",
+  "--studio-on-dark": "#F0EEE5",
+  "--studio-nav": "#290306",
+  "--studio-nav-border": "#3D171C",
+  "--studio-nav-active": "#B8323C",
+  "--studio-nav-active-text": "#F0EEE5",
+  "--studio-service-brand": "#5D0007",
+  "--studio-service-product": "#8A111B"
+}
