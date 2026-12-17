@@ -1,3 +1,4 @@
+import { FOOTER_EMAIL } from '@/lib/footer'
 import { knownPageMetadata } from '@/lib/seo'
 import { pageSearch } from '@/lib/seo-config'
 import { PageStructuredData } from '@/components/seo/StructuredData'
@@ -33,8 +34,8 @@ export default function ContactPage() {
           <p className="contact-hero__kicker"><SiteText id="60b9074e16c1" value={"Contact / Neuvo Haus"} source="app/contact/page.tsx"/></p>
           <h1 id="contact-heading"><SiteText id="9840be271f62" value={"Good things start"} source="app/contact/page.tsx"/><br /><SiteText id="d117d51926a2" value={"with a "} source="app/contact/page.tsx"/><em><SiteText id="fada4dfc2f27" value={"conversation."} source="app/contact/page.tsx"/></em></h1>
           <p><SiteText id="ba548cd9915d" value={"A first thought. A new direction. Something ready to take shape."} source="app/contact/page.tsx"/><br /><SiteText id="107104058e47" value={"We’d like to hear it."} source="app/contact/page.tsx"/></p>
-          <SiteElement component={"a"} cmsId="3fc8539de619" cmsSource="app/contact/page.tsx" className="contact-hero__email" href="mailto:neuvohaus@gmail.com">
-            <span><SiteText id="433bc7370036" value={"neuvohaus@gmail.com"} source="app/contact/page.tsx"/></span>
+          <SiteElement component={"a"} cmsId="3fc8539de619" cmsSource="app/contact/page.tsx" className="contact-hero__email" href={`mailto:${FOOTER_EMAIL}`}>
+            <span><SiteText id="433bc7370036" value={FOOTER_EMAIL} source="app/contact/page.tsx"/></span>
             <ArrowUpRight size={22} strokeWidth={1.5} aria-hidden="true" />
           </SiteElement>
         </div>

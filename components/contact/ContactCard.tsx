@@ -1,4 +1,5 @@
 "use client"
+import { FOOTER_EMAIL } from '@/lib/footer'
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 
 
@@ -13,7 +14,7 @@ export function ContactCard() {
   async function copyEmail() {
     if (reset.current) clearTimeout(reset.current)
     try {
-      await navigator.clipboard.writeText('neuvohaus@gmail.com')
+      await navigator.clipboard.writeText(FOOTER_EMAIL)
       setStatus('copied')
     } catch {
       setStatus('error')
@@ -26,11 +27,11 @@ export function ContactCard() {
       <div className="contact-card__icon" aria-hidden="true"><Mail size={24} strokeWidth={1.5} /></div>
       <h2><SiteText id="618e92cd8af2" value={"Tell us what you have in mind."} source="components/contact/ContactCard.tsx"/></h2>
       <p><SiteText id="b04382017b78" value={"A rough idea is a great place to start."} source="components/contact/ContactCard.tsx"/></p>
-      <SiteElement component={"a"} cmsId="b7ad434e7239" cmsSource="components/contact/ContactCard.tsx" className="contact-card__send" href="mailto:neuvohaus@gmail.com">
+      <SiteElement component={"a"} cmsId="b7ad434e7239" cmsSource="components/contact/ContactCard.tsx" className="contact-card__send" href={`mailto:${FOOTER_EMAIL}`}>
         <span><SiteText id="a4ed29d3eac5" value={"Start a conversation"} source="components/contact/ContactCard.tsx"/></span><ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
       </SiteElement>
       <div className="contact-card__address">
-        <span><SiteText id="84440d1b7349" value={"neuvohaus@gmail.com"} source="components/contact/ContactCard.tsx"/></span>
+        <span><SiteText id="84440d1b7349" value={FOOTER_EMAIL} source="components/contact/ContactCard.tsx"/></span>
         <button type="button" onClick={copyEmail} aria-label={status === 'copied' ? 'Email copied' : 'Copy email address'}>
           {status === 'copied' ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
         </button>

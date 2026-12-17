@@ -11,7 +11,7 @@ async function bottom(p){await p.evaluate(()=>{dispatchEvent(new CustomEvent('ne
  await p.screenshot({path:path.join(out,viewport.width+'-footer.png')});
  const hrefs=await p.locator('footer a').evaluateAll(nodes=>nodes.map(n=>({href:n.getAttribute('href'),external:n.target==='_blank',rel:n.rel})));
  for(const link of hrefs){assert(link.href&&!['#','/blog'].includes(link.href));if(link.external)assert(link.rel.includes('noopener'));else if(link.href.startsWith('/'))assert.equal((await c.request.get(base+link.href)).status(),200,link.href)}
- await p.getByRole('button',{name:/Copy email address/}).click();await p.waitForFunction(()=>document.querySelector('.footer-garden__copy-status').textContent.includes('copied'));assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'neuvohaus@gmail.com');
+ await p.getByRole('button',{name:/Copy email address/}).click();await p.waitForFunction(()=>document.querySelector('.footer-garden__copy-status').textContent.includes('copied'));assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'hey@neuvohaus.com');
  const originalHeight=await p.locator('#footer').evaluate(n=>n.offsetHeight);
  await p.getByRole('button',{name:'Newsletter',exact:true}).click();await p.locator('#footer-news-email').waitFor();await p.waitForTimeout(500);
  assert.equal(await p.locator('#footer-news-email').evaluate(n=>n===document.activeElement),true,'Input receives focus');

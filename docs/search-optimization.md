@@ -99,7 +99,7 @@ These are single synthetic runs, not production field measurements. Continuous a
 
 ## Restored content provenance
 
-The owner explicitly requested content from [the previous website](https://neuvo.ranax.co/). Privacy contains its original 13 sections and Terms its original 20 sections, both retaining the effective date of January 1, 2026. The 404 copy is `Page Dissolved`, its two explanatory sentences and `Back to Home`. No new legal clauses or promises were authored. The policies' original `hey.neuvo@gmail.com` contact is retained; the public studio footer still uses `neuvohaus@gmail.com` as before. The owner should confirm whether both addresses remain current.
+The owner explicitly requested content from [the previous website](https://neuvo.ranax.co/). Privacy contains its original 13 sections and Terms its original 20 sections, both retaining the effective date of January 1, 2026. The 404 copy is `Page Dissolved`, its two explanatory sentences and `Back to Home`. No new legal clauses or promises were authored. The public contact address for both policies and the studio footer is now `hey@neuvohaus.com`.
 
 The previous application route list contains `/`, `/aboutus`, `/whyus`, `/projects`, `/events`, `/contactus`, `/pricing`, `/privacypolicy`, `/termsandconditions`, admin routes and a wildcard error page. It has no Blog route. `/blog` displays its error content with HTTP 200 on that old SPA. This implementation keeps the new site's Blog response an actual 404; no articles or soft-404 landing page were invented.
 

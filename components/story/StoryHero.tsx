@@ -27,7 +27,6 @@ export function StoryHero() {
    </StoryReveal>
    <motion.div className="story-intro__sculpture" style={{y:reduced?0:drift,rotate:reduced?0:rotate}}>
     <HeroScene modelOnly />
-    <span className="story-intro__art-label"><SiteText id="7b586582957b" value={"Three perspectives."} source="components/story/StoryHero.tsx"/><br /><SiteText id="e5723786b23a" value={"One considered outcome."} source="components/story/StoryHero.tsx"/></span>
    </motion.div>
   </div>
   <div className="story-intro__bottom"><p><SiteText id="bf3eff57171a" value={"A shared curiosity."} source="components/story/StoryHero.tsx"/><br /><SiteText id="95f007b39339" value={"A belief in making things matter."} source="components/story/StoryHero.tsx"/></p><p><SiteText id="ff9c07d6db42" value={"Strategy. Design. Technology."} source="components/story/StoryHero.tsx"/><br /><SiteElement component={Link} cmsId="0b6e9c71df07" cmsSource="components/story/StoryHero.tsx" href="/work"><SiteText id="6c2aa3c6f28a" value={"See what that looks like "} source="components/story/StoryHero.tsx"/><ArrowUpRight size={16} aria-hidden="true" /></SiteElement></p></div>

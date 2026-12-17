@@ -776,10 +776,10 @@
     "route": "/contact"
   },
   {
-    "id": "dac046eeefb3:href:s8dz2o",
+    "id": "dac046eeefb3:href:kfmo4c",
     "kind": "link",
-    "value": "mailto:neuvohaus@gmail.com",
-    "original": "mailto:neuvohaus@gmail.com",
+    "value": "mailto:hey@neuvohaus.com",
+    "original": "mailto:hey@neuvohaus.com",
     "source": "components/contact/ScheduleSection.tsx",
     "route": "/contact"
   },
@@ -824,10 +824,10 @@
     "route": "/contact"
   },
   {
-    "id": "d956147e9e8a:href:s8dz2o",
+    "id": "d956147e9e8a:href:kfmo4c",
     "kind": "link",
-    "value": "mailto:neuvohaus@gmail.com",
-    "original": "mailto:neuvohaus@gmail.com",
+    "value": "mailto:hey@neuvohaus.com",
+    "original": "mailto:hey@neuvohaus.com",
     "source": "components/contact/ContactFaq.tsx",
     "route": "/contact"
   },
@@ -888,18 +888,18 @@
     "route": "/contact"
   },
   {
-    "id": "ab26a2124e07:href:s8dz2o",
+    "id": "ab26a2124e07:href:kfmo4c",
     "kind": "link",
-    "value": "mailto:neuvohaus@gmail.com",
-    "original": "mailto:neuvohaus@gmail.com",
+    "value": "mailto:hey@neuvohaus.com",
+    "original": "mailto:hey@neuvohaus.com",
     "source": "components/contact/ContactMessage.tsx",
     "route": "/contact"
   },
   {
-    "id": "4f5f6b8fa694:1yfzh5a",
+    "id": "4f5f6b8fa694:7gcedq",
     "kind": "text",
-    "value": "neuvohaus@gmail.com",
-    "original": "neuvohaus@gmail.com",
+    "value": "hey@neuvohaus.com",
+    "original": "hey@neuvohaus.com",
     "source": "components/contact/ContactMessage.tsx",
     "route": "/contact"
   },
@@ -1104,18 +1104,18 @@
     "route": "/contact"
   },
   {
-    "id": "3fc8539de619:href:s8dz2o",
+    "id": "3fc8539de619:href:kfmo4c",
     "kind": "link",
-    "value": "mailto:neuvohaus@gmail.com",
-    "original": "mailto:neuvohaus@gmail.com",
+    "value": "mailto:hey@neuvohaus.com",
+    "original": "mailto:hey@neuvohaus.com",
     "source": "app/contact/page.tsx",
     "route": "/contact"
   },
   {
-    "id": "433bc7370036:1yfzh5a",
+    "id": "433bc7370036:7gcedq",
     "kind": "text",
-    "value": "neuvohaus@gmail.com",
-    "original": "neuvohaus@gmail.com",
+    "value": "hey@neuvohaus.com",
+    "original": "hey@neuvohaus.com",
     "source": "app/contact/page.tsx",
     "route": "/contact"
   },
@@ -1648,10 +1648,10 @@
     "route": "/our-story"
   },
   {
-    "id": "9a1330cf0a37:1i0ioqz",
+    "id": "9a1330cf0a37:vw95mh",
     "kind": "text",
-    "value": "Rana Shivam Raj, Niloy Das, and Kenil Patel.",
-    "original": "Rana Shivam Raj, Niloy Das, and Kenil Patel.",
+    "value": "Rajesh Sah, Niloy Das, and Kenil Patel.",
+    "original": "Rajesh Sah, Niloy Das, and Kenil Patel.",
     "source": "app/our-story/page.tsx",
     "route": "/our-story"
   },
@@ -2720,10 +2720,10 @@
     "route": "/why-us"
   },
   {
-    "id": "1ba2c4f44569:href:s8dz2o",
+    "id": "1ba2c4f44569:href:kfmo4c",
     "kind": "link",
-    "value": "mailto:neuvohaus@gmail.com",
-    "original": "mailto:neuvohaus@gmail.com",
+    "value": "mailto:hey@neuvohaus.com",
+    "original": "mailto:hey@neuvohaus.com",
     "source": "components/why-us/Cta.tsx",
     "route": "/why-us"
   },
@@ -3392,10 +3392,10 @@
     "route": "/contact"
   },
   {
-    "id": "b7ad434e7239:href:s8dz2o",
+    "id": "b7ad434e7239:href:kfmo4c",
     "kind": "link",
-    "value": "mailto:neuvohaus@gmail.com",
-    "original": "mailto:neuvohaus@gmail.com",
+    "value": "mailto:hey@neuvohaus.com",
+    "original": "mailto:hey@neuvohaus.com",
     "source": "components/contact/ContactCard.tsx",
     "route": "/contact"
   },
@@ -3408,10 +3408,10 @@
     "route": "/contact"
   },
   {
-    "id": "84440d1b7349:1yfzh5a",
+    "id": "84440d1b7349:7gcedq",
     "kind": "text",
-    "value": "neuvohaus@gmail.com",
-    "original": "neuvohaus@gmail.com",
+    "value": "hey@neuvohaus.com",
+    "original": "hey@neuvohaus.com",
     "source": "components/contact/ContactCard.tsx",
     "route": "/contact"
   },
@@ -3838,5 +3838,75 @@
     "original": "view project",
     "source": "components/works/WorksCursor.tsx",
     "route": ""
+  },
+  {
+    "id": "f7b300:yc2785",
+    "kind": "text",
+    "value": "Meet our team",
+    "original": "Meet our team",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "label": "Section heading",
+    "sectionLabel": "Meet our team"
+  },
+  {
+    "id": "f7b304name:j3z6bk",
+    "kind": "text",
+    "value": "Vraj Shah",
+    "original": "Vraj Shah",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "sectionLabel": "Meet our team",
+    "label": "Vraj Shah name"
+  },
+  {
+    "id": "f7b304role:wqzb4r",
+    "kind": "text",
+    "value": "Founding team · Technology",
+    "original": "Founding team · Technology",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "sectionLabel": "Meet our team",
+    "label": "Vraj Shah role"
+  },
+  {
+    "id": "f7b304photo:src:1qjfx2q",
+    "kind": "asset",
+    "value": "/images/story/team-vraj-placeholder.svg",
+    "original": "/images/story/team-vraj-placeholder.svg",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "sectionLabel": "Meet our team",
+    "label": "Vraj Shah portrait"
+  },
+  {
+    "id": "f7b305name:1ohfug2",
+    "kind": "text",
+    "value": "Paras Gujariya",
+    "original": "Paras Gujariya",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "sectionLabel": "Meet our team",
+    "label": "Paras Gujariya name"
+  },
+  {
+    "id": "f7b305role:1ks7ssc",
+    "kind": "text",
+    "value": "Founding team · Creative",
+    "original": "Founding team · Creative",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "sectionLabel": "Meet our team",
+    "label": "Paras Gujariya role"
+  },
+  {
+    "id": "f7b305photo:src:e1l37c",
+    "kind": "asset",
+    "value": "/images/story/team-paras-placeholder.svg",
+    "original": "/images/story/team-paras-placeholder.svg",
+    "source": "components/story/StoryTeam.tsx",
+    "route": "/our-story",
+    "sectionLabel": "Meet our team",
+    "label": "Paras Gujariya portrait"
   }
 ]

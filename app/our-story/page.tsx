@@ -8,6 +8,7 @@ import { FounderPortraits } from '@/components/story/FounderPortraits'
 import { FounderHandwriting } from '@/components/story/FounderHandwriting'
 import { FounderJourney, FounderPath } from '@/components/story/FounderJourney'
 import { StoryExpertise } from '@/components/story/StoryExpertise'
+import { StoryTeam } from '@/components/story/StoryTeam'
 import { StoryHero } from '@/components/story/StoryHero'
 import { Manrope } from 'next/font/google'
 import { StoryFaq } from '@/components/story/StoryFaq'
@@ -31,10 +32,16 @@ export default function OurStoryPage() {
     <StoryHero />
     <FounderJourney>
       <div className="founder-story-inner">
-        <StoryReveal className="founder-story-opening">
+        <div className="founder-story-opening">
+          <p className="founder-story-kicker"><SiteText id="b4d91f827ac3" value="The Neuvo Haus founders" source="app/our-story/page.tsx"/></p>
           <h2 id="story-origin-title"><SiteText id="b01366ed425e" value={"Three minds."} source="app/our-story/page.tsx"/><br /><span><SiteText id="39668838f742" value={"One direction."} source="app/our-story/page.tsx"/></span></h2>
-          <p className="founder-story-intro"><SiteText id="9a1330cf0a37" value={"Rana Shivam Raj, Niloy Das, and Kenil Patel."} source="app/our-story/page.tsx"/><br /><SiteText id="baf2f2c48a88" value={"The people bringing Neuvo Haus to life."} source="app/our-story/page.tsx"/></p>
-        </StoryReveal>
+          <p className="founder-story-intro"><SiteText id="a847c15bde39" value="We bring creative direction, technology, and operations into the same conversation from the start. That’s how a clear idea carries through from the first sketch to launch." source="app/our-story/page.tsx"/></p>
+          <ul className="founder-story-roles">
+            <li><SiteText id="47a8e3d29cb1" value="Niloy Das" source="app/our-story/page.tsx"/><span><SiteText id="14c982a7de35" value="Creative direction" source="app/our-story/page.tsx"/></span></li>
+            <li><SiteText id="a67bd35e90c4" value="Rajesh Sah" source="app/our-story/page.tsx"/><span><SiteText id="dff65b20a3c9" value="Technology" source="app/our-story/page.tsx"/></span></li>
+            <li><SiteText id="f0c58a29e17b" value="Kenil Patel" source="app/our-story/page.tsx"/><span><SiteText id="be0938a2c745" value="Operations" source="app/our-story/page.tsx"/></span></li>
+          </ul>
+        </div>
 
         <div className="founder-portrait-chapter"><StoryReveal><FounderPortraits /></StoryReveal></div>
       </div>
@@ -56,7 +63,7 @@ export default function OurStoryPage() {
         <p className="founder-route-eyebrow founder-route-bridge"><SiteText id="32f1e59fad60" value={"Different strengths. A shared standard."} source="app/our-story/page.tsx"/></p>
         <ol className="founder-contributions" aria-label="Three perspectives behind Neuvo Haus">
           {[
-            { name: 'Rana Shivam Raj', code: 'CTO', discipline: 'Technology', role: 'Co-founder & CTO', focus: 'Making it work.', copy: 'Shivam brings the technical perspective. He builds the systems and technology that turn creative ideas into working digital experiences and help the studio scale.' },
+            { name: 'Rajesh Sah', code: 'CTO', discipline: 'Technology', role: 'Co-founder & CTO', focus: 'Making it work.', copy: 'Rajesh brings the technical perspective. He builds the systems and technology that turn creative ideas into working digital experiences and help the studio scale.' },
             { name: 'Niloy Das', code: 'CEO', discipline: 'Creative direction', role: 'Co-founder, creative lead & CEO', focus: 'Giving it direction.', copy: 'A designer at heart and a problem solver by instinct, Niloy shapes Neuvo’s creative direction. He connects the idea with its expression, from the first thought to the smallest visual detail.' },
             { name: 'Kenil Patel', code: 'COO', discipline: 'Operations', role: 'Co-founder & COO', focus: 'Moving it forward.', copy: 'Kenil brings structure to the creative process. He turns ideas into plans, keeps the team moving, and helps translate a shared vision into real progress.' },
           ].map((founder, index) => (
@@ -85,6 +92,7 @@ export default function OurStoryPage() {
        </div>
       </FounderPath>
     </FounderJourney>
+    <StoryTeam />
     <StoryExpertise />
     <div className="story-faq-shell"><StoryFaq /></div>
     </div>

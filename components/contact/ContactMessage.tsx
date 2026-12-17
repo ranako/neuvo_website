@@ -1,4 +1,5 @@
 "use client"
+import { FOOTER_EMAIL } from '@/lib/footer'
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 
 
@@ -46,7 +47,7 @@ export function ContactMessage() {
     const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
     if (!serviceId || !templateId || !publicKey) {
-      setError('Online messaging is not connected yet. Please email neuvohaus@gmail.com directly.')
+      setError(`Online messaging is not connected yet. Please email ${FOOTER_EMAIL} directly.`)
       setStatus('error')
       return
     }
@@ -59,7 +60,7 @@ export function ContactMessage() {
       setStep(0)
       setStatus('success')
     } catch {
-      setError('Your message could not be sent. Your text is still here. Please try again or email neuvohaus@gmail.com.')
+      setError(`Your message could not be sent. Your text is still here. Please try again or email ${FOOTER_EMAIL}.`)
       setStatus('error')
     } finally {
       sending.current = false
@@ -76,7 +77,7 @@ export function ContactMessage() {
         <div className="contact-message__recipient">
           <span className="contact-message__mailmark" aria-hidden="true"><Mail size={22} strokeWidth={1.5} /></span>
           <span><SiteText id="16d6e983834d" value={"To "} source="components/contact/ContactMessage.tsx"/><strong><SiteText id="371088499755" value={"Neuvo Haus"} source="components/contact/ContactMessage.tsx"/></strong></span>
-          <SiteElement component={"a"} cmsId="ab26a2124e07" cmsSource="components/contact/ContactMessage.tsx" href="mailto:neuvohaus@gmail.com"><SiteText id="4f5f6b8fa694" value={"neuvohaus@gmail.com"} source="components/contact/ContactMessage.tsx"/></SiteElement>
+          <SiteElement component={"a"} cmsId="ab26a2124e07" cmsSource="components/contact/ContactMessage.tsx" href={`mailto:${FOOTER_EMAIL}`}><SiteText id="4f5f6b8fa694" value={FOOTER_EMAIL} source="components/contact/ContactMessage.tsx"/></SiteElement>
         </div>
         <div className="contact-message__steps" aria-live="polite"><span><SiteText id="88ca277f5868" value={"0"} source="components/contact/ContactMessage.tsx"/>{step + 1} <SiteText id="236687d0ca63" value={" / 03"} source="components/contact/ContactMessage.tsx"/></span><p><SiteText id="8040d8a10a69" value={steps[step]} source="components/contact/ContactMessage.tsx"/></p><div aria-hidden="true">{steps.map((_, index) => <i key={index} data-complete={index <= step} />)}</div></div>
         <div className="contact-message__slider" onTouchStart={event => {

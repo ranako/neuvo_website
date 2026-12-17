@@ -33,14 +33,8 @@ export const FOOTER_HEADLINE = {
   accent: 'but unforgettable',
 } as const
 
-/**
- * The address as drawn in the footer design.
- *
- * NOTE: this is NOT the address the Recent Events ticket uses, which is
- * `neuvocommunity@gmail.com`. Two different mailboxes appear in the design and
- * only one of them can be right; this follows the footer as drawn.
- */
-export const FOOTER_EMAIL = 'neuvohaus@gmail.com'
+/** Default public contact for the studio, site metadata and enquiries. */
+export const FOOTER_EMAIL = 'hey@neuvohaus.com'
 
 /**
  * The oversized wordmark that closes the page, clipped by the footer's bottom

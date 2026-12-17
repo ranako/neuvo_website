@@ -1,7 +1,21 @@
 /* A full-screen dark closing scene: one centred inquiry, a low address and two
    corner controls over the flower canvas. */
-body .footer-reveal:has(#footer.footer-garden){margin-top:calc(var(--footer-h,0px) * -1);padding-bottom:0;background:#030303}
+body .footer-reveal:has(#footer.footer-garden){--footer-gap:0px;margin-top:calc(var(--footer-h,0px) * -1);padding-bottom:0;background:#030303}
 body .footer-reveal:has(#footer.footer-garden)>.footer-reveal-track{display:block;height:var(--footer-h,0px)}
+/* Paint only the two corner cutouts. Clipping main would also clip its fixed
+   cursors and interfere with the sections that use sticky positioning. */
+main:has(+ .footer-reveal #footer.footer-garden){position:relative}
+main:has(+ .footer-reveal #footer.footer-garden)::after{
+ --footer-join-radius:clamp(24px,4vw,64px);
+ content:'';position:absolute;inset:auto 0 -1px;height:calc(var(--footer-join-radius) + 2px);
+ z-index:30;pointer-events:none;
+ background:
+  radial-gradient(circle var(--footer-join-radius) at top right,transparent calc(100% - 1px),#030303 100%) left top,
+  radial-gradient(circle var(--footer-join-radius) at top left,transparent calc(100% - 1px),#030303 100%) right top,
+  linear-gradient(#030303,#030303) center bottom;
+ background-size:var(--footer-join-radius) 100%,var(--footer-join-radius) 100%,100% 2px;
+ background-repeat:no-repeat;
+}
 body #footer.footer-garden{
  --fg-ground:#030303;--fg-ink:#E8E8E8;--fg-muted:rgb(232 232 232 / .5);
  --fg-ease:cubic-bezier(.165,.84,.44,1);--fg-x:clamp(32px,2.7778vw,60px);--fg-y:clamp(32px,2.7778vw,60px);
@@ -17,6 +31,18 @@ body #footer.footer-garden{
 .footer-garden__scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .footer-garden__scene::after{content:'';position:absolute;inset:0;pointer-events:none;
  background:radial-gradient(ellipse 34% 16% at 50% 47%,rgb(3 3 3 / .5),transparent 75%),linear-gradient(to top,rgb(3 3 3 / .55),transparent 22%)}
+
+/* Keep the whole story above the reveal, including the section that
+   slides behind the FAQ. Only the rounded corners expose the footer early. */
+main:has(.story-faq-shell):has(+ .footer-reveal #footer.footer-garden){
+ z-index:4;background:var(--neuvo-paper);
+}
+body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden){
+ margin-top:calc(var(--story-footer-overlap,0px) * -1);
+}
+body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden)>.footer-reveal-track{
+ height:var(--story-footer-overlap,0px);
+}
 
 .footer-garden__ui{position:absolute;inset:0;z-index:1;pointer-events:none}
 .footer-garden__ui>*{pointer-events:auto}
@@ -123,6 +149,7 @@ body #footer.footer-garden{
 }
 @media(min-width:1915.2px){.footer-garden__address{bottom:106.4px}}
 @media(prefers-reduced-motion:reduce){
+ body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden){margin-top:0}
  body .footer-reveal:has(#footer.footer-garden){margin-top:0}
  body .footer-reveal:has(#footer.footer-garden)>.footer-reveal-track{display:none;height:0}
  body #footer.footer-garden{position:relative;bottom:auto}
