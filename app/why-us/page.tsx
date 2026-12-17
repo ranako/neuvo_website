@@ -1,7 +1,9 @@
-import type { Metadata } from 'next'
+import { knownPageMetadata } from '@/lib/seo'
+import { pageSearch } from '@/lib/seo-config'
+import { PageStructuredData } from '@/components/seo/StructuredData'
 import WhyUsPage from '@/components/why-us/WhyUsPage'
 import './why-us.css'
 
-export const metadata: Metadata = { title: 'Why Us', description: 'No leaks. Privacy with design. Discover the Neuvo Haus process, capabilities, work and client stories.' }
+export const generateMetadata=()=>knownPageMetadata('/why-us')
 
-export default function Page() { return <WhyUsPage /> }
+export default function Page() { return <><PageStructuredData path="/why-us" {...pageSearch['/why-us']} type="WebPage"/><WhyUsPage /></> }

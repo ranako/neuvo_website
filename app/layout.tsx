@@ -27,57 +27,6 @@ const archivo = Archivo({
   variable: '--font-grotesk',
 })
 
-const baseMetadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://neuvo.com'),
-  title: {
-    default: 'Neuvo',
-    template: '%s | Neuvo',
-  },
-  description: 'Neuvo - Premium digital experience',
-  keywords: ['Neuvo', 'digital', 'experience', 'premium'],
-  authors: [{ name: 'Neuvo' }],
-  creator: 'Neuvo',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://neuvo.com',
-    siteName: 'Neuvo',
-    title: 'Neuvo',
-    description: 'Neuvo - Premium digital experience',
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Neuvo',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Neuvo',
-    description: 'Neuvo - Premium digital experience',
-    images: ['/images/og-image.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  icons: {
-    icon: '/icons/favicon.ico',
-    shortcut: '/icons/favicon-16x16.png',
-    apple: '/icons/apple-touch-icon.png',
-  },
-  manifest: '/manifest.json',
-}
-
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FFF9F7' },
@@ -91,15 +40,23 @@ export const viewport: Viewport = {
 import { WebsiteShell } from '@/components/studio/WebsiteShell'
 import { SiteContentProvider } from '@/components/studio/SiteContent'
 import { readPublicDocument } from '@/lib/studio/store'
+import { SiteStructuredData } from '@/components/seo/StructuredData'
+import { OptionalAnalytics } from '@/components/seo/OptionalAnalytics'
+import { siteOrigin,studioDescription } from '@/lib/seo-config'
 export const dynamic='force-dynamic'
 export async function generateMetadata():Promise<Metadata>{
- const {document}=await readPublicDocument();const name=document.brand.name==='Neuvo Haus'?'Neuvo':document.brand.name
- return {...baseMetadata,title:{default:name,template:`%s | ${name}`},description:document.brand.description||baseMetadata.description,applicationName:name,creator:name,authors:[{name}],openGraph:{...baseMetadata.openGraph,siteName:name,title:name,description:document.brand.description||'Neuvo - Premium digital experience'},twitter:{...baseMetadata.twitter,title:name,description:document.brand.description||'Neuvo - Premium digital experience'}}
+ const {document}=await readPublicDocument(),name=document.brand.name
+ return {metadataBase:new URL(siteOrigin),title:{default:name,template:`%s | ${name}`},
+  description:document.brand.description||studioDescription,applicationName:name,creator:name,authors:[{name}],
+  robots:{index:true,follow:true,googleBot:{index:true,follow:true,'max-video-preview':-1,'max-image-preview':'large','max-snippet':-1}},
+  icons:{icon:[{url:document.brand.favicon||'/icons/neuvo-icon.png',type:document.brand.favicon?undefined:'image/png'}],apple:'/icons/neuvo-apple.png'},
+  manifest:'/manifest.webmanifest',
+  verification:{google:process.env.GOOGLE_SITE_VERIFICATION||undefined,...(process.env.BING_SITE_VERIFICATION?{other:{'msvalidate.01':process.env.BING_SITE_VERIFICATION}}:{})}}
 }
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
  const {document}=await readPublicDocument()
  return <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
- <head><script dangerouslySetInnerHTML={{__html:"if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}"}}/></head>
+ <head><SiteStructuredData document={document}/><OptionalAnalytics/><script dangerouslySetInnerHTML={{__html:"if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}"}}/></head>
  <body className="antialiased neuvo-studio" suppressHydrationWarning><SiteContentProvider initial={document}><WebsiteShell>{children}</WebsiteShell></SiteContentProvider></body></html>
 }

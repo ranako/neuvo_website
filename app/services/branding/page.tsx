@@ -1,10 +1,8 @@
-import type { Metadata } from 'next'
+import { knownPageMetadata } from '@/lib/seo'
+import { ServiceStructuredData } from '@/components/seo/ServiceStructuredData'
 import { ServicePage } from '@/components/services/BrandingPage'
 import './branding.css'
 import { services } from '@/components/services/service-data'
 
-export const metadata: Metadata = {
-  title: 'Branding',
-  description: 'Brand strategy, identity and guidelines by Neuvo Haus. A clear idea, expressed consistently everywhere your brand meets the world.',
-}
-export default function Page() { return <ServicePage service={services.branding} /> }
+export const generateMetadata=()=>knownPageMetadata('/services/branding')
+export default function Page() { return <><ServiceStructuredData service={services.branding}/><ServicePage service={services.branding} /></> }

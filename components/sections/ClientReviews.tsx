@@ -59,7 +59,7 @@ export function ClientReviews() {
    </div>
   </div>
   <footer className="reviews-editorial__footer">
-   <div className="reviews-editorial__pagination" aria-label="Choose a testimonial">{entries.map((entry,i)=><button key={entry.id} aria-label={`Show testimonial ${i+1}`} aria-current={i===index?'true':undefined} onClick={event=>{setInstant(event.detail===0);setIndex(i)}}><span><SiteText id="b0378ecd18ba" value={String(i+1).padStart(2,'0')} source="components/sections/ClientReviews.tsx"/></span><span className="reviews-editorial__line"/></button>)}</div>
+   <div className="reviews-editorial__pagination" aria-label="Choose a testimonial">{entries.map((entry,i)=><button key={entry.id} aria-label={`Show testimonial ${String(i+1).padStart(2,'0')}`} aria-current={i===index?'true':undefined} onClick={event=>{setInstant(event.detail===0);setIndex(i)}}><span><SiteText id="b0378ecd18ba" value={String(i+1).padStart(2,'0')} source="components/sections/ClientReviews.tsx"/></span><span className="reviews-editorial__line"/></button>)}</div>
    <div className="reviews-editorial__arrows"><button className="review-arrow" aria-label="Previous review" onClick={event=>change(-1,event.detail===0)}><ArrowLeft size={21}/></button><button className="review-arrow" aria-label="Next review" onClick={event=>change(1,event.detail===0)}><ArrowRight size={21}/></button></div>
   </footer>
  </section>

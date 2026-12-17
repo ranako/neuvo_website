@@ -1,6 +1,8 @@
+import { knownPageMetadata } from '@/lib/seo'
+import { pageSearch } from '@/lib/seo-config'
+import { PageStructuredData } from '@/components/seo/StructuredData'
 
 import { SiteText } from '@/components/studio/SiteContent'
-import type { Metadata } from 'next'
 import { StoryReveal } from '@/components/story/StoryReveal'
 import { FounderPortraits } from '@/components/story/FounderPortraits'
 import { FounderHandwriting } from '@/components/story/FounderHandwriting'
@@ -17,12 +19,11 @@ import './founder-flow.css'
 
 const storyFont=Manrope({subsets:['latin'],weight:['400','500','600'],display:'swap',variable:'--font-story'})
 
-export const metadata: Metadata = {
-  title: 'Our Story',
-}
+export const generateMetadata=()=>knownPageMetadata('/our-story')
 
 export default function OurStoryPage() {
   return (
+    <><PageStructuredData path="/our-story" {...pageSearch['/our-story']} type="AboutPage"/>
     <>
     <StoryCursor />
     <StoryFooterBoundary />
@@ -88,5 +89,6 @@ export default function OurStoryPage() {
     <div className="story-faq-shell"><StoryFaq /></div>
     </div>
     </>
+  </>
   )
 }

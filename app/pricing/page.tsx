@@ -1,17 +1,17 @@
+import { knownPageMetadata } from '@/lib/seo'
+import { pageSearch } from '@/lib/seo-config'
+import { PageStructuredData } from '@/components/seo/StructuredData'
 
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PricingPlans } from '@/components/pricing/PricingPlans'
 import './pricing.css'
 
-export const metadata: Metadata = {
-  title: 'Pricing',
-  description: 'The cost of being remembered. Your creative investment starts here with Neuvo Haus.',
-}
+export const generateMetadata=()=>knownPageMetadata('/pricing')
 
 export default function PricingPage() {
   return (
+    <><PageStructuredData path="/pricing" {...pageSearch['/pricing']} type="WebPage"/>
     <div className="pricing-page">
       <section className="pricing-hero" aria-labelledby="pricing-heading">
         <header className="pricing-hero__header">
@@ -36,5 +36,6 @@ export default function PricingPage() {
         <SiteElement component={Link} cmsId="485a7ccae1e0" cmsSource="app/pricing/page.tsx" href="/contact#schedule" className="pricing-custom__cta"><SiteText id="de7e1be4ef68" value={"Get A Custom Quote"} source="app/pricing/page.tsx"/></SiteElement>
       </section>
     </div>
+  </>
   )
 }

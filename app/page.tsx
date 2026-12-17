@@ -1,11 +1,17 @@
+import { knownPageMetadata } from '@/lib/seo'
+import { pageSearch } from '@/lib/seo-config'
+import { PageStructuredData } from '@/components/seo/StructuredData'
 import { HeroShowreel } from '@/components/sections/HeroShowreel'
 import { Works } from '@/components/sections/Works'
 import { System } from '@/components/sections/System'
 import { ClientReviews } from '@/components/sections/ClientReviews'
 import { NeuvoCursor } from '@/components/cursor/NeuvoCursor'
 
+export const generateMetadata=()=>knownPageMetadata('/')
+
 export default function Home() {
   return (
+    <><PageStructuredData path="/" {...pageSearch['/']} type="WebPage"/>
     <>
       <HeroShowreel />
 
@@ -29,5 +35,6 @@ export default function Home() {
       */}
       <NeuvoCursor />
     </>
+  </>
   )
 }

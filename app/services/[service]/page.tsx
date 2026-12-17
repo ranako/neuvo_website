@@ -1,3 +1,5 @@
+import { knownPageMetadata } from '@/lib/seo'
+import { ServiceStructuredData } from '@/components/seo/ServiceStructuredData'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ServicePage } from '@/components/services/BrandingPage'
@@ -13,10 +15,10 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = getService((await params).service)
-  return data ? { title: data.title, description: data.intro } : { title: 'Service not found' }
+  return data ? knownPageMetadata(`/services/${data.slug}`) : { title: 'Service not found', robots:{index:false,follow:false} }
 }
 export default async function Page({ params }: Props) {
   const data = getService((await params).service)
   if (!data) notFound()
-  return <ServicePage key={data.slug} service={data} />
+  return <><ServiceStructuredData service={data}/><ServicePage key={data.slug} service={data} /></>
 }

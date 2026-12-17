@@ -1,6 +1,8 @@
+import { knownPageMetadata } from '@/lib/seo'
+import { pageSearch } from '@/lib/seo-config'
+import { PageStructuredData } from '@/components/seo/StructuredData'
 
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
@@ -11,13 +13,11 @@ import './contact.css'
 import { ContactHeroMark, ContactPageMotion } from '@/components/contact/ContactPageMotion'
 import './contact-redesign.css'
 
-export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Start a conversation with Neuvo Haus about your next project.',
-}
+export const generateMetadata=()=>knownPageMetadata('/contact')
 
 export default function ContactPage() {
   return (
+    <><PageStructuredData path="/contact" {...pageSearch['/contact']} type="ContactPage"/>
     <ContactPageMotion>
     <div className="contact-page contact-page--renewed">
       <section className="contact-hero" aria-labelledby="contact-heading">
@@ -52,5 +52,6 @@ export default function ContactPage() {
       </div>
     </div>
     </ContactPageMotion>
+  </>
   )
 }
