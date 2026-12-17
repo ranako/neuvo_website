@@ -22,8 +22,11 @@ export function SelectedWorkShowcase(){
    const section=root.current!,panels=Array.from(section.querySelectorAll<HTMLElement>('.featured-project'))
    section.dataset.enhanced='true'
    let tween:gsap.core.Tween|undefined,moving=false,gestureUntil=0
+   let settleTimer:ReturnType<typeof setTimeout>|undefined
+   const unlock=()=>{moving=false;window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:false}))}
    const draw=(progress:number)=>{
-    const position=progress*(projects.length-1),index=Math.round(position)
+    const raw=progress*(projects.length-1),nearest=Math.round(raw)
+    const position=Math.abs(raw-nearest)<.002?nearest:raw,index=Math.round(position)
     if(index!==current.current){current.current=index;setActive(index)}
     panels.forEach((panel,i)=>{
      const reveal=i===0?1:gsap.utils.clamp(0,1,position-(i-1))
@@ -37,9 +40,10 @@ export function SelectedWorkShowcase(){
    }
    const bounds=()=>({top:scrollY+section.getBoundingClientRect().top,distance:section.offsetHeight-innerHeight})
    const go=(index:number,instant=false)=>{
-    tween?.kill();const {top,distance}=bounds();moving=true
+    clearTimeout(settleTimer);tween?.kill();const {top,distance}=bounds();moving=true
+    const target=gsap.utils.clamp(0,projects.length-1,index)/(projects.length-1)
     window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:true}))
-    tween=gsap.to(window,{scrollTo:{y:top+distance*gsap.utils.clamp(0,projects.length-1,index)/(projects.length-1),autoKill:false},duration:instant?0:.64,ease:'power3.inOut',onComplete:()=>{moving=false;window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:false}))}})
+    tween=gsap.to(window,{scrollTo:{y:top+distance*target,autoKill:false},duration:instant?0:.64,ease:'power3.inOut',onUpdate:()=>draw(distance>0?(scrollY-top)/distance:target),onComplete:()=>{draw(target);unlock()},onInterrupt:unlock})
    }
    navigate.current=go
    draw(0)
@@ -53,8 +57,21 @@ export function SelectedWorkShowcase(){
     event.preventDefault();event.stopImmediatePropagation();gestureUntil=now+200
     if(!moving&&!continuing)go(current.current+direction)
    }
+   // Native scrollbar, keyboard and incoming Lenis momentum can stop between projects.
+   // Let the gesture finish, then complete the same transition to its nearest project.
+   const settle=()=>{
+    clearTimeout(settleTimer)
+    if(moving)return
+    settleTimer=setTimeout(()=>{
+     const {top,distance}=bounds()
+     if(moving||distance<=0||scrollY<top||scrollY>top+distance)return
+     const position=(scrollY-top)/distance*(projects.length-1)
+     if(Math.abs(position-Math.round(position))>.002)go(Math.round(position))
+    },180)
+   }
+   window.addEventListener('scroll',settle,{passive:true})
    window.addEventListener('wheel',wheel,{passive:false,capture:true})
-   return()=>{delete section.dataset.enhanced;window.removeEventListener('wheel',wheel,true);tween?.kill();navigate.current=()=>{};panels.forEach(panel=>{panel.inert=false;panel.style.removeProperty('pointer-events')});if(moving)window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:false}))}
+   return()=>{clearTimeout(settleTimer);delete section.dataset.enhanced;window.removeEventListener('scroll',settle);window.removeEventListener('wheel',wheel,true);tween?.kill();navigate.current=()=>{};panels.forEach(panel=>{panel.inert=false;panel.style.removeProperty('pointer-events')});if(moving)window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:false}))}
   },root)
   let alive=true
   document.fonts.ready.then(()=>{if(alive)ScrollTrigger.refresh()})
