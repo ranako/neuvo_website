@@ -1,12 +1,33 @@
 # Footer experience
 
+## Dark revision, 17 December 2026
+
+Requested change: match the immersive-g.com footer, which is dark, remove text and add hover animation. The reference footer could not be captured as an image; its headless WebGL scroll did not reach the footer in time. The layout values therefore come from the reference's own stylesheet, read in the browser. The flower model needed no shader change: its baked lighting and grade already read as pale blossoms on black.
+
+| Area | Reference (from its CSS) | Neuvo now |
+| --- | --- | --- |
+| Ground and text | #030303, #E8E8E8 | Same |
+| Inquiry | Serif email button, 3.06vw (24px from 785px down), centred at 46.75%, hover opacity .6 over .5s, click copies | Same, in a Times stack (the reference face is theirs); hover also draws an underline, and the footer cursor becomes a "Click to copy" disc |
+| Address | 14px, 50% opacity, centred, 5.56vw from the bottom (100px at 768px and below) | Same position; studio, location and the Terms and Privacy links |
+| Corners | Newsletter bottom left, socials bottom right, 40px in (32px at 1024px), 14px, hover opacity .6 | Same positions and size; hover rolls the label |
+| Newsletter | Centred underline input, Ok, Close at top centre, "Invalid email format" | Same, but Close replaces the Newsletter label in the corner, because the site's navigation pill sits at top centre |
+
+Removed: logo, footer navigation, closing headline, copyright line, arrow icons, the separate copy button, the ivory relief and the light veils. Kept: Terms and Privacy, because the footer is the only in-site link to them. `lib/footer.ts` keeps its exports, which SEO, `llms.txt` and the FAQ still use.
+
+Footer cursor (added on request): on fine pointers with motion allowed, an 8px dot trails the pointer and a ring follows more loosely. The ring opens to 44px over links and buttons and becomes a dark 97px disc labelled "Click to copy", then "Copied", over the email. Press squeezes it to 82%; a click sends out a ripple (Web Animations API, 520ms). Only transform and opacity animate. The native cursor returns over the newsletter input, outside the footer, on touch screens and under reduced motion. Page cursors from other sections stay hidden inside the footer.
+
+Email copy uses the rendered address, so a Studio edit is the address copied. If the clipboard is refused, the footer says so and opens a mail draft instead. Newsletter subscriptions remain unavailable and nothing is sent.
+
+The sections below describe the earlier ivory version and its checks. Their structure notes are superseded where they mention the heading, navigation, relief or copy button.
+
+
 ## Floral scene
 
 The owner supplied and authorized the two original files in `public/models/footer/`. The renderer loads them as the footer approaches the viewport. Draco decoding uses the local WebAssembly decoder and wrapper from Three.js under `public/draco/`. No environment variable is required.
 
 The GLB contains a perspective camera, 15 baked flower meshes, one non-rendering proxy and 24 WebP textures. The shader reads the second UV set and selects the light and alpha channels stored in the material metadata. The Photoshop LUT is applied to the flowers alone. A uniform index header accounts for rounding of the original 10-bit grid positions. The files on disk remain unchanged.
 
-The model has no embedded animation clips. Wind, pointer displacement, easing and the camera crop are reconstructions. Portrait framing rotates the camera clockwise relative to the image. The ivory background, soft contrast behind the controls, existing heading, navigation and Neuvo typography distinguish the footer from the reference. The original relief remains visible during loading and on failure. Reduced motion renders a still pose. Offscreen rendering pauses.
+The model has no embedded animation clips. Wind, pointer displacement, easing and the camera crop are reconstructions. Portrait framing rotates the camera clockwise relative to the image. Since the dark revision, a plain #030303 ground is shown during loading and on failure; the ivory relief image is no longer mounted. Reduced motion renders a still pose. Offscreen rendering pauses.
 
 Run `node scripts/test-footer-model.cjs` with Playwright installed or supply `STUDIO_PLAYWRIGHT_MODULE` and `STUDIO_BROWSER_EXECUTABLE`. Set `FOOTER_BASE` to a running Neuvo URL to include the homepage integration checks. Local screenshots go to `.studio/flowers/`.
 

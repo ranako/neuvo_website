@@ -1,58 +1,38 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, Check, Copy, X } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SiteElement, SiteText } from '@/components/studio/SiteContent'
-import { FOOTER_EMAIL, FOOTER_GROUPS, FOOTER_HEADLINE, FOOTER_META, FOOTER_SOCIALS } from '@/lib/footer'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { FOOTER_EMAIL, FOOTER_META, FOOTER_SOCIALS } from '@/lib/footer'
 import './footer-garden.css'
 
 const SOURCE = 'components/layout/Footer.tsx'
 const model = '/models/footer/footer_compressed.glb'
-const ease = [0.22, 1, 0.36, 1] as const
 
-// Own the line animation with its DOM node so closing Newsletter creates fresh
-// reversible triggers, rather than leaving a timeline attached to removed text.
-function ClosingLine({ children, order }: { children: ReactNode; order: number }) {
-  const line = useRef<HTMLSpanElement>(null)
-  const pathname = usePathname()
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger)
-    const node = line.current
-    const trigger = node?.closest('footer')?.parentElement
-    if (!node || !trigger) return
-    const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(node, { yPercent: 110 }, {
-        yPercent: 0, delay: order * .08, duration: 1.1, ease: 'power3.out',
-        scrollTrigger: { trigger, start: 'bottom bottom+=45%', toggleActions: 'play none none reverse' },
-      })
-    }, node)
-    return () => media.revert()
-  }, [order, pathname])
-  return <span className="footer-garden__line"><span ref={line} data-footer-line="">{children}</span></span>
+// Hover rolls the label up and brings an identical copy in from below. The copy
+// is a text-shadow, so a label edited in Studio rolls into itself with no
+// duplicated markup for screen readers.
+function Roll({ children }: { children: ReactNode }) {
+  return <span className="footer-garden__roll"><span>{children}</span></span>
 }
 
 export function Footer() {
   const root = useRef<HTMLElement>(null)
   const scene = useRef<HTMLDivElement>(null)
-  const content = useRef<HTMLDivElement>(null)
-  const cursor = useRef<HTMLSpanElement>(null)
+  const ui = useRef<HTMLDivElement>(null)
+  const cursor = useRef<HTMLDivElement>(null)
+  const emailText = useRef<HTMLSpanElement>(null)
   const newsletterButton = useRef<HTMLButtonElement>(null)
   const emailField = useRef<HTMLInputElement>(null)
-  const emailLink = useRef<HTMLAnchorElement>(null)
+  const restoreFocus = useRef(false)
   const [newsletter, setNewsletter] = useState(false)
   const [feedback, setFeedback] = useState('')
   const [invalid, setInvalid] = useState(false)
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const copyTimer = useRef<ReturnType<typeof setTimeout>>()
-  const reduced = useReducedMotion()
   const pathname = usePathname()
 
   useEffect(() => {
@@ -89,18 +69,43 @@ export function Footer() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
     const footer = root.current
-    if (!footer || !scene.current || !content.current) return
+    // Use the wrapper: the sticky footer's own rectangle stops moving.
+    const trigger = footer?.parentElement
+    if (!footer || !trigger || !scene.current || !ui.current) return
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      // Use the wrapper: the sticky child's rectangle stops moving.
-      const trigger = footer.parentElement!
       gsap.fromTo(scene.current, { yPercent: -7, scale: 1.08 }, {
         yPercent: 0, scale: 1, ease: 'none',
         scrollTrigger: { trigger, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
       })
-      gsap.fromTo(content.current, { y: 55 }, {
+      gsap.fromTo(ui.current, { y: 55 }, {
         y: 0, ease: 'none', scrollTrigger: { trigger, start: 'top bottom', end: 'bottom bottom', scrub: true },
       })
+      // CSS staggers the email, address and corner links in and back out.
+      // Content is only hidden once this runs, so it never depends on script.
+      const reveal = ScrollTrigger.create({
+        trigger, start: 'bottom bottom+=35%',
+        onToggle: self => { footer.dataset.reveal = self.isActive ? 'in' : 'armed' },
+      })
+      footer.dataset.reveal = reveal.isActive ? 'in' : 'armed'
+      // Pages keep growing after mount (images, fonts, client navigation).
+      // Re-measure when the document height changes so the triggers, and the
+      // hidden-until-revealed content, never wait on stale positions.
+      let height = document.documentElement.scrollHeight
+      let frame = 0
+      const watch = new ResizeObserver(() => {
+        const next = document.documentElement.scrollHeight
+        if (next === height) return
+        height = next
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(() => ScrollTrigger.refresh())
+      })
+      watch.observe(document.body)
+      return () => {
+        watch.disconnect()
+        cancelAnimationFrame(frame)
+        delete footer.dataset.reveal
+      }
     }, footer)
     return () => media.revert()
   }, [pathname])
@@ -108,137 +113,226 @@ export function Footer() {
   useEffect(() => {
     setNewsletter(false)
     setFeedback('')
+    setInvalid(false)
     setCopyState('idle')
     return () => clearTimeout(copyTimer.current)
   }, [pathname])
 
-  // Event-driven pointer work: no animation loop or React scroll updates.
+  useEffect(() => {
+    if (newsletter) emailField.current?.focus({ preventScroll: true })
+    else if (restoreFocus.current) newsletterButton.current?.focus({ preventScroll: true })
+    restoreFocus.current = false
+  }, [newsletter])
+
+  // Footer cursor: a dot that trails the pointer, a ring that opens over links,
+  // a "Click to copy" disc over the email, a press squeeze and a click ripple.
+  // Fine pointers with motion allowed only; elsewhere the native cursor stays.
+  // Page cursors from other sections are hidden while inside the footer.
   useEffect(() => {
     const footer = root.current
-    const pointer = cursor.current
-    if (!footer || !pointer) return
-    const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-    const hide = () => { footer.dataset.pointer = 'false'; pointer.dataset.visible = 'false' }
-    const move = (event: PointerEvent) => {
-      if (!media.matches || event.pointerType !== 'mouse') return hide()
-      const box = footer.getBoundingClientRect()
-      const target = event.target as Element
-      const input = Boolean(target.closest('input'))
-      footer.dataset.pointer = input ? 'false' : 'true'
-      pointer.dataset.visible = input ? 'false' : 'true'
-      pointer.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`
-      pointer.dataset.action = target.closest('a,button') ? 'true' : 'false'
-      footer.style.setProperty('--garden-x', `${(event.clientX - box.left) / box.width * 100}%`)
-      footer.style.setProperty('--garden-y', `${(event.clientY - box.top) / box.height * 100}%`)
-      scene.current?.style.setProperty('--depth-x', `${((event.clientX - box.left) / box.width - .5) * 12}px`)
-      scene.current?.style.setProperty('--depth-y', `${((event.clientY - box.top) / box.height - .5) * 8}px`)
+    const node = cursor.current
+    const dot = node?.querySelector<HTMLElement>('.footer-cursor__dot-pos')
+    const ring = node?.querySelector<HTMLElement>('.footer-cursor__ring-pos')
+    if (!footer || !node || !dot || !ring) return
+    const fine = matchMedia('(hover: hover) and (pointer: fine)')
+    const calm = matchMedia('(prefers-reduced-motion: reduce)')
+    const target = { x: 0, y: 0 }, dotAt = { x: 0, y: 0 }, ringAt = { x: 0, y: 0 }
+    let frame = 0, last = 0, shown = false
+
+    const place = (el: HTMLElement, at: { x: number, y: number }) => { el.style.transform = `translate3d(${at.x}px,${at.y}px,0)` }
+    const tick = (now: number) => {
+      const dt = Math.min(.05, last ? (now - last) / 1000 : .016)
+      last = now
+      // Frame-rate independent smoothing: the dot is tight, the ring trails.
+      const d = 1 - Math.exp(-dt * 38), r = 1 - Math.exp(-dt * 15)
+      dotAt.x += (target.x - dotAt.x) * d; dotAt.y += (target.y - dotAt.y) * d
+      ringAt.x += (target.x - ringAt.x) * r; ringAt.y += (target.y - ringAt.y) * r
+      place(dot, dotAt); place(ring, ringAt)
+      const settled = Math.abs(target.x - ringAt.x) + Math.abs(target.y - ringAt.y) < .1
+      frame = settled ? 0 : requestAnimationFrame(tick)
     }
-    const down = () => { pointer.dataset.pressed = 'true' }
-    const up = () => { pointer.dataset.pressed = 'false' }
+    const run = () => { if (!frame) { last = 0; frame = requestAnimationFrame(tick) } }
+    const modeAt = (hit: Element | null) =>
+      !hit ? 'default' : hit.closest('input') ? 'text' : hit.closest('.footer-garden__email') ? 'copy' : hit.closest('a,button') ? 'link' : 'default'
+    const hide = () => {
+      footer.dataset.pointer = 'false'
+      footer.dataset.cursor = 'off'
+      node.dataset.visible = 'false'
+      node.dataset.pressed = 'false'
+      shown = false
+    }
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !fine.matches) return hide()
+      footer.dataset.pointer = 'true'
+      if (calm.matches) { footer.dataset.cursor = 'off'; node.dataset.visible = 'false'; return }
+      target.x = event.clientX; target.y = event.clientY
+      if (!shown) {
+        // Appear where the pointer is, not fly in from the corner.
+        Object.assign(dotAt, target); Object.assign(ringAt, target)
+        place(dot, dotAt); place(ring, ringAt)
+        shown = true
+      }
+      footer.dataset.cursor = 'on'
+      node.dataset.visible = 'true'
+      node.dataset.mode = modeAt(event.target as Element)
+      run()
+    }
+    // Scrolling moves the footer under a still pointer: re-read what is beneath.
+    const rescan = () => {
+      if (!shown) return
+      const hit = document.elementFromPoint(target.x, target.y)
+      if (!hit?.closest('#footer')) return hide()
+      node.dataset.mode = modeAt(hit)
+    }
+    const down = (event: PointerEvent) => { if (shown && event.button === 0) node.dataset.pressed = 'true' }
+    const up = () => { node.dataset.pressed = 'false' }
+    const ripple = (event: MouseEvent) => {
+      if (!shown || calm.matches) return
+      const wave = document.createElement('span')
+      wave.className = 'footer-cursor__ripple'
+      node.append(wave)
+      const at = `translate3d(${event.clientX}px,${event.clientY}px,0)`
+      wave.animate(
+        [{ transform: `${at} scale(.4)`, opacity: .55 }, { transform: `${at} scale(2.4)`, opacity: 0 }],
+        { duration: 520, easing: 'cubic-bezier(.165,.84,.44,1)' },
+      ).finished.then(() => wave.remove(), () => wave.remove())
+    }
+    const media = () => { if (!fine.matches || calm.matches) hide() }
+
     footer.addEventListener('pointermove', move)
     footer.addEventListener('pointerleave', hide)
     footer.addEventListener('pointerdown', down)
+    footer.addEventListener('click', ripple)
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', hide)
     window.addEventListener('blur', hide)
-    window.addEventListener('keydown', hide)
-    window.addEventListener('scroll', hide, { passive: true })
-    media.addEventListener('change', hide)
+    window.addEventListener('scroll', rescan, { passive: true })
+    fine.addEventListener('change', media)
+    calm.addEventListener('change', media)
     return () => {
+      cancelAnimationFrame(frame)
       footer.removeEventListener('pointermove', move)
       footer.removeEventListener('pointerleave', hide)
       footer.removeEventListener('pointerdown', down)
+      footer.removeEventListener('click', ripple)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', hide)
       window.removeEventListener('blur', hide)
-      window.removeEventListener('keydown', hide)
-      window.removeEventListener('scroll', hide)
-      media.removeEventListener('change', hide)
+      window.removeEventListener('scroll', rescan)
+      fine.removeEventListener('change', media)
+      calm.removeEventListener('change', media)
     }
   }, [])
 
+  const openNewsletter = () => {
+    setNewsletter(true)
+    setFeedback('')
+    setInvalid(false)
+  }
   const closeNewsletter = () => {
+    restoreFocus.current = true
     setNewsletter(false)
     setFeedback('')
     setInvalid(false)
-    newsletterButton.current?.focus({ preventScroll: true })
+    if (emailField.current) emailField.current.value = ''
   }
   const submitNewsletter = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const valid = Boolean(emailField.current?.value.trim() && emailField.current?.validity.valid)
+    const field = emailField.current
+    const valid = Boolean(field?.value.trim() && field.validity.valid)
     setInvalid(!valid)
-    setFeedback(valid ? 'Subscriptions aren’t open yet. Please email us to stay in touch.' : 'Enter a valid email address, such as you@company.com.')
-    if (!valid) emailField.current?.focus()
-    // No request, fabricated loading delay or success: no provider is configured.
+    // No provider is configured: no request, fake delay or fake success.
+    setFeedback(valid ? 'Subscriptions aren’t open yet. Email us to stay in touch.' : 'Invalid email format')
+    if (!valid) field?.focus()
   }
   const copyEmail = async () => {
-    const href = emailLink.current?.getAttribute('href') || `mailto:${FOOTER_EMAIL}`
+    // Copy what is shown, so an address edited in Studio is the one copied.
+    const address = emailText.current?.textContent?.trim() || FOOTER_EMAIL
+    clearTimeout(copyTimer.current)
     try {
-      const address = decodeURIComponent(href.replace(/^mailto:/i, '').split('?')[0])
       await navigator.clipboard.writeText(address)
       setCopyState('copied')
     }
-    catch { setCopyState('failed') }
-    clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setCopyState('idle'), 3500)
+    catch {
+      setCopyState('failed')
+      window.location.href = `mailto:${address}`
+    }
+    copyTimer.current = setTimeout(() => setCopyState('idle'), 2600)
   }
 
-  return <footer ref={root} id="footer" className="footer-garden font-grotesk" aria-label="Neuvo Haus footer"
+  // Hidden states fade out, then become visibility:hidden in CSS, which also
+  // removes them from the accessibility tree and the tab order.
+  const hidden = (state: boolean) => ({ 'data-hidden': state ? 'true' : 'false' })
+
+  return <footer ref={root} id="footer" className="footer-garden" aria-label="Neuvo Haus footer"
+    data-newsletter={newsletter ? 'open' : 'closed'}
     onKeyDown={event => { if (event.key === 'Escape' && newsletter) closeNewsletter() }}>
-    <div ref={scene} className="footer-garden__scene" aria-hidden="true">
-      <SiteElement component="img" cmsId="footer-garden-relief" cmsSource={SOURCE}
-        src="/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png" alt="" loading="lazy" decoding="async" width={1672} height={941}/>
-    </div>
-    <div className="footer-garden__light" aria-hidden="true" />
-    <div className="footer-garden__top">
-      <SiteElement component={Link} cmsId="2e7c20c197e9" cmsSource={SOURCE} href="/" aria-label="Neuvo — home" className="footer-garden__brand">
-        <SiteElement component={Image} cmsId="6f0a6d94b48a" cmsSource={SOURCE} src="/images/hero/neuvo-logo.svg" alt="Neuvo" width={140} height={41}/>
-      </SiteElement>
-      <nav aria-label="Footer" className="footer-garden__nav">
-        {FOOTER_GROUPS.flatMap(group => group.links).filter(link => link.href !== '/blog').map(link =>
-          <SiteElement key={link.href} component={Link} cmsId="dcd117d72905" cmsSource={SOURCE} href={link.href}
-            aria-current={pathname === link.href ? 'page' : undefined} className="footer-garden__link">
-            <SiteText id="9a825b990aa5" value={link.label} source={SOURCE}/>
+    <div ref={scene} className="footer-garden__scene" aria-hidden="true" />
+
+    <div ref={ui} className="footer-garden__ui">
+      <div className="footer-garden__email-slot" data-step="0">
+        <div className="footer-garden__swap" {...hidden(newsletter)}>
+          <button type="button" className="footer-garden__email" onClick={copyEmail} tabIndex={newsletter ? -1 : undefined}>
+            <span className="sr-only">Copy email address </span>
+            <span ref={emailText}><SiteText id="f922931878dd" value={FOOTER_EMAIL} source={SOURCE}/></span>
+          </button>
+          <p role="status" className="footer-garden__copy-status">
+            {copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Couldn’t copy. Opening your mail app instead.' : ''}
+          </p>
+        </div>
+      </div>
+
+      <form id="footer-newsletter" className="footer-garden__newsletter footer-garden__swap" onSubmit={submitNewsletter} noValidate aria-label="Newsletter" {...hidden(!newsletter)}>
+        <label htmlFor="footer-news-email" className="sr-only">Email address</label>
+        <div className="footer-garden__field">
+          <SiteElement component="input" cmsId="footer-news-email" cmsSource={SOURCE} ref={emailField} id="footer-news-email"
+            name="email" type="email" required autoComplete="email" placeholder="Your email" tabIndex={newsletter ? undefined : -1}
+            aria-invalid={invalid} aria-describedby="footer-news-feedback" onChange={() => { setInvalid(false); setFeedback('') }}/>
+          <button type="submit" className="footer-garden__link footer-garden__ok" tabIndex={newsletter ? undefined : -1}>
+            <Roll><SiteText id="footer-news-submit" value="Ok" source={SOURCE}/></Roll>
+          </button>
+          <span className="footer-garden__underline" aria-hidden="true" />
+        </div>
+        <p id="footer-news-feedback" className="footer-garden__feedback" role="status">{feedback}</p>
+      </form>
+
+      <div className="footer-garden__address">
+        <span className="footer-garden__address-line" data-step="1"><SiteText id="footer-studio-name" value="Neuvo Haus" source={SOURCE}/></span>
+        <span className="footer-garden__address-line" data-step="2"><SiteText id="9dd1f95a9477" value={FOOTER_META.location} source={SOURCE}/></span>
+        <nav aria-label="Legal" className="footer-garden__address-line footer-garden__legal" data-step="3">
+          {FOOTER_META.legal.map(link => <SiteElement key={link.href} component={Link} cmsId="dcd117d72905" cmsSource={SOURCE} href={link.href} className="footer-garden__link">
+            <Roll><SiteText id="9a825b990aa5" value={link.label} source={SOURCE}/></Roll>
           </SiteElement>)}
-      </nav>
+        </nav>
+      </div>
+
+      {/* One corner toggle: the reference's top-centre Close would sit under
+          the site's navigation pill. */}
+      <div className="footer-garden__news-slot" data-step="4">
+        <button ref={newsletterButton} type="button" className="footer-garden__link footer-garden__toggle" aria-expanded={newsletter}
+          aria-controls="footer-newsletter" onClick={newsletter ? closeNewsletter : openNewsletter}>
+          <span className="footer-garden__swap" {...hidden(newsletter)}><Roll><SiteText id="footer-news-trigger" value="Newsletter" source={SOURCE}/></Roll></span>
+          <span className="footer-garden__swap" {...hidden(!newsletter)}><Roll><SiteText id="footer-news-close" value="Close" source={SOURCE}/></Roll></span>
+        </button>
+      </div>
+
+      <ul className="footer-garden__socials" data-step="4" aria-label="Social media">
+        {FOOTER_SOCIALS.map(social => <li key={social.href}>
+          <SiteElement component="a" cmsId="31e804f24017" cmsInstance={social.label} cmsSource={SOURCE} href={social.href}
+            target="_blank" rel="noopener noreferrer" className="footer-garden__link">
+            <Roll><SiteText id="footer-social-label" value={social.label} source={SOURCE}/></Roll>
+          </SiteElement>
+        </li>)}
+      </ul>
     </div>
 
-    <div ref={content} className="footer-garden__center">
-      <AnimatePresence initial={false} mode="wait" onExitComplete={() => { if (newsletter) requestAnimationFrame(() => emailField.current?.focus({ preventScroll: true })) }}>
-        {newsletter ? <motion.div key="newsletter" className="footer-garden__newsletter" initial={{opacity: 0, y: reduced ? 0 : 16}} animate={{opacity: 1, y: 0}} exit={{opacity: 0, y: reduced ? 0 : -12}} transition={{duration: reduced ? 0 : .32, ease}}>
-          <button className="footer-garden__close footer-garden__link" type="button" onClick={closeNewsletter}><SiteText id="footer-news-close" value="Close" source={SOURCE}/><X size={16} aria-hidden="true"/></button>
-          <h3 id="footer-newsletter-heading"><SiteText id="footer-news-title" value="A little more Neuvo." source={SOURCE}/></h3>
-          <p id="footer-news-availability"><SiteText id="footer-news-unavailable" value="Studio updates. Subscriptions aren’t open yet." source={SOURCE}/></p>
-          <form onSubmit={submitNewsletter} noValidate aria-labelledby="footer-newsletter-heading">
-            <label htmlFor="footer-news-email" className="sr-only">Email address</label>
-            <div className="footer-garden__field">
-              <SiteElement component="input" cmsId="footer-news-email" cmsSource={SOURCE} ref={emailField} id="footer-news-email" name="email" type="email" required autoFocus autoComplete="email" placeholder="Your email address" aria-invalid={invalid} aria-describedby="footer-news-availability footer-news-feedback" onChange={() => {setInvalid(false); setFeedback('')}}/>
-              <button type="submit" className="footer-garden__link"><SiteText id="footer-news-submit" value="Subscribe" source={SOURCE}/><ArrowUpRight size={19} aria-hidden="true"/></button>
-            </div>
-            <p id="footer-news-feedback" className="footer-garden__feedback" role="status">{feedback}</p>
-          </form>
-          <SiteElement component="a" cmsId="footer-news-contact" cmsSource={SOURCE} href={`mailto:${FOOTER_EMAIL}`} className="footer-garden__link"><SiteText id="footer-news-contact-label" value="Email the studio" source={SOURCE}/><ArrowUpRight size={16} aria-hidden="true"/></SiteElement>
-        </motion.div> : <motion.div key="invitation" className="footer-garden__invitation" initial={false} animate={{opacity: 1, y: 0}} exit={{opacity: 0, y: reduced ? 0 : -16}} transition={{duration: reduced ? 0 : .32, ease}}>
-          <h2 id="footer-heading">
-            <ClosingLine order={0}><SiteText id="7aa7a2c03f00" value={FOOTER_HEADLINE.lead} source={SOURCE}/></ClosingLine>
-            <ClosingLine order={1}><SiteText id="5f6654023c07" value={FOOTER_HEADLINE.accent} source={SOURCE}/></ClosingLine>
-          </h2>
-          <div className="footer-garden__contact">
-            <SiteElement component="a" ref={emailLink} cmsId="3224b0368490" cmsSource={SOURCE} href={`mailto:${FOOTER_EMAIL}`} className="footer-garden__email footer-garden__link"><SiteText id="f922931878dd" value={FOOTER_EMAIL} source={SOURCE}/><ArrowUpRight aria-hidden="true"/></SiteElement>
-            <button type="button" className="footer-garden__copy" onClick={copyEmail} aria-label="Copy studio email address">{copyState === 'copied' ? <Check size={18}/> : <Copy size={18}/>}</button>
-          </div>
-          <p role="status" className="footer-garden__copy-feedback">{copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Couldn’t copy. Select the email address to copy it manually.' : ''}</p>
-        </motion.div>}
-      </AnimatePresence>
+    <div ref={cursor} className="footer-cursor" aria-hidden="true" data-visible="false" data-mode="default" data-pressed="false" data-state={copyState}>
+      <span className="footer-cursor__ring-pos">
+        <span className="footer-cursor__ring" />
+        <span className="footer-cursor__label">{copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Couldn’t copy' : 'Click to copy'}</span>
+      </span>
+      <span className="footer-cursor__dot-pos"><span className="footer-cursor__dot" /></span>
     </div>
-
-    <div className="footer-garden__bottom">
-      <button ref={newsletterButton} type="button" className="footer-garden__link footer-garden__news-trigger" aria-expanded={newsletter} onClick={() => {setNewsletter(true); setFeedback('')}}><SiteText id="footer-news-trigger" value="Newsletter" source={SOURCE}/><ArrowUpRight size={16} aria-hidden="true"/></button>
-      <div className="footer-garden__location"><SiteText id="footer-studio-name" value="Neuvo Haus" source={SOURCE}/><br/><SiteText id="9dd1f95a9477" value={FOOTER_META.location} source={SOURCE}/></div>
-      <ul className="footer-garden__socials" aria-label="Social media">{FOOTER_SOCIALS.map(social => <li key={social.href}><SiteElement component="a" cmsId="31e804f24017" cmsInstance={social.label} cmsSource={SOURCE} href={social.href} target="_blank" rel="noopener noreferrer" className="footer-garden__link"><SiteText id="footer-social-label" value={social.label} source={SOURCE}/><ArrowUpRight size={14} aria-hidden="true"/></SiteElement></li>)}</ul>
-    </div>
-    <div className="footer-garden__legal"><p><SiteText id="b6aba2e38c2d" value={FOOTER_META.copyright} source={SOURCE}/></p><nav aria-label="Legal">{FOOTER_META.legal.map(link => <SiteElement key={link.href} component={Link} cmsId="dcd117d72905" cmsSource={SOURCE} href={link.href} className="footer-garden__link"><SiteText id="9a825b990aa5" value={link.label} source={SOURCE}/></SiteElement>)}</nav></div>
-    <span ref={cursor} className="footer-garden__cursor" aria-hidden="true" data-visible="false"><span><ArrowUpRight size={19}/></span></span>
   </footer>
 }
 

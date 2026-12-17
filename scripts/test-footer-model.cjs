@@ -17,10 +17,10 @@ async function test() {
     await page.route('**/*', route => {
       const path = new URL(route.request().url()).pathname
       if (path === '/') return route.fulfill({contentType:'text/html',body:`
-        <style>body{margin:0}footer{position:relative;height:100vh;background:ivory}
+        <style>body{margin:0}footer{position:relative;height:100vh;background:#030303}
         ${fs.readFileSync('components/layout/footer-garden.css','utf8')}</style>
         <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/":"/three/"}}</script>
-        <footer style="isolation:isolate"><div class="footer-garden__scene"><img alt=""></div></footer>`})
+        <footer style="isolation:isolate"><div class="footer-garden__scene"></div></footer>`})
       if (path === '/model.js') return route.fulfill({contentType:'text/javascript',body:code})
       if (/^\/(models\/footer|draco)\//.test(path)) return route.fulfill({path:'public'+path})
       if (path.startsWith('/three/')) return route.fulfill({path:'node_modules'+path,contentType:'text/javascript'})
@@ -38,7 +38,7 @@ async function test() {
       await page.setViewportSize({width,height})
       await page.waitForFunction(()=>document.querySelector('canvas').width===innerWidth && document.querySelector('canvas').height===innerHeight)
       await page.screenshot({path:'.studio/flowers/'+width+'.png'})
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth && getComputedStyle(document.querySelector('img')).visibility==='hidden'),true)
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true)
     }
     const capture = () => page.screenshot()
     const before = await capture()
@@ -55,7 +55,7 @@ async function test() {
     await page.evaluate(()=>{ctrl.abort();window.ctrl=new AbortController()})
     await assert.rejects(page.evaluate(()=>window.mount('/missing.glb')),/404/)
     assert.equal(await page.locator('canvas').count(),0)
-    assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('img')).visibility),'visible')
+    assert.equal(await page.evaluate(()=>document.querySelector('.footer-garden__scene').hasAttribute('data-rendered')),false)
     assert.deepEqual(errors,[])
     console.log('Passed six sizes, pointer response, reduced motion, teardown and 404 fallback')
     if (process.env.FOOTER_BASE) {

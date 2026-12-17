@@ -1,124 +1,130 @@
-/* A full-screen closing scene, painted entirely with editable brand tokens. */
-body .footer-reveal:has(#footer.footer-garden){margin-top:calc(var(--footer-h,0px) * -1);padding-bottom:0;background:var(--neuvo-paper)}
+/* A full-screen dark closing scene: one centred inquiry, a low address and two
+   corner controls over the flower canvas. */
+body .footer-reveal:has(#footer.footer-garden){margin-top:calc(var(--footer-h,0px) * -1);padding-bottom:0;background:#030303}
 body .footer-reveal:has(#footer.footer-garden)>.footer-reveal-track{display:block;height:var(--footer-h,0px)}
-body #footer.footer-garden{position:sticky;bottom:min(0px,calc(100svh - var(--footer-h,0px)));isolation:isolate;min-height:100svh;margin:0;border-radius:0;background:var(--neuvo-paper);color:var(--neuvo-text);padding:clamp(28px,4vw,76px) 5.5vw 18px;display:flex;flex-direction:column;overflow:clip}
-.footer-garden__scene{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+body #footer.footer-garden{
+ --fg-ground:#030303;--fg-ink:#E8E8E8;--fg-muted:rgb(232 232 232 / .5);
+ --fg-ease:cubic-bezier(.165,.84,.44,1);--fg-x:clamp(32px,2.7778vw,60px);--fg-y:clamp(32px,2.7778vw,60px);
+ --fg-serif:"Times New Roman",Times,"Liberation Serif",serif;--fg-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+ position:sticky;bottom:min(0px,calc(100svh - var(--footer-h,0px)));isolation:isolate;
+ height:100svh;min-height:540px;margin:0;padding:0;border-radius:0;overflow:clip;
+ background:var(--fg-ground);color:var(--fg-ink);font-family:var(--fg-sans);font-weight:400;
+ color-scheme:dark;
+}
+
+/* Scene. A plain dark ground is the loading and failure state. */
+.footer-garden__scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--fg-ground)}
 .footer-garden__scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.footer-garden__scene[data-rendered] img,.footer-garden__scene[data-rendered]+.footer-garden__light{visibility:hidden}
-.footer-garden__scene img{width:100%;height:100%;object-fit:cover;opacity:.34;transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),0) scale(1.035);transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.footer-garden__scene::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,var(--neuvo-paper) 6%,color-mix(in srgb,var(--neuvo-paper) 86%,transparent) 35%,color-mix(in srgb,var(--neuvo-paper) 20%,transparent) 100%)}
-.footer-garden__light{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 38% 50% at var(--garden-x,50%) var(--garden-y,35%),color-mix(in srgb,var(--neuvo-paper-raised) 40%,transparent),transparent);opacity:.8}
-.footer-garden__top{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;position:relative;z-index:1}
-.footer-garden__brand{display:flex;min-height:44px;align-items:center;flex-shrink:0}
-.footer-garden__brand img{width:clamp(112px,10vw,166px);height:auto}
-.footer-garden__nav{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:clamp(20px,2.5vw,48px);max-width:70%}
-.footer-garden__link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-size:clamp(13px,.95vw,18px);line-height:1.4;color:inherit;text-decoration:none;background:none;border:0;padding:0;transition:color .2s ease}
-.footer-garden__link::after{content:'';position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.footer-garden__link:is(:hover,:focus-visible,[aria-current=page])::after{transform:scaleX(1);transform-origin:left}
-.footer-garden__link svg{flex-shrink:0;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.footer-garden__link:hover svg{transform:translate(3px,-3px)}
-.footer-garden :is(a,button,input):focus-visible{outline:2px solid var(--neuvo-text);outline-offset:5px;border-radius:2px}
-.footer-garden button:active{transform:translateY(1px)}
-.footer-garden__center{display:grid;place-items:center;flex:1;position:relative;text-align:center;min-height:450px;padding:clamp(60px,9vh,120px) 0}
-.footer-garden__invitation{width:100%}
-.footer-garden #footer-heading{font:inherit;font-weight:400;font-size:clamp(40px,5.5vw,106px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance;max-width:17ch;margin:0 auto 32px;color:var(--neuvo-text)}
-.footer-garden__line{display:block;overflow:hidden;padding-block:.08em;margin-block:-.08em}
-.footer-garden__line>[data-footer-line]{display:block}
-.footer-garden__line:last-child{color:var(--neuvo-text-readable,var(--neuvo-text-muted));font-style:italic}
-.footer-garden__contact{display:flex;align-items:center;justify-content:center;gap:10px}
-.footer-garden__email{font-size:clamp(22px,2.6vw,50px);letter-spacing:-.03em;overflow-wrap:anywhere}
-.footer-garden__email svg{width:.7em;height:.7em}
-.footer-garden__copy{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid var(--neuvo-border);border-radius:50%;background:transparent;color:inherit;transition:background .25s ease}
-.footer-garden__copy:hover{background:var(--neuvo-hover)}
-.footer-garden__copy-feedback{height:24px;font-size:13px;margin:12px 0 0;color:var(--neuvo-text-readable,var(--neuvo-text-muted))}
-.footer-garden__bottom{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:24px;position:relative;z-index:1}
-.footer-garden__news-trigger{justify-self:start}
-.footer-garden__location{text-align:center;font-size:clamp(13px,1vw,18px);line-height:1.5}
-.footer-garden__socials{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px;margin:0;padding:0;list-style:none}
-.footer-garden__legal{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--neuvo-border);margin-top:32px;padding-top:12px;font-size:clamp(12px,.85vw,16px);color:var(--neuvo-text-readable,var(--neuvo-text-muted));position:relative;z-index:1}
-.footer-garden__legal nav{display:flex;gap:28px;flex-wrap:wrap}
-.footer-garden__legal .footer-garden__link{font-size:inherit}
-.footer-garden__newsletter{width:min(100%,720px);position:relative;text-align:left;padding-top:52px}
-.footer-garden__newsletter h3{font:inherit;font-size:clamp(36px,4vw,72px);line-height:1.06;letter-spacing:-.035em;margin:0 0 20px}
-.footer-garden__newsletter>p{font-size:clamp(14px,1.2vw,18px);color:var(--neuvo-text-readable,var(--neuvo-text-muted))}
-.footer-garden__close{position:absolute;right:0;top:-8px}
-.footer-garden__field{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--neuvo-text);margin-top:32px;padding-bottom:10px}
-.footer-garden__field input{min-width:0;width:100%;font:inherit;font-size:clamp(20px,2.5vw,38px);border:0;border-radius:0;background:transparent;color:var(--neuvo-text);padding:8px 0;box-shadow:none}
-.footer-garden__field input::placeholder{color:var(--neuvo-text-readable,var(--neuvo-text-muted));opacity:1}
-.footer-garden__field input[aria-invalid=true]{outline:2px solid var(--neuvo-text);outline-offset:4px}
-.footer-garden__feedback{font-size:14px;line-height:1.5;min-height:42px;margin:16px 0 0}
-.footer-garden__cursor{display:none;position:fixed;top:0;left:0;z-index:150;pointer-events:none;width:0;height:0;color:var(--neuvo-text)}
-.footer-garden__cursor>span{display:grid;place-items:center;width:28px;height:28px;margin:-14px;border:1px solid currentColor;border-radius:50%;transition:width .2s,height .2s,margin .2s,background .2s,transform .16s}
-.footer-garden__cursor svg{opacity:0}
-.footer-garden__cursor[data-action=true]>span{width:42px;height:42px;margin:-21px;background:var(--neuvo-paper-raised)}
-.footer-garden__cursor[data-action=true] svg{opacity:1}
-.footer-garden__cursor[data-pressed=true]>span{transform:scale(.8)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .footer-garden[data-pointer=true],.footer-garden[data-pointer=true] :is(a,button){cursor:none!important}
- .footer-garden__cursor[data-visible=true]{display:block}
+.footer-garden__scene::after{content:'';position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 34% 16% at 50% 47%,rgb(3 3 3 / .5),transparent 75%),linear-gradient(to top,rgb(3 3 3 / .55),transparent 22%)}
+
+.footer-garden__ui{position:absolute;inset:0;z-index:1;pointer-events:none}
+.footer-garden__ui>*{pointer-events:auto}
+
+/* Centre: the inquiry email. Clicking copies it. */
+.footer-garden__email-slot{position:absolute;left:50%;top:46.75%;transform:translate(-50%,-50%);text-align:center;width:max-content;max-width:calc(100% - 2 * var(--fg-x))}
+.footer-garden__email{position:relative;display:inline-block;font-family:var(--fg-serif);font-weight:400;font-size:clamp(24px,3.0556vw,58.52px);line-height:1.2;letter-spacing:0;color:var(--fg-ink);background:none;border:0;padding:0;cursor:pointer;overflow-wrap:anywhere;transition:opacity .5s var(--fg-ease),transform .25s var(--fg-ease)}
+.footer-garden__email::after{content:'';position:absolute;left:0;right:0;bottom:.02em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .7s var(--fg-ease)}
+.footer-garden__email:is(:hover,:focus-visible){opacity:.6}
+.footer-garden__email:is(:hover,:focus-visible)::after{transform:scaleX(1);transform-origin:left center}
+.footer-garden__email:active{transform:scale(.985)}
+.footer-garden__copy-status{position:absolute;left:0;right:0;top:calc(100% + 14px);margin:0;font-size:14px;line-height:1.1;color:var(--fg-muted);opacity:0;transition:opacity .3s var(--fg-ease)}
+.footer-garden__email:focus-visible~.footer-garden__copy-status{opacity:1}
+@media(hover:none){.footer-garden__copy-status{opacity:1}}
+
+/* Shared small controls: 14px text that rolls to an identical copy on hover. */
+.footer-garden__link{position:relative;display:inline-flex;align-items:center;font:inherit;font-size:14px;line-height:1.1;color:inherit;text-decoration:none;background:none;border:0;padding:10px;margin:-10px;cursor:pointer;transition:opacity .3s var(--fg-ease),color .3s var(--fg-ease)}
+.footer-garden__roll{display:inline-block;overflow:hidden;vertical-align:top;height:1.3em;line-height:1.3}
+.footer-garden__roll>span{display:block;text-shadow:0 1.3em currentColor;transition:transform .6s var(--fg-ease)}
+.footer-garden__link:is(:hover,:focus-visible) .footer-garden__roll>span{transform:translateY(-1.3em)}
+.footer-garden__link:active{opacity:.6}
+.footer-garden :is(a,button):focus-visible{outline:1px solid var(--fg-ink);outline-offset:4px;border-radius:2px}
+
+/* Bottom centre: studio, location and the legal pages. */
+.footer-garden__address{position:absolute;left:50%;bottom:max(72px,5.5556vw);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1.1;color:var(--fg-muted);text-align:center;white-space:nowrap}
+.footer-garden__address-line{display:block}
+.footer-garden__legal{display:flex;justify-content:center;gap:24px;margin-top:2px}
+.footer-garden__legal .footer-garden__link:is(:hover,:focus-visible){color:var(--fg-ink)}
+
+/* Corners. */
+.footer-garden__news-slot{position:absolute;left:var(--fg-x);bottom:var(--fg-y)}
+.footer-garden__socials{position:absolute;right:var(--fg-x);bottom:var(--fg-y);display:flex;align-items:flex-end;gap:clamp(24px,2.7778vw,53px);margin:0;padding:0;list-style:none}
+
+/* Newsletter replaces the email in place; its corner toggle reads Close. */
+.footer-garden__toggle{display:inline-grid}
+.footer-garden__toggle>.footer-garden__swap{grid-area:1/1}
+.footer-garden__newsletter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+.footer-garden__field{position:relative;display:flex;align-items:flex-end;gap:1.5rem}
+.footer-garden__field input{width:clamp(270px,41.6667vw,798px);min-width:0;font-family:var(--fg-sans);font-weight:300;font-size:clamp(26px,2.9167vw,55.86px);letter-spacing:-.01em;line-height:1.2;color:var(--fg-ink);background:none;border:0;border-radius:0;padding:0 0 1.125rem;margin:0;outline:none;box-shadow:none}
+.footer-garden__field input::placeholder{color:var(--fg-ink);opacity:1;transition:opacity .5s var(--fg-ease)}
+.footer-garden__field:hover input::placeholder,.footer-garden__field input:focus::placeholder{opacity:.5}
+.footer-garden__field input:-webkit-autofill{-webkit-text-fill-color:var(--fg-ink);transition:background-color 9999s}
+.footer-garden__ok{margin:-10px -10px calc(1.125rem - 10px)}
+.footer-garden__underline{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--fg-ink);opacity:.35;transform:scaleX(0);transform-origin:left center;transition:transform 1s var(--fg-ease) .25s,opacity .5s var(--fg-ease)}
+.footer-garden[data-newsletter=open] .footer-garden__underline{transform:scaleX(1)}
+.footer-garden__field:is(:hover,:focus-within) .footer-garden__underline,.footer-garden__field:has([aria-invalid=true]) .footer-garden__underline{opacity:1}
+.footer-garden__feedback{position:absolute;left:0;right:0;top:calc(100% + 14px);margin:0;min-height:1.1em;font-size:14px;line-height:1.3}
+
+/* Swap between the closing and newsletter states. */
+.footer-garden__swap{transition:opacity .5s var(--fg-ease) .3s,translate .7s var(--fg-ease) .3s,visibility 0s}
+.footer-garden__swap[data-hidden=true]{opacity:0;visibility:hidden;translate:0 12px;transition:opacity .35s var(--fg-ease),translate .35s var(--fg-ease),visibility 0s .35s}
+
+/* Entrance: staggered rise, reversed when the footer is scrolled away. Only
+   armed by script, so content stays visible without it. */
+.footer-garden [data-step]{transition:opacity 1s var(--fg-ease) var(--fg-d,0s),translate 1.2s var(--fg-ease) var(--fg-d,0s)}
+.footer-garden [data-step="1"]{--fg-d:.18s}
+.footer-garden [data-step="2"]{--fg-d:.26s}
+.footer-garden [data-step="3"]{--fg-d:.34s}
+.footer-garden [data-step="4"]{--fg-d:.45s}
+.footer-garden[data-reveal=armed] [data-step]{opacity:0;translate:0 24px;transition-duration:.45s;transition-delay:0s}
+
+/* Footer cursor. Positions are written by script on the two *-pos wrappers;
+   every state below changes transform or opacity only. Modes: default dot,
+   link ring, copy disc over the email, hidden over the text input. */
+.footer-cursor{display:none;position:fixed;top:0;left:0;z-index:150;width:0;height:0;pointer-events:none;color:#E8E8E8;opacity:0;transition:opacity .2s cubic-bezier(.165,.84,.44,1)}
+.footer-cursor[data-visible=true]{opacity:1}
+.footer-cursor[data-mode=text]{opacity:0}
+.footer-cursor__dot-pos,.footer-cursor__ring-pos{position:absolute;top:0;left:0;will-change:transform}
+.footer-cursor__dot{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:currentColor;transition:transform .2s cubic-bezier(.165,.84,.44,1),opacity .2s cubic-bezier(.165,.84,.44,1),scale .12s cubic-bezier(.165,.84,.44,1)}
+.footer-cursor__ring{position:absolute;width:44px;height:44px;margin:-22px;border:1px solid currentColor;border-radius:50%;background:rgb(3 3 3 / 0);opacity:0;transform:scale(.3);transition:transform .25s cubic-bezier(.165,.84,.44,1),opacity .2s cubic-bezier(.165,.84,.44,1),background-color .25s cubic-bezier(.165,.84,.44,1),scale .12s cubic-bezier(.165,.84,.44,1)}
+.footer-cursor__label{position:absolute;top:0;left:0;width:max-content;font:400 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.01em;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .15s cubic-bezier(.165,.84,.44,1),transform .25s cubic-bezier(.165,.84,.44,1)}
+/* Link: the dot opens into a ring. */
+.footer-cursor[data-mode=link] .footer-cursor__dot{opacity:0;transform:scale(.5)}
+.footer-cursor[data-mode=link] .footer-cursor__ring{opacity:1;transform:scale(1)}
+/* Email: a larger dark disc carrying the copy label. */
+.footer-cursor[data-mode=copy] .footer-cursor__dot{opacity:0;transform:scale(.5)}
+.footer-cursor[data-mode=copy] .footer-cursor__ring{opacity:1;transform:scale(2.2);background:rgb(3 3 3 / .6)}
+.footer-cursor[data-mode=copy] .footer-cursor__label{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:.06s}
+/* Press: squeeze, released on pointerup. Uses the individual scale property so
+   it composes with each mode's transform. */
+.footer-cursor[data-pressed=true] :is(.footer-cursor__dot,.footer-cursor__ring){scale:.82}
+.footer-cursor__ripple{position:absolute;top:0;left:0;width:44px;height:44px;margin:-22px;border:1px solid currentColor;border-radius:50%;opacity:0;pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+ .footer-cursor{display:block}
  body:has(.footer-garden[data-pointer=true]) :is(.story-pointer,.service-pointer,.contact-pointer,.why-pointer){visibility:hidden!important}
+ #footer.footer-garden[data-pointer=true],#footer.footer-garden[data-pointer=true] *{cursor:auto!important}
+ #footer.footer-garden[data-pointer=true] :is(a,button){cursor:pointer!important}
+ #footer.footer-garden[data-pointer=true] input{cursor:text!important}
+ /* After the rules above: the custom cursor replaces the native one, except in the input. */
+ #footer.footer-garden[data-cursor=on],#footer.footer-garden[data-cursor=on] :not(input){cursor:none!important}
 }
-@media(max-width:900px){
- .footer-garden:has([data-rendered]) .footer-garden__location{position:relative;isolation:isolate}
- .footer-garden:has([data-rendered]) .footer-garden__location::before{content:'';position:absolute;inset:-80% 0;z-index:-1;background:radial-gradient(ellipse closest-side,var(--neuvo-paper) 15%,transparent 90%);pointer-events:none}
- .footer-garden__top{align-items:center}
- .footer-garden__nav{column-gap:20px;max-width:65%}
- .footer-garden__center{min-height:450px}
- .footer-garden__bottom{grid-template-columns:1fr 1fr;align-items:center}
- .footer-garden__location{grid-column:1/-1;grid-row:1;text-align:center;margin-bottom:20px}
- .footer-garden__socials{gap:20px}
+@media(prefers-reduced-motion:reduce){.footer-cursor{display:none!important}.footer-garden__copy-status{opacity:1}}
+
+@media(max-width:1024px){body #footer.footer-garden{--fg-x:32px;--fg-y:32px}}
+@media(max-width:768px){
+ body #footer.footer-garden{--fg-x:32px;--fg-y:24px}
+ .footer-garden__address{bottom:100px}
+ .footer-garden__socials{gap:24px}
 }
-@media(max-width:540px){
- body #footer.footer-garden{padding:28px 24px 16px;min-height:100svh}
- .footer-garden__top{flex-direction:column;gap:20px;align-items:flex-start}
- .footer-garden__brand img{width:120px}
- .footer-garden__brand{transform:translateY(20px)}
- .footer-garden__nav{max-width:100%;width:100%;justify-content:center;column-gap:22px}
- .footer-garden__nav .footer-garden__link{font-size:13px}
- .footer-garden__center{min-height:480px;padding:54px 0 36px}
- .footer-garden #footer-heading{font-size:clamp(35px,10.2vw,52px);max-width:15ch;margin-bottom:22px}
- .footer-garden__contact{gap:4px}
- .footer-garden__email{font-size:clamp(19px,5.4vw,28px);gap:6px}
- .footer-garden__copy{width:40px;height:44px;border:0}
- .footer-garden__copy-feedback{height:36px}
- .footer-garden__scene img{object-position:45% center;opacity:.4}
- .footer-garden__bottom{gap:8px;grid-template-columns:1fr auto}
- .footer-garden__location{margin-bottom:16px}
- .footer-garden__socials{gap:12px}
- .footer-garden__socials svg{display:none}
- .footer-garden__legal{margin-top:16px;flex-direction:column;gap:0;text-align:center;padding-top:16px}
- .footer-garden__legal nav{gap:24px;justify-content:center}
- .footer-garden__newsletter{padding-top:36px}
- .footer-garden__newsletter h3{font-size:36px}
- .footer-garden__newsletter>p{max-width:30ch}
- .footer-garden__field{gap:12px}
- .footer-garden__field button{font-size:13px;gap:4px}
- .footer-garden__feedback{min-height:60px}
+@media(max-width:560px){
+ .footer-garden__email-slot{width:calc(100% - 2 * var(--fg-x))}
+ .footer-garden__newsletter{width:calc(100% - 64px)}
+ .footer-garden__field input{width:100%;flex:1}
 }
+@media(min-width:1915.2px){.footer-garden__address{bottom:106.4px}}
 @media(prefers-reduced-motion:reduce){
  body .footer-reveal:has(#footer.footer-garden){margin-top:0}
  body .footer-reveal:has(#footer.footer-garden)>.footer-reveal-track{display:none;height:0}
  body #footer.footer-garden{position:relative;bottom:auto}
  .footer-garden *,.footer-garden *::after{transition:none!important;animation:none!important}
-}
-/* Leave the original flower pixels intact outside the contact and navigation areas. */
-.footer-garden__scene[data-rendered]::after{
- visibility:visible;
- background:linear-gradient(to bottom,transparent 80%,var(--neuvo-paper) 100%),radial-gradient(ellipse 32% 13% at 78% 9%,var(--neuvo-paper) 12%,color-mix(in srgb,var(--neuvo-paper) 90%,transparent) 53%,transparent 100%),radial-gradient(ellipse 14% 16% at 50% 85%,var(--neuvo-paper) 18%,transparent 100%);
-}
-.footer-garden:has([data-rendered]) .footer-garden__invitation,
-.footer-garden:has([data-rendered]) .footer-garden__newsletter{position:relative;isolation:isolate}
-.footer-garden:has([data-rendered]) :is(.footer-garden__invitation,.footer-garden__newsletter)::before{
- content:'';position:absolute;inset:-35% 7%;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse closest-side,var(--neuvo-paper) 28%,color-mix(in srgb,var(--neuvo-paper) 95%,transparent) 54%,transparent 100%);
-}
-.footer-garden:has([data-rendered]) .footer-garden__newsletter::before{inset:-45% -50%}
-.footer-garden:has([data-rendered]) :is(.footer-garden__socials,.footer-garden__bottom>.footer-garden__link){position:relative;isolation:isolate}
-.footer-garden:has([data-rendered]) :is(.footer-garden__socials,.footer-garden__bottom>.footer-garden__link)::before{
- content:'';position:absolute;inset:-130% -44%;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse closest-side,var(--neuvo-paper) 18%,color-mix(in srgb,var(--neuvo-paper) 91%,transparent) 50%,transparent);
-}
-@media(max-width:900px){
- .footer-garden:has([data-rendered]) :is(.footer-garden__invitation,.footer-garden__newsletter)::before{inset:-31% -58%}
- .footer-garden__scene[data-rendered]::after{background:linear-gradient(to bottom,var(--neuvo-paper),color-mix(in srgb,var(--neuvo-paper) 88%,transparent) 14%,transparent 22%,transparent 68%,color-mix(in srgb,var(--neuvo-paper) 94%,transparent) 78%,var(--neuvo-paper))}
 }
