@@ -15,7 +15,24 @@ export const defaultDocument: StudioDocument = {
  scene:{color:brandPalette['--neuvo-border'],roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''},
  text:{},assets:{},links:{}
 }
+export const projectControlRoles = [
+ ['--studio-view-project-bg','View project background',brandPalette['--studio-view-project-bg']],
+ ['--studio-view-project-text','View project text',brandPalette['--studio-view-project-text']],
+ ['--studio-project-back-bg','Back link background',brandPalette['--studio-project-back-bg']],
+ ['--studio-project-back-text','Back link text',brandPalette['--studio-project-back-text']],
+ ['--studio-next-project-bg','Next project background',brandPalette['--studio-next-project-bg']],
+ ['--studio-next-project-text','Next project text',brandPalette['--studio-next-project-text']],
+ ['--studio-work-button-bg','Work tabs background',brandPalette['--studio-work-button-bg']],
+ ['--studio-work-button-text','Work tabs text',brandPalette['--studio-work-button-text']],
+ ['--studio-work-active-bg','Active work tabs background',brandPalette['--studio-work-active-bg']],
+ ['--studio-work-active-text','Active work tabs text',brandPalette['--studio-work-active-text']],
+ ['--studio-category-active-bg','Active category background',brandPalette['--studio-category-active-bg']],
+ ['--studio-category-active-text','Active category text',brandPalette['--studio-category-active-text']],
+ ['--studio-featured-button-bg','Home project link background',brandPalette['--studio-featured-button-bg']],
+ ['--studio-featured-button-text','Home project link text',brandPalette['--studio-featured-button-text']],
+] as const
 export const colorRoles = [
+ ...projectControlRoles,
  ['--neuvo-border','Borders and dividers',brandPalette['--neuvo-border']],['--neuvo-hover','Hover surfaces',brandPalette['--neuvo-hover']],
  ['--studio-gallery-text','Works text',brandPalette['--studio-gallery-text']],['--studio-nav-text','Navigation text',brandPalette['--studio-nav-text']],['--studio-footer','Footer background',brandPalette['--studio-footer']],
  ['--neuvo-brand','Primary brand',brandPalette['--neuvo-brand']],['--neuvo-crimson','Secondary surface',brandPalette['--neuvo-crimson']],['--studio-nav-border','Navigation border',brandPalette['--studio-nav-border']],

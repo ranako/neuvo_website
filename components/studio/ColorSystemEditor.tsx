@@ -1,13 +1,27 @@
 'use client'
 import { useEffect,useLayoutEffect,useState } from 'react'
 import { ArrowUpRight,Info,Undo2 } from 'lucide-react'
-import { colorRoles } from '@/lib/studio/schema'
+import { colorRoles,projectControlRoles } from '@/lib/studio/schema'
 import './color-system.css'
 
 const descriptions:Record<string,string>={
  '--neuvo-border':'Muted stone borders and dividers around light surfaces.',
  '--neuvo-hover':'Dusty beige hover and selected surfaces.',
- '--studio-gallery-text':'Headings and navigation text around the project artwork.',
+ '--studio-view-project-bg':'The button on all project detail pages.',
+ '--studio-view-project-text':'The button on all project detail pages.',
+ '--studio-project-back-bg':'The return link at the top of project details.',
+ '--studio-project-back-text':'The return link at the top of project details.',
+ '--studio-next-project-bg':'The final project panel behind the artwork.',
+ '--studio-next-project-text':'The final project panel behind the artwork.',
+ '--studio-work-button-bg':'Inactive tabs and controls in Work and its categories.',
+ '--studio-work-button-text':'Inactive tabs and controls in Work and its categories.',
+ '--studio-work-active-bg':'The current discipline and selected project on Work.',
+ '--studio-work-active-text':'The current discipline and selected project on Work.',
+ '--studio-category-active-bg':'The selected tab on category pages.',
+ '--studio-category-active-text':'The selected tab on category pages.',
+ '--studio-featured-button-bg':'The View project link over featured artwork. Its background stays translucent.',
+ '--studio-featured-button-text':'The View project link over featured artwork. Its background stays translucent.',
+ '--studio-gallery-text':'Headings and descriptions around the project artwork.',
  '--studio-nav-text':'Text and icons in the light navigation menu.',
  '--studio-footer':'The charcoal footer background, independent from navigation.',
  '--neuvo-brand':'The primary charcoal brand color and strong branded controls.',
@@ -30,7 +44,13 @@ const descriptions:Record<string,string>={
  '--studio-service-product':'The UI/UX and App pills in the homepage services diagram. Independent from Brand service pills.',
  '--studio-nav':'The navigation menu background, including its curved shoulders.'
 }
-const groups=[{id:'surfaces',label:'Surfaces',tokens:['--neuvo-paper','--neuvo-paper-raised','--neuvo-paper-muted','--neuvo-border']},{id:'text',label:'Text',tokens:['--neuvo-text','--neuvo-text-muted','--neuvo-ink']},{id:'accents',label:'Accents',tokens:['--neuvo-hover','--neuvo-brand','--neuvo-crimson','--neuvo-olive','--neuvo-olive-ink','--neuvo-olive-highlight','--studio-service-brand','--studio-service-product']},{id:'work',label:'Work & navigation',tokens:['--studio-gallery','--studio-gallery-text','--studio-nav-text','--studio-footer','--studio-on-dark','--studio-nav','--studio-nav-border','--studio-nav-active','--studio-nav-active-text']}]
+const groups=[
+ {id:'surfaces',label:'Surfaces',tokens:['--neuvo-paper','--neuvo-paper-raised','--neuvo-paper-muted','--neuvo-border']},
+ {id:'text',label:'Text',tokens:['--neuvo-text','--neuvo-text-muted','--neuvo-ink']},
+ {id:'accents',label:'Accents',tokens:['--neuvo-hover','--neuvo-brand','--neuvo-crimson','--neuvo-olive','--neuvo-olive-ink','--neuvo-olive-highlight','--studio-service-brand','--studio-service-product']},
+ {id:'work',label:'Work & navigation',tokens:['--studio-gallery','--studio-gallery-text','--studio-nav-text','--studio-footer','--studio-on-dark','--studio-nav','--studio-nav-border','--studio-nav-active','--studio-nav-active-text']},
+ {id:'controls',label:'Project controls',tokens:projectControlRoles.map(([token])=>String(token))}
+]
 const groupFor=(token:string)=>groups.find(group=>group.tokens.includes(token))!.id
 export type ColorSelection={id:number;matches:{token:string;part:string}[]}
 function focusColorField(token:string){const card=document.querySelector<HTMLElement>(`[data-color-token="${CSS.escape(token)}"]`);card?.scrollIntoView({block:'nearest',behavior:'auto'});card?.querySelector<HTMLInputElement>('input:not([type=color])')?.focus({preventScroll:true})}
@@ -53,7 +73,7 @@ export function ColorSystemEditor({colors,onChange,onReset,onPreview,result,sele
   return <div data-color-token={token} className={'studio-color-card'+(active===token?' is-active':'')} key={token} onPointerMove={event=>{if(event.pointerType==='mouse'){setFocus(null);setHover(token)}}} onPointerLeave={()=>setHover(null)} onFocusCapture={()=>{setHover(null);setFocus(token)}} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node))setFocus(null)}}>
    <div className="studio-color-card__heading"><label htmlFor={token}>{label}</label><button type="button" aria-label={'About '+label} aria-expanded={expanded} aria-controls={id} onClick={()=>{if(pinned===token){setPinned(null);setFocus(null);setHover(null)}else setPinned(token)}}><Info size={17}/></button></div>
    <div className="studio-color studio-color-card__controls"><input type="color" id={token} value={value} onChange={event=>onChange(token,event.target.value)} aria-describedby={expanded?id:undefined}/><HexColorInput value={value} label={label} onChange={color=>onChange(token,color)}/><button type="button" aria-label={'Reset '+label} onClick={()=>onReset(token)}><Undo2 size={15}/></button></div>
-   {expanded&&<div id={id} className="studio-color-card__info"><p>{descriptions[token]}</p>{selection?.matches.some(item=>item.token===token)&&<div className="studio-color-matches"><strong>Selected from preview</strong>{selection.matches.filter(item=>item.token!==token).map(item=><button key={item.token} onClick={()=>{chooseColor(item.token)}}>Edit {colorRoles.find(role=>role[0]===item.token)?.[1]} · {item.part.toLowerCase()}</button>)}</div>}<span role="status">{result?.token===token?(result.count?`${result.count} affected ${result.count===1?'area':'areas'} on this page. Outlined areas may be further down the preview.`:'No affected areas in this page’s current state. Try another page or open its menu.'): 'Finding affected areas…'}</span><small>Highlights are temporary. Hovering does not edit your colors.</small></div>}
+   {expanded&&<div id={id} className="studio-color-card__info"><p>{descriptions[token]}</p>{selection?.matches.some(item=>item.token===token)&&<div className="studio-color-matches"><strong>Selected from preview</strong>{selection.matches.filter(item=>item.token!==token&&colorRoles.some(role=>role[0]===item.token)).map(item=><button key={item.token} onClick={()=>{chooseColor(item.token)}}>Edit {colorRoles.find(role=>role[0]===item.token)?.[1]} · {item.part.toLowerCase()}</button>)}</div>}<span role="status">{result?.token===token?(result.count?`${result.count} affected ${result.count===1?'area':'areas'} on this page. Outlined areas may be further down the preview.`:'No affected areas in this page’s current state. Try another page or open its menu.'): 'Finding affected areas…'}</span><small>Highlights are temporary. Hovering does not edit your colors.</small></div>}
   </div>
  })}</div>
 }

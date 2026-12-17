@@ -1,6 +1,4 @@
 "use client"
-import { SiteText } from '@/components/studio/SiteContent'
-
 import { useEffect, useRef } from 'react'
 
 export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
@@ -16,6 +14,19 @@ export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
    element.contentWindow?.postMessage({type:'neuvo-scene-pointer',x:event.clientX-bounds.left,y:event.clientY-bounds.top},location.origin)
   }
   const observer=new IntersectionObserver(([entry])=>element.contentWindow?.postMessage({type:'neuvo-scene-visible',visible:entry.isIntersecting},location.origin))
+  const copy=hero.querySelector<HTMLElement>('.hero-v2__editorial-copy')
+  const note=hero.querySelector<HTMLElement>('.hero-v2__studio-note')
+  const sendGap=()=>{
+   if(!copy||!note)return
+   // Layout coordinates ignore the showreel's animated text transforms.
+   element.contentWindow?.postMessage({type:'neuvo-scene-gap',width:element.clientWidth,height:element.clientHeight,
+    top:copy.offsetTop+copy.offsetHeight,bottom:note.offsetTop},location.origin)
+  }
+  const layout=new ResizeObserver(sendGap)
+  if(copy&&note){
+   layout.observe(copy);layout.observe(note);layout.observe(element)
+   element.addEventListener('load',sendGap)
+  }
   const leave=()=>element.contentWindow?.postMessage({type:'neuvo-scene-leave'},location.origin)
   const click=(event:MouseEvent)=>{
    if((event.target as Element).closest('a,button,input,textarea,select,summary'))return
@@ -26,8 +37,8 @@ export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
   observer.observe(hero);hero.addEventListener('pointermove',move,{passive:true})
   hero.addEventListener('pointerleave',leave)
   hero.addEventListener('click',click)
-  return()=>{observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);hero.removeEventListener('click',click)}
+  return()=>{layout.disconnect();element.removeEventListener('load',sendGap);observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);hero.removeEventListener('click',click)}
  },[])
- return <><iframe ref={frame} className={modelOnly ? 'story-intro__model' : 'hero-imported-scene'} src={`/hero-scene/index.html${modelOnly ? '?model-only=1' : ''}`} title="Neuvo Haus champagne chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="scene-spin-access" onClick={spin} aria-label="Spin the Neuvo 3D logo" /><span className="scene-spin-caption" aria-hidden="true"><SiteText id="e2fe023a5117" value={"Click to spin"} source="components/hero/HeroScene.tsx"/></span></>
+ return <><iframe ref={frame} className={modelOnly ? 'story-intro__model' : 'hero-imported-scene'} src={`/hero-scene/index.html${modelOnly ? '?model-only=1' : ''}`} title="Neuvo Haus champagne chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="scene-spin-access" onClick={spin} aria-label="Spin the Neuvo 3D logo" /></>
 }
 

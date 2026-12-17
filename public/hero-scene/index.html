@@ -147,6 +147,25 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   }
   const logos = [makeLogo(SVG, 3.6)];
   const originalParts=[...pivot.children];
+  // A sphere about the rotation pivot covers every yaw, pitch and roll.
+  // Measure once, including the maximum spread of the separate contact strokes.
+  const point = new THREE.Vector3();
+  let logoRadius = 0;
+  originalParts.forEach((part,index)=>{
+    const positions=part.geometry.attributes.position;
+    for(let i=0;i<positions.count;i++){
+      point.fromBufferAttribute(positions,i);
+      logoRadius=Math.max(logoRadius,point.length());
+      if(contactMode || handoffMode){
+        // The main stroke scales linearly. Its maximum is at one of the endpoints.
+        const expanded=index===0
+          ? Math.hypot(point.x*1.07,point.y*.92,point.z*1.8)
+          : point.length()+Math.hypot(.12,.28,.34);
+        logoRadius=Math.max(logoRadius,expanded);
+      }
+    }
+  });
+  let modelRadius=logoRadius, safeRadius=0;
   let studioSettings={color:'#DED5C6',roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''};
   let modelUrl='',backgroundUrl='/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png',modelSerial=0,backgroundSerial=0,customModel=null;
   function disposeModel(model){model?.traverse(object=>{if(object.isMesh){object.geometry.dispose();if(object.material!==chrome){const materials=Array.isArray(object.material)?object.material:[object.material];materials.forEach(material=>material.dispose());}}});}
@@ -160,7 +179,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     else relief.material.uniforms.baseTone.value.set(.8962693534,.8631572135,.7912979403);
     if(studioSettings.model!==modelUrl){
       modelUrl=studioSettings.model;const serial=++modelSerial;
-      if(!modelUrl){if(customModel){pivot.remove(customModel);disposeModel(customModel);customModel=null;}originalParts.forEach(part=>part.visible=true);}
+      if(!modelUrl){if(customModel){pivot.remove(customModel);disposeModel(customModel);customModel=null;}modelRadius=logoRadius;originalParts.forEach(part=>part.visible=true);}
       else try{
         const gltf=await new GLTFLoader().loadAsync(modelUrl);const group=gltf.scene;
         if(serial!==modelSerial){disposeModel(group);return;}
@@ -168,6 +187,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         const fit=3.6/Math.max(size.x,size.y,size.z,.001);group.position.sub(center);const wrapper=new THREE.Group();wrapper.add(group);wrapper.scale.setScalar(fit);
         group.traverse(object=>{if(object.isMesh){const old=Array.isArray(object.material)?object.material:[object.material];old.forEach(material=>material.dispose());object.material=chrome;}});
         if(customModel){pivot.remove(customModel);disposeModel(customModel);}customModel=wrapper;pivot.add(wrapper);originalParts.forEach(part=>part.visible=false);
+        modelRadius=Math.max(.001,size.length()*fit/2);
       }catch{parent.postMessage({type:'studio-scene-error',message:'The 3D model could not be loaded. Check the GLB file.'},location.origin);}
     }
     const desired=studioSettings.background||'/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png';
@@ -427,15 +447,38 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         c += g * (.023 + .014 * (1. - l));
         vec2 d = vUv - .5;
         c *= smoothstep(1.05, .25, length(d * vec2(1., 1.25)) * 1.25) * .04 + .96;
-        gl_FragColor = vec4(c, texture2D(tDiffuse, vUv).a);
+        float alpha = texture2D(tDiffuse, vUv).a;
+        gl_FragColor = vec4(c * alpha, alpha);
       }`
   }));
   composer.addPass(film);
 
   const lookAt = new THREE.Vector3(0, 0.16, 0);
-  let anchorY=0, scenePaused=false;
+  const bobHeight=.04;
+  const frustum=new THREE.Frustum(), viewProjection=new THREE.Matrix4();
+  let anchorY=0, scenePaused=false, copyGap=null;
+  function fitLogo(w,h) {
+    const gap=!modelOnly && w<=820 && copyGap?.width===w && copyGap.height===h ? copyGap : null;
+    anchorY=lookAt.y;
+    camera.updateMatrixWorld();
+    viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+    if(gap){
+      // Fit the emblem between the actual text blocks, including edited copy.
+      // Restrict the fit calculation, leaving the full-bleed artwork untouched.
+      const center=(gap.top+gap.bottom)/2;
+      anchorY=toPlane(w/2,center,w,h).y;
+      const factor=h/(gap.bottom-gap.top);
+      viewProjection.premultiply(new THREE.Matrix4().makeScale(1,factor,1)
+        .setPosition(0,(2*center/h-1)*factor,0));
+    }
+    frustum.setFromProjectionMatrix(viewProjection);
+    point.set(0,anchorY,0);
+    // Leave a margin for the floating motion. Never rescale during a turn.
+    safeRadius=Math.min(...frustum.planes.map(plane=>plane.distanceToPoint(point)))*.94-bobHeight;
+  }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
+    if(!w || !h)return;
     renderer.setPixelRatio(PR); renderer.setSize(w, h, false);stage.dataset.renderScale=String(PR);
     if(!contactMode){composer.setPixelRatio(PR); composer.setSize(w, h);}
     const W = Math.round(w * PR), H = Math.round(h * PR);
@@ -457,9 +500,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     camera.position.set(0, 0.55, d);
     camera.lookAt(lookAt);
     camera.updateProjectionMatrix();
-    const viewHeight=d*t
-    pivot.position.x=0
-    anchorY=w>=768?lookAt.y:-viewHeight*.06
+    fitLogo(w,h);
     placeBeam(w, h);
   }
   let rzT = 0;
@@ -566,9 +607,9 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     }
     const exitCurve=sceneExit*sceneExit*(3-2*sceneExit);
     pivot.visible=sceneExit<.999;
-    pivot.position.y = anchorY + (reduce || (contactMode && contactReduced) ? 0 : Math.sin(t * 0.9) * 0.04) + exitCurve*7;
-    pivot.position.x = -exitCurve*3;
-    pivot.scale.setScalar((1-exitCurve*.25)*studioSettings.scale);
+    pivot.position.y = anchorY + (reduce || (contactMode && contactReduced) ? 0 : Math.sin(t * 0.9) * bobHeight) + exitCurve*7;
+    pivot.position.x = 0;
+    pivot.scale.setScalar((1-exitCurve*.25)*Math.min(studioSettings.scale,safeRadius/modelRadius));
     if(handoff){
       if(handoffPlan){
         const progress=Math.min(1,Math.max(0,(Date.now()-handoffPlan.start)/handoffPlan.duration));const eased=easeHandoff(progress);
@@ -598,6 +639,12 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   }
   addEventListener('message',event=>{
     if(event.source!==parent || event.origin!==location.origin)return
+    if(!modelOnly && event.data?.type==='neuvo-scene-gap'){
+      const {width,height,top,bottom}=event.data;
+      copyGap=top>=0 && bottom<=height && bottom-top>=100 ? {width,height,top,bottom} : null;
+      if(stage.clientWidth && stage.clientHeight)fitLogo(stage.clientWidth,stage.clientHeight);
+      return;
+    }
     if(event.data?.type==='neuvo-handoff'){
       const data=event.data;
       if(!data.id){void handleHandoff(data);return;}

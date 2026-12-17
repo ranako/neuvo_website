@@ -35,7 +35,7 @@
 .work-detail .work-dialog-info { min-height:0; display:flex; flex-direction:column; padding:clamp(24px,3vw,42px); overflow:auto; }.work-detail-eyebrow { color:var(--neuvo-text-readable); text-transform:uppercase; letter-spacing:.1em; font-size:10px; margin-bottom:22px; }.work-detail .work-dialog-info h2 { font-size:clamp(36px,4vw,60px); font-weight:500; line-height:1.05; letter-spacing:-.05em; }.work-detail .work-dialog-info>p:not(.work-detail-eyebrow) { margin-top:16px; font-size:14px; line-height:1.6; color:var(--neuvo-text-readable); }
 .work-links { display:flex; flex-direction:column; gap:10px; margin-top:30px; }.work-links:empty { display:none; }.work-links a { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:14px 0; border-bottom:1px solid var(--neuvo-border); font-size:14px; }.work-link-icon { display:flex; transition:transform 160ms var(--ease-out); }.work-detail .work-dialog-info .work-link-note { font-size:12px; line-height:1.6; margin-top:32px; max-width:27ch; }
 .work-detail-navigation { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-top:auto; padding-top:40px; }.work-detail-navigation button { display:flex; align-items:center; justify-content:center; gap:12px; min-height:44px; padding:0 12px; border:1px solid var(--studio-nav-border); border-radius:5px; font-size:12px; transition:background-color 160ms ease,transform 140ms var(--ease-out); }.work-detail-navigation button:disabled { opacity:.3; }.work-detail-navigation button:active { transform:scale(.97); }.work-detail button:focus-visible,.work-detail a:focus-visible { outline:2px solid var(--neuvo-text); outline-offset:4px; }
-@media(hover:hover) and (pointer:fine) { .work-detail .work-close:hover,.work-detail-navigation button:not(:disabled):hover { background:var(--neuvo-paper-muted); }.work-links a:hover .work-link-icon { transform:translate(2px,-2px); } }
+@media(hover:hover) and (pointer:fine) { .work-detail .work-close:hover { background:var(--neuvo-paper-muted); }.work-links a:hover .work-link-icon { transform:translate(2px,-2px); } }
 @media(max-width:767px) { .work-dialog.work-detail { width:94vw; height:auto; max-height:91dvh; overflow:auto; border-radius:12px; }.work-detail-header { height:56px; padding:0 14px; gap:12px; font-size:10px; }.work-detail-layout { height:auto; grid-template-columns:1fr; }.work-detail .work-dialog-art { height:43dvh; min-height:220px; }.work-detail .work-dialog-info { padding:24px; overflow:visible; }.work-detail-eyebrow { margin-bottom:14px; }.work-detail .work-dialog-info h2 { font-size:40px; }.work-detail-navigation { padding-top:28px; } }
 @keyframes work-fade { from {opacity:0} to {opacity:1} }@keyframes work-expand { from {opacity:0;transform:translate(-50%,-48%) scale(.97)} to {opacity:1;transform:translate(-50%,-50%) scale(1)} }
 @media(prefers-reduced-motion:reduce) { .work-dialog,.work-overlay { animation:none!important; }.work-open,.work-close,.work-detail-navigation button { transition:none; } }
@@ -86,7 +86,7 @@
 .works-depth-navigation button:focus-visible { outline-color:var(--neuvo-text); }
 .work-detail-header { background:var(--neuvo-paper-muted); color:var(--neuvo-olive-ink); }
 .work-detail .work-dialog-info h2 { color:var(--neuvo-olive-ink); }
-.work-detail-navigation button:not(:disabled) { color:var(--neuvo-olive-ink); border-color:color-mix(in srgb,var(--studio-nav-border) 33.333%,transparent); }
+.work-detail-navigation button:not(:disabled) { color:var(--studio-work-button-text); border-color:color-mix(in srgb,var(--studio-nav-border) 33.333%,transparent); }
 .project-pointer { color:var(--studio-on-dark); }
 .project-pointer-core { background:var(--neuvo-olive-ink); box-shadow:0 0 0 1px color-mix(in srgb,var(--studio-on-dark) 73.333%,transparent); }
 .project-pointer-lens { border-color:color-mix(in srgb,var(--neuvo-olive) 66.667%,transparent); background:color-mix(in srgb,var(--neuvo-paper-muted) 9.412%,transparent); box-shadow:0 0 0 1px color-mix(in srgb,var(--studio-on-dark) 33.333%,transparent); }
@@ -94,7 +94,7 @@
 @media(hover:hover) and (pointer:fine) {
  .work-tile:hover .work-open { background:var(--neuvo-olive); color:var(--studio-on-dark); border-color:var(--neuvo-olive); transform:rotate(7deg); }
  .works-depth-navigation button:not(:disabled):hover { background:var(--neuvo-brand); }
- .work-detail-navigation button:not(:disabled):hover { background:var(--neuvo-paper-muted); }
+ .work-detail-navigation button:not(:disabled):hover { background:color-mix(in srgb,var(--studio-work-button-bg) 90%,var(--studio-work-button-text)); }
 }
 @media(max-width:1023px) { .works-intro { font-size:12px; max-width:23ch; } }
 @media(max-width:767px),(prefers-reduced-motion:reduce) {
@@ -113,3 +113,4 @@
 .works-gallery,.work-caption,.work-caption h3 { color:var(--neuvo-text); }
 .works-header h2 span { color:var(--neuvo-olive-highlight); }
 .works-intro,.work-caption p,.works-depth-note,.works-signature { color:var(--neuvo-text-readable); }
+.work-detail-navigation button{background:var(--studio-work-button-bg);color:var(--studio-work-button-text)}
