@@ -50,3 +50,40 @@ Acceptance evidence: production build passed; 24 repeated measurements; four aff
 All original asset/style hashes remain unchanged except the scene HTML, whose source diff is strictly the three default texture URL substitutions. No shader, lighting, motion, quality, geometry, font, video or layout settings changed. The baseline memory diagnostic retained two scene iframes per tested hero route through 20 transitions; home heap samples after forced GC were 15.14, 15.76, 16.12 and 16.36 MB over four cycles. This limited upward/cache trend is recorded, not presented as proof of no leaks or a memory improvement.
 
 Further groups remain unaccepted until their own measurements and regression checks pass.
+
+
+### Group 2 — rejected: deferring private preview code
+
+A candidate removed the private color-picking/highlighting helper from the public initial module graph, loaded it only inside preview and prewarmed it from the admin. Functional fixture checks passed at all four widths: 200 content fields, 14 detected page-paint roles, text selection, color picking and hover highlighting. The initial test clicked before the mode-change acknowledgement; synchronizing to the existing field acknowledgement resolved that test race without changing product behavior.
+
+However, exploratory single-load preview-ready observations increased from 498→672 ms (390), 855→991 ms (820), 566→976 ms (1440) and 920→942 ms (1920). These samples are not a statistically established real-world slowdown, but they do not establish non-regression either. The build also emitted overlapping helper chunks (11,523 and 4,792 decoded bytes), weakening the simple loading hypothesis. The candidate was rejected **before** claiming a public JS improvement. Original `SiteContent.tsx` and `AdminStudio.tsx` were restored byte-for-byte from the accepted Group 1 commit. The candidate source, build and observations are retained privately for review; no async-loading change or new error protocol remains in the product.
+
+### Other plan groups — existing implementation retained
+
+| Group | Evidence and decision |
+| --- | --- |
+| Video derivatives | Playback, dimensions and original hashes were verified. No new codec/remux candidate has met all visual/audio/device gates; retain the authored files and current metadata preload. |
+| Scene scheduling | Offscreen/tab pause, parked/reused transition renderer and resource disposal already exist. Deferring the prewarmed renderer could delay the first route transition; no validated zero-regression improvement was established. No renderer, lighting, quality, pixel-ratio or animation settings changed. |
+| Per-frame work | Software-renderer counters are diagnostic; they do not identify a safe hardware-GPU optimization or establish real-phone frame pacing. No speculative animation rewrites were made. |
+| Additional caching | Repeat visits already transfer approximately 20–21 KB in the measured scenario. Preserve fresh Studio-driven HTML and the existing asset cache behavior instead of risking stale published edits for an unproven gain. |
+| Memory | Twenty client transitions kept the expected two scene iframes on hero routes. Heap/cache growth is recorded, not labelled a proven leak or a resolved memory issue. No cache eviction or lifecycle rewrite was justified by this sample. |
+
+The implemented production-code change is limited to the accepted lossless texture URL and matching cache-header entry. Broader groups are explicitly retained/deferred under the acceptance rules, not represented as completed optimizations. Physical Android, hardware GPU/battery behavior, field INP and signed-in save/publish/upload workflows remain unverified. No authentication, backend, environment or stored content changes were made.
+
+
+## Final local verification
+
+- Final production build passed after the rejected editor experiment was removed.
+- All **128 public route/viewport comparisons** matched section/heading geometry, font properties, computed colors and visible content. Two initial text mismatches were the calendar provider's non-visible inline scrollbar CSS included by the old `textContent` collector; the collector/normalizer was corrected, raw evidence retained and screenshots left unmasked. No product change was made to the calendar.
+- All **192 final screenshots** were compared with the baseline. **115 pairs were pixel-exact**. The 77 raw flags were reviewed as existing randomized relief/grain/model phase, swaying footer, cursor phase and entrance/reveal state. Additional controlled, settled before/candidate captures—with the saved original scene HTML, unchanged app code/content, an outside-viewport pointer and completed entrances—were pixel-exact in all eight checked static cases, including the archive reveal, Selected Work and narrow project buttons. Recordings retain ordinary motion; the controls exist only in the test harness.
+- Original assets/styles remained intact (155 protected files; the scene HTML exception is strictly texture URL replacements). All **42 generated font files and 18 generated CSS files** matched the original production build byte-for-byte. Public app/component/library/hook source and dependency manifests remain unchanged from the pre-optimization checkpoint.
+- Native flow checks passed for the 3D chrome material, autorotation and spin; project artwork expansion with project-only detail view; selected-project partial-scroll settling, rapid navigation replacement and wheel progression; responsive cleanup; and desktop/mobile menu behavior.
+- Browser touch emulation passed programme navigation, keyboard logo rotation, tap-to-spin and touch dragging. CDP freeze/resume completed and the scene responded afterward. These checks do not certify physical Android behavior or actual OS background-tab behavior.
+- All 32 no-JavaScript discovery checks passed, including unique metadata/JSON-LD, canonical URLs, sitemap, redirects, genuine 404s and private-route exclusions.
+- Published revision **10** and draft revision **13**, including full bodies and settings, exactly match the pre-work snapshot. No saved data, uploads, fonts, authentication or environment variables changed.
+
+The final local server serves the accepted lossless-asset version. The repository retains both original and derivative as required; the saving concerns visitor delivery, not repository disk size. No deployment or performance claim beyond the measured local asset/browser scope is implied.
+
+## Rollback
+
+Restore `public/hero-scene/index.html` and `next.config.ts` from checkpoint `7d763fa` (or reverse their product-file changes in `bc819d4`). The derivative may remain unused. This restores the previous delivery behavior without touching stored content, original assets, the earlier requested bug fixes or typography/animation settings. The rejected editor candidate is not part of the product commits.

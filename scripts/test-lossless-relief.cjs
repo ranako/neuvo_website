@@ -1,0 +1,15 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require(process.env.STUDIO_PLAYWRIGHT_MODULE||'playwright');
+const m=JSON.parse(fs.readFileSync('.studio/performance/group-1/asset.json')),base=process.env.PERF_BASE||'http://localhost:3001';
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.STUDIO_BROWSER_EXECUTABLE});try{
+ const c=await b.newContext(),p=await c.newPage(),session=await c.newCDPSession(p),responses=new Map(),network=[];await session.send('Network.enable');await session.send('Network.setCacheDisabled',{cacheDisabled:true});session.on('Network.responseReceived',e=>responses.set(e.requestId,e.response.url));session.on('Network.loadingFinished',e=>{const url=responses.get(e.requestId);if(url?.includes('ivory-bird-relief'))network.push({url,bytes:e.encodedDataLength})});await p.goto(base+'/admin');
+ const result=await p.evaluate(async([original,candidate])=>{
+  const blobs=[];for(const url of [original,candidate]){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Texture HTTP '+r.status);blobs.push(await r.blob())}
+  const hashes=[],metadata=[];for(const blob of blobs){const image=await createImageBitmap(blob),canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0);const pixels=context.getImageData(0,0,image.width,image.height).data;hashes.push([...new Uint8Array(await crypto.subtle.digest('SHA-256',pixels))].map(b=>b.toString(16).padStart(2,'0')).join(''));metadata.push({width:image.width,height:image.height,bytes:blob.size});image.close()}
+  const decode=[];for(let run=0;run<6;run++)for(const index of run%2?[1,0]:[0,1]){const t=performance.now(),bitmap=await createImageBitmap(blobs[index]);decode.push({index,run,ms:performance.now()-t});bitmap.close()}
+  for(let run=0;run<2;run++)for(const url of [original,candidate]){const r=await fetch(url,{cache:'no-store'});await r.arrayBuffer()}
+  return{hashes,metadata,decode};
+ },['/'+m.source.slice(7),'/'+m.derivative.slice(7)]);
+ assert.equal(result.hashes[0],result.hashes[1],'Browser decoded pixels must match exactly');assert.equal(result.hashes[0],m.rgbaSHA256);assert.equal(result.metadata[0].width,result.metadata[1].width);assert.equal(result.metadata[0].height,result.metadata[1].height);assert(result.metadata[1].bytes<result.metadata[0].bytes);
+ const headers=[];for(const file of [m.source,m.derivative]){const r=await c.request.head(base+'/'+file.slice(7));assert.equal(r.status(),200);headers.push(r.headers()['cache-control'])}assert.equal(headers[0],headers[1]);
+ fs.writeFileSync('.studio/performance/group-1/browser-asset.json',JSON.stringify({result,network,headers},null,2));console.log(JSON.stringify({browserRGBAExact:true,dimensions:result.metadata[0],savedFileBytes:m.savedBytes,network,cachePolicy:headers[0]}));await c.close();
+}finally{await b.close()}})().catch(e=>{console.error(e.stack);process.exitCode=1});

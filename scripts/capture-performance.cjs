@@ -20,15 +20,15 @@ async function init(context,skip=true){await context.addInitScript(skip=>{
   }}).observe({type,buffered:true,...(type==='event'?{durationThreshold:16}:{})})}catch{}
  }
 },skip)}
-async function inspect(page){return page.evaluate(()=>({
- text:document.querySelector('main')?.textContent?.replace(/\s+/g,' ').trim(),overflow:document.documentElement.scrollWidth>innerWidth+1,
+async function inspect(page){return page.evaluate(()=>{const main=document.querySelector('main')?.cloneNode(true);main?.querySelectorAll('script,style').forEach(n=>n.remove());return{
+ text:main?.textContent?.replace(/\s+/g,' ').trim(),overflow:document.documentElement.scrollWidth>innerWidth+1,
  geometry:[...document.querySelectorAll('main section,main h1,main h2')].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return{tag:n.tagName,class:n.className,x:Math.round(r.x),y:Math.round(r.y+scrollY),w:Math.round(r.width),h:Math.round(r.height),font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,line:s.lineHeight,spacing:s.letterSpacing,color:s.color,background:s.backgroundColor}})
-}))}
+}})}
 async function go(page,route){const r=await page.goto(base+route,{waitUntil:'load',timeout:90000});assert.equal(r.status(),200,route);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(1000)}
 async function scrollTo(page,selector){const node=page.locator(selector).first();if(!await node.count())return;await node.evaluate(n=>{const y=scrollY+n.getBoundingClientRect().top;dispatchEvent(new CustomEvent('neuvo:scroll-to-target',{detail:y}));scrollTo({top:y,behavior:'instant'})});await page.waitForTimeout(1100)}
 async function visuals(browser){
  const request=await browser.newContext(),response=await request.request.get(base+'/sitemap.xml');
- const routes=[...await response.text().then(s=>s.matchAll(/<loc>([^<]+)<\/loc>/g))].map(m=>new URL(m[1]).pathname);await request.close();assert.equal(routes.length,32);
+ let routes=[...await response.text().then(s=>s.matchAll(/<loc>([^<]+)<\/loc>/g))].map(m=>new URL(m[1]).pathname);await request.close();assert.equal(routes.length,32);if(process.env.PERF_ROUTES==='home')routes=['/'];
  const results=[],errors=[];
  for(const viewport of views){
   const context=await browser.newContext({viewport,recordVideo:{dir:path.join(root,'recordings',String(viewport.width)),size:viewport}});await init(context);

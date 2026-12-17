@@ -1,10 +1,12 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),sharp=require('sharp');
 const root=path.resolve('.studio/performance'),after=process.env.PERF_MODE||'group-1';
 (async()=>{
- const before=JSON.parse(fs.readFileSync(path.join(root,'before/visuals.json'))),candidate=JSON.parse(fs.readFileSync(path.join(root,after,'visuals.json')));assert.equal(candidate.results.length,before.results.length);assert.deepEqual(candidate.errors,[]);
- const geometry=[];const text=s=>s.replace(/Loading available times\.{2,3}/g,'').replace(/\s+/g,'');
- for(let i=0;i<before.results.length;i++){
-  const a=before.results[i],b=candidate.results[i];assert.equal(a.route,b.route);assert.equal(a.width,b.width);
+ const before=JSON.parse(fs.readFileSync(path.join(root,'before/visuals.json'))),candidate=JSON.parse(fs.readFileSync(path.join(root,after,'visuals.json')));assert(candidate.results.length>0);assert.deepEqual(candidate.errors,[]);
+ // Legacy captures used textContent and can contain the Cal embed's non-visible style.
+ // New captures exclude script/style nodes at collection time; retain raw legacy evidence.
+ const geometry=[];const text=s=>s.replace(/\.cal-inline-container::-webkit-scrollbar\{display:none\}\.cal-inline-container\{scrollbar-width:none\}/g,'').replace(/Loading available times\.{2,3}/g,'').replace(/\s+/g,'');
+ for(const b of candidate.results){
+  const a=before.results.find(a=>a.route===b.route&&a.width===b.width);assert(a,'Missing baseline');assert.equal(a.route,b.route);assert.equal(a.width,b.width);
   if(text(a.text)!==text(b.text)||JSON.stringify(a.geometry)!==JSON.stringify(b.geometry))geometry.push({route:a.route,width:a.width,textEqual:text(a.text)===text(b.text),before:a.geometry,after:b.geometry});
  }
  const images=[];

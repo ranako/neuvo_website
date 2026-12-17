@@ -100,3 +100,8 @@ External booking submission and signed-in publishing need controlled sessions; d
 - [web.dev video performance](https://web.dev/learn/performance/video-performance): choose preload and poster behavior according to when playback is needed; do not blindly disable preload on a scroll-entering showreel.
 - [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/): distinguish scroll progress, refreshed geometry and animation updates.
 - [Long animation frame timing](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing): attribute slow frames instead of assuming every animation library is expensive.
+
+
+## Execution record
+
+See [measured results and acceptance decisions](performance-results.md). The baseline and browser verification are recorded; the lossless relief derivative is accepted locally. The private-helper loading experiment was rejected and restored. Other proposed groups retain their existing implementation because a measurable, fidelity-preserving improvement was not established in this pass. Physical Android and hardware GPU results remain unavailable. This status does not represent every proposed optimization as implemented.
