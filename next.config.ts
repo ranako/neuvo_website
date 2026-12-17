@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      ...['/hero-scene/ivory-bird-relief.png','/hero-scene/white-flower-relief.png','/hero-scene/floral-background.png','/models/:path*'].map(source=>({source,headers:[{key:'Cache-Control',value:'public, max-age=3600, stale-while-revalidate=86400'}]})),
+      ...['/hero-scene/ivory-bird-relief.png','/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png','/hero-scene/white-flower-relief.png','/hero-scene/floral-background.png','/models/:path*'].map(source=>({source,headers:[{key:'Cache-Control',value:'public, max-age=3600, stale-while-revalidate=86400'}]})),
       { source:'/:path*', has:[{type:'query',key:'studio-preview'}], headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}] },
       { source:'/admin/:path*', headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}] },
       { source:'/api/:path*', headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}] },

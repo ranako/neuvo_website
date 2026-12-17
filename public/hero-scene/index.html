@@ -148,7 +148,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   const logos = [makeLogo(SVG, 3.6)];
   const originalParts=[...pivot.children];
   let studioSettings={color:'#DED5C6',roughness:.12,metalness:1,exposure:1.05,scale:1,speed:1,pointer:true,ambient:true,model:'',background:''};
-  let modelUrl='',backgroundUrl='/hero-scene/ivory-bird-relief.png',modelSerial=0,backgroundSerial=0,customModel=null;
+  let modelUrl='',backgroundUrl='/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png',modelSerial=0,backgroundSerial=0,customModel=null;
   function disposeModel(model){model?.traverse(object=>{if(object.isMesh){object.geometry.dispose();if(object.material!==chrome){const materials=Array.isArray(object.material)?object.material:[object.material];materials.forEach(material=>material.dispose());}}});}
   async function applyStudio(settings){
     studioSettings={...studioSettings,...settings};
@@ -170,7 +170,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         if(customModel){pivot.remove(customModel);disposeModel(customModel);}customModel=wrapper;pivot.add(wrapper);originalParts.forEach(part=>part.visible=false);
       }catch{parent.postMessage({type:'studio-scene-error',message:'The 3D model could not be loaded. Check the GLB file.'},location.origin);}
     }
-    const desired=studioSettings.background||'/hero-scene/ivory-bird-relief.png';
+    const desired=studioSettings.background||'/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png';
     if(!modelOnly&&desired!==backgroundUrl){backgroundUrl=desired;const serial=++backgroundSerial;try{
       const texture=await new THREE.TextureLoader().loadAsync(desired);if(serial!==backgroundSerial){texture.dispose();return;}
       const previous=relief.material.uniforms.flowers.value;relief.material.uniforms.flowers.value=texture;relief.material.uniforms.imageAspect.value=texture.image.width/texture.image.height;
@@ -349,7 +349,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 
   // Transparent Contact scenes do not need the large relief image.
   const blankRelief = document.createElement('canvas'); blankRelief.width = blankRelief.height = 2;
-  const flowerTexture = (contactMode || handoffMode) ? new THREE.CanvasTexture(blankRelief) : await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.png');
+  const flowerTexture = (contactMode || handoffMode) ? new THREE.CanvasTexture(blankRelief) : await new THREE.TextureLoader().loadAsync('/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png');
   flowerTexture.colorSpace = THREE.NoColorSpace;
   flowerTexture.wrapS = flowerTexture.wrapT = THREE.ClampToEdgeWrapping;
   // Smooth the depth source so petals read as carved forms, without photo noise.

@@ -1,0 +1,15 @@
+{
+  "source": "public/hero-scene/ivory-bird-relief.png",
+  "derivative": "public/hero-scene/ivory-bird-relief.lossless.2ddd3246b681.png",
+  "sourceSHA256": "3ea1d91ade4cf5c5d02ccec10a555d2ef1b4d01ca5dbef91555e66c801f19a86",
+  "derivativeSHA256": "2ddd3246b681dda8c59438f019ac69a914a3a428ad97c7c1ee2cfdee9264c96f",
+  "decodedRGBA_SHA256": "9afd0ff21bc5d37cb75950ca19266277f7f799b82b415d1160a355ac7d50b93d",
+  "width": 1672,
+  "height": 941,
+  "channels": 3,
+  "colorSpace": "srgb",
+  "sourceBytes": 3064469,
+  "derivativeBytes": 2570419,
+  "savedBytes": 494050,
+  "originalRetained": true
+}
