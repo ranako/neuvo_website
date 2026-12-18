@@ -1,22 +1,26 @@
 'use client'
+import { useSiteCollections } from '@/components/studio/SiteContent'
+import { projectLists } from '@/lib/studio/collections'
+
 import { useLayoutEffect,useRef,useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft,ArrowRight,ArrowUpRight } from '@phosphor-icons/react'
 import { gsap,ScrollTrigger } from '@/lib/gsap'
-import { HOME_WORK_CASES } from '@/lib/work-cases'
-import { WORK_PROGRAMMES } from '@/lib/work-programmes'
 import { WORK_NOTES,WORK_SURFACES } from '@/lib/work-presentation'
 import { SiteElement,SiteText } from '@/components/studio/SiteContent'
 import './selected-work-showcase.css'
 
-const projects=HOME_WORK_CASES
 const source='components/sections/SelectedWorkShowcase.tsx'
 export function SelectedWorkShowcase(){
+ const collections=useSiteCollections()
+ const {home:projects,programmes:WORK_PROGRAMMES}=projectLists(collections)
  const root=useRef<HTMLElement>(null),rail=useRef<HTMLDivElement>(null),current=useRef(0)
  const navigate=useRef<(index:number,instant?:boolean)=>void>(()=>{})
  const [active,setActive]=useState(0)
  useLayoutEffect(()=>{
+  if(projects.length<2)return
+  current.current=0;setActive(0)
   const media=gsap.matchMedia()
   media.add('(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference)',()=>{
    const section=root.current!,panels=Array.from(section.querySelectorAll<HTMLElement>('.featured-project'))
@@ -76,7 +80,8 @@ export function SelectedWorkShowcase(){
   let alive=true
   document.fonts.ready.then(()=>{if(alive)ScrollTrigger.refresh()})
   return()=>{alive=false;media.revert()}
- },[])
+ },[collections,projects.length])
+ if(!projects.length)return null
  return <section ref={root} id="works" className="selected-work works-exhibit font-grotesk" aria-labelledby="works-heading">
   <div className="selected-work__stage">
    <header className="selected-work__header"><h2 id="works-heading"><SiteText id="b2e0ea488421" value="Ideas made" source="components/sections/Works.tsx"/>{' '}<span><SiteText id="5a95298a8064" value="tangible." source="components/sections/Works.tsx"/></span></h2><SiteElement component={Link} cmsId="4a2317889054" cmsSource="components/sections/Works.tsx" className="selected-work__all" href="/work"><SiteText id="00e4b5b6f2db" value="All selected work " source="components/sections/Works.tsx"/><ArrowUpRight size={19}/></SiteElement></header>
@@ -86,7 +91,7 @@ export function SelectedWorkShowcase(){
      return <SiteElement component={Link} cmsInstance={project.slug} cmsId="home-featured-project" cmsSource={source} href={`/work/${project.slug}?from=home`} key={project.slug} className="featured-project" style={{backgroundColor:WORK_SURFACES[project.slug]}} data-project-expand="true" data-cursor-label="View project">
       <div className="featured-project__art"><SiteElement component={Image} cmsInstance={project.slug} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:899px) 92vw, 92vw" loading={index===0?'eager':'lazy'}/></div>
       <div className="featured-project__shade" aria-hidden="true"/>
-      <div className="featured-project__caption"><div><p className="featured-project__category"><SiteText id="home-project-category" value={category.title} source={source}/></p><h3><SiteText id="home-project-title" value={project.title} source={source}/></h3><p className="featured-project__note"><SiteText id="home-project-note" value={WORK_NOTES[project.slug]} source={source}/></p></div><span className="featured-project__open"><SiteText id="home-project-open" value="View project" source={source}/><ArrowUpRight size={22}/></span></div>
+      <div className="featured-project__caption"><div><p className="featured-project__category"><SiteText id="home-project-category" value={category?.title||"Selected work"} source={source}/></p><h3><SiteText id="home-project-title" value={project.title} source={source}/></h3><p className="featured-project__note"><SiteText id="home-project-note" value={WORK_NOTES[project.slug]||project.description} source={source}/></p></div><span className="featured-project__open"><SiteText id="home-project-open" value="View project" source={source}/><ArrowUpRight size={22}/></span></div>
      </SiteElement>
     })}
    </div>

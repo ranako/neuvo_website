@@ -1,5 +1,5 @@
 import { PROJECTS } from './works'
-export type WorkCase = { slug:string; title:string; description:string; image:string; frames:string[]; services:string[] }
+export type WorkCase = { slug:string; title:string; description:string; image:string; frames:string[]; galleryVideos?:string[]; services:string[] }
 const names = ['Move On','MedonTime','Paytm','Vapor & Verse','Encurn Studio','Beanstalk','Tarang','RNKD']
 export const WORK_CASES:WorkCase[] = names.map((title,index)=>({
  slug:title.toLowerCase().replace(/[^a-z0-9]+/g,'-'), title,

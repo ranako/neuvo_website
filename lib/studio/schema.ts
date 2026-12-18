@@ -1,7 +1,9 @@
+import { validateCollections, type Collections } from './collections'
 import brandPalette from './brand-palette.json'
 import type { StudioFont } from './fonts'
 export type TextEntry = { value: string; original: string; source: string; route?: string }
 export type StudioDocument = {
+  collections?: Partial<Collections>
   version: 1
   brand: { name: string; logo: string; favicon: string; colors: Record<string,string>; headingFont: string; bodyFont: string; description?:string; fonts?:StudioFont[] }
   scene: { color: string; roughness: number; metalness: number; exposure: number; scale: number; speed: number; pointer: boolean; ambient: boolean; model: string; background: string }
@@ -70,5 +72,6 @@ export function validateDocument(input:unknown):StudioDocument {
  if(Object.keys(d.text).length>15000)throw new Error('Too many text entries.')
  for(const entry of Object.values(d.text))if(!entry||typeof entry.value!=='string'||typeof entry.original!=='string'||typeof entry.source!=='string'||entry.value.length>15000||entry.original.length>15000||entry.source.length>300)throw new Error('Invalid text entry.')
  if(JSON.stringify(d).length>4_000_000)throw new Error('The website document is too large.')
- return {version:1,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links:d.links}
+ const collections=d.collections===undefined?undefined:validateCollections(d.collections)
+ return {version:1,collections,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links:d.links}
 }

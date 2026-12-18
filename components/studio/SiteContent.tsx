@@ -21,6 +21,7 @@ function describeField(field:Field):Field{
 }
 type Context={document:StudioDocument;preview:boolean;register:(field:Field)=>void}
 const SiteContext=createContext<Context>({document:defaultDocument,preview:false,register:()=>{}})
+export function useSiteCollections(){return useContext(SiteContext).document.collections}
 export function useSiteIdentity(){return useContext(SiteContext).document.brand}
 export function useSiteScene(){return useContext(SiteContext).document.scene}
 export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
@@ -58,7 +59,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
     if(element){event.preventDefault();event.stopPropagation();window.parent.postMessage({type:'studio-select',id:element.dataset.studioId,kind:element.dataset.studioKind},location.origin);return}
    }
    const anchor=target.closest<HTMLAnchorElement>('a[href]')
-   if(anchor){const url=new URL(anchor.href);if(url.origin!==location.origin){event.preventDefault();return}url.searchParams.set('studio-preview','1');if(url.pathname!==location.pathname){event.preventDefault();location.assign(url.href)}}
+   if(anchor){const url=new URL(anchor.href);if(url.origin!==location.origin){event.preventDefault();return}url.searchParams.set('studio-preview','1');if(url.pathname!==location.pathname){event.preventDefault();const project=/^\/work\/(?!category\/|studio-preview$)([^/]+)$/.exec(url.pathname);if(project){location.assign('/work/studio-preview?studio-preview=1&previewProject='+encodeURIComponent(project[1]))}else location.assign(url.href)}}
   }
   window.addEventListener('click',click,true);return()=>window.removeEventListener('click',click,true)
  },[preview,selecting,colorPicking])

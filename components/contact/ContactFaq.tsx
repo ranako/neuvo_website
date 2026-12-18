@@ -1,19 +1,15 @@
 "use client"
+import { useSiteCollections } from '@/components/studio/SiteContent'
+import { collectionDefaults } from '@/lib/studio/collections'
+
 import { FOOTER_EMAIL } from '@/lib/footer'
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 
 
-import { faqs } from '@/components/why-us/data'
 
-const questions = [
-  'What problem does Neuvo solve?',
-  'Why choose Neuvo over a traditional agency?',
-  'How does Neuvo approach a new project?',
-  'What makes your work different?',
-  'Why Neuvo?',
-]
 
 export function ContactFaq() {
+  const questions = (useSiteCollections()?.faqs ?? collectionDefaults.faqs).filter(faq => !faq.archived && faq.pages.includes('/contact'))
   return (
     <section className="contact-faq" id="faq" aria-labelledby="contact-faq-heading"
       onClickCapture={(event) => {
@@ -28,14 +24,14 @@ export function ContactFaq() {
         <h2 id="contact-faq-heading"><SiteText id="0eae7912738a" value={"A little"} source="components/contact/ContactFaq.tsx"/><br /><em><SiteText id="41637a1cd8d4" value={"more clarity."} source="components/contact/ContactFaq.tsx"/></em></h2>
       </header>
       <div className="contact-faq__list">
-        {faqs.map((faq, index) => (
-          <details className="contact-faq__item" name="contact-questions" key={faq.q} open={index === 0}>
+        {questions.map((faq, index) => (
+          <details className="contact-faq__item" name="contact-questions" key={faq.id} open={index === 0}>
             <summary>
-              <span><SiteText id="241e3968fef3" value={questions[index]} source="components/contact/ContactFaq.tsx"/></span>
+              <span><SiteText id="241e3968fef3" value={faq.question} source="components/contact/ContactFaq.tsx"/></span>
               <span className="contact-faq__toggle" aria-hidden="true" />
             </summary>
             <div className="contact-faq__answer">
-              <p><SiteText id="34f673d88ab2" value={faq.a.replace(/[\u2014\u2013]/g, ', ')} source="components/contact/ContactFaq.tsx"/></p>
+              <p><SiteText id="34f673d88ab2" value={faq.answer} source="components/contact/ContactFaq.tsx"/></p>
             </div>
           </details>
         ))}

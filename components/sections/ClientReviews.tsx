@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { gsap } from '@/lib/gsap'
 import { EditorialReviewCursor } from '@/components/cursor/EditorialReviewCursor'
+import { useSiteCollections } from '@/components/studio/SiteContent'
+import { collectionDefaults } from '@/lib/studio/collections'
 import { REVIEWS } from '@/lib/reviews'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import './client-reviews-editorial.css'
@@ -18,6 +20,8 @@ const samples = REVIEWS.filter(review => review.quote.startsWith('Placeholder re
 const entries = approved.length ? approved : samples
 
 export function ClientReviews() {
+ const approved=(useSiteCollections()?.testimonials ?? collectionDefaults.testimonials).filter(r=>!r.archived&&r.pages.includes('/')).map(r=>({...r,designation:r.role}))
+ const entries=approved.length?approved:samples
  const section = useRef<HTMLElement>(null)
  const [direction,setDirection] = useState(1)
  const [index, setIndex] = useState(0)
@@ -35,7 +39,7 @@ export function ClientReviews() {
   },section)
   return ()=>media.revert()
  },[reduced])
- const review = entries[index]
+ const review = entries[index % entries.length]
  const quote=useSiteValue(`review-quote-${review.id}`,review.quote.replace('Placeholder review. ',''),'components/sections/ClientReviews.tsx')
  const preview = !approved.length
  const change = (step: number, keyboard: boolean) => {
@@ -53,7 +57,7 @@ export function ClientReviews() {
    <div className="reviews-editorial__body" aria-live="polite" aria-atomic="true">
     <AnimatePresence mode="wait" initial={false}><motion.figure key={review.id} initial={{opacity:0,transform:reduced||instant?'none':`translateX(${direction*22}px) scale(.98)`}} animate={{opacity:1,transform:'translateX(0) scale(1)'}} exit={{opacity:0,transform:reduced||instant?'none':`translateX(${-direction*14}px) scale(.99)`}} transition={{duration:reduced||instant?0:.18,ease:[.23,1,.32,1]}}>
      <blockquote>{quote.split(' ').map((word,i)=><motion.span key={`${review.id}-${i}`} initial={{opacity:reduced||instant?1:0,transform:reduced||instant?'none':'translateY(12px)'}} animate={{opacity:1,transform:'translateY(0)'}} transition={{duration:reduced||instant?0:.32,delay:reduced||instant?0:Math.min(i*.012,.22),ease:[.23,1,.32,1]}}>{word}<SiteText id="e596c886dd8b" value={' '} source="components/sections/ClientReviews.tsx"/></motion.span>)}</blockquote>
-     <figcaption><span className="reviews-editorial__avatar" aria-hidden="true"><SiteText id="094670fb65a4" value={preview?'N':review.name.charAt(0)} source="components/sections/ClientReviews.tsx"/></span><div><strong><SiteText id="f6803239fc20" value={preview?'Client story coming soon':review.name} source="components/sections/ClientReviews.tsx"/></strong><p><SiteText id="3daa54f35a68" value={preview?'Sample copy · awaiting an approved testimonial':`${review.designation}, ${review.company}`} source="components/sections/ClientReviews.tsx"/></p></div></figcaption>
+     <figcaption><span className="reviews-editorial__avatar" aria-hidden="true">{!preview&&review.image?<img src={review.image} alt="" />:<SiteText id="094670fb65a4" value={preview?'N':review.name.charAt(0)} source="components/sections/ClientReviews.tsx"/>}</span><div><strong><SiteText id="f6803239fc20" value={preview?'Client story coming soon':review.name} source="components/sections/ClientReviews.tsx"/></strong><p><SiteText id="3daa54f35a68" value={preview?'Sample copy · awaiting an approved testimonial':`${review.designation}, ${review.company}`} source="components/sections/ClientReviews.tsx"/></p></div></figcaption>
     </motion.figure></AnimatePresence>
    </div>
    </div>

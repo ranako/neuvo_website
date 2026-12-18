@@ -1,7 +1,9 @@
 
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { useEffect, useState } from "react"
-import { reviews } from "./data"
+import { useSiteCollections } from '@/components/studio/SiteContent'
+import { collectionDefaults } from '@/lib/studio/collections'
+
 import { prefersReducedMotion } from "./hooks"
 import { Reveal, Words } from "./Reveal"
 
@@ -15,12 +17,13 @@ const initials = (name: string) =>
 export function Reviews() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const reviews = (useSiteCollections()?.testimonials ?? collectionDefaults.testimonials).filter(r=>!r.archived&&r.pages.includes('/why-us'))
   const count = reviews.length
 
   const go = (next: number) => setIndex((next + count) % count)
 
   useEffect(() => {
-    if (paused || prefersReducedMotion()) return
+    if (count < 2 || paused || prefersReducedMotion()) return
     const id = window.setInterval(() => setIndex((i) => (i + 1) % count), 7000)
     return () => window.clearInterval(id)
   }, [paused, count, index])
@@ -54,7 +57,7 @@ export function Reviews() {
           <div className="portrait-stack">
             {reviews.map((r, i) => (
               <div
-                className={`portrait ${i === index ? "is-active" : ""} ${
+                className={`portrait ${i === index % count ? "is-active" : ""} ${
                   i < index ? "is-before" : ""
                 }`}
                 key={i}
@@ -71,8 +74,8 @@ export function Reviews() {
             {reviews.map((r, i) => (
               <button
                 aria-label={`Review ${i + 1}`}
-                aria-selected={i === index}
-                className={i === index ? "is-active" : ""}
+                aria-selected={i === index % count}
+                className={i === index % count ? "is-active" : ""}
                 key={i}
                 onClick={() => setIndex(i)}
                 role="tab"
@@ -89,7 +92,7 @@ export function Reviews() {
           <div className="quote-stack" aria-live="polite">
             {reviews.map((r, i) => (
               <figure
-                className={`quote ${i === index ? "is-active" : ""} ${
+                className={`quote ${i === index % count ? "is-active" : ""} ${
                   i < index ? "is-before" : ""
                 }`}
                 key={i}

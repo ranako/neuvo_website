@@ -1,4 +1,7 @@
 'use client'
+import { useSiteCollections } from '@/components/studio/SiteContent'
+import { projectLists } from '@/lib/studio/collections'
+
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 
 import { useLayoutEffect, useRef } from 'react'
@@ -6,12 +9,17 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, ArrowRight, ArrowLeft } from 'lucide-react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-import { WORK_PROGRAMMES } from '@/lib/work-programmes'
-import { WORK_CASES } from '@/lib/work-cases'
 import { WORK_SURFACES } from '@/lib/work-presentation'
 import './work-exhibition.css'
 
+function ExhibitProjectCard({project,href,onFocus}:{project:ReturnType<typeof projectLists>['projects'][number];href:string;onFocus?:React.FocusEventHandler<HTMLAnchorElement>}){
+ const {slug}=project
+ return <SiteElement cmsInstance={slug} component={Link} cmsId="4e3280c8db14" cmsSource="components/work/WorkExhibition.tsx" href={href} data-project-expand="true" onFocus={onFocus}><div className="work-gallery__art exhibit-art" style={{backgroundColor:WORK_SURFACES[slug]}}><SiteElement cmsInstance={slug} component={Image} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 90vw, 89vw"/></div><div className="exhibit-caption"><h3><SiteText id="276466fe4ce6" value={project.title} source="components/work/WorkExhibition.tsx"/></h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div></SiteElement>
+}
+
 export function WorkExhibition(){
+ const collections=useSiteCollections()
+ const {projects:WORK_CASES,programmes:WORK_PROGRAMMES}=projectLists(collections)
  const root=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
   const host=root.current!
@@ -24,7 +32,7 @@ export function WorkExhibition(){
    const horizontal=matchMedia(desktop).matches
    scene.querySelectorAll<HTMLElement>('.exhibit-anchor').forEach(anchor=>{
     const index=Math.max(0,cards.findIndex(card=>card.dataset.project===anchor.dataset.project))
-    anchor.style.top=`${horizontal ? index*(scene.offsetHeight-stage.offsetHeight)/(cards.length-1) : cards[index].getBoundingClientRect().top-scene.getBoundingClientRect().top}px`
+    anchor.style.top=`${horizontal ? index*(scene.offsetHeight-stage.offsetHeight)/Math.max(1,cards.length-1) : (cards[index]??scene).getBoundingClientRect().top-scene.getBoundingClientRect().top}px`
    })
   })
   media.add(desktop,()=>{
@@ -63,7 +71,7 @@ export function WorkExhibition(){
   scenes.forEach(scene=>resize.observe(scene))
   document.fonts.ready.then(()=>{if(alive){measure();ScrollTrigger.refresh();frame=requestAnimationFrame(revealHash)}})
   return()=>{alive=false;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();ScrollTrigger.removeEventListener('refresh',refresh);media.revert()}
- },[])
+ },[collections])
  const selectProject=(event:React.SyntheticEvent<HTMLElement>,index:number)=>{
   if(!matchMedia('(min-width:1024px) and (min-height:720px) and (prefers-reduced-motion:no-preference)').matches)return
   const scene=event.currentTarget.closest<HTMLElement>('.exhibit-scene')!
@@ -76,15 +84,20 @@ export function WorkExhibition(){
   ScrollTrigger.update()
   ScrollTrigger.getAll().filter(trigger=>trigger.trigger===scene).forEach(trigger=>{const tween=trigger.getTween();if(tween&&typeof tween.progress==='function')tween.progress(1)})
  }
+ const selected=WORK_CASES.filter(project=>project.selectedForWork)
  return <div ref={root} className="work-exhibition">
   <nav className="exhibit-nav" aria-label="Work disciplines"><span><SiteText id="fa21be8b6f02" value={"Selected perspectives"} source="components/work/WorkExhibition.tsx"/></span><div>{WORK_PROGRAMMES.map(category=><SiteElement cmsInstance={category.id} component={"a"} cmsId="09507b794014" cmsSource="components/work/WorkExhibition.tsx" href={`#${category.id}`} key={category.id}><SiteText id="bc5472785682" value={category.short} source="components/work/WorkExhibition.tsx"/></SiteElement>)}</div></nav>
+  {selected.length>0&&<section className="work-selected exhibit-stage" id="selected-projects" aria-labelledby="work-selected-heading">
+   <header className="exhibit-head"><h2 className="exhibit-title" id="work-selected-heading">Selected Projects</h2></header>
+   <div className="work-selected__grid">{selected.map(project=><article key={project.slug} className="exhibit-plate"><ExhibitProjectCard project={project} href={"/work/"+project.slug} /></article>)}</div>
+  </section>}
   {WORK_PROGRAMMES.map((category)=><section className={`exhibit-scene exhibit-scene--${category.id}`} id={category.id} key={category.id} aria-labelledby={`exhibit-${category.id}`}>
    {category.projects.map(slug=><span className="exhibit-anchor" id={`${category.id}-${slug}`} data-project={slug} key={slug} aria-hidden="true"/>)}
    {category.projects.map(slug=>WORK_PROGRAMMES.find(item=>(item.projects as readonly string[]).includes(slug))?.id===category.id?<span className="exhibit-anchor" id={slug} data-project={slug} key={slug} aria-hidden="true"/>:null)}
    <div className="exhibit-stage">
     <header className="exhibit-head"><div><h2 className="exhibit-title" id={`exhibit-${category.id}`}><span><SiteText id="1faf5c97b472" value={category.short==='Web'?'Web design.':category.short==='Apps'?'App design.':category.title+'.'} source="components/work/WorkExhibition.tsx"/></span></h2><p className="exhibit-note"><SiteText id="71f3fe0b2dcc" value={category.note} source="components/work/WorkExhibition.tsx"/></p></div><SiteElement cmsInstance={category.id} component={Link} cmsId="9851745d09b0" cmsSource="components/work/WorkExhibition.tsx" className="exhibit-more" href={`/work/category/${category.id}`}><span><SiteText id="1f776ffa8ac0" value={"Explore more projects"} source="components/work/WorkExhibition.tsx"/></span><ArrowUpRight size={20}/></SiteElement></header>
     <div className="exhibit-window"><div className="exhibit-plates">{category.projects.slice(0,2).map((slug,index)=>{const project=WORK_CASES.find(item=>item.slug===slug)!;return <article key={slug} className="exhibit-plate exhibit-primary" data-project={slug}>
-     <SiteElement cmsInstance={slug} component={Link} cmsId="4e3280c8db14" cmsSource="components/work/WorkExhibition.tsx" href={`/work/${slug}?from=${category.id}`} data-project-expand="true" onFocus={(event:React.FocusEvent<HTMLAnchorElement>)=>selectProject(event,index)}><div className="work-gallery__art exhibit-art" style={{backgroundColor:WORK_SURFACES[slug]}}><SiteElement cmsInstance={slug} component={Image} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 90vw, 89vw"/></div><div className="exhibit-caption"><h3><SiteText id="276466fe4ce6" value={project.title} source="components/work/WorkExhibition.tsx"/></h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div></SiteElement>
+     <ExhibitProjectCard project={project} href={"/work/"+slug+"?from="+category.id} onFocus={event=>selectProject(event,index)} />
     </article>})}</div></div>
     <div className="exhibit-summary"><p><SiteText id="9239c6de5409" value={category.description} source="components/work/WorkExhibition.tsx"/></p><div className="exhibit-project-controls" aria-label={`${category.title} featured projects`}>{category.projects.slice(0,2).map((slug,index)=><button type="button" key={slug} className="exhibit-project-tab" aria-pressed={index===0} onClick={event=>selectProject(event,index)}><span>{index===0?<ArrowLeft size={16}/>:<ArrowRight size={16}/>}</span><SiteText id="276466fe4ce6" value={WORK_CASES.find(project=>project.slug===slug)!.title} source="components/work/WorkExhibition.tsx"/></button>)}</div><span>{category.projects.length} <SiteText id="681cea62171e" value={" projects in this collection"} source="components/work/WorkExhibition.tsx"/></span></div>
    </div>
