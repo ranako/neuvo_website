@@ -88,7 +88,7 @@ export function WorkExhibition(){
  return <div ref={root} className="work-exhibition">
   <nav className="exhibit-nav" aria-label="Work disciplines"><span><SiteText id="fa21be8b6f02" value={"Selected perspectives"} source="components/work/WorkExhibition.tsx"/></span><div>{WORK_PROGRAMMES.map(category=><SiteElement cmsInstance={category.id} component={"a"} cmsId="09507b794014" cmsSource="components/work/WorkExhibition.tsx" href={`#${category.id}`} key={category.id}><SiteText id="bc5472785682" value={category.short} source="components/work/WorkExhibition.tsx"/></SiteElement>)}</div></nav>
   {selected.length>0&&<section className="work-selected exhibit-stage" id="selected-projects" aria-labelledby="work-selected-heading">
-   <header className="exhibit-head"><h2 className="exhibit-title" id="work-selected-heading">Selected Projects</h2></header>
+   <header className="exhibit-head"><h2 className="exhibit-title" id="work-selected-heading"><SiteText id="work-selected-heading" value="Selected Projects" source="components/work/WorkExhibition.tsx"/></h2></header>
    <div className="work-selected__grid">{selected.map(project=><article key={project.slug} className="exhibit-plate"><ExhibitProjectCard project={project} href={"/work/"+project.slug} /></article>)}</div>
   </section>}
   {WORK_PROGRAMMES.map((category)=><section className={`exhibit-scene exhibit-scene--${category.id}`} id={category.id} key={category.id} aria-labelledby={`exhibit-${category.id}`}>

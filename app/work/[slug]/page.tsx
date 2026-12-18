@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/seo-config'
 import { PageStructuredData } from '@/components/seo/StructuredData'
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { WorkCaseStudy } from '@/components/work/WorkCaseStudy'
 import { projectLists } from '@/lib/studio/collections'
 import { readPublicDocument } from '@/lib/studio/store'
@@ -14,7 +14,7 @@ const projectDescription=(slug:string,title:string)=>`Explore ${projectLabel(slu
 export async function generateMetadata({params}:Props):Promise<Metadata> {
  const {slug}=await params,project=projectLists((await readPublicDocument()).document.collections).projects.find(p=>p.slug===slug)
  if(slug==="studio-preview")return {title:"Project draft preview",robots:{index:false,follow:false}}
- if(!project)notFound()
+ if(!project)return {}
  return pageMetadata({path:`/work/${slug}`,title:projectLabel(slug,project.title),description:projectDescription(slug,project.title),image:project.image,imageAlt:`${project.title} project presentation`})
 }
 export default async function ProjectPage({params,searchParams}:Props) {
@@ -23,7 +23,16 @@ export default async function ProjectPage({params,searchParams}:Props) {
  if(slug==="studio-preview"&&previewProject&&await currentUser())return <ProjectDraftPreview slug={previewProject}/>
  const {projects,programmes,home}=projectLists((await readPublicDocument()).document.collections)
  const project=projects.find(p=>p.slug===slug)
- if(!project)notFound()
+ if(!project){
+  const renamed=projects.find(p=>p.id===slug)
+  if(renamed){
+   const query=new URLSearchParams()
+   if(from)query.set('from',from)
+   if(collection)query.set('collection',collection)
+   permanentRedirect('/work/'+renamed.slug+(query.size?'?'+query:''))
+  }
+  notFound()
+ }
  const category=programmes.find(item=>item.id===from&&(item.projects as readonly string[]).includes(slug))
  const fromHome=from==='home'
  const sequence=fromHome&&home.some(p=>p.slug===slug)?home:projects

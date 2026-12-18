@@ -65,3 +65,14 @@
 @media(max-width:420px){.content-kind button>svg{display:none}.studio-app .content-kind button{padding-inline:4px}}
 @media(max-width:800px){.studio-app .content-field-heading button{min-height:44px;width:44px}}
 @media(prefers-reduced-motion:reduce){.studio-app .content-workbench button{transition:none}.studio-app .content-workbench button:active{transform:none}}
+
+.page-editor-directory {display:grid;gap:6px;margin:16px 0}
+.page-editor-directory details {border:1px solid var(--s-line);border-radius:8px;padding:10px}
+.page-editor-directory summary,.studio-project-page-fields summary {cursor:pointer;font-weight:600;padding:4px}
+.page-editor-directory details>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(108px,100%),1fr));gap:6px;margin-top:8px}
+.page-editor-directory button {min-height:44px;text-align:left}
+.page-editor-directory button[aria-current=page] {background:var(--neuvo-paper-muted);font-weight:650}
+.page-editor-project-link {width:100%;margin-bottom:14px;justify-content:space-between!important}
+.studio-project-page-fields {margin-top:24px;border-top:1px solid var(--s-line);padding-top:12px}
+.studio-project-page-fields>.content-workbench {margin-top:12px}
+.content-kind {display:flex;flex-wrap:wrap}

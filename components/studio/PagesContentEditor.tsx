@@ -6,7 +6,17 @@ import { siteRoutes,type StudioDocument } from '@/lib/studio/schema'
 import { fieldLabel,fieldSection,pageFamily,pageLabel,type ContentField } from '@/lib/studio/content-navigation'
 import './pages-content.css'
 
-type Props={document:StudioDocument;fields:Record<string,ContentField>;media:{id:string;mime:string}[];route:string;selected:string;ready:boolean;selecting:boolean;onRoute:(route:string)=>void;onSelect:(id:string)=>void;onSelecting:(value:boolean)=>void;onChange:(field:ContentField,value:string)=>void;onReset:(field:ContentField)=>void;onReplace:(id:string)=>void;onLocate:(id:string)=>void}
+export function isProjectField(field:ContentField){
+ return /^\/work\/(?!category(?:\/|$))/.test(field.route)||/WorkCaseStudy/.test(field.source)||/^(home-project-(?:title|note|category)|276466fe4ce6|bc469839640d|14052e3f7569|1784fc68486f|aacac544bef9)(:|$)/.test(field.id)
+}
+export function fieldOwner(field:ContentField){
+ if(isProjectField(field))return 'projects'
+ if(/StoryTeam/.test(field.source))return 'members'
+ if(/ClientReviews|why-us\/Reviews/.test(field.source)&&/^(review-quote-|094670fb65a4|f6803239fc20|3daa54f35a68|7bece22c12cf|3723421a3a6b|005717499f4c|4ac401a27c57|a00c9b7b76e7)/.test(field.id))return 'testimonials'
+ if(/^(992ce6e2a92a|e38a65e7b4e6|a8eb9327faeb|4c305c90aa18|241e3968fef3|34f673d88ab2):/.test(field.id))return 'faqs'
+ return 'pages'
+}
+type Props={owner?:string;onProjects:()=>void;document:StudioDocument;fields:Record<string,ContentField>;media:{id:string;mime:string}[];route:string;selected:string;ready:boolean;selecting:boolean;onRoute:(route:string)=>void;onSelect:(id:string)=>void;onSelecting:(value:boolean)=>void;onChange:(field:ContentField,value:string)=>void;onReset:(field:ContentField)=>void;onReplace:(id:string)=>void;onLocate:(id:string)=>void}
 type Kind=ContentField['kind']
 const kinds:{id:Kind;label:string;Icon:typeof ImageIcon}[]=[{id:'asset',label:'Images & video',Icon:ImageIcon},{id:'text',label:'Text',Icon:FileText},{id:'link',label:'Links',Icon:Link2}]
 const isVideo=(url:string)=>/\.(mp4|webm)(?:[?#]|$)/i.test(url)
@@ -21,7 +31,7 @@ function Thumb({url,label,mime,compact=false}:{url:string;label:string;mime?:str
 }
 export function PagesContentEditor(props:Props){
  const {document:content,fields,media,route,selected,ready,selecting,onRoute,onSelect,onSelecting,onChange,onReset,onReplace,onLocate}=props
- const [kind,setKind]=useState<Kind>('asset'),[query,setQuery]=useState(''),[group,setGroup]=useState(''),[hidden,setHidden]=useState(false)
+ const [kind,setKind]=useState<Kind|'all'>('all'),[query,setQuery]=useState(''),[group,setGroup]=useState('')
  const previousRoute=useRef(route)
  const heading=useRef<HTMLHeadingElement>(null),rows=useRef(new Map<string,HTMLButtonElement>()),focusRequest=useRef<{kind:'heading'|'row';name:string}|null>(null)
  const mimeFor=(url:string)=>{const id=url.split(/[?#]/)[0].split('/api/studio/media/')[1];return id?media.find(item=>item.id===id)?.mime:undefined}
@@ -30,11 +40,11 @@ export function PagesContentEditor(props:Props){
  const changed=(field:ContentField)=>value(field)!==field.original
  const allFields=useMemo(()=>{
   const items:Record<string,ContentField>={}
-  if(hidden)for(const field of catalogue as ContentField[])items[field.id]=field
+  for(const field of catalogue as ContentField[])items[field.id]=field
   Object.assign(items,fields)
   for(const [id,entry]of Object.entries(content.text))if(!items[id])items[id]={id,kind:'text',value:entry.value,original:entry.original,source:entry.source,route:entry.route||''}
-  return Object.values(items).filter(field=>field.route===route||!field.route)
- },[fields,hidden,route,content.text])
+  return Object.values(items).filter(field=>props.owner?fieldOwner(field)===props.owner&&(field.route===route.split('?')[0]||(route.startsWith('/work/studio-preview?')&&field.route===('/work/'+new URLSearchParams(route.split('?')[1]).get('previewProject')))||!field.route||route==='/work'):fieldOwner(field)==='pages'&&(field.route===route||!field.route))
+ },[fields,route,content.text,props.owner])
  const groups=useMemo(()=>{
   const result=new Map<string,{name:string;fields:ContentField[];order:number}>()
   for(const field of allFields){const name=fieldSection(field);if(!result.has(name))result.set(name,{name,fields:[],order:field.sectionOrder??(name==='Introduction'?0:name==='Navigation'?900:name==='Footer'?950:100)});result.get(name)!.fields.push(field)}
@@ -49,21 +59,26 @@ export function PagesContentEditor(props:Props){
  },[selected,allFields])
  useEffect(()=>{if(!selected)return;const frame=requestAnimationFrame(()=>{const item=window.document.getElementById('field-'+selected);const control=kind==='asset'?item?.querySelector<HTMLButtonElement>('.content-media-actions button'):window.document.getElementById('input-'+selected);control?.focus({preventScroll:true});item?.scrollIntoView({behavior:scrollBehavior(),block:'nearest'})});return()=>cancelAnimationFrame(frame)},[selected,group,kind])
  useEffect(()=>{const request=focusRequest.current;if(!request)return;focusRequest.current=null;const target=request.kind==='heading'?heading.current:rows.current.get(request.name);target?.focus({preventScroll:true});target?.scrollIntoView({behavior:scrollBehavior(),block:'nearest'})},[group])
- const matches=(field:ContentField)=>field.kind===kind&&(!query||`${fieldLabel(field)} ${value(field)} ${fieldSection(field)}`.toLowerCase().includes(query.toLowerCase()))
+ const matches=(field:ContentField)=>(kind==='all'||field.kind===kind)&&(!query||`${fieldLabel(field)} ${value(field)} ${fieldSection(field)}`.toLowerCase().includes(query.toLowerCase()))
  const shown=groups.filter(section=>section.fields.some(matches))
  const current=groups.find(section=>section.name===group)
  const listing=current?current.fields.filter(matches):[]
- const count=allFields.filter(field=>field.kind===kind).length
+ const count=allFields.filter(field=>kind==='all'||field.kind===kind).length
  const chooseGroup=(name:string)=>{focusRequest.current={kind:'heading',name};setGroup(name);onSelect('')}
  const back=()=>{focusRequest.current={kind:'row',name:group};setGroup('');onSelect('')}
- const routes=['Main pages','Programmes','Project collections','Projects']
+ const routes=['Main pages','Programmes','Project collections']
  return <div className="content-workbench">
-  <div className="content-page-heading"><h1>Page content</h1><p>Find a section. Make it yours.</p></div>
-  <label className="content-page-picker">Page<select value={route} onChange={event=>onRoute(event.target.value)}>{routes.map(family=><optgroup label={family} key={family}>{siteRoutes.filter(path=>pageFamily(path)===family).map(path=><option key={path} value={path}>{pageLabel(path)}</option>)}</optgroup>)}</select></label>
-  <div className="content-kind" role="group" aria-label="Content type">{kinds.map(({id,label,Icon})=><button key={id} type="button" aria-pressed={kind===id} onClick={()=>{setKind(id);onSelect('')}}><Icon size={16}/>{label}<span>{allFields.filter(field=>field.kind===id).length}</span></button>)}</div>
+  {!props.owner&&<>
+   <div className="content-page-heading"><h1>Page content</h1><p>Choose a page, then open the section you want to edit.</p></div>
+   <nav className="page-editor-directory" aria-label="Website pages">{routes.map(family=><details key={family} open={family===pageFamily(route)}>
+    <summary>{family}</summary><div>{siteRoutes.filter(path=>pageFamily(path)===family).map(path=><button type="button" key={path} aria-current={route===path?'page':undefined} onClick={()=>onRoute(path)}>{pageLabel(path)}</button>)}</div>
+   </details>)}</nav>
+   <button type="button" className="page-editor-project-link" onClick={props.onProjects}>Manage projects <ArrowUpRight size={16}/></button>
+  </>}
+  <div className="content-kind" role="group" aria-label="Content type"><button type="button" aria-pressed={kind==='all'} onClick={()=>{setKind('all');onSelect('')}}>All</button>{kinds.map(({id,label,Icon})=><button key={id} type="button" aria-pressed={kind===id} onClick={()=>{setKind(id);onSelect('')}}><Icon size={16}/>{label}</button>)}</div>
   <div className="content-find"><Search size={17}/><input type="search" aria-label="Find content" placeholder="Find a section or item…" value={query} onChange={event=>{setQuery(event.target.value);if(event.target.value)setGroup('')}}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={15}/></button>}</div>
-  <button className={'content-pick'+(selecting?' is-active':'')} aria-pressed={selecting} onClick={()=>{onSelecting(!selecting);if(!selecting&&window.innerWidth<=800)window.document.querySelector('.studio-preview')?.scrollIntoView({behavior:scrollBehavior(),block:'start'})}}><MousePointer2 size={16}/><span>{selecting?'Click an item in the preview':'Choose directly in preview'}</span><ArrowUpRight size={15}/></button>
-  {current?<div className="content-section-heading"><button onClick={back}><ArrowLeft size={15}/> All sections</button><div><h2 ref={heading} tabIndex={-1}>{current.name}</h2><span>{listing.length} {kind==='asset'?'media items':kind==='text'?'text fields':'links'}</span></div></div>:<div className="content-list-heading"><h2>{query?'Search results':'Sections'}</h2><span>{shown.length} {shown.length===1?'section':'sections'}</span></div>}
+  {!props.owner&&<button className={'content-pick'+(selecting?' is-active':'')} aria-pressed={selecting} onClick={()=>{onSelecting(!selecting);if(!selecting&&window.innerWidth<=800)window.document.querySelector('.studio-preview')?.scrollIntoView({behavior:scrollBehavior(),block:'start'})}}><MousePointer2 size={16}/><span>{selecting?'Click an item in the preview':'Choose directly in preview'}</span><ArrowUpRight size={15}/></button>}
+  {current?<div className="content-section-heading"><button onClick={back}><ArrowLeft size={15}/> All sections</button><div><h2 ref={heading} tabIndex={-1}>{current.name}</h2><span>{listing.length} {kind==='asset'?'media items':kind==='text'?'text fields':kind==='all'?'fields':'links'}</span></div></div>:<div className="content-list-heading"><h2>{query?'Search results':'Sections'}</h2><span>{shown.length} {shown.length===1?'section':'sections'}</span></div>}
   {!current&&<div className="content-sections">{shown.map(section=>{
    const media=section.fields.find(field=>field.kind==='asset'),matching=section.fields.filter(matches),edits=section.fields.filter(changed).length
    return <button className="content-section-row" key={section.name} ref={element=>{if(element)rows.current.set(section.name,element);else rows.current.delete(section.name)}} onClick={()=>chooseGroup(section.name)}><span className="content-section-thumb">{media?<Thumb compact url={value(media)} mime={mimeFor(value(media))} label={fieldLabel(media)}/>:<Layers size={19}/>}</span><span className="content-section-name"><strong>{section.name}</strong><small>{matching.length} {kind==='asset'?(matching.length===1?'media item':'media items'):kind==='text'?'text fields':'links'}{edits>0&&<> · {edits} edited</>}</small></span><ChevronRight size={17}/></button>
@@ -75,7 +90,6 @@ export function PagesContentEditor(props:Props){
     {field.kind==='asset'?<><div className="content-media-preview"><Thumb url={url} mime={mimeFor(url)} label={label}/></div><div className="content-media-actions"><button className="studio-primary" onClick={()=>onReplace(field.id)}><ImageIcon size={16}/> Replace media</button><button title="Show in preview" aria-label={'Show '+label+' in preview'} onClick={()=>onLocate(field.id)}><ArrowUpRight size={17}/></button></div><details className="content-address"><summary>Media address</summary><input id={'input-'+field.id} aria-label={label+' address'} value={url} onChange={event=>onChange(field,event.target.value)}/></details></>:field.kind==='text'?<textarea id={'input-'+field.id} rows={Math.min(7,Math.max(2,Math.ceil(url.length/60)))} value={url} onChange={event=>onChange(field,event.target.value)}/>:<><input id={'input-'+field.id} value={url} onChange={event=>onChange(field,event.target.value)}/><p className="content-field-hint">Use a page path, website address, email or phone link.</p></>}
    </article>
   })}</div>}
-  {((current&&!listing.length)||(!current&&!shown.length))&&<div className="content-no-results">{ready?<><Search size={24}/><h3>{query?'No matching content':count?'Choose another section':'No '+(kind==='asset'?'media':kind==='text'?'text':'links')+' found yet'}</h3><p>{query?'Try a different word or content type.':'Open menus or tabs in the preview to find their content, or include hidden content below.'}</p>{query&&<button onClick={()=>setQuery('')}>Clear search</button>}</>:<><div className="content-skeleton"/><div className="content-skeleton"/><p role="status">Loading sections from the preview…</p></>}</div>}
-  <details className="content-more"><summary>More content</summary><label className="studio-toggle"><input type="checkbox" checked={hidden} onChange={event=>setHidden(event.target.checked)}/> Include hidden content</label><p>Also includes items in menus, tabs and other page states.</p></details>
+  {((current&&!listing.length)||(!current&&!shown.length))&&<div className="content-no-results">{ready?<><Search size={24}/><h3>{query?'No matching content':count?'Choose another section':'No '+(kind==='asset'?'media':kind==='text'?'text':'links')+' found yet'}</h3><p>{query?'Try a different word or content type.':'Open another page or try All content types.'}</p>{query&&<button onClick={()=>setQuery('')}>Clear search</button>}</>:<><div className="content-skeleton"/><div className="content-skeleton"/><p role="status">Loading sections from the preview…</p></>}</div>}
  </div>
 }
