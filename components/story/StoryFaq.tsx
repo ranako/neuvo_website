@@ -1,9 +1,9 @@
 'use client'
+import Link from 'next/link'
 import { useSiteCollections } from '@/components/studio/SiteContent'
 import { collectionDefaults } from '@/lib/studio/collections'
 
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
-import { FOOTER_EMAIL } from '@/lib/footer'
 import { StoryReveal } from './StoryReveal'
 
 // First answer follows Figma; the remaining answers are editorial draft copy.
@@ -27,7 +27,7 @@ export function StoryFaq() {
           ))}
         </div>
        </div>
-        <div className="story-faq-contact"><div><span className="story-kicker"><SiteText id="198756d8c792" value={"Your next chapter"} source="components/story/StoryFaq.tsx"/></span><p><SiteText id="2e9534115f3c" value={"Have something"} source="components/story/StoryFaq.tsx"/><br /><SiteText id="bb7c81182211" value={"on your mind?"} source="components/story/StoryFaq.tsx"/></p></div><SiteElement component={"a"} cmsId="25289e453720" cmsSource="components/story/StoryFaq.tsx" href={`mailto:${FOOTER_EMAIL}`}><SiteText id="11186edea710" value={"Let’s talk "} source="components/story/StoryFaq.tsx"/><span aria-hidden="true"><SiteText id="0aad51627b2e" value={"↗"} source="components/story/StoryFaq.tsx"/></span></SiteElement></div>
+        <div className="story-faq-contact"><div><span className="story-kicker"><SiteText id="198756d8c792" value={"Your next chapter"} source="components/story/StoryFaq.tsx"/></span><p><SiteText id="2e9534115f3c" value={"Have something"} source="components/story/StoryFaq.tsx"/><br /><SiteText id="bb7c81182211" value={"on your mind?"} source="components/story/StoryFaq.tsx"/></p></div><SiteElement component={Link} cmsId="25289e453720" cmsSource="components/story/StoryFaq.tsx" href="/contact"><SiteText id="11186edea710" value={"Let’s talk "} source="components/story/StoryFaq.tsx"/><span aria-hidden="true"><SiteText id="0aad51627b2e" value={"↗"} source="components/story/StoryFaq.tsx"/></span></SiteElement></div>
       </div>
     </section>
   )

@@ -2,7 +2,6 @@
 import { useSiteCollections } from '@/components/studio/SiteContent'
 import { collectionDefaults } from '@/lib/studio/collections'
 
-import { FOOTER_EMAIL } from '@/lib/footer'
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 
 
@@ -38,7 +37,7 @@ export function ContactFaq() {
       </div>
       <div className="contact-faq__ask">
         <h3><SiteText id="633290e86b05" value={"Have another question?"} source="components/contact/ContactFaq.tsx"/></h3>
-        <SiteElement component={"a"} cmsId="d956147e9e8a" cmsSource="components/contact/ContactFaq.tsx" href={`mailto:${FOOTER_EMAIL}`}><SiteText id="e701f83cc909" value={"Ask us"} source="components/contact/ContactFaq.tsx"/></SiteElement>
+        <SiteElement component={"a"} cmsId="d956147e9e8a" cmsSource="components/contact/ContactFaq.tsx" href="#message"><SiteText id="e701f83cc909" value={"Ask us"} source="components/contact/ContactFaq.tsx"/></SiteElement>
       </div>
     </section>
   )

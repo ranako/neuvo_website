@@ -1,5 +1,4 @@
 
-import { FOOTER_EMAIL } from '@/lib/footer'
 import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import { BookingCalendar } from './BookingCalendar'
@@ -21,8 +20,8 @@ export function ScheduleSection() {
         <div className="contact-schedule__pending">
           <span className="contact-schedule__icon" aria-hidden="true"><CalendarDays size={32} strokeWidth={1.5} /></span>
           <h3><SiteText id="5a226da3ab84" value={"A conversation worth making time for."} source="components/contact/ScheduleSection.tsx"/></h3>
-          <p><SiteText id="9eeef30ba013" value={"Online booking is coming soon."} source="components/contact/ScheduleSection.tsx"/><br /><SiteText id="1d02ddc3ca74" value={"For now, email us to arrange a call."} source="components/contact/ScheduleSection.tsx"/></p>
-          <SiteElement component={"a"} cmsId="dac046eeefb3" cmsSource="components/contact/ScheduleSection.tsx" href={`mailto:${FOOTER_EMAIL}`}><SiteText id="3b82c3faa5c3" value={"Arrange a call "} source="components/contact/ScheduleSection.tsx"/><ArrowUpRight size={20} aria-hidden="true" /></SiteElement>
+          <p><SiteText id="9eeef30ba013" value={"Online booking is coming soon."} source="components/contact/ScheduleSection.tsx"/><br /><SiteText id="1d02ddc3ca74" value={"Use the contact form to arrange a call."} source="components/contact/ScheduleSection.tsx"/></p>
+          <SiteElement component={"a"} cmsId="dac046eeefb3" cmsSource="components/contact/ScheduleSection.tsx" href="#message"><SiteText id="3b82c3faa5c3" value={"Arrange a call "} source="components/contact/ScheduleSection.tsx"/><ArrowUpRight size={20} aria-hidden="true" /></SiteElement>
         </div>
       )}
     </section>

@@ -776,10 +776,10 @@
     "route": "/contact"
   },
   {
-    "id": "dac046eeefb3:href:kfmo4c",
+    "id": "dac046eeefb3:href:1keuevt",
     "kind": "link",
-    "value": "mailto:hey@neuvohaus.com",
-    "original": "mailto:hey@neuvohaus.com",
+    "value": "#message",
+    "original": "#message",
     "source": "components/contact/ScheduleSection.tsx",
     "route": "/contact"
   },
@@ -824,10 +824,10 @@
     "route": "/contact"
   },
   {
-    "id": "d956147e9e8a:href:kfmo4c",
+    "id": "d956147e9e8a:href:1keuevt",
     "kind": "link",
-    "value": "mailto:hey@neuvohaus.com",
-    "original": "mailto:hey@neuvohaus.com",
+    "value": "#message",
+    "original": "#message",
     "source": "components/contact/ContactFaq.tsx",
     "route": "/contact"
   },
@@ -2720,10 +2720,10 @@
     "route": "/why-us"
   },
   {
-    "id": "1ba2c4f44569:href:kfmo4c",
+    "id": "1ba2c4f44569:href:8tq7hq",
     "kind": "link",
-    "value": "mailto:hey@neuvohaus.com",
-    "original": "mailto:hey@neuvohaus.com",
+    "value": "/contact",
+    "original": "/contact",
     "source": "components/why-us/Cta.tsx",
     "route": "/why-us"
   },
@@ -3908,5 +3908,13 @@
     "route": "/our-story",
     "sectionLabel": "Meet our team",
     "label": "Paras Gujariya portrait"
+  },
+  {
+    "id": "25289e453720:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
   }
 ]
