@@ -41,8 +41,8 @@ export function Showreel({embedded=false}:{embedded?:boolean}) {
    <div className="showreel-v2__frame" ref={frame}>
     <SiteElement component={"video"} cmsId="70270b9b5b08" cmsSource="components/sections/Showreel.tsx" ref={video} src="/videos/showreel-v2.mp4" playsInline loop muted={muted} preload="metadata" onError={()=>setFailed(true)} aria-label="Neuvo Haus creative studio showreel"/>
     {failed && <p className="showreel-v2__error" role="status"><SiteText id="b422cf7dd31e" value={"The showreel could not load. "} source="components/sections/Showreel.tsx"/><SiteElement component={"a"} cmsId="aa2885abe98d" cmsSource="components/sections/Showreel.tsx" href="/videos/showreel-v2.mp4"><SiteText id="f61e7532cde5" value={"Open video"} source="components/sections/Showreel.tsx"/></SiteElement></p>}
-   </div>
    <button className="showreel-v2__sound" onClick={()=>setMuted(value=>!value)} aria-label={muted?'Turn showreel sound on':'Mute showreel'} aria-pressed={!muted}>{muted?<VolumeX size={19}/>:<Volume2 size={19}/>}<span><SiteText id="3376d888adb4" value={"Sound "} source="components/sections/Showreel.tsx"/><SiteText id="2dfc547ab3bb" value={muted?'off':'on'} source="components/sections/Showreel.tsx"/></span></button>
+   </div>
   </div>
  </section>
 }

@@ -1591,3 +1591,17 @@
  .ys-page .why-hero__aside { grid-template-columns:1fr; }
  .ys-page .why-hero__aside .why-hero__detail { max-width:34ch; }
 }
+
+.ys-page .works-section .fan__card,
+.ys-page .fan__card {
+ border:1px solid color-mix(in srgb,var(--neuvo-olive) 24%,transparent);
+ border-radius:12px;
+ background:var(--neuvo-paper-muted);
+ box-shadow:0 12px 28px color-mix(in srgb,var(--neuvo-ink) 13%,transparent);
+}
+.ys-page .fan__card[aria-current="true"] {
+ border-color:var(--neuvo-olive);
+ box-shadow:0 20px 42px color-mix(in srgb,var(--neuvo-ink) 22%,transparent);
+}
+.ys-page .works-pagination {padding-block:16px;border-block:1px solid var(--neuvo-border)}
+.ys-page .works-page-number[aria-current="true"] {background:var(--neuvo-olive);color:var(--studio-on-dark)}

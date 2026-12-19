@@ -3,7 +3,7 @@ import { absoluteUrl,pageSearch } from '@/lib/seo-config'
 import { projectLists } from '@/lib/studio/collections'
 import { readPublicDocument } from '@/lib/studio/store'
 import { WORK_PROGRAMMES } from '@/lib/work-programmes'
-import { PROJECTS } from '@/lib/works'
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap():Promise<MetadataRoute.Sitemap> {
   const {projects}=projectLists((await readPublicDocument()).document.collections)

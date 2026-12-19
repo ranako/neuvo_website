@@ -95,3 +95,10 @@ body.neuvo-studio .contact-page--renewed { --contact-accent:var(--neuvo-olive); 
  .neuvo-studio .contact-page--renewed .contact-sections>.contact-socials { width:100%; padding:56px 20px; grid-template-columns:1fr; gap:40px; }
 }
 @media(prefers-reduced-motion:reduce) { html:has(.contact-arrival)::view-transition-new(root) { animation:none!important; } .contact-hero__directory svg,.contact-socials__links a,.contact-socials__links a>svg { transition:none; } }
+
+.neuvo-studio .contact-page--renewed .contact-schedule .contact-schedule__heading {
+ display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;max-width:none;
+}
+.neuvo-studio .contact-page--renewed .contact-schedule .contact-schedule__heading>p:last-child {
+ align-self:center;margin:20px auto 0;max-width:44ch;
+}

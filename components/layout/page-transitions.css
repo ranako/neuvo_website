@@ -30,3 +30,4 @@
 .project-flight__art{position:fixed;transform-origin:0 0;overflow:hidden;will-change:transform;border-radius:12px}
 .project-flight__art img{display:block;width:100%;height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.project-flight{display:none}}
+.route-curtain[data-destination=work] .route-curtain__content {top:50svh;height:30svh;transform:translateY(-50%)}

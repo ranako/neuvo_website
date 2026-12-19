@@ -90,7 +90,7 @@
 .service-art__controls { position:absolute; bottom:9%; left:5%; right:5%; display:flex; justify-content:center; gap:6px; z-index:3; }
 .service-art__controls button,.service-art__replay { border:1px solid var(--neuvo-border); border-radius:999px; padding:10px 14px; background:var(--neuvo-paper); color:var(--neuvo-text-readable); font-size:11px; min-height:40px; display:flex; align-items:center; gap:6px; }
 .service-art__controls button[aria-pressed=true] { background:var(--neuvo-ink); border-color:var(--neuvo-olive); color:var(--studio-on-dark); }
-.service-interface { background:var(--neuvo-paper); box-shadow:0 18px 40px color-mix(in srgb,var(--neuvo-ink) 9.412%,transparent); border-radius:12px; padding:22px; transform:rotate(-4deg); }
+.service-interface { background:var(--neuvo-paper); box-shadow:0 18px 40px color-mix(in srgb,var(--neuvo-ink) 9.412%,transparent); border-radius:12px; padding:22px;  }
 .service-interface>header { display:flex; align-items:center; justify-content:space-between; font-size:13px; }
 .service-interface>header>span { color:var(--neuvo-text-accent); font-size:26px; font-weight:600; }
 .service-demo-tabs { display:flex; gap:16px; border-bottom:1px solid var(--neuvo-border); margin-top:12px; }

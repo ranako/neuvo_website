@@ -9,3 +9,4 @@
 @media(max-width:600px){.showreel-v2__frame { border-radius:14px; }.showreel-v2[data-expanded=true] .showreel-v2__frame { border-radius:10px; }}
 .showreel-v2[data-reduced=true] { height:100svh; }
 @media(prefers-reduced-motion:reduce){.showreel-v2 * { transition:none!important; }.showreel-v2__frame { transform:none; }}
+.showreel-v2__frame>.showreel-v2__sound {z-index:2;bottom:clamp(8px,1.5vw,22px);right:clamp(8px,1.5vw,22px);left:auto;translate:none}

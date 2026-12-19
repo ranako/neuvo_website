@@ -10,7 +10,7 @@ import { createWrittenTitle } from '@/lib/transition-writing'
 import './page-transitions.css'
 type Flight={from:string;resolve:()=>void;cancel:()=>void}
 const out=`cubic-bezier(${EASE_OUT.join(',')})`,inOut='cubic-bezier(0.45,0,0.2,1)'
-const pageNames:Record<string,string>={'/':'Home','/our-story':'Our Story','/about':'Our Story','/why-us':'Why Us','/work':'Work','/contact':'Let’s Connect','/pricing':'Pricing','/services/graphic-motion-design':'Graphic & Motion Design'}
+const pageNames:Record<string,string>={'/':'Home','/our-story':'Our Story','/about':'Our Story','/why-us':'Why Us','/work':'Our Works','/contact':'Let’s Connect','/pricing':'Pricing','/services/graphic-motion-design':'Graphic & Motion Design'}
 function destinationName(path:string){
  if(pageNames[path])return pageNames[path]
  const programme=WORK_PROGRAMMES.find(item=>path===`/services/${item.id}`||path===`/work/category/${item.id}`)
@@ -30,7 +30,7 @@ export function PageTransitions(){
    const mark=warmMark??(warmMark=new TransitionMark()),animations=new Set<Animation>()
    let ended=false,resolveRoute=()=>{}
    const ready=new Promise<void>(resolve=>{resolveRoute=resolve})
-   const root=document.createElement('div');root.className='route-curtain';root.dataset.phase='cover';root.setAttribute('aria-hidden','true')
+   const root=document.createElement('div');root.className='route-curtain';root.dataset.phase='cover';if(url.pathname==='/work')root.dataset.destination='work';root.setAttribute('aria-hidden','true')
    const underlay=document.createElement('div');underlay.className='route-curtain__underlay'
    const sheet=document.createElement('div');sheet.className='route-curtain__sheet'
    const center=document.createElement('div');center.className='route-curtain__content'

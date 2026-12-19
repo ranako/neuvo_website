@@ -74,13 +74,26 @@ export function Footer() {
     if (!footer || !trigger || !scene.current || !ui.current) return
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(scene.current, { yPercent: -7, scale: 1.08 }, {
-        yPercent: 0, scale: 1, ease: 'none',
-        scrollTrigger: { trigger, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
+      const outgoing = trigger.previousElementSibling ?? trigger
+      const revealMotion = gsap.timeline({
+        scrollTrigger: {
+          trigger: outgoing, start: 'bottom bottom', end: () => ScrollTrigger.maxScroll(window),
+          scrub: true, invalidateOnRefresh: true,
+        },
       })
-      gsap.fromTo(ui.current, { y: 55 }, {
-        y: 0, ease: 'none', scrollTrigger: { trigger, start: 'top bottom', end: 'bottom bottom', scrub: true },
-      })
+      revealMotion.fromTo(scene.current, {
+        yPercent: 8, scale: 1.18, opacity: .48, transformOrigin: '50% 90%',
+      }, {
+        yPercent: 0, scale: 1, opacity: 1, duration: 1, ease: 'power2.out',
+      }, 0)
+      revealMotion.fromTo('.footer-garden__reveal-light', {
+        scale: .4, opacity: 0,
+      }, {
+        scale: 1.35, opacity: .8, duration: .52, ease: 'power2.out',
+      }, 0).to('.footer-garden__reveal-light', {
+        scale: 1.75, opacity: 0, duration: .48, ease: 'power1.inOut',
+      }, .52)
+      revealMotion.fromTo(ui.current, { y: 42 }, { y: 0, duration: .62, ease: 'power2.out' }, .38)
       // CSS staggers the email, address and corner links in and back out.
       // Content is only hidden once this runs, so it never depends on script.
       const reveal = ScrollTrigger.create({
@@ -268,6 +281,7 @@ export function Footer() {
     data-newsletter={newsletter ? 'open' : 'closed'}
     onKeyDown={event => { if (event.key === 'Escape' && newsletter) closeNewsletter() }}>
     <div ref={scene} className="footer-garden__scene" aria-hidden="true" />
+    <div className="footer-garden__reveal-light" aria-hidden="true" />
 
     <div ref={ui} className="footer-garden__ui">
       <div className="footer-garden__email-slot" data-step="0">

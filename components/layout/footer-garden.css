@@ -155,3 +155,9 @@ body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden)>.footer-rev
  body #footer.footer-garden{position:relative;bottom:auto}
  .footer-garden *,.footer-garden *::after{transition:none!important;animation:none!important}
 }
+
+.footer-garden__reveal-light {
+ position:absolute;inset:24% -15% -35%;z-index:0;pointer-events:none;opacity:0;
+ transform-origin:50% 85%;
+ background:radial-gradient(ellipse at 50% 82%,rgb(218 178 111 / .24),rgb(218 178 111 / .08) 32%,transparent 68%);
+}

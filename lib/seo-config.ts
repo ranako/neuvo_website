@@ -1,5 +1,5 @@
 /** One canonical origin for metadata, structured data and discovery files. */
-const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || 'https://neuvo-website-three.vercel.app'
+const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || 'https://neuvohaus.com'
 const parsedOrigin = new URL(configuredOrigin)
 if (parsedOrigin.protocol !== 'https:' || parsedOrigin.username || parsedOrigin.password) {
   throw new Error('NEXT_PUBLIC_SITE_URL must be a public HTTPS website URL.')
