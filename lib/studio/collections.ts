@@ -1,4 +1,4 @@
-import { WORK_CASES, HOME_WORK_CASES, findWorkCase, type WorkCase } from '../work-cases'
+import { WORK_CASES, HOME_WORK_CASES, findWorkCase, legacyWorkCases, portfolioCases, type WorkCase } from '../work-cases'
 import { PROJECTS } from '../works'
 import { WORK_PROGRAMMES } from '../work-programmes'
 import { REVIEWS } from '../reviews'
@@ -24,6 +24,7 @@ export const collectionDefaults: Collections = {
  ],
  projects: [...WORK_CASES, ...PROJECTS.filter(p => !WORK_CASES.some(w => w.slug === p.slug)).map(p => findWorkCase(p.slug)!)].map(project => ({
   ...entry(project.slug), ...project, featured:HOME_WORK_CASES.some(p=>p.slug===project.slug),
+  ...(project.slug==='kataan'?{selectedForWork:true}:{}),
   categories:WORK_PROGRAMMES.filter(c => (c.projects as readonly string[]).includes(project.slug)).map(c => c.id),
  })),
  faqs: [
@@ -35,6 +36,28 @@ export const collectionDefaults: Collections = {
   ...REVIEWS.filter(r=>r.approved).map(r=>({...entry(r.id),name:r.name,role:r.designation,company:r.company,quote:r.quote,image:r.image||'',pages:['/']})),
   ...reviews.map((r,i)=>({...entry('why-review-'+i),name:r.name,role:r.role,company:'',quote:r.quote,image:r.image||'',pages:['/why-us']})),
  ],
+}
+
+/** Replace imported placeholder fields while preserving Studio edits and archive state. */
+export function importPortfolio(projects:ProjectEntry[]):ProjectEntry[] {
+ const updated=projects.map(project=>{
+  const artwork=portfolioCases[project.id]
+  const legacy=legacyWorkCases.find(item=>item.slug===project.id)
+  if(!artwork||!legacy)return project
+  const categories=collectionDefaults.projects.find(item=>item.id===project.id)?.categories??[]
+  return {
+   ...project,
+   description:project.description===legacy.description?artwork.description:project.description,
+   image:project.image===legacy.image?artwork.image:project.image,
+   frames:project.frames.every((frame,i)=>frame===legacy.frames[i])?artwork.frames:project.frames,
+   services:project.services.join('\n')===legacy.services.join('\n')?artwork.services:project.services,
+   categories:[...new Set([...project.categories,...categories])],
+  }
+ })
+ if(!updated.some(project=>project.id==='kataan'||project.slug==='kataan')){
+  updated.push(collectionDefaults.projects.find(project=>project.id==='kataan')!)
+ }
+ return updated
 }
 
 export function projectLists(collections?: Partial<Collections>) {

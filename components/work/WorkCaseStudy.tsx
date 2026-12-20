@@ -32,7 +32,8 @@ export function WorkCaseStudy({ project, next, backAnchor = project.slug, backHr
    const figures=Array.from(element.querySelectorAll<HTMLElement>('.case-study__figure'))
    figures.forEach(figure=>{
     gsap.fromTo(figure,{scale:.93,opacity:.55},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:figure,containerAnimation:timeline,start:'left 100%',end:'left 65%',scrub:true}})
-    gsap.fromTo(figure.querySelector('img,video'),{xPercent:-4},{xPercent:4,ease:'none',scrollTrigger:{trigger:figure,containerAnimation:timeline,start:'left 100%',end:'right 0%',scrub:true}})
+    const media=figure.querySelector('img:not([src*="work-portfolio"]),video')
+    if(media)gsap.fromTo(media,{xPercent:-4},{xPercent:4,ease:'none',scrollTrigger:{trigger:figure,containerAnimation:timeline,start:'left 100%',end:'right 0%',scrub:true}})
    })
    view.current=()=>{const pin=timeline.scrollTrigger;if(pin)gsap.to(window,{scrollTo:{y:pin.start+Math.min(innerWidth*.8,distance()),autoKill:true},duration:.9,ease:'power3.inOut'})}
    return()=>{view.current=()=>{}}
