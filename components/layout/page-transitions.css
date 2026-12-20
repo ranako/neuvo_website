@@ -9,12 +9,13 @@
 .route-curtain__masthead{top:5vh;padding-bottom:18px;}
 .route-curtain__masthead span:first-child{font-size:.85em;letter-spacing:.12em;}
 .route-curtain__folio{top:calc(84.75% - 7vh);padding-top:18px;}
-.route-curtain__content{position:absolute;left:7%;right:7%;top:54vh;height:30vh;display:flex;align-items:center;justify-content:center;}
-.route-curtain__name{display:block;width:100%;height:100%;overflow:visible;}
+.route-curtain__content{position:absolute;inset-inline:7%;top:52dvh;height:29dvh;display:flex;align-items:center;justify-content:center;}
+.route-curtain__mark-slot{position:absolute;left:50%;top:34dvh;width:min(68vw,340px);height:min(23dvh,210px);transform:translate(-50%,-50%);}
+.route-curtain__name{display:block;width:100%;height:100%;overflow:hidden;}
 .route-curtain__outline{fill:transparent;stroke:var(--neuvo-paper-muted,var(--neuvo-olive));stroke-width:1.4;}
 .route-curtain__fill{fill:var(--neuvo-text);stroke:var(--neuvo-text);stroke-width:.4;}
-@media(min-width:1600px){.route-curtain__content{left:10%;right:10%;height:33vh;top:51vh;}}
-@media(max-width:600px){.route-curtain__content{left:7%;right:7%;top:52vh;height:27vh;}.route-curtain__masthead,.route-curtain__folio{left:10%;right:10%;font-size:11px;gap:16px}.route-curtain__masthead span:last-child{max-width:85px;text-align:right}.route-curtain__folio span:first-child{max-width:110px}}
+@media(min-width:1600px){.route-curtain__content{inset-inline:10%;}}
+@media(max-width:600px){.route-curtain__masthead,.route-curtain__folio{left:10%;right:10%;font-size:11px;gap:16px}.route-curtain__masthead span:last-child{max-width:85px;text-align:right}.route-curtain__folio span:first-child{max-width:110px}}
 @media(prefers-reduced-motion:reduce){.route-curtain{display:none}}
 
 .route-curtain__mark{position:fixed;inset:0;z-index:100001;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(0,0,0);}
@@ -30,4 +31,5 @@
 .project-flight__art{position:fixed;transform-origin:0 0;overflow:hidden;will-change:transform;border-radius:12px}
 .project-flight__art img{display:block;width:100%;height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.project-flight{display:none}}
-.route-curtain[data-destination=work] .route-curtain__content {top:50svh;height:30svh;transform:translateY(-50%)}
+.route-curtain[data-destination=work] .route-curtain__content{top:38dvh;height:24dvh;}
+.route-curtain[data-destination=work] .route-curtain__mark-slot{top:25dvh;height:min(17dvh,155px);}

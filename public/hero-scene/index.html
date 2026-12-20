@@ -41,7 +41,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   const modelOnly = new URLSearchParams(location.search).has('model-only');
   const contactMode = new URLSearchParams(location.search).has('contact');
   const handoffMode = new URLSearchParams(location.search).has('handoff');
-  let handoff=null, handoffPlan=null, handoffDirect=false, handoffEpoch=0;
+  let handoff=null, handoffPlan=null, handoffZoom=null, handoffDirect=false, handoffEpoch=0;
   const handoffReplies=new Map();
   let contactTurn = -.32, contactTilt = -.16, contactRoll = -.16, contactLight = 0, contactSpread = 0, contactReduced = false, contactDragging = false;
   if (modelOnly) document.documentElement.style.background = document.body.style.background = 'transparent';
@@ -561,6 +561,14 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
       handoff={pose:data.pose,hidden:false,camera:state.camera,appearance:state};handoffPlan=null;scenePaused=false;wakeScene();
       return {};
     }
+    if(data.action==='zoom' && handoffMode && handoff){
+      const area=stage.clientWidth*stage.clientHeight;
+      PR=Math.min(devicePixelRatio,2,Math.sqrt(2400000/Math.max(1,area)));
+      resize();
+      handoffZoom={from:data.from,to:data.to,duration:data.duration,start:performance.now()};
+      wakeScene();
+      return {};
+    }
     if(data.action==='plan' && handoffMode){handoffPlan=data;scenePaused=false;wakeScene();return {};}
     if(data.action==='show'){
       handoff={pose:data.pose,hidden:false,appearance:handoff?.appearance};scenePaused=false;wakeScene();
@@ -570,7 +578,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
       if(handoff){const r=handoff.pose.rotation;spinAngle=r[1]-clickTurn-(contactMode?contactTurn:cur.y);cur.x=r[0];}
       handoff=null;handoffPlan=null;scenePaused=false;wakeScene();return {};
     }
-    if(data.action==='idle' && handoffMode){++handoffEpoch;handoff=null;handoffPlan=null;parkScene();return {};}
+    if(data.action==='idle' && handoffMode){++handoffEpoch;handoff=null;handoffPlan=null;handoffZoom=null;PR=Math.min(devicePixelRatio,1.25);parkScene();return {};}
     return {};
   }
 
@@ -622,6 +630,24 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
         (state.parts||[]).forEach((pose,index)=>{const part=contactParts[index];if(part){part.position.fromArray(pose.position);part.rotation.set(...pose.rotation);part.scale.fromArray(pose.scale);}});
       }
       setPose(handoff.pose);pivot.visible=!handoff.hidden;
+      if(handoffZoom){
+        const {from,to,duration,start}=handoffZoom;
+        const progress=Math.min(1,(performance.now()-start)/duration);
+        const eased=easeHandoff(progress);
+        const left=THREE.MathUtils.lerp(from.left,to.left,eased);
+        const top=THREE.MathUtils.lerp(from.top,to.top,eased);
+        const width=THREE.MathUtils.lerp(from.width,to.width,eased);
+        const height=THREE.MathUtils.lerp(from.height,to.height,eased);
+        const sx=width/stage.clientWidth,sy=height/stage.clientHeight;
+        // Map the original camera view onto the full-size drawing buffer.
+        const projection=camera.projectionMatrix.elements;
+        projection[0]*=sx;
+        projection[5]*=sy;
+        projection[8]=projection[8]*sx-(2*left/stage.clientWidth+sx-1);
+        projection[9]=projection[9]*sy-(1-2*top/stage.clientHeight-sy);
+        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+        pivot.rotation.y+=Math.sin(progress*Math.PI)*.40;
+      }
     }
     beamMat.uniforms.uTime.value = t;
     dustMat.uniforms.uT.value = t;

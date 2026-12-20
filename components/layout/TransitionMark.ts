@@ -24,7 +24,7 @@ export class TransitionMark{
   // This compiles the original renderer once, rather than creating a context per click.
   void this.bridge.request('ping',{},6500).then(()=>{if(!this.inUse)this.bridge.send('idle')}).catch(()=>{})
  }
- async prepare(scene:StudioDocument['scene'],destination:HTMLIFrameElement|null){
+ async prepare(scene:StudioDocument['scene'],destination:HTMLIFrameElement|null,slot:HTMLElement){
   const generation=++this.generation;this.inUse=true;this.element.dataset.handoff='preparing'
   let snapshot:SceneSnapshot|null=null
   if(destination){this.target=new SceneBridge(destination);try{snapshot=await this.target.request('capture',{freeze:true})}catch{this.target.send('release');this.target.cancel();this.target=null}}
@@ -36,28 +36,43 @@ export class TransitionMark{
    this.snapshot=snapshot
    const bounds=destination&&this.target?destination.getBoundingClientRect():{left:0,top:0,width:480,height:360}
    Object.assign(this.viewport.style,{left:`${bounds.left}px`,top:`${bounds.top}px`,width:`${bounds.width}px`,height:`${bounds.height}px`})
-   const scale=Math.min(.68,(innerWidth<600?156:210)/Math.max(1,snapshot.bounds.height))
-   this.start={x:innerWidth/2-bounds.left-(snapshot.bounds.x+snapshot.bounds.width/2)*scale,y:innerHeight*.42-bounds.top-(snapshot.bounds.y+snapshot.bounds.height/2)*scale,scale}
-   this.viewport.style.transform=this.transform(this.start.x,this.start.y,scale)
    this.from={...snapshot.pose,rotation:[-.14,-.32,-.08]}
    await this.bridge.request('configure',{snapshot,pose:this.from,settings:scene},3500)
    if(generation!==this.generation)return false
+   const {bounds:model}=await this.bridge.request('capture',{freeze:false})
+   if(generation!==this.generation)return false
+   const area=slot.getBoundingClientRect()
+   const scale=Math.min(.68,area.width/Math.max(1,model.width),area.height/Math.max(1,model.height))
+   this.start={x:area.left+area.width/2-bounds.left-(model.x+model.width/2)*scale,y:area.top+area.height/2-bounds.top-(model.y+model.height/2)*scale,scale}
+   this.viewport.style.transform=this.transform(this.start.x,this.start.y,scale)
    this.element.dataset.handoff='ready';return true
   }catch{this.cancel();return false}
  }
- async expand(animate:Motion,easing:string){
+ async expand(animate:Motion,easing:string,reveal:(delay:number)=>Promise<unknown>){
   if(!this.from)return
   const generation=this.generation
   const measured=await this.bridge.request('capture',{freeze:false})
   if(generation!==this.generation)return
-  const scale=Math.max(innerWidth/Math.max(1,measured.bounds.width),innerHeight/Math.max(1,measured.bounds.height))*1.2
-  const x=innerWidth/2-parseFloat(this.viewport.style.left||'0')-(measured.bounds.x+measured.bounds.width/2)*scale
-  const y=innerHeight/2-parseFloat(this.viewport.style.top||'0')-(measured.bounds.y+measured.bounds.height/2)*scale
-  const to={...this.from,rotation:[0,turn,0]}
+  const source=this.viewport.getBoundingClientRect()
+  const width=this.element.clientWidth,height=this.element.clientHeight
+  const model=measured.bounds
+  const scale=Math.max(width/Math.max(1,model.width),height/Math.max(1,model.height))*1.65
+  const sourceWidth=source.width/this.start.scale,sourceHeight=source.height/this.start.scale
+  const from={left:source.left,top:source.top,width:source.width,height:source.height}
+  const to={
+   left:width/2-(model.x+model.width/2)*scale,
+   top:height/2-(model.y+model.height/2)*scale,
+   width:sourceWidth*scale,height:sourceHeight*scale,
+  }
   this.element.dataset.handoff='expanding'
-  this.bridge.send('plan',{from:this.from,to,start:Date.now(),duration:560})
-  await animate(this.viewport,[{transform:this.transform(this.start.x,this.start.y,this.start.scale)},{transform:this.transform(x,y,scale)}],560,0,easing)
-  if(generation===this.generation)this.element.dataset.handoff='fullscreen'
+  Object.assign(this.viewport.style,{left:'0px',top:'0px',width:`${width}px`,height:`${height}px`,transform:'none'})
+  const duration=980
+  await this.bridge.request('zoom',{from,to,duration})
+  if(generation!==this.generation)return
+  await Promise.all([
+   animate(this.element,[{opacity:1},{opacity:0}],440,540,easing),
+   reveal(540),
+  ])
  }
  async dock(animate:Motion,easing:string){
   if(!this.snapshot||!this.from)return

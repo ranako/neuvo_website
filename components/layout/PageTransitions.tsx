@@ -34,6 +34,7 @@ export function PageTransitions(){
    const underlay=document.createElement('div');underlay.className='route-curtain__underlay'
    const sheet=document.createElement('div');sheet.className='route-curtain__sheet'
    const center=document.createElement('div');center.className='route-curtain__content'
+   const markSlot=document.createElement('div');markSlot.className='route-curtain__mark-slot'
    const label=destinationName(url.pathname),{title:name,strokes}=createWrittenTitle(label)
    const header=document.createElement('div');header.className='route-curtain__masthead'
    const studio=document.createElement('span');studio.textContent='NEUVO HAUS / IN TRANSITION'
@@ -41,7 +42,7 @@ export function PageTransitions(){
    const footer=document.createElement('div');footer.className='route-curtain__folio'
    const folio=document.createElement('span');folio.textContent='Strategy. Design. Feeling.'
    const destination=document.createElement('span');destination.textContent=`→ ${label}`;footer.append(folio,destination)
-   center.append(name);sheet.append(header,center,footer);root.append(underlay,sheet);document.body.append(root)
+   center.append(name);sheet.append(header,markSlot,center,footer);root.append(underlay,sheet);document.body.append(root)
    const announcement=document.createElement('span');announcement.className='sr-only';announcement.setAttribute('role','status');announcement.textContent=`Opening ${label}`;document.body.append(announcement)
    const scrollLock=(locked:boolean)=>window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:locked}))
    const stopScroll=(event:Event)=>event.preventDefault()
@@ -67,20 +68,23 @@ export function PageTransitions(){
 
     await ready;alive();await frame();await frame();alive();moveToDestination();await frame()
     const hero=Array.from(document.querySelectorAll<HTMLIFrameElement>('main iframe[src*="/hero-scene/"]')).find(element=>{const rect=element.getBoundingClientRect();return rect.width>0&&rect.height>0&&rect.top<innerHeight*.8&&rect.bottom>innerHeight*.2})||null
-    const hasMark=await mark.prepare(settings.current,hero);alive()
-    if(hasMark)await animate(mark.element,[{opacity:0,transform:'translate3d(0,18px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],180);alive()
+    const hasMark=await mark.prepare(settings.current,hero,markSlot);alive()
+    if(hasMark)await animate(mark.element,[{opacity:0,transform:'translate3d(0,-8px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],180);alive()
     root.dataset.phase='name'
     await Promise.all(strokes.map(stroke=>animate(stroke.element,[{visibility:'visible',strokeDashoffset:'1'},{visibility:'visible',strokeDashoffset:'0'}],stroke.duration,stroke.at,'linear')));alive()
     await animate(center,[{opacity:1},{opacity:1}],60);alive()
     root.dataset.phase='reveal'
-    await animate(center,[{opacity:1,transform:'translate3d(0,0,0)'},{opacity:0,transform:'translate3d(0,-24px,0)'}],100);alive()
+    await animate(center,[{opacity:1},{opacity:0}],100);alive()
     const programme=url.pathname.startsWith('/services/')
-    if(programme){await mark.expand(animate,inOut);alive()}
-    await Promise.all([
-     programme?animate(mark.element,[{opacity:1},{opacity:0}],220,60):mark.dock(animate,inOut),
-     animate(sheet,[{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-105%,0)'}],programme?440:720,0,inOut),
-     animate(underlay,[{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-105%,0)'}],programme?440:720,35,inOut)
-    ]);alive();cleanup()
+    const liftCurtain=(duration:number,delay=0)=>Promise.all([
+     animate(sheet,[{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-105%,0)'}],duration,delay,inOut),
+     animate(underlay,[{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,-105%,0)'}],duration,delay+35,inOut)
+    ])
+    if(programme&&hasMark){
+     await mark.expand(animate,inOut,delay=>liftCurtain(440,delay)).catch(()=>{alive();mark.cancel();return liftCurtain(440)})
+    }
+    else await Promise.all([mark.dock(animate,inOut),liftCurtain(720)])
+    alive();cleanup()
     if(!history){moveToDestination();const heading=document.querySelector<HTMLElement>('main h1,main h2');if(heading){const old=heading.getAttribute('tabindex');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.addEventListener('blur',()=>{if(old===null)heading.removeAttribute('tabindex');else heading.setAttribute('tabindex',old)},{once:true})}}
    }catch{cleanup()}})()
   }
