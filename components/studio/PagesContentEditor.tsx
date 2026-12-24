@@ -11,14 +11,16 @@ export function isProjectField(field:ContentField){
 }
 export function fieldOwner(field:ContentField){
  if(isProjectField(field))return 'projects'
- if(/StoryTeam/.test(field.source))return 'members'
+ if(/StoryLineup/.test(field.source))return 'members'
+ if(/StoryTeam|FounderPortraits/.test(field.source))return 'legacy-members'
  if(/ClientReviews|why-us\/Reviews/.test(field.source)&&/^(review-quote-|094670fb65a4|f6803239fc20|3daa54f35a68|7bece22c12cf|3723421a3a6b|005717499f4c|4ac401a27c57|a00c9b7b76e7)/.test(field.id))return 'testimonials'
- if(/^(992ce6e2a92a|e38a65e7b4e6|a8eb9327faeb|4c305c90aa18|241e3968fef3|34f673d88ab2):/.test(field.id))return 'faqs'
+ if(/^(992ce6e2a92a|e38a65e7b4e6|a8eb9327faeb|4c305c90aa18|241e3968fef3|34f673d88ab2|c9bb4037f142|90515e0c39ab):/.test(field.id))return 'faqs'
  return 'pages'
 }
 type Props={owner?:string;onProjects:()=>void;document:StudioDocument;fields:Record<string,ContentField>;media:{id:string;mime:string}[];route:string;selected:string;ready:boolean;selecting:boolean;onRoute:(route:string)=>void;onSelect:(id:string)=>void;onSelecting:(value:boolean)=>void;onChange:(field:ContentField,value:string)=>void;onReset:(field:ContentField)=>void;onReplace:(id:string)=>void;onLocate:(id:string)=>void}
 type Kind=ContentField['kind']
 const kinds:{id:Kind;label:string;Icon:typeof ImageIcon}[]=[{id:'asset',label:'Images & video',Icon:ImageIcon},{id:'text',label:'Text',Icon:FileText},{id:'link',label:'Links',Icon:Link2}]
+const movedToSiteLinks=/^(?:bb83df2b89b6:href|cd9a34e13d9e:href|d1b083fc23a1:href|31e804f24017:.*:href|3fc8539de619:href|ab26a2124e07:href|3cdc39e38357:href|contact-social-x-url|studio-booking-calendar|f922931878dd:|4f5f6b8fa694:|433bc7370036:)/
 const isVideo=(url:string)=>/\.(mp4|webm)(?:[?#]|$)/i.test(url)
 function Thumb({url,label,mime,compact=false}:{url:string;label:string;mime?:string;compact?:boolean}){
  const [failed,setFailed]=useState(false)
@@ -43,7 +45,7 @@ export function PagesContentEditor(props:Props){
   for(const field of catalogue as ContentField[])items[field.id]=field
   Object.assign(items,fields)
   for(const [id,entry]of Object.entries(content.text))if(!items[id])items[id]={id,kind:'text',value:entry.value,original:entry.original,source:entry.source,route:entry.route||''}
-  return Object.values(items).filter(field=>props.owner?fieldOwner(field)===props.owner&&(field.route===route.split('?')[0]||(route.startsWith('/work/studio-preview?')&&field.route===('/work/'+new URLSearchParams(route.split('?')[1]).get('previewProject')))||!field.route||route==='/work'):fieldOwner(field)==='pages'&&(field.route===route||!field.route))
+  return Object.values(items).filter(field=>!field.id.startsWith('work-selected-heading:')&&!field.id.startsWith('8b96462e7444:')&&!movedToSiteLinks.test(field.id)).filter(field=>props.owner?fieldOwner(field)===props.owner&&(field.route===route.split('?')[0]||(route.startsWith('/work/studio-preview?')&&field.route===('/work/'+new URLSearchParams(route.split('?')[1]).get('previewProject')))||!field.route||route==='/work'):fieldOwner(field)==='pages'&&(field.route===route||!field.route))
  },[fields,route,content.text,props.owner])
  const groups=useMemo(()=>{
   const result=new Map<string,{name:string;fields:ContentField[];order:number}>()

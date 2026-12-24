@@ -1,5 +1,5 @@
 "use client"
-import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+import { SiteText, SiteElement, useSiteCollections } from '@/components/studio/SiteContent'
 
 
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -16,7 +16,9 @@ import { ServiceCursor } from './ServiceCursor'
 type Tab = 'Capabilities' | 'Process' | 'Industries'
 
 export function ServicePage({ service }: { service: ServiceData }) {
-  const { content, benefits, faqs } = service
+  const { content, benefits } = service
+  const publishedFaqs = useSiteCollections()?.faqs
+  const faqs = publishedFaqs ? publishedFaqs.filter(faq=>!faq.archived&&faq.pages.includes('/services/'+service.slug)).map(faq=>[faq.question,faq.answer]) : service.faqs
   const root = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState<Tab>('Capabilities')

@@ -1,5 +1,5 @@
 "use client"
-import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+import { SiteText, SiteElement, useStudioPrices } from '@/components/studio/SiteContent'
 
 
 import { useEffect, useRef, useState } from 'react'
@@ -13,7 +13,8 @@ export function PricingPlans() {
   const [serviceId, setServiceId] = useState<ServiceId>('uiux')
   const changeAnimation = useRef<Animation | null>(null)
   const service = services.find(item => item.id === serviceId)!
-  const plans = ['Basic', 'Professional', 'Enterprise'].map((name, index) => ({ name, description: service.descriptions[index], price: service.prices[index], included: service.included[index] }))
+  const prices = useStudioPrices()
+  const plans = ['Basic', 'Professional', 'Enterprise'].map((name, index) => ({ name, description: service.descriptions[index], price: prices?.[`${service.id}-${index}`] ?? service.prices[index], included: service.included[index] }))
   function changeService(id: ServiceId, instant: boolean) {
     if (id === serviceId) return
     changeAnimation.current?.cancel()
@@ -119,7 +120,7 @@ export function PricingPlans() {
             <div className="pricing-plan__body">
               <header className="pricing-plan__head"><h3 id={`plan-${index}`}><SiteText id="15a8ffb3b206" value={plan.name} source="components/pricing/PricingPlans.tsx"/></h3><p><SiteText id="23ab8ac7cb1e" value={plan.description} source="components/pricing/PricingPlans.tsx"/></p></header>
               <div className="pricing-plan__content">
-                <p className="pricing-plan__price">{service.estimated && <span className="pricing-plan__from"><SiteText id="db5307bd9231" value={"From "} source="components/pricing/PricingPlans.tsx"/></span>}<SiteText id="8b96462e7444" value={formatPrice(plan.price)} source="components/pricing/PricingPlans.tsx"/></p>
+                <p className="pricing-plan__price">{service.estimated && <span className="pricing-plan__from"><SiteText id="db5307bd9231" value={"From "} source="components/pricing/PricingPlans.tsx"/></span>}{prices?.[`${service.id}-${index}`] === undefined ? <SiteText id="8b96462e7444" value={formatPrice(plan.price)} source="components/pricing/PricingPlans.tsx"/> : formatPrice(plan.price)}</p>
                 <ul>{service.features.map((feature, featureIndex) => {
                   const included = featureIndex < plan.included
                   return <li key={feature} data-included={included}>

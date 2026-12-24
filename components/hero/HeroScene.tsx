@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useRef } from 'react'
 
-export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
+export function HeroScene({ modelOnly = false, spinLabel }: { modelOnly?: boolean; spinLabel?: string }) {
  const frame=useRef<HTMLIFrameElement>(null)
  const spin=()=>frame.current?.contentWindow?.postMessage({type:'neuvo-scene-spin',force:true},location.origin)
  useEffect(()=>{
@@ -34,11 +34,17 @@ export function HeroScene({ modelOnly = false }: { modelOnly?: boolean }) {
    const bounds=element.getBoundingClientRect()
    element.contentWindow?.postMessage({type:'neuvo-scene-spin',x:event.clientX-bounds.left,y:event.clientY-bounds.top},location.origin)
   }
-  observer.observe(hero);hero.addEventListener('pointermove',move,{passive:true})
+  observer.observe(modelOnly ? element : hero);hero.addEventListener('pointermove',move,{passive:true})
   hero.addEventListener('pointerleave',leave)
   hero.addEventListener('click',click)
   return()=>{layout.disconnect();element.removeEventListener('load',sendGap);observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);hero.removeEventListener('click',click)}
- },[])
- return <><iframe ref={frame} className={modelOnly ? 'story-intro__model' : 'hero-imported-scene'} src={`/hero-scene/index.html${modelOnly ? '?model-only=1' : ''}`} title="Neuvo Haus champagne chrome emblem" tabIndex={-1} aria-hidden="true" /><button type="button" className="scene-spin-access" onClick={spin} aria-label="Spin the Neuvo 3D logo" /></>
+ },[modelOnly])
+ const sceneUrl = modelOnly ? '/hero-scene/index.html?model-only=1&story-emblem=1' : '/hero-scene/index.html'
+ return <>
+  <iframe ref={frame} className={modelOnly ? 'story-intro__model' : 'hero-imported-scene'} src={sceneUrl} title="Neuvo Haus champagne chrome emblem" tabIndex={-1} aria-hidden="true" />
+  <button type="button" className={spinLabel ? 'story-intro__spin' : 'scene-spin-access'} onClick={spin} aria-label="Spin the Neuvo 3D logo">
+   {spinLabel && <span aria-hidden="true">{spinLabel}</span>}
+  </button>
+ </>
 }
 

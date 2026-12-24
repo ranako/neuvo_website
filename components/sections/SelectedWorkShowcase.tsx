@@ -9,6 +9,7 @@ import { ArrowLeft,ArrowRight,ArrowUpRight } from '@phosphor-icons/react'
 import { gsap,ScrollTrigger } from '@/lib/gsap'
 import { WORK_NOTES,WORK_SURFACES } from '@/lib/work-presentation'
 import { SiteElement,SiteText } from '@/components/studio/SiteContent'
+import { ProjectHoverVideo } from '@/components/work/ProjectHoverVideo'
 import './selected-work-showcase.css'
 
 const source='components/sections/SelectedWorkShowcase.tsx'
@@ -36,7 +37,7 @@ export function SelectedWorkShowcase(){
      const reveal=i===0?1:gsap.utils.clamp(0,1,position-(i-1))
      const distance=gsap.utils.clamp(-1,1,i-position)
      gsap.set(panel,{clipPath:`inset(0% 0% 0% ${(1-reveal)*100}%)`,zIndex:i+1})
-     gsap.set(panel.querySelector('.featured-project__art'),{xPercent:distance*2.5,scale:1.035})
+     gsap.set(panel.querySelector('.featured-project__art'),{xPercent:distance*2.5})
      gsap.set(panel.querySelector('.featured-project__caption'),{y:distance*22})
      panel.inert=i!==index
      panel.style.pointerEvents=i===index?'auto':'none'
@@ -89,7 +90,7 @@ export function SelectedWorkShowcase(){
     {projects.map((project,index)=>{
      const category=WORK_PROGRAMMES.find(item=>(item.projects as readonly string[]).includes(project.slug))!
      return <SiteElement component={Link} cmsInstance={project.slug} cmsId="home-featured-project" cmsSource={source} href={`/work/${project.slug}?from=home`} key={project.slug} className="featured-project" style={{backgroundColor:WORK_SURFACES[project.slug]}} data-project-expand="true" data-cursor-label="View project">
-      <div className="featured-project__art"><SiteElement component={Image} cmsInstance={project.slug} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:899px) 92vw, 92vw" loading={index===0?'eager':'lazy'}/></div>
+      <div className="featured-project__art"><SiteElement component={Image} cmsInstance={project.slug} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:899px) 92vw, 92vw" loading={index===0?'eager':'lazy'}/>{project.coverVideo && <ProjectHoverVideo src={project.coverVideo} />}</div>
       <div className="featured-project__shade" aria-hidden="true"/>
       <div className="featured-project__caption"><div><p className="featured-project__category"><SiteText id="home-project-category" value={category?.title||"Selected work"} source={source}/></p><h3><SiteText id="home-project-title" value={project.title} source={source}/></h3><p className="featured-project__note"><SiteText id="home-project-note" value={WORK_NOTES[project.slug]||project.description} source={source}/></p></div><span className="featured-project__open"><SiteText id="home-project-open" value="View project" source={source}/><ArrowUpRight size={22}/></span></div>
      </SiteElement>

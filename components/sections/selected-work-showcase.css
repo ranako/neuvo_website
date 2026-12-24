@@ -18,6 +18,7 @@
 .selected-work a:focus-visible,.selected-work button:focus-visible{outline:2px solid var(--neuvo-olive-highlight,var(--neuvo-text));outline-offset:4px}
 .selected-work__all svg{transition:transform 180ms cubic-bezier(.23,1,.32,1)}
 @media(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .selected-work[data-enhanced=true] .featured-project__art { inset:-1.75% -3%; }
  .selected-work{height:348svh}
  .selected-work__stage{position:sticky;top:0;height:100svh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:22px;padding-top:clamp(72px,8.6svh,100px);overflow:clip}
  .selected-work__header{margin:0}

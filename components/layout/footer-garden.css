@@ -18,7 +18,8 @@ main:has(+ .footer-reveal #footer.footer-garden)::after{
 }
 body #footer.footer-garden{
  --fg-ground:#030303;--fg-ink:#E8E8E8;--fg-muted:rgb(232 232 232 / .5);
- --fg-ease:cubic-bezier(.165,.84,.44,1);--fg-x:clamp(32px,2.7778vw,60px);--fg-y:clamp(32px,2.7778vw,60px);
+ --fg-ease:cubic-bezier(.165,.84,.44,1);--fg-x:clamp(32px,2.7778vw,60px);--fg-y:max(16px,env(safe-area-inset-bottom));
+ --fg-control-bottom:calc(var(--fg-y) + 50px);
  --fg-serif:"Times New Roman",Times,"Liberation Serif",serif;--fg-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
  position:sticky;bottom:min(0px,calc(100svh - var(--footer-h,0px)));isolation:isolate;
  height:100svh;min-height:540px;margin:0;padding:0;border-radius:0;overflow:clip;
@@ -66,15 +67,16 @@ body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden)>.footer-rev
 .footer-garden__link:active{opacity:.6}
 .footer-garden :is(a,button):focus-visible{outline:1px solid var(--fg-ink);outline-offset:4px;border-radius:2px}
 
-/* Bottom centre: studio, location and the legal pages. */
-.footer-garden__address{position:absolute;left:50%;bottom:max(72px,5.5556vw);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1.1;color:var(--fg-muted);text-align:center;white-space:nowrap}
+/* Studio information sits above the controls and the final legal row. */
+.footer-garden__address{position:absolute;left:50%;bottom:calc(var(--fg-control-bottom) + 48px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;line-height:1.2;color:var(--fg-muted);text-align:center;white-space:nowrap}
 .footer-garden__address-line{display:block}
-.footer-garden__legal{display:flex;justify-content:center;gap:24px;margin-top:2px}
+.footer-garden__legal{position:absolute;inset:auto var(--fg-x) var(--fg-y);display:flex;justify-content:center;align-items:center;gap:clamp(16px,3vw,32px);color:var(--fg-ink)}
+.footer-garden__legal .footer-garden__link{min-height:44px;padding:8px 2px;margin:0;font-size:13px}
 .footer-garden__legal .footer-garden__link:is(:hover,:focus-visible){color:var(--fg-ink)}
 
 /* Corners. */
-.footer-garden__news-slot{position:absolute;left:var(--fg-x);bottom:var(--fg-y)}
-.footer-garden__socials{position:absolute;right:var(--fg-x);bottom:var(--fg-y);display:flex;align-items:flex-end;gap:clamp(24px,2.7778vw,53px);margin:0;padding:0;list-style:none}
+.footer-garden__news-slot{position:absolute;left:var(--fg-x);bottom:var(--fg-control-bottom)}
+.footer-garden__socials{position:absolute;right:var(--fg-x);bottom:var(--fg-control-bottom);display:flex;align-items:flex-end;gap:clamp(24px,2.7778vw,53px);margin:0;padding:0;list-style:none}
 
 /* Newsletter replaces the email in place; its corner toggle reads Close. */
 .footer-garden__toggle{display:inline-grid}
@@ -136,18 +138,17 @@ body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden)>.footer-rev
 }
 @media(prefers-reduced-motion:reduce){.footer-cursor{display:none!important}.footer-garden__copy-status{opacity:1}}
 
-@media(max-width:1024px){body #footer.footer-garden{--fg-x:32px;--fg-y:32px}}
 @media(max-width:768px){
- body #footer.footer-garden{--fg-x:32px;--fg-y:24px}
- .footer-garden__address{bottom:100px}
- .footer-garden__socials{gap:24px}
+ body #footer.footer-garden{--fg-x:24px}
+ .footer-garden__socials{gap:20px}
 }
 @media(max-width:560px){
+ .footer-garden__socials{gap:14px}
+ .footer-garden__socials .footer-garden__link{font-size:12px}
  .footer-garden__email-slot{width:calc(100% - 2 * var(--fg-x))}
  .footer-garden__newsletter{width:calc(100% - 64px)}
  .footer-garden__field input{width:100%;flex:1}
 }
-@media(min-width:1915.2px){.footer-garden__address{bottom:106.4px}}
 @media(prefers-reduced-motion:reduce){
  body:has(.story-faq-shell) .footer-reveal:has(#footer.footer-garden){margin-top:0}
  body .footer-reveal:has(#footer.footer-garden){margin-top:0}

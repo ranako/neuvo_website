@@ -1,17 +1,36 @@
+'use client'
 
-import { SiteText, SiteElement } from '@/components/studio/SiteContent'
-import { ArrowUpRight, Instagram, Linkedin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
+import { SiteText, useStudioSocialLinks } from '@/components/studio/SiteContent'
+import { contactLinkSource as source } from '@/lib/studio/site-links'
+
+const labels = ['ed73bd520eec', '4ad095465938', 'contact-social-x-label']
+const icons = [FaInstagram, FaLinkedinIn, FaXTwitter]
 
 export function ContactSocials() {
-  return <section className="contact-socials" id="socials" aria-labelledby="contact-socials-heading">
-    <div className="contact-socials__intro">
-      <p className="contact-schedule__label"><SiteText id="cedb4bd17b71" value={"04 / Beyond the inbox"} source="components/contact/ContactSocials.tsx"/></p>
-      <h2 id="contact-socials-heading"><SiteText id="2849421ea486" value={"Keep in"} source="components/contact/ContactSocials.tsx"/><br /><em><SiteText id="dda0e15cc33a" value={"good company."} source="components/contact/ContactSocials.tsx"/></em></h2>
-      <p><SiteText id="362d51e2ecb0" value={"Follow the work, the ideas, and everything in between."} source="components/contact/ContactSocials.tsx"/></p>
-    </div>
-    <div className="contact-socials__links">
-      <SiteElement component={"a"} cmsId="bb83df2b89b6" cmsSource="components/contact/ContactSocials.tsx" href="https://www.instagram.com/neuvohaus/" target="_blank" rel="noopener noreferrer"><Instagram size={24} strokeWidth={1.5} aria-hidden="true" /><SiteText id="ed73bd520eec" value={"Instagram"} source="components/contact/ContactSocials.tsx"/><ArrowUpRight size={24} aria-hidden="true" /><span className="sr-only"> <SiteText id="7be8a34c9d7e" value={" (opens in a new tab)"} source="components/contact/ContactSocials.tsx"/></span></SiteElement>
-      <SiteElement component={"a"} cmsId="cd9a34e13d9e" cmsSource="components/contact/ContactSocials.tsx" href="https://www.linkedin.com/company/neuvohaus/" target="_blank" rel="noopener noreferrer"><Linkedin size={24} strokeWidth={1.5} aria-hidden="true" /><SiteText id="4ad095465938" value={"LinkedIn"} source="components/contact/ContactSocials.tsx"/><ArrowUpRight size={24} aria-hidden="true" /><span className="sr-only"> <SiteText id="cc1ca7ab7c75" value={" (opens in a new tab)"} source="components/contact/ContactSocials.tsx"/></span></SiteElement>
-    </div>
-  </section>
+  const profiles = useStudioSocialLinks()
+
+  return (
+    <section className="contact-socials" id="socials" aria-labelledby="contact-socials-heading">
+      <header className="contact-socials__intro">
+        <h2 id="contact-socials-heading"><SiteText id="contact-socials-heading" value="Follow us" source={source} /></h2>
+        <p><SiteText id="contact-socials-description" value="See what we’re making and what goes into it." source={source} /></p>
+      </header>
+      <ul className="contact-socials__links">
+        {profiles.map((profile,index) => {
+          const Icon = icons[index]
+          const href = profile.href || (profile.label === 'Twitter' ? 'https://x.com/search?q=Neuvo%20Haus&f=user' : '')
+          return href && <li key={profile.id}>
+            <a href={href} target="_blank" rel="noopener noreferrer" data-studio-id={profile.id} data-studio-kind="link">
+              <Icon className="contact-socials__icon" aria-hidden="true" />
+              <span><SiteText id={labels[index]} value={profile.label} source={source} /></span>
+              <ArrowUpRight className="contact-socials__arrow" size={21} aria-hidden="true" />
+              <span className="sr-only">{profile.href ? ' (opens in a new tab)' : ' (search for Neuvo Haus in a new tab)'}</span>
+            </a>
+          </li>
+        })}
+      </ul>
+    </section>
+  )
 }

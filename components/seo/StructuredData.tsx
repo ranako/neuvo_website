@@ -1,5 +1,5 @@
 import { readPublicDocument } from '@/lib/studio/store'
-import { FOOTER_EMAIL, FOOTER_SOCIALS } from '@/lib/footer'
+import { socialProfile, studioEmail, studioSocials } from '@/lib/studio/site-links'
 import { absoluteUrl, studioDescription } from '@/lib/seo-config'
 import type { StudioDocument } from '@/lib/studio/schema'
 
@@ -13,7 +13,7 @@ export function SiteStructuredData({document}:{document:StudioDocument}){
   return <StructuredData id="site-structured-data" data={{'@context':'https://schema.org','@graph':[
     {'@type':'Organization','@id':absoluteUrl('/#organization'),name,url:absoluteUrl('/'),
       description:document.brand.description||studioDescription,logo:document.brand.logo?absoluteUrl(document.brand.logo):{'@type':'ImageObject',url:absoluteUrl('/icons/neuvo-icon.png'),width:192,height:192},
-      email:FOOTER_EMAIL,sameAs:FOOTER_SOCIALS.map(link=>link.href)},
+      email:studioEmail(document.links),sameAs:studioSocials.map(profile=>socialProfile(document.links,profile)).filter(Boolean)},
     {'@type':'WebSite','@id':absoluteUrl('/#website'),name,url:absoluteUrl('/'),inLanguage:'en',publisher:{'@id':absoluteUrl('/#organization')}}
   ]}}/>
 }

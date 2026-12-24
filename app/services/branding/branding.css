@@ -19,6 +19,13 @@
 .brand-link { display:inline-flex; align-items:center; gap:30px; margin-top:30px; font-size:16px; font-weight:500; padding-bottom:9px; border-bottom:1px solid currentColor; }
 .brand-link svg,.brand-top svg { transition:transform 200ms var(--ease-out); }
 .brand-hero__visual { position:relative; min-height:500px; height:min(65svh,670px); background:var(--neuvo-paper); overflow:hidden; border-radius:4px; }
+@media (min-width:901px) {
+  .brand-hero > .service-art--web-design-development {
+    position:sticky;
+    top:max(80px,calc((100svh - max(500px,min(65svh,670px))) / 2 - 34px));
+    margin-block:-100px;
+  }
+}
 .brand-hero__grid { position:absolute; inset:0; background-image:linear-gradient(color-mix(in srgb,var(--neuvo-ink) 3.529%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--neuvo-ink) 3.529%,transparent) 1px,transparent 1px); background-size:40px 40px; }
 .brand-hero__art { position:absolute; inset:6% 13% 12%; }
 .brand-hero__poster { position:absolute; inset:0; background:var(--brand-red); color:var(--studio-on-dark); padding:24px; display:flex; flex-direction:column; box-shadow:0 24px 32px color-mix(in srgb,var(--neuvo-ink) 12.549%,transparent); }

@@ -1,16 +1,23 @@
-import { importPortfolio, validateCollections, type Collections } from './collections'
+import { collectionDefaults, founderMembers, importPortfolio, serviceFaqPages, validateCollections, type Collections } from './collections'
 import brandPalette from './brand-palette.json'
 import type { StudioFont } from './fonts'
+import { studioBookingKey, studioEmailKey, studioSocials, calendarEventPath } from './site-links'
+import { webLink } from './external-links'
+import { FOOTER_EMAIL } from '../footer'
+import { services as pricingServices } from '../../components/pricing/services'
 export type TextEntry = { value: string; original: string; source: string; route?: string }
 export type StudioDocument = {
   collections?: Partial<Collections>
   portfolioImported?: true
+  foundersImported?: true
+  programmeFaqsImported?: true
   version: 1
   brand: { name: string; logo: string; favicon: string; colors: Record<string,string>; headingFont: string; bodyFont: string; description?:string; fonts?:StudioFont[] }
   scene: { color: string; roughness: number; metalness: number; exposure: number; scale: number; speed: number; pointer: boolean; ambient: boolean; model: string; background: string }
   text: Record<string,TextEntry>
   assets: Record<string,string>
   links: Record<string,string>
+  prices?: Record<string,number>
 }
 export const defaultDocument: StudioDocument = {
  version:1,
@@ -48,7 +55,7 @@ export const colorRoles = [
  ['--studio-service-brand','Brand service pills',brandPalette['--studio-service-brand']],['--studio-service-product','Product service pills',brandPalette['--studio-service-product']],
  ['--studio-on-dark','Text on dark sections',brandPalette['--studio-on-dark']],['--studio-nav','Navigation background',brandPalette['--studio-nav']]
 ] as const
-export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/pricing',
+export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/pricing','/terms','/privacy',
  '/services/branding','/services/ui-ux-design','/services/web-design-development','/services/app-design-development','/services/logo-design','/services/graphic-motion-design',
  '/work/category/branding','/work/category/ui-ux-design','/work/category/web-design-development','/work/category/app-design-development','/work/category/logo-design',
  '/work/move-on','/work/medontime','/work/paytm','/work/vapor-verse','/work/encurn-studio','/work/beanstalk','/work/tarang','/work/rnkd']
@@ -69,11 +76,41 @@ export function validateDocument(input:unknown):StudioDocument {
  }
  if(typeof d.scene.pointer!=='boolean'||typeof d.scene.ambient!=='boolean')throw new Error('Invalid scene controls.')
  for(const value of [d.brand.logo,d.brand.favicon,d.scene.model,d.scene.background,...Object.values(d.assets),...Object.values(d.links)])if(typeof value!=='string'||value.length>2048||!safeUrl(value))throw new Error('Use a local path or a valid web, email or telephone link.')
+ const links={...d.links}
+ if(links[studioEmailKey]===undefined){
+  const previous=[...['3fc8539de619','ab26a2124e07'].map(id=>links[contentKey(id+':href','mailto:'+FOOTER_EMAIL)]),
+   ...['433bc7370036','4f5f6b8fa694','f922931878dd'].map(id=>d.text[contentKey(id,FOOTER_EMAIL)]?.value).filter(Boolean).map(value=>'mailto:'+value)]
+   .find(link=>link&&/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+$/i.test(link))
+  if(previous)links[studioEmailKey]=previous
+ }
+ for(const profile of studioSocials){
+  if(links[profile.id]===undefined){
+   const previous=profile.legacy.map(id=>links[contentKey(id+':href',profile.defaultUrl)]).find(url=>webLink(url,...profile.domains))
+   if(previous)links[profile.id]=previous
+  }
+ }
+ if(links[studioEmailKey]&&!/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+$/i.test(links[studioEmailKey]))throw new Error('Enter a valid public contact email.')
+ if(links[studioBookingKey]&&(!/^https:\/\/(?:app\.)?cal\.com\//i.test(links[studioBookingKey])||!calendarEventPath(links[studioBookingKey])))throw new Error('Enter a valid Cal.com event URL.')
+ const priceKeys=pricingServices.flatMap(service=>service.prices.map((_,index)=>`${service.id}-${index}`))
+ if(d.prices!==undefined&&(!d.prices||typeof d.prices!=='object'||Array.isArray(d.prices)||Object.entries(d.prices).some(([key,price])=>!priceKeys.includes(key)||!Number.isSafeInteger(price)||price<0)))throw new Error('Enter a whole, non-negative INR amount for each plan.')
  for(const font of [d.brand.headingFont,d.brand.bodyFont])if(typeof font!=='string'||!/^[\w\s,\-]*$/.test(font)||font.length>150)throw new Error('Invalid font family.')
  if(Object.keys(d.text).length>15000)throw new Error('Too many text entries.')
  for(const entry of Object.values(d.text))if(!entry||typeof entry.value!=='string'||typeof entry.original!=='string'||typeof entry.source!=='string'||entry.value.length>15000||entry.original.length>15000||entry.source.length>300)throw new Error('Invalid text entry.')
  if(JSON.stringify(d).length>4_000_000)throw new Error('The website document is too large.')
  const collections=d.collections===undefined?undefined:validateCollections(d.collections)
  if(collections?.projects && d.portfolioImported!==true)collections.projects=importPortfolio(collections.projects)
- return {version:1,collections,portfolioImported:true,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links:d.links}
+ if(collections?.members && d.foundersImported!==true){
+  const existing=collections.members
+  collections.members=[
+   ...founderMembers.filter(member=>!existing.some(row=>row.id===member.id)),
+   ...existing,
+  ]
+ }
+ if(collections?.faqs && d.programmeFaqsImported!==true){
+  const existing=collections.faqs
+  collections.faqs=[...existing,...collectionDefaults.faqs.filter(faq=>serviceFaqPages.includes(faq.pages[0])&&!existing.some(row=>row.id===faq.id)).map(faq=>({
+   ...faq,question:d.text[contentKey('c9bb4037f142',faq.question)]?.value??faq.question,answer:d.text[contentKey('90515e0c39ab',faq.answer)]?.value??faq.answer,
+  }))]
+ }
+ return {version:1,collections,portfolioImported:true,foundersImported:true,programmeFaqsImported:true,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links,prices:d.prices}
 }

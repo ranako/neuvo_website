@@ -28,8 +28,8 @@ export function StoryCursor() {
       lastPointer = event
       if (!media.matches || event.pointerType !== 'mouse') return hide()
       const hit = document.elementFromPoint(event.clientX, event.clientY)
-      const section = hit?.closest('.story-intro,.founder-story,.story-expertise,.story-faq-contact,.story-faq,#footer')
-      if (!section) return hide()
+      const section = hit?.closest('.story-intro,.founder-story,.story-lineup,.story-expertise,.story-faq-contact,.story-faq,#footer')
+      if (!section || hit?.closest('.lineup-profile__portrait')) return hide()
       if (active !== section) {
         active?.classList.remove('story-pointer-active')
         active = section
@@ -39,7 +39,7 @@ export function StoryCursor() {
       y.set(event.clientY)
       shown = true
       root.dataset.visible = 'true'
-      const mode = section.matches('.story-intro') ? 'hero' : section.matches('.founder-story') ? 'founders' : section.matches('.story-expertise') ? 'expertise' : section.matches('.story-faq-contact') ? 'contact' : section.id === 'footer' ? 'footer' : 'faq'
+      const mode = section.matches('.story-intro') ? 'hero' : section.matches('.founder-story,.story-lineup') ? 'founders' : section.matches('.story-expertise') ? 'expertise' : section.matches('.story-faq-contact') ? 'contact' : section.id === 'footer' ? 'footer' : 'faq'
       root.dataset.section = mode
       const action = hit?.closest('a,button,summary')
       const expanded = !!action?.closest('details')?.hasAttribute('open')
@@ -64,10 +64,11 @@ export function StoryCursor() {
       if (mode === 'founders') label = portrait ? (portrait.getAttribute('data-role') || 'Profiles') : action?.matches('summary') ? (expanded ? 'Less' : 'Their story') : ''
       if (mode === 'expertise') label = action?.getAttribute('data-cursor-label') || card?.querySelector('h3')?.textContent?.trim() || ''
       if (mode === 'faq' && action) label = action.matches('summary') ? (expanded ? 'Close answer' : 'Read answer') : 'Say Hello'
-      if (mode === 'hero' && action) label = action.getAttribute('href')?.startsWith('#') ? 'Meet the team' : 'Explore'
+      if (mode === 'hero' && action) label = action.matches('.story-intro__spin') ? 'Spin' : action.getAttribute('href')?.startsWith('#') ? 'Meet the team' : 'Explore'
       if (mode === 'contact' && action) label = 'Start a conversation'
       if (mode === 'footer' && action) label = 'Let’s connect'
       root.dataset.action = action ? 'true' : 'false'
+      root.dataset.flip = event.clientX > window.innerWidth - 270 ? 'true' : 'false'
       root.dataset.detail = !social && label ? 'true' : 'false'
       root.dataset.expanded = expanded ? 'true' : 'false'
       root.dataset.email = action?.matches('a[href^="mailto:"]') ? 'true' : 'false'

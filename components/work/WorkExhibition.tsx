@@ -10,11 +10,20 @@ import Link from 'next/link'
 import { ArrowUpRight, ArrowRight, ArrowLeft } from 'lucide-react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { WORK_SURFACES } from '@/lib/work-presentation'
+import { ProjectHoverVideo } from './ProjectHoverVideo'
 import './work-exhibition.css'
 
 function ExhibitProjectCard({project,href,onFocus}:{project:ReturnType<typeof projectLists>['projects'][number];href:string;onFocus?:React.FocusEventHandler<HTMLAnchorElement>}){
  const {slug}=project
- return <SiteElement cmsInstance={slug} component={Link} cmsId="4e3280c8db14" cmsSource="components/work/WorkExhibition.tsx" href={href} data-project-expand="true" onFocus={onFocus}><div className="work-gallery__art exhibit-art" style={{backgroundColor:WORK_SURFACES[slug]}}><SiteElement cmsInstance={slug} component={Image} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 90vw, 89vw"/></div><div className="exhibit-caption"><h3><SiteText id="276466fe4ce6" value={project.title} source="components/work/WorkExhibition.tsx"/></h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div></SiteElement>
+ return <SiteElement cmsInstance={slug} component={Link} cmsId="4e3280c8db14" cmsSource="components/work/WorkExhibition.tsx" href={href} data-project-expand="true" onFocus={onFocus}>
+  <div className="work-gallery__art exhibit-art" style={{backgroundColor:WORK_SURFACES[slug]}}>
+   <div className="exhibit-art__drift">
+    <SiteElement cmsInstance={slug} component={Image} cmsId="bc469839640d" cmsSource="components/work/WorkExhibition.tsx" src={project.image} alt={`${project.title} project artwork`} fill sizes="(max-width:767px) 90vw, 89vw" />
+    {project.coverVideo && <ProjectHoverVideo src={project.coverVideo} />}
+   </div>
+  </div>
+  <div className="exhibit-caption"><h3><SiteText id="276466fe4ce6" value={project.title} source="components/work/WorkExhibition.tsx"/></h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div>
+ </SiteElement>
 }
 
 export function WorkExhibition(){
@@ -45,7 +54,7 @@ export function WorkExhibition(){
      const index=Math.round(trigger.progress*(cards.length-1))
      scene.querySelectorAll<HTMLButtonElement>('.exhibit-project-tab').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
     }}})
-    cards.forEach(card=>gsap.fromTo(card.querySelector('img'),{xPercent:-1.5,scale:1.035},{xPercent:1.5,scale:1.035,ease:'none',scrollTrigger:{trigger:scene,start:'top bottom',end:'bottom top',scrub:.5}}))
+    cards.forEach(card=>gsap.fromTo(card.querySelector('.exhibit-art__drift'),{xPercent:-1.5},{xPercent:1.5,ease:'none',scrollTrigger:{trigger:scene,start:'top bottom',end:'bottom top',scrub:.5}}))
    })
   },root)
   media.add('(prefers-reduced-motion:no-preference)',()=>{
@@ -84,13 +93,8 @@ export function WorkExhibition(){
   ScrollTrigger.update()
   ScrollTrigger.getAll().filter(trigger=>trigger.trigger===scene).forEach(trigger=>{const tween=trigger.getTween();if(tween&&typeof tween.progress==='function')tween.progress(1)})
  }
- const selected=WORK_CASES.filter(project=>project.selectedForWork)
  return <div ref={root} className="work-exhibition">
   <nav className="exhibit-nav" aria-label="Work disciplines"><span><SiteText id="fa21be8b6f02" value={"Selected perspectives"} source="components/work/WorkExhibition.tsx"/></span><div>{WORK_PROGRAMMES.map(category=><SiteElement cmsInstance={category.id} component={"a"} cmsId="09507b794014" cmsSource="components/work/WorkExhibition.tsx" href={`#${category.id}`} key={category.id}><SiteText id="bc5472785682" value={category.short} source="components/work/WorkExhibition.tsx"/></SiteElement>)}</div></nav>
-  {selected.length>0&&<section className="work-selected exhibit-stage" id="selected-projects" aria-labelledby="work-selected-heading">
-   <header className="exhibit-head"><h2 className="exhibit-title" id="work-selected-heading"><SiteText id="work-selected-heading" value="Selected Projects" source="components/work/WorkExhibition.tsx"/></h2></header>
-   <div className="work-selected__grid">{selected.map(project=><article key={project.slug} className="exhibit-plate"><ExhibitProjectCard project={project} href={"/work/"+project.slug} /></article>)}</div>
-  </section>}
   {WORK_PROGRAMMES.map((category)=><section className={`exhibit-scene exhibit-scene--${category.id}`} id={category.id} key={category.id} aria-labelledby={`exhibit-${category.id}`}>
    {category.projects.map(slug=><span className="exhibit-anchor" id={`${category.id}-${slug}`} data-project={slug} key={slug} aria-hidden="true"/>)}
    {category.projects.map(slug=>WORK_PROGRAMMES.find(item=>(item.projects as readonly string[]).includes(slug))?.id===category.id?<span className="exhibit-anchor" id={slug} data-project={slug} key={slug} aria-hidden="true"/>:null)}

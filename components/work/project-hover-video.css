@@ -1,0 +1,34 @@
+.project-hover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.project-hover-video[data-playing] { opacity: 1; }
+
+.project-hover-video__toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / .45);
+  border-radius: 50%;
+  color: white;
+  background: rgb(0 0 0 / .65);
+}
+
+.project-hover-video__toggle:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-hover-video[data-playing] { transition: opacity 160ms ease-out; }
+}

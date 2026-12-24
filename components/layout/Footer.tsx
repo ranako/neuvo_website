@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SiteElement, SiteText } from '@/components/studio/SiteContent'
-import { FOOTER_EMAIL, FOOTER_META, FOOTER_SOCIALS } from '@/lib/footer'
+import { SiteElement, SiteText, useStudioEmail, useStudioSocialLinks } from '@/components/studio/SiteContent'
+import { FOOTER_EMAIL, FOOTER_META } from '@/lib/footer'
+import { studioEmailKey } from '@/lib/studio/site-links'
 import './footer-garden.css'
 
 const SOURCE = 'components/layout/Footer.tsx'
@@ -20,6 +21,8 @@ function Roll({ children }: { children: ReactNode }) {
 }
 
 export function Footer() {
+  const email = useStudioEmail()
+  const socials = useStudioSocialLinks()
   const root = useRef<HTMLElement>(null)
   const scene = useRef<HTMLDivElement>(null)
   const ui = useRef<HTMLDivElement>(null)
@@ -260,7 +263,7 @@ export function Footer() {
   }
   const copyEmail = async () => {
     // Copy what is shown, so an address edited in Studio is the one copied.
-    const address = emailText.current?.textContent?.trim() || FOOTER_EMAIL
+    const address = emailText.current?.textContent?.trim() || email
     clearTimeout(copyTimer.current)
     try {
       await navigator.clipboard.writeText(address)
@@ -286,9 +289,9 @@ export function Footer() {
     <div ref={ui} className="footer-garden__ui">
       <div className="footer-garden__email-slot" data-step="0">
         <div className="footer-garden__swap" {...hidden(newsletter)}>
-          <button type="button" className="footer-garden__email" onClick={copyEmail} tabIndex={newsletter ? -1 : undefined}>
+          <button type="button" className="footer-garden__email" onClick={copyEmail} tabIndex={newsletter ? -1 : undefined} data-studio-id={studioEmailKey} data-studio-kind="link">
             <span className="sr-only">Copy email address </span>
-            <span ref={emailText}><SiteText id="f922931878dd" value={FOOTER_EMAIL} source={SOURCE}/></span>
+            <span ref={emailText}>{email === FOOTER_EMAIL ? <SiteText id="f922931878dd" value={email} source={SOURCE}/> : email}</span>
           </button>
           <p role="status" className="footer-garden__copy-status">
             {copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Couldn’t copy. Opening your mail app instead.' : ''}
@@ -313,11 +316,6 @@ export function Footer() {
       <div className="footer-garden__address">
         <span className="footer-garden__address-line" data-step="1"><SiteText id="footer-studio-name" value="Neuvo Haus" source={SOURCE}/></span>
         <span className="footer-garden__address-line" data-step="2"><SiteText id="9dd1f95a9477" value={FOOTER_META.location} source={SOURCE}/></span>
-        <nav aria-label="Legal" className="footer-garden__address-line footer-garden__legal" data-step="3">
-          {FOOTER_META.legal.map(link => <SiteElement key={link.href} component={Link} cmsId="dcd117d72905" cmsSource={SOURCE} href={link.href} className="footer-garden__link">
-            <Roll><SiteText id="9a825b990aa5" value={link.label} source={SOURCE}/></Roll>
-          </SiteElement>)}
-        </nav>
       </div>
 
       {/* One corner toggle: the reference's top-centre Close would sit under
@@ -331,13 +329,18 @@ export function Footer() {
       </div>
 
       <ul className="footer-garden__socials" data-step="4" aria-label="Social media">
-        {FOOTER_SOCIALS.map(social => <li key={social.href}>
-          <SiteElement component="a" cmsId="31e804f24017" cmsInstance={social.label} cmsSource={SOURCE} href={social.href}
-            target="_blank" rel="noopener noreferrer" className="footer-garden__link">
-            <Roll><SiteText id="footer-social-label" value={social.label} source={SOURCE}/></Roll>
-          </SiteElement>
+        {socials.filter(social => social.href).map(social => <li key={social.id}>
+          <a href={social.href} target="_blank" rel="noopener noreferrer" className="footer-garden__link" data-studio-id={social.id} data-studio-kind="link">
+            <Roll><SiteText id="footer-social-label" value={social.label === 'LinkedIn' ? 'Linked In' : social.label} source={SOURCE}/></Roll>
+          </a>
         </li>)}
       </ul>
+
+      <nav aria-label="Legal" className="footer-garden__legal" data-step="4">
+        {FOOTER_META.legal.map(link => <SiteElement key={link.href} component={Link} cmsId="dcd117d72905" cmsSource={SOURCE} href={link.href} className="footer-garden__link">
+          <Roll><SiteText id="9a825b990aa5" value={link.label} source={SOURCE}/></Roll>
+        </SiteElement>)}
+      </nav>
     </div>
 
     <div ref={cursor} className="footer-cursor" aria-hidden="true" data-visible="false" data-mode="default" data-pressed="false" data-state={copyState}>

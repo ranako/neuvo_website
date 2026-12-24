@@ -1192,38 +1192,6 @@
     "route": "/contact"
   },
   {
-    "id": "cf184148ed04:1sjsrwi",
-    "kind": "text",
-    "value": "Different",
-    "original": "Different",
-    "source": "components/story/FounderPortraits.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "969fa8979218:jkajtp",
-    "kind": "text",
-    "value": "Thinking",
-    "original": "Thinking",
-    "source": "components/story/FounderPortraits.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "d26d388286ec:b02oxb",
-    "kind": "text",
-    "value": "Better",
-    "original": "Better",
-    "source": "components/story/FounderPortraits.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "f13569aa0292:1d46ppm",
-    "kind": "text",
-    "value": "outcomes.",
-    "original": "outcomes.",
-    "source": "components/story/FounderPortraits.tsx",
-    "route": "/our-story"
-  },
-  {
     "id": "b384312d88d9:jqy58q",
     "kind": "text",
     "value": "DIRECTION",
@@ -1312,46 +1280,6 @@
     "route": "/our-story"
   },
   {
-    "id": "bfd8cd989f4e:epw9f3",
-    "kind": "text",
-    "value": "0",
-    "original": "0",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "489303587e56:3ml01c",
-    "kind": "text",
-    "value": " / ",
-    "original": " / ",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "d1f5bf176eb2:2aoyoj",
-    "kind": "text",
-    "value": "Neuvo Haus",
-    "original": "Neuvo Haus",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "5c32e4c5f21c:epw9f3",
-    "kind": "text",
-    "value": "0",
-    "original": "0",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "2e741e8c5443:9a1sos",
-    "kind": "text",
-    "value": "02 / What we bring",
-    "original": "02 / What we bring",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
     "id": "97634c6e1ad3:1poahbf",
     "kind": "text",
     "value": "The right minds.",
@@ -1384,54 +1312,6 @@
     "route": "/our-story"
   },
   {
-    "id": "d2fb9a3a0c5e:epw9f3",
-    "kind": "text",
-    "value": "0",
-    "original": "0",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "703f51070a69:139x5o3",
-    "kind": "text",
-    "value": "Studio study / 0",
-    "original": "Studio study / 0",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "27540f9902e3:1j9oc72",
-    "kind": "text",
-    "value": "One connected approach.",
-    "original": "One connected approach.",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "71ad2ebea2e1:epw9f3",
-    "kind": "text",
-    "value": "0",
-    "original": "0",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "ef108d6c23b1:s6d9uk",
-    "kind": "text",
-    "value": " / 04",
-    "original": " / 04",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "23c57267893b:61pi0r",
-    "kind": "text",
-    "value": "Scroll to explore · select any discipline",
-    "original": "Scroll to explore · select any discipline",
-    "source": "components/story/StoryExpertise.tsx",
-    "route": "/our-story"
-  },
-  {
     "id": "27ec1e8990c7:href:bo0mse",
     "kind": "link",
     "value": "/",
@@ -1448,115 +1328,11 @@
     "route": "/our-story"
   },
   {
-    "id": "515602a5d314:14nvvpa",
-    "kind": "text",
-    "value": "01 / The studio",
-    "original": "01 / The studio",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "e5eee1d6adaa:18s8whj",
-    "kind": "text",
-    "value": "Different minds.",
-    "original": "Different minds.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "9f673a332fe8:fo18py",
-    "kind": "text",
-    "value": "Shared instinct.",
-    "original": "Shared instinct.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "edb4a07bbb8a:fpc3io",
-    "kind": "text",
-    "value": "We’re Neuvo Haus. An independent studio connecting the way a brand thinks, looks, and works.",
-    "original": "We’re Neuvo Haus. An independent studio connecting the way a brand thinks, looks, and works.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "3a1cb8c59862:href:kac9eg",
-    "kind": "link",
-    "value": "#founder-introduction",
-    "original": "#founder-introduction",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "3db8266b4e90:95vuwo",
-    "kind": "text",
-    "value": "Meet the people ",
-    "original": "Meet the people ",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "7b586582957b:1nsxoz4",
-    "kind": "text",
-    "value": "Three perspectives.",
-    "original": "Three perspectives.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "e5723786b23a:wei8wv",
-    "kind": "text",
-    "value": "One considered outcome.",
-    "original": "One considered outcome.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "bf3eff57171a:1mrki4a",
-    "kind": "text",
-    "value": "A shared curiosity.",
-    "original": "A shared curiosity.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "95f007b39339:rd5o07",
-    "kind": "text",
-    "value": "A belief in making things matter.",
-    "original": "A belief in making things matter.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "ff9c07d6db42:1b9fhne",
-    "kind": "text",
-    "value": "Strategy. Design. Technology.",
-    "original": "Strategy. Design. Technology.",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
     "id": "0b6e9c71df07:href:4b5ddv",
     "kind": "link",
     "value": "/work",
     "original": "/work",
     "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "6c2aa3c6f28a:erg9qq",
-    "kind": "text",
-    "value": "See what that looks like ",
-    "original": "See what that looks like ",
-    "source": "components/story/StoryHero.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "86ec578ed54f:qphp37",
-    "kind": "text",
-    "value": "03 / A little more clarity",
-    "original": "03 / A little more clarity",
-    "source": "components/story/StoryFaq.tsx",
     "route": "/our-story"
   },
   {
@@ -1584,22 +1360,6 @@
     "route": "/our-story"
   },
   {
-    "id": "379ca2be60bb:epw9f3",
-    "kind": "text",
-    "value": "0",
-    "original": "0",
-    "source": "components/story/StoryFaq.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "198756d8c792:qp702m",
-    "kind": "text",
-    "value": "Your next chapter",
-    "original": "Your next chapter",
-    "source": "components/story/StoryFaq.tsx",
-    "route": "/our-story"
-  },
-  {
     "id": "2e9534115f3c:ceiki7",
     "kind": "text",
     "value": "Have something",
@@ -1621,110 +1381,6 @@
     "value": "Let’s talk ",
     "original": "Let’s talk ",
     "source": "components/story/StoryFaq.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "0aad51627b2e:14kpn2u",
-    "kind": "text",
-    "value": "↗",
-    "original": "↗",
-    "source": "components/story/StoryFaq.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "b01366ed425e:1jabg7o",
-    "kind": "text",
-    "value": "Three minds.",
-    "original": "Three minds.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "39668838f742:ihm2t0",
-    "kind": "text",
-    "value": "One direction.",
-    "original": "One direction.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "9a1330cf0a37:vw95mh",
-    "kind": "text",
-    "value": "Rajesh Sah, Niloy Das, and Kenil Patel.",
-    "original": "Rajesh Sah, Niloy Das, and Kenil Patel.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "baf2f2c48a88:11og0m",
-    "kind": "text",
-    "value": "The people bringing Neuvo Haus to life.",
-    "original": "The people bringing Neuvo Haus to life.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "efa5caf53bc7:1x3mmu1",
-    "kind": "text",
-    "value": "A shared starting point",
-    "original": "A shared starting point",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "9e478394dec8:13g1enq",
-    "kind": "text",
-    "value": "Our early work lived in logos, interfaces, motion, and digital experiences. Across those projects, the same question kept returning: what makes the work mean something?",
-    "original": "Our early work lived in logos, interfaces, motion, and digital experiences. Across those projects, the same question kept returning: what makes the work mean something?",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "29183e76422f:px7ufk",
-    "kind": "text",
-    "value": "For us, the answer is connection. Between what a brand stands for, how it looks, and how it works. That thinking brings our three perspectives together at Neuvo Haus.",
-    "original": "For us, the answer is connection. Between what a brand stands for, how it looks, and how it works. That thinking brings our three perspectives together at Neuvo Haus.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "32f1e59fad60:1y46itf",
-    "kind": "text",
-    "value": "Different strengths. A shared standard.",
-    "original": "Different strengths. A shared standard.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "d49b30dea936:epw9f3",
-    "kind": "text",
-    "value": "0",
-    "original": "0",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "bff42fe67935:3ml01c",
-    "kind": "text",
-    "value": " / ",
-    "original": " / ",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "3482a5594e80:1dfezff",
-    "kind": "text",
-    "value": "Three perspectives, working as one.",
-    "original": "Three perspectives, working as one.",
-    "source": "app/our-story/page.tsx",
-    "route": "/our-story"
-  },
-  {
-    "id": "7c2ce794b8fd:1c473sw",
-    "kind": "text",
-    "value": "That’s the story we’re still writing.",
-    "original": "That’s the story we’re still writing.",
-    "source": "app/our-story/page.tsx",
     "route": "/our-story"
   },
   {
@@ -3416,34 +3072,26 @@
     "route": "/contact"
   },
   {
-    "id": "cedb4bd17b71:14robfs",
+    "id": "contact-socials-heading:1ainxb8",
     "kind": "text",
-    "value": "04 / Beyond the inbox",
-    "original": "04 / Beyond the inbox",
+    "value": "Follow us",
+    "original": "Follow us",
     "source": "components/contact/ContactSocials.tsx",
     "route": "/contact"
   },
   {
-    "id": "2849421ea486:189i1x3",
+    "id": "contact-socials-description:1ov430j",
     "kind": "text",
-    "value": "Keep in",
-    "original": "Keep in",
+    "value": "See what we’re making and what goes into it.",
+    "original": "See what we’re making and what goes into it.",
     "source": "components/contact/ContactSocials.tsx",
     "route": "/contact"
   },
   {
-    "id": "dda0e15cc33a:yydtur",
+    "id": "contact-social-x-label:1oncmp0",
     "kind": "text",
-    "value": "good company.",
-    "original": "good company.",
-    "source": "components/contact/ContactSocials.tsx",
-    "route": "/contact"
-  },
-  {
-    "id": "362d51e2ecb0:1skyqv2",
-    "kind": "text",
-    "value": "Follow the work, the ideas, and everything in between.",
-    "original": "Follow the work, the ideas, and everything in between.",
+    "value": "Twitter",
+    "original": "Twitter",
     "source": "components/contact/ContactSocials.tsx",
     "route": "/contact"
   },
@@ -3453,7 +3101,8 @@
     "value": "https://www.instagram.com/neuvohaus/",
     "original": "https://www.instagram.com/neuvohaus/",
     "source": "components/contact/ContactSocials.tsx",
-    "route": "/contact"
+    "route": "/contact",
+    "label": "Instagram profile URL"
   },
   {
     "id": "ed73bd520eec:4bnti3",
@@ -3464,20 +3113,13 @@
     "route": "/contact"
   },
   {
-    "id": "7be8a34c9d7e:fmmkbe",
-    "kind": "text",
-    "value": " (opens in a new tab)",
-    "original": " (opens in a new tab)",
-    "source": "components/contact/ContactSocials.tsx",
-    "route": "/contact"
-  },
-  {
     "id": "cd9a34e13d9e:href:11a5reg",
     "kind": "link",
     "value": "https://www.linkedin.com/company/neuvohaus/",
     "original": "https://www.linkedin.com/company/neuvohaus/",
     "source": "components/contact/ContactSocials.tsx",
-    "route": "/contact"
+    "route": "/contact",
+    "label": "LinkedIn profile URL"
   },
   {
     "id": "4ad095465938:d4yke7",
@@ -3488,12 +3130,13 @@
     "route": "/contact"
   },
   {
-    "id": "cc1ca7ab7c75:fmmkbe",
-    "kind": "text",
-    "value": " (opens in a new tab)",
-    "original": " (opens in a new tab)",
+    "id": "contact-social-x-url",
+    "kind": "link",
+    "value": "",
+    "original": "",
     "source": "components/contact/ContactSocials.tsx",
-    "route": "/contact"
+    "route": "/contact",
+    "label": "X (Twitter) profile URL"
   },
   {
     "id": "3bef233e1088:6rufaa",
@@ -3840,81 +3483,497 @@
     "route": ""
   },
   {
-    "id": "f7b300:yc2785",
-    "kind": "text",
-    "value": "Meet our team",
-    "original": "Meet our team",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "label": "Section heading",
-    "sectionLabel": "Meet our team"
-  },
-  {
-    "id": "f7b304name:j3z6bk",
-    "kind": "text",
-    "value": "Vraj Shah",
-    "original": "Vraj Shah",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "sectionLabel": "Meet our team",
-    "label": "Vraj Shah name"
-  },
-  {
-    "id": "f7b304role:wqzb4r",
-    "kind": "text",
-    "value": "Founding team · Technology",
-    "original": "Founding team · Technology",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "sectionLabel": "Meet our team",
-    "label": "Vraj Shah role"
-  },
-  {
-    "id": "f7b304photo:src:1qjfx2q",
-    "kind": "asset",
-    "value": "/images/story/team-vraj-placeholder.svg",
-    "original": "/images/story/team-vraj-placeholder.svg",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "sectionLabel": "Meet our team",
-    "label": "Vraj Shah portrait"
-  },
-  {
-    "id": "f7b305name:1ohfug2",
-    "kind": "text",
-    "value": "Paras Gujariya",
-    "original": "Paras Gujariya",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "sectionLabel": "Meet our team",
-    "label": "Paras Gujariya name"
-  },
-  {
-    "id": "f7b305role:1ks7ssc",
-    "kind": "text",
-    "value": "Founding team · Creative",
-    "original": "Founding team · Creative",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "sectionLabel": "Meet our team",
-    "label": "Paras Gujariya role"
-  },
-  {
-    "id": "f7b305photo:src:e1l37c",
-    "kind": "asset",
-    "value": "/images/story/team-paras-placeholder.svg",
-    "original": "/images/story/team-paras-placeholder.svg",
-    "source": "components/story/StoryTeam.tsx",
-    "route": "/our-story",
-    "sectionLabel": "Meet our team",
-    "label": "Paras Gujariya portrait"
-  },
-  {
     "id": "25289e453720:href:8tq7hq",
     "kind": "link",
     "value": "/contact",
     "original": "/contact",
     "source": "components/story/StoryFaq.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "75bbebfad0fe:alt:2aoyoj",
+    "kind": "text",
+    "value": "Neuvo Haus",
+    "original": "Neuvo Haus",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "27ec1e8990c7:aria-label:1xe4qpm",
+    "kind": "text",
+    "value": "Neuvo Haus home",
+    "original": "Neuvo Haus home",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e5eee1d6adaa:zx8no0",
+    "kind": "text",
+    "value": "Good ideas",
+    "original": "Good ideas",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "9f673a332fe8:fhgvv8",
+    "kind": "text",
+    "value": "take a team.",
+    "original": "take a team.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "edb4a07bbb8a:31fflw",
+    "kind": "text",
+    "value": "Neuvo Haus brings strategy, design and technology into the same room, from the first conversation to the work itself.",
+    "original": "Neuvo Haus brings strategy, design and technology into the same room, from the first conversation to the work itself.",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "3db8266b4e90:gyg8jl",
+    "kind": "text",
+    "value": "Meet our lineup ",
+    "original": "Meet our lineup ",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "3a1cb8c59862:href:tn1n13",
+    "kind": "link",
+    "value": "#story-team",
+    "original": "#story-team",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story",
+    "label": null
+  },
+  {
+    "id": "6c2aa3c6f28a:bl6mbk",
+    "kind": "text",
+    "value": "Explore the work ",
+    "original": "Explore the work ",
+    "source": "components/story/StoryHero.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "story-lineup-title:ue4vis",
+    "kind": "text",
+    "value": "Our Lineup",
+    "original": "Our Lineup",
+    "source": "components/story/StoryLineup.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "b4d91f827ac3:ih8zt",
+    "kind": "text",
+    "value": "How the studio began",
+    "original": "How the studio began",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "9e478394dec8:r48efp",
+    "kind": "text",
+    "value": "We started with a question. How can a brand feel like itself in both a tiny mark and the way a website moves?",
+    "original": "We started with a question. How can a brand feel like itself in both a tiny mark and the way a website moves?",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "a847c15bde39:1gmuyzi",
+    "kind": "text",
+    "value": "That question brought us together at Neuvo Haus. Our designers and developers share the first sketch. A line drawn for a logo might become the gesture that opens a page.",
+    "original": "That question brought us together at Neuvo Haus. Our designers and developers share the first sketch. A line drawn for a logo might become the gesture that opens a page.",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "story-origin-photo:src:y1jui3",
+    "kind": "asset",
+    "value": "/images/story/figma/hero-source-1.png",
+    "original": "/images/story/figma/hero-source-1.png",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story",
+    "label": "Neuvo stationery beside a pen and a page of sketches"
+  },
+  {
+    "id": "story-origin-photo:alt:13kkega",
+    "kind": "text",
+    "value": "Neuvo stationery beside a pen and a page of sketches",
+    "original": "Neuvo stationery beside a pen and a page of sketches",
+    "source": "app/our-story/page.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "founder-lettering-closing",
+    "kind": "asset",
+    "value": "",
+    "original": "",
+    "source": "Story / Brush lettering / closing",
+    "route": "/our-story"
+  },
+  {
+    "id": "2e741e8c5443:pu2sqd",
+    "kind": "text",
+    "value": "What we bring",
+    "original": "What we bring",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "77f81313427f:1h0k7yc",
+    "kind": "text",
+    "value": "Strategy",
+    "original": "Strategy",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "77f81313427f:1sivvfz",
+    "kind": "text",
+    "value": "Design",
+    "original": "Design",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "77f81313427f:15c5osv",
+    "kind": "text",
+    "value": "Technology",
+    "original": "Technology",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "77f81313427f:4tzgib",
+    "kind": "text",
+    "value": "Partnership",
+    "original": "Partnership",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "faf6753914bd:ey452q",
+    "kind": "text",
+    "value": "Find the direction.",
+    "original": "Find the direction.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "c1f486e849bd:131g7lo",
+    "kind": "text",
+    "value": "A direction worth following.",
+    "original": "A direction worth following.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e54228e6d48b:1i8uiyl",
+    "kind": "text",
+    "value": "Before anything takes shape, we get clear on what matters: your audience, your ambition, and the idea that connects them.",
+    "original": "Before anything takes shape, we get clear on what matters: your audience, your ambition, and the idea that connects them.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1697dt7",
+    "kind": "text",
+    "value": "Brand Strategy",
+    "original": "Brand Strategy",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:14gxz5v",
+    "kind": "text",
+    "value": "Brand Positioning",
+    "original": "Brand Positioning",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1x7tbv1",
+    "kind": "text",
+    "value": "Creative Strategy",
+    "original": "Creative Strategy",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1twdyw0",
+    "kind": "text",
+    "value": "Audience & Market Research",
+    "original": "Audience & Market Research",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1yoo0ao",
+    "kind": "text",
+    "value": "Digital Strategy",
+    "original": "Digital Strategy",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "07ae743e4387:1olwkwn",
+    "kind": "text",
+    "value": "Explore branding",
+    "original": "Explore branding",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "1d225559fcc4:href:4wmg88",
+    "kind": "link",
+    "value": "/services/branding",
+    "original": "/services/branding",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story",
+    "label": null
+  },
+  {
+    "id": "c1f486e849bd:tmq29l",
+    "kind": "text",
+    "value": "An idea you can recognise.",
+    "original": "An idea you can recognise.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e54228e6d48b:179pduu",
+    "kind": "text",
+    "value": "We turn a clear point of view into identities and experiences with a character of their own. Every detail carries the same idea.",
+    "original": "We turn a clear point of view into identities and experiences with a character of their own. Every detail carries the same idea.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:82q9ko",
+    "kind": "text",
+    "value": "Brand Identity",
+    "original": "Brand Identity",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1ei6jf9",
+    "kind": "text",
+    "value": "Digital Experience Design",
+    "original": "Digital Experience Design",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:188atf",
+    "kind": "text",
+    "value": "Art Direction",
+    "original": "Art Direction",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1sk9rhs",
+    "kind": "text",
+    "value": "Logo Design",
+    "original": "Logo Design",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:oa143h",
+    "kind": "text",
+    "value": "Graphic & Motion Design",
+    "original": "Graphic & Motion Design",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "07ae743e4387:1eiszq",
+    "kind": "text",
+    "value": "Explore creative work",
+    "original": "Explore creative work",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "1d225559fcc4:href:14mzrof",
+    "kind": "link",
+    "value": "/services/graphic-motion-design",
+    "original": "/services/graphic-motion-design",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story",
+    "label": null
+  },
+  {
+    "id": "c1f486e849bd:bbww6p",
+    "kind": "text",
+    "value": "Good thinking, made useful.",
+    "original": "Good thinking, made useful.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e54228e6d48b:ine7ke",
+    "kind": "text",
+    "value": "Design comes to life through considered technology. We build experiences that feel natural to use and are ready for what comes next.",
+    "original": "Design comes to life through considered technology. We build experiences that feel natural to use and are ready for what comes next.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1komcd4",
+    "kind": "text",
+    "value": "Web Development",
+    "original": "Web Development",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1ynttt2",
+    "kind": "text",
+    "value": "Digital Product Design",
+    "original": "Digital Product Design",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:y5976t",
+    "kind": "text",
+    "value": "Design Systems",
+    "original": "Design Systems",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1y7ashm",
+    "kind": "text",
+    "value": "Interactive Experiences",
+    "original": "Interactive Experiences",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1inj33u",
+    "kind": "text",
+    "value": "Creative Technology",
+    "original": "Creative Technology",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "07ae743e4387:1pghl3h",
+    "kind": "text",
+    "value": "Explore development",
+    "original": "Explore development",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "1d225559fcc4:href:78gug4",
+    "kind": "link",
+    "value": "/services/web-design-development",
+    "original": "/services/web-design-development",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story",
+    "label": null
+  },
+  {
+    "id": "c1f486e849bd:rku6o",
+    "kind": "text",
+    "value": "Your perspective belongs here.",
+    "original": "Your perspective belongs here.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "e54228e6d48b:gci6ja",
+    "kind": "text",
+    "value": "The best work comes from a shared understanding. We keep you close to the process, from the first conversation to the final handover.",
+    "original": "The best work comes from a shared understanding. We keep you close to the process, from the first conversation to the final handover.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:l2sr05",
+    "kind": "text",
+    "value": "Discovery",
+    "original": "Discovery",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1xb0x0k",
+    "kind": "text",
+    "value": "Consultation",
+    "original": "Consultation",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1cg81ue",
+    "kind": "text",
+    "value": "Collaboration",
+    "original": "Collaboration",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:4tzgib",
+    "kind": "text",
+    "value": "Partnership",
+    "original": "Partnership",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "6eb251e77642:1cr7p3a",
+    "kind": "text",
+    "value": "Growth",
+    "original": "Growth",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "07ae743e4387:1xaypvv",
+    "kind": "text",
+    "value": "Start a conversation",
+    "original": "Start a conversation",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "1d225559fcc4:href:8tq7hq",
+    "kind": "link",
+    "value": "/contact",
+    "original": "/contact",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story",
+    "label": null
+  },
+  {
+    "id": "faf6753914bd:x4c7zn",
+    "kind": "text",
+    "value": "Give the idea its character.",
+    "original": "Give the idea its character.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "faf6753914bd:1wgeyx1",
+    "kind": "text",
+    "value": "Make it work beautifully.",
+    "original": "Make it work beautifully.",
+    "source": "components/story/StoryExpertise.tsx",
+    "route": "/our-story"
+  },
+  {
+    "id": "faf6753914bd:1ka0kzc",
+    "kind": "text",
+    "value": "Keep the conversation open.",
+    "original": "Keep the conversation open.",
+    "source": "components/story/StoryExpertise.tsx",
     "route": "/our-story"
   }
 ]

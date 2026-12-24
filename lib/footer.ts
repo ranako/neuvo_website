@@ -93,7 +93,7 @@ export const FOOTER_META = {
   copyright: '© 2025 NEUVO. All Rights Reserved',
   location: 'India / Remote',
   legal: [
-    { label: 'Term’s And Condition', href: '/terms' },
+    { label: 'Terms & Conditions', href: '/terms' },
     { label: 'Privacy', href: '/privacy' },
   ] as readonly FooterLink[],
 } as const

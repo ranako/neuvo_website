@@ -1,5 +1,10 @@
 import { PROJECTS } from './works'
-export type WorkCase = { slug:string; title:string; description:string; image:string; frames:string[]; galleryVideos?:string[]; services:string[] }
+import type { ProjectLinks } from './studio/external-links'
+export type WorkCase = {
+ slug:string; title:string; description:string; image:string; coverVideo?:string; coverVideoFirstInGallery?:boolean; frames:string[]; galleryVideos?:string[]; services:string[]
+ challenge?:string; approach?:string; outcome?:string
+ externalLinks?: ProjectLinks
+}
 const names = ['Move On','MedonTime','Paytm','Vapor & Verse','Encurn Studio','Beanstalk','Tarang','RNKD']
 const portfolio = {
  beanstalk: {
@@ -39,6 +44,11 @@ export const legacyWorkCases:WorkCase[] = names.map((title,index)=>({
  image:`/images/work-import/p-${index+1}.jpg`,
  frames:index===1 ? Array.from({length:5},(_,i)=>`/images/work-import/f-${i+1}.jpg`) : Array.from({length:5},()=>`/images/work-import/p-${index+1}.jpg`),
  services:['Concept','Web Design','Web Development','3D Design','WebGL','Animation'],
+ ...(index===1?{
+  challenge:'Make appointments, medical information, and everyday healthcare services easier to find in one place.',
+  approach:'Use a clear visual hierarchy to guide people to the next step. An hourglass mark connects the ideas of care and time, and carries through to the app icon and opening screen.',
+  outcome:'The project gallery shows how the identity works across the app icon, mobile launch screen, and brand imagery.',
+ }:{}),
 }))
 export const WORK_CASES:WorkCase[] = [...legacyWorkCases.map(project=>portfolioCases[project.slug]??project),portfolioCases.kataan]
 export function findWorkCase(slug:string):WorkCase|undefined {

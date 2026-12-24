@@ -2,28 +2,41 @@
 import React,{createContext,useContext,useEffect,useLayoutEffect,useMemo,useState,useCallback,useRef,type ElementType,type ReactNode} from 'react'
 import { usePathname } from 'next/navigation'
 import { contentKey,defaultDocument,type StudioDocument } from '@/lib/studio/schema'
+import { editableMembers } from '@/lib/studio/collection-import'
 import { WordRevealContext,WordRevealText } from '@/components/animations/WordRevealText'
 import { fontFaceCss } from '@/lib/studio/fonts'
 import { createPaintColors } from '@/lib/studio/paint-colors'
 import { createColorPreview } from '@/lib/studio/color-preview'
 import { sourceSection,type ContentField } from '@/lib/studio/content-navigation'
+import { socialProfile, studioEmail, studioSocials } from '@/lib/studio/site-links'
 
 type Field=ContentField
 function describeField(field:Field):Field{
  const node=window.document.querySelector<HTMLElement>(`[data-studio-id="${CSS.escape(field.id)}"]`)
  const section=node?.closest<HTMLElement>('section,footer,nav,header')
- const names:Record<string,string>={hero:'Introduction',works:'Selected work',system:'Services','client-reviews':'Testimonials',footer:'Footer','founder-introduction':'Founders','v2-site-menu':'Navigation'}
+ const names:Record<string,string>={hero:'Introduction',works:'Selected work',system:'Services','client-reviews':'Testimonials',footer:'Footer','story-intro':'Introduction','founder-introduction':'How the studio began','story-team':'Our lineup','story-bring':'What we bring','story-faq':'Questions & answers',socials:'Social links','v2-site-menu':'Navigation'}
  const fallback=sourceSection(field.source)
  const heading=section?.querySelector('h1,h2')?.textContent?.replace(/\s+/g,' ').trim().slice(0,64)
- const sectionLabel=section?.id&&names[section.id]||(/Navigation|Footer|Loading intro|Pointer interactions/.test(fallback)?fallback:heading||fallback)
+ const sectionLabel=section?.id&&names[section.id]||(/Navigation|Footer|Loading intro|Pointer interactions|Social links/.test(fallback)?fallback:heading||fallback)
  const sectionOrder=fallback==='Navigation'?900:fallback==='Footer'?950:fallback==='Loading intro'?980:fallback==='Pointer interactions'?990:fallback==='Introduction'?0:section?Math.max(1,Array.from(window.document.querySelectorAll('section,footer,nav,header')).indexOf(section))*10:100
  return {...field,sectionLabel,sectionOrder}
 }
-type Context={document:StudioDocument;preview:boolean;register:(field:Field)=>void}
-const SiteContext=createContext<Context>({document:defaultDocument,preview:false,register:()=>{}})
+type Context={document:StudioDocument;preview:boolean;previewDraftReady:boolean;register:(field:Field)=>void}
+const SiteContext=createContext<Context>({document:defaultDocument,preview:false,previewDraftReady:false,register:()=>{}})
 export function useSiteCollections(){return useContext(SiteContext).document.collections}
+export function useSiteMembers(){
+ const {document,previewDraftReady}=useContext(SiteContext)
+ const members=useMemo(()=>editableMembers(document),[document])
+ return {members,previewDraftReady}
+}
 export function useSiteIdentity(){return useContext(SiteContext).document.brand}
 export function useSiteScene(){return useContext(SiteContext).document.scene}
+export function useStudioPrices(){return useContext(SiteContext).document.prices}
+export function useStudioEmail(){return studioEmail(useContext(SiteContext).document.links)}
+export function useStudioSocialLinks(){
+ const {document}=useContext(SiteContext)
+ return studioSocials.map(platform=>({...platform,href:socialProfile(document.links,platform)}))
+}
 export function SiteContentProvider({initial,children}:{initial:StudioDocument;children:ReactNode}){
  const [document,setDocument]=useState(initial);const [previewDraftReady,setPreviewDraftReady]=useState(false);const [preview,setPreview]=useState(false);const [selecting,setSelecting]=useState(false);const [colorPicking,setColorPicking]=useState(false);const colorTools=useRef<ReturnType<typeof createColorPreview>|null>(null)
  const paints=useRef<ReturnType<typeof createPaintColors>|null>(null)
@@ -93,7 +106,7 @@ export function SiteContentProvider({initial,children}:{initial:StudioDocument;c
   if(preview&&selecting)result+='[data-studio-id]:hover{outline:2px solid #777166!important;outline-offset:3px;cursor:crosshair!important} [data-studio-kind="text"]:hover{background:#E9E1D355}'
   return result
  },[document.brand,preview,selecting])
- return <SiteContext.Provider value={{document,preview,register}}>{css&&<style data-studio-brand="true">{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>
+ return <SiteContext.Provider value={{document,preview,previewDraftReady,register}}>{css&&<style data-studio-brand="true">{css}</style>}{document.brand.favicon&&<link rel="icon" href={document.brand.favicon}/>} {children}</SiteContext.Provider>
 }
 export function SiteText({id,value,source,svg=false}:{id:string;value:ReactNode;source:string;svg?:boolean}){
  const revealWords=useContext(WordRevealContext)
@@ -114,7 +127,7 @@ export const SiteElement=React.forwardRef<unknown,{component:ElementType;cmsId:s
   if(attr==='src'&&document.brand.logo&&/(?:neuvo.*logo|logo.*neuvo|\/logo\.|wordmark)/i.test(original)&&!/^video|source$/.test(String(Component)))output[attr]=document.brand.logo
   if(preview){output['data-studio-id']=key;output['data-studio-kind']=kind}
  }
- for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original!=='string'||!original)continue;const key=contentKey(`${cmsId}:${attr}`,original);output[attr]=document.text[key]?.value??original;if(document.brand.name!=='Neuvo Haus')output[attr]=output[attr].replace(/Neuvo Haus|NEUVO HAUS|NEUVO|Neuvo/g,document.brand.name)}
+ for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original!=='string'||!original)continue;const key=contentKey(`${cmsId}:${attr}`,original);output[attr]=document.text[key]?.value??original;if(document.brand.name!=='Neuvo Haus')output[attr]=output[attr].replace(/Neuvo Haus|NEUVO HAUS|NEUVO|Neuvo/g,document.brand.name);if(preview&&attr==='placeholder'&&!output['data-studio-id']){output['data-studio-id']=key;output['data-studio-kind']='text'}}
  useEffect(()=>{if(!preview)return;for(const attr of ['src','poster','href']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}${instance}:${attr}`,original),kind:attr==='href'?'link':'asset',value:output[attr],original,source:cmsSource,route,label:attr==='poster'?'Video cover':props.alt||props['aria-label']||undefined})}},[preview,cmsId,cmsSource,instance,route,register,props.src,props.poster,props.href,output.src,output.poster,output.href]) // eslint-disable-line react-hooks/exhaustive-deps
  useEffect(()=>{if(!preview)return;for(const attr of ['alt','title','placeholder','aria-label']){const original=props[attr];if(typeof original==='string'&&original)register({id:contentKey(`${cmsId}:${attr}`,original),kind:'text',value:output[attr],original,source:cmsSource,route})}},[preview,cmsId,cmsSource,route,register,props.alt,props.title,props.placeholder,props['aria-label'],document.text]) // eslint-disable-line react-hooks/exhaustive-deps
  if(typeof output.src==='string'&&typeof Component!=='string'&&(output.src.startsWith('/api/studio/media/')||output.src!==props.src))output.unoptimized=true
@@ -129,5 +142,10 @@ export function useSiteValue(id:string,original:string,source:string){
 export function useSiteAsset(id:string,source:string){
  const {document,preview,register}=useContext(SiteContext);const route=usePathname();const value=document.assets[id]||''
  useEffect(()=>{if(preview)register({id,kind:'asset',value,original:'',source,route})},[preview,id,value,source,route,register])
+ return value
+}
+export function useSiteLink(id:string,source:string,label:string){
+ const {document,preview,register}=useContext(SiteContext);const route=usePathname();const value=document.links[id]||''
+ useEffect(()=>{if(preview)register({id,kind:'link',value,original:'',source,route,label})},[preview,id,value,source,route,label,register])
  return value
 }

@@ -41,15 +41,15 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
   const modelOnly = new URLSearchParams(location.search).has('model-only');
   const contactMode = new URLSearchParams(location.search).has('contact');
   const handoffMode = new URLSearchParams(location.search).has('handoff');
+  const storyEmblem = modelOnly && new URLSearchParams(location.search).has('story-emblem');
   let handoff=null, handoffPlan=null, handoffZoom=null, handoffDirect=false, handoffEpoch=0;
   const handoffReplies=new Map();
   let contactTurn = -.32, contactTilt = -.16, contactRoll = -.16, contactLight = 0, contactSpread = 0, contactReduced = false, contactDragging = false;
   if (modelOnly) document.documentElement.style.background = document.body.style.background = 'transparent';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stage = document.getElementById('stage');
-  // Contact uses a clean direct render so hardware MSAA actually reaches the
-  // final image. Other scenes retain their authored film/relief composite.
-  const renderer = new THREE.WebGLRenderer({ alpha: modelOnly, antialias: contactMode || handoffMode, powerPreference: 'high-performance', stencil: false });
+  // Direct renders use hardware antialiasing. Composite scenes keep their film and relief passes.
+  const renderer = new THREE.WebGLRenderer({ alpha: modelOnly, antialias: contactMode || handoffMode || storyEmblem, powerPreference: 'high-performance', stencil: false });
   let PR = handoffMode ? Math.min(devicePixelRatio,1.25) : contactMode ? Math.min(Math.max(devicePixelRatio, 2), 2.25) : Math.min(devicePixelRatio, 2);
   renderer.setPixelRatio(PR);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -480,12 +480,12 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     const w = stage.clientWidth, h = stage.clientHeight;
     if(!w || !h)return;
     renderer.setPixelRatio(PR); renderer.setSize(w, h, false);stage.dataset.renderScale=String(PR);
-    if(!contactMode){composer.setPixelRatio(PR); composer.setSize(w, h);}
+    if(!contactMode && !storyEmblem){composer.setPixelRatio(PR); composer.setSize(w, h);}
     const W = Math.round(w * PR), H = Math.round(h * PR);
     film.material.uniforms.res.value.set(W, H);
     relief.material.uniforms.res.value.set(W, H);
     dustMat.uniforms.uScale.value = H / 2;
-    if(!contactMode && !handoffMode){
+    if(!contactMode && !handoffMode && !storyEmblem){
       if (stoneRT) stoneRT.dispose();
       stoneRT = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false });
       stoneMat.uniforms.res.value.set(W, H);
@@ -509,7 +509,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
 
   // ================= Input: the logo leans toward the cursor =================
   const aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
-  let lastMove = -10, spinAngle = 0, sceneExit = 0;
+  let lastMove = -10, spinAngle = storyEmblem ? -.34 : 0, sceneExit = 0;
   let clickTurn = 0, clickStart = 0, clickTarget = 0, clickProgress = 1;
   const spinLogo = () => {
     if(reduce){clickTurn += Math.PI / 2;clickTarget=clickTurn;clickProgress=1;return;}
@@ -594,13 +594,15 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     sceneRaf=0;
     if(scenePaused || document.hidden){clock.getDelta();lastNow=performance.now();stage.dataset.animationActive="false";return;}
     const dt = Math.min(clock.getDelta(), 1 / 30), t = clock.elapsedTime;
-    const idle = t - lastMove > 4;
-    const ty = idle || !studioSettings.pointer ? 0 : aim.y, tx = (idle || !studioSettings.pointer ? 0 : aim.x) + Math.sin(t * 0.31) * 0.1;
+    const staticEmblem = storyEmblem && reduce;
+    const idle = t - lastMove > 4 || staticEmblem;
+    const ty = idle || !studioSettings.pointer ? 0 : aim.y, tx = (idle || !studioSettings.pointer ? 0 : aim.x) + (staticEmblem ? 0 : Math.sin(t * 0.31) * 0.1);
     vel.y += ((ty - cur.y) * 26 - vel.y * 9) * dt; cur.y += vel.y * dt;
     vel.x += ((tx - cur.x) * 26 - vel.x * 9) * dt; cur.x += vel.x * dt;
-    spinAngle += dt * studioSettings.speed * (contactMode ? (contactReduced || reduce || contactDragging ? 0 : .12) : reduce ? 0.12 : 0.38);
+    const turnSpeed = storyEmblem ? (reduce ? 0 : .24) : (reduce ? .12 : .38);
+    spinAngle += dt * studioSettings.speed * (contactMode ? (contactReduced || reduce || contactDragging ? 0 : .12) : turnSpeed);
     if(clickProgress<1){clickProgress=Math.min(1,clickProgress+dt/1.15);const p=clickProgress;const eased=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;clickTurn=clickStart+(clickTarget-clickStart)*eased;}
-    pivot.rotation.set(contactMode ? (studioSettings.pointer?contactTilt:-.16) : cur.x, spinAngle + clickTurn + (contactMode ? (studioSettings.pointer?contactTurn:-.32) : cur.y), contactMode ? (studioSettings.pointer?contactRoll:-.16) : Math.sin(t * 0.27) * 0.03, 'YXZ');
+    pivot.rotation.set(contactMode ? (studioSettings.pointer?contactTilt:-.16) : cur.x, spinAngle + clickTurn + (contactMode ? (studioSettings.pointer?contactTurn:-.32) : cur.y), contactMode ? (studioSettings.pointer?contactRoll:-.16) : staticEmblem ? 0 : Math.sin(t * 0.27) * 0.03, 'YXZ');
     if(contactMode){
       spot.position.x=-2+contactLight*4;
       spot.position.z=2+Math.sin(contactLight*Math.PI)*2;
@@ -655,7 +657,7 @@ const SVG = `<svg width="250" height="202" viewBox="0 0 250 202" xmlns="http://w
     if (!modelOnly) stampTrail(dt, t);
     // The white surface remains fixed; only the light and relief trails evolve.
     film.material.uniforms.time.value = t;
-    if(contactMode || (handoffMode && handoffDirect))renderer.render(scene,camera);else composer.render();
+    if(contactMode || storyEmblem || (handoffMode && handoffDirect))renderer.render(scene,camera);else composer.render();
 
     // safety net for weak devices only: if frames stay slow, render at a slightly lower pixel ratio
     const now = performance.now(); ftSum += Math.min(now - lastNow,100); lastNow = now;

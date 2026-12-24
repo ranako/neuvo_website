@@ -1,0 +1,207 @@
+.story-page .story-hero.story-intro {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: clamp(20px, 3.2svh, 42px) var(--story-gutter) clamp(28px, 4.6svh, 64px);
+  background: var(--neuvo-paper);
+}
+
+.story-page .story-intro::before { content: none; }
+
+.story-intro__header a {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+}
+
+.story-page .story-intro__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(190px, 1fr) auto;
+  gap: 0;
+  min-height: 0;
+  padding: clamp(28px, 6svh, 92px) 0 0;
+}
+
+.neuvo-studio .story-page .story-intro h1 {
+  z-index: 1;
+  margin: 0;
+  font: 520 clamp(42px, min(7.45vw, 16svh), 148px)/.98 var(--font-hero-v2), sans-serif;
+  letter-spacing: -.04em;
+  word-spacing: .035em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.story-page .story-intro h1 > span { color: inherit; }
+
+.story-page .story-intro h1 > em {
+  font: italic 400 1.16em/.89 var(--font-story-serif), Georgia, serif;
+  letter-spacing: -.025em;
+  color: color-mix(in srgb, var(--neuvo-text) 62%, var(--neuvo-olive));
+}
+
+.story-page .story-intro__sculpture {
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  justify-self: center;
+  aspect-ratio: auto;
+  width: min(100%, 76svh);
+  min-height: 0;
+  margin: 0;
+  filter: none;
+  color: var(--neuvo-text-readable);
+  background: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    color-mix(in srgb, var(--neuvo-border) 76%, transparent),
+    transparent
+  );
+}
+
+.story-intro__sculpture::after {
+  content: '';
+  position: absolute;
+  inset: auto 30% 17%;
+  height: clamp(12px, 3svh, 34px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--neuvo-text) 14%, transparent), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.story-intro .story-intro__model {
+  inset: 0 2% 12%;
+  width: 96%;
+  height: 88%;
+}
+
+.story-intro__spin {
+  position: absolute;
+  inset: 4% 7% 5%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 0 12px 5px;
+  color: inherit;
+  font: 500 clamp(12px, 1vw, 16px)/1.25 var(--font-story), sans-serif;
+}
+
+.story-intro__spin:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.story-intro__spin span { display: inline-block; }
+
+.story-intro__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px clamp(20px, 5vw, 90px);
+  border-top: 1px solid var(--neuvo-border);
+  padding-top: clamp(12px, 2.5svh, 30px);
+}
+
+.story-intro__footer > p {
+  max-width: 42ch;
+  font: 500 clamp(14px, min(1.25vw, 2.4svh), 23px)/1.52 var(--font-story), sans-serif;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+.story-intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 4vw, 65px);
+}
+
+.story-intro__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 44px;
+  font: 550 clamp(13px, 1.16vw, 20px)/1.3 var(--font-story), sans-serif;
+}
+
+.story-intro__links a svg { flex-shrink: 0; }
+
+@media (pointer: coarse) {
+  .story-intro__spin span { font-size: 0; }
+  .story-intro__spin span::after { content: 'Tap to spin'; font-size: 13px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .story-intro__links a:hover, .story-intro__spin:hover span {
+    text-decoration: underline;
+    text-underline-offset: .35em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-intro h1 { animation: story-hero-enter 520ms var(--story-ease) both; }
+  .story-intro__sculpture { animation: story-hero-enter 640ms 45ms var(--story-ease) both; }
+  .story-intro__links a svg, .story-intro__spin span { transition: transform 160ms var(--story-ease); }
+  .story-intro__spin:active span { transform: scale(.96); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .story-intro__links a[href^="#"]:hover svg { transform: translateY(3px); }
+    .story-intro__links a:not([href^="#"]):hover svg { transform: translate(2px, -2px); }
+  }
+
+  @keyframes story-hero-enter {
+    from { opacity: .25; transform: translateY(12px); }
+  }
+}
+
+@media (max-width: 920px) and (orientation: portrait) {
+  .story-page .story-hero.story-intro {
+    padding-block: max(64px, 6svh) max(44px, env(safe-area-inset-bottom));
+  }
+
+  .story-page .story-intro__layout {
+    grid-template-rows: auto minmax(170px, 1fr) auto;
+    padding-top: clamp(22px, 5svh, 60px);
+  }
+
+  .neuvo-studio .story-page .story-intro h1 { font-size: min(14.7vw, 9.3svh); }
+  .story-page .story-intro h1 > :is(span, em) { display: block; }
+  .story-page .story-intro h1 > em { margin-top: .045em; }
+
+  .story-intro__footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .story-intro__links {
+    justify-content: space-between;
+    padding-inline-end: clamp(10px, 3.6vw, 26px);
+  }
+}
+
+@media (max-height: 690px) and (orientation: portrait) {
+  .story-page .story-intro__layout { grid-template-rows: auto minmax(134px, 1fr) auto; }
+}
+
+@media (max-width: 360px) {
+  .story-intro__links { column-gap: 8px; }
+  .story-intro__links a { font-size: 12px; gap: 5px; }
+  .story-intro__links a svg { width: 14px; height: 14px; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .story-page .story-hero.story-intro { padding-block: 16px; }
+  .story-page .story-intro__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(134px, 1fr) auto;
+    column-gap: 16px;
+    padding-top: 12px;
+  }
+  .neuvo-studio .story-page .story-intro h1 { font-size: min(8vw, 15svh); text-align: left; }
+  .story-page .story-intro h1 > :is(span, em) { display: block; }
+  .story-intro__footer { grid-column: 1 / -1; }
+  .story-intro__footer { gap: 14px; padding-top: 5px; }
+  .story-intro__footer > p { font-size: 13px; }
+  .story-intro__links { column-gap: 12px; flex: none; }
+  .story-intro__links a { font-size: 12px; gap: 5px; }
+  .story-intro__links a svg { width: 14px; height: 14px; }
+}

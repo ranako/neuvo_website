@@ -3,7 +3,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import { createRequire } from 'node:module'
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
-import { defaultDocument, type StudioDocument } from './schema'
+import { defaultDocument, validateDocument, type StudioDocument } from './schema'
 import { studioStorageIssue } from './environment'
 
 export const studioDirectory = process.env.STUDIO_DATA_DIR || path.join(process.cwd(),'.studio')
@@ -38,7 +38,7 @@ export function readPublicDocument(){
 }
 export function readDocument(id='published'):{document:StudioDocument;revision:number;updated:string}{
  const row=db().prepare('SELECT body,revision,updated FROM documents WHERE id=?').get(id) as {body:string;revision:number;updated:string}
- return {document:JSON.parse(row.body),revision:row.revision,updated:row.updated}
+ return {document:validateDocument(JSON.parse(row.body)),revision:row.revision,updated:row.updated}
 }
 export function saveDraft(document:StudioDocument,revision:number){
  const result=db().prepare('UPDATE documents SET body=?,revision=revision+1,updated=? WHERE id=\'draft\' AND revision=?').run(JSON.stringify(document),new Date().toISOString(),revision)

@@ -1,5 +1,5 @@
 'use client'
-import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+import { SiteText, SiteElement, useStudioSocialLinks } from '@/components/studio/SiteContent'
 
 
 import { useState } from 'react'
@@ -55,12 +55,8 @@ const MENU = [
   { label: 'Pricing', href: '/pricing' },
 ] as const
 
-const SOCIALS = [
-  { label: 'Instagram', href: 'https://www.instagram.com/neuvohaus/' },
-  { label: 'Linked In', href: 'https://www.linkedin.com/company/neuvohaus/' },
-] as const
-
 function SocialLinks({ className }: { className?: string }) {
+  const socials = useStudioSocialLinks().filter(social => social.href)
   return (
     <ul
       className={cn(
@@ -69,16 +65,16 @@ function SocialLinks({ className }: { className?: string }) {
         className
       )}
     >
-      {SOCIALS.map((social) => (
-        <li key={social.label}>
-          <SiteElement cmsInstance={social.label} component={"a"} cmsId="949335e6054b" cmsSource="components/layout/NavOverlay.tsx"
+      {socials.map((social) => (
+        <li key={social.id}>
+          <a data-studio-id={social.id} data-studio-kind="link"
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
             className="block whitespace-nowrap py-[10px] transition-colors duration-200 ease-neuvo hover:text-white"
           >
-            <SiteText id="d37696d17e68" value={social.label} source="components/layout/NavOverlay.tsx"/>
-          </SiteElement>
+            <SiteText id="d37696d17e68" value={social.label === 'LinkedIn' ? 'Linked In' : social.label} source="components/layout/NavOverlay.tsx"/>
+          </a>
         </li>
       ))}
     </ul>

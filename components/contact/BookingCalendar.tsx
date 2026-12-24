@@ -1,8 +1,9 @@
 "use client"
-import { SiteText, SiteElement } from '@/components/studio/SiteContent'
+import { SiteText } from '@/components/studio/SiteContent'
 
 
 import dynamic from 'next/dynamic'
+import { studioBookingKey } from '@/lib/studio/site-links'
 
 const Cal = dynamic(() => import('@calcom/embed-react'), {
   ssr: false,
@@ -20,7 +21,7 @@ export function BookingCalendar({ eventPath }: { eventPath: string }) {
       />
       <p className="contact-schedule__fallback">
         <SiteText id="80faef5b1d8d" value={"Having trouble loading the calendar?"} source="components/contact/BookingCalendar.tsx"/><SiteText id="f4d761cdafdc" value={' '} source="components/contact/BookingCalendar.tsx"/>
-        <SiteElement component={"a"} cmsId="3cdc39e38357" cmsSource="components/contact/BookingCalendar.tsx" href={`https://cal.com/${eventPath}`} target="_blank" rel="noopener noreferrer"><SiteText id="fc6a16fcf3a4" value={"Open booking page"} source="components/contact/BookingCalendar.tsx"/></SiteElement>
+        <a href={`https://cal.com/${eventPath}`} target="_blank" rel="noopener noreferrer" data-studio-id={studioBookingKey} data-studio-kind="link"><SiteText id="fc6a16fcf3a4" value="Open booking page" source="components/contact/BookingCalendar.tsx"/></a>
       </p>
     </div>
   )

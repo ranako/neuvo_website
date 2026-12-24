@@ -1,128 +1,60 @@
 'use client'
 
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import { useReducedMotion } from 'motion/react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { WordRevealScope } from '@/components/animations/WordRevealText'
+import { useLayoutEffect, useRef } from 'react'
+import Image from 'next/image'
+import { SiteElement, SiteText } from '@/components/studio/SiteContent'
+import { gsap } from '@/lib/gsap'
+import { FounderHandwriting } from './FounderHandwriting'
 
-export function FounderJourney({children}:{children:ReactNode}) {
- const root=useRef<HTMLElement>(null)
- const reduced=useReducedMotion()
- useLayoutEffect(()=>{
-  if(!root.current||reduced)return
-  gsap.registerPlugin(ScrollTrigger)
-  const context=gsap.context(()=>{
-   gsap.fromTo('.founder-portrait',{autoAlpha:0,rotationY:-65,rotationX:12,y:36,transformPerspective:1000,transformOrigin:'50% 50%'},{autoAlpha:1,rotationY:0,rotationX:0,y:0,duration:.85,stagger:{each:.09,from:'center'},ease:'power3.out',scrollTrigger:{trigger:root.current!.querySelector('.founder-portrait-chapter'),start:'top 80%',once:true}})
-  },root)
-  return()=>context.revert()
- },[reduced])
- return <section ref={root} id="founder-introduction" className="founder-story founder-story--flow font-grotesk" aria-labelledby="story-origin-title">{children}</section>
-}
+const source = 'app/our-story/page.tsx'
 
-/** Natural document scroll draws a single thread between the story's actual milestones. */
-export function FounderPath({children}:{children:ReactNode}) {
- const root=useRef<HTMLDivElement>(null)
- const reduced=useReducedMotion()
- useLayoutEffect(()=>{
-  const element=root.current
-  if(!element)return
-  gsap.registerPlugin(ScrollTrigger)
-  const path=element.querySelector<SVGPathElement>('.founder-thread__fill')!
-  const base=element.querySelector<SVGPathElement>('.founder-thread__base')!
-  const head=element.querySelector<SVGCircleElement>('.founder-thread__head')!
-  const nodes=Array.from(element.querySelectorAll<HTMLElement>('[data-story-node]'))
-  let points:Array<{x:number;y:number}>=[]
-  let leadY=0
-  let pathLength=0
-  let pathSamples:Array<{x:number;y:number}>=[]
-  const measure=()=>{
-   const rect=element.getBoundingClientRect()
-   points=nodes.map(node=>{const r=node.getBoundingClientRect();return {x:r.left+r.width/2-rect.left,y:r.top+r.height/2-rect.top}})
-   if(!points.length)return
-   leadY=Math.max(8,points[0].y-160)
-   let d=`M ${points[0].x} ${leadY} C ${points[0].x-24} ${leadY+32}, ${points[0].x+24} ${points[0].y-32}, ${points[0].x} ${points[0].y}`
-   points.slice(1).forEach((point,i)=>{
-    const previous=points[i],distance=point.y-previous.y
-    const bend=innerWidth<768?0:Math.min(160,rect.width*.13)*(i%2===0?1:-1)
-    d+=` C ${previous.x+bend} ${previous.y+distance*.38}, ${point.x-bend} ${point.y-distance*.38}, ${point.x} ${point.y}`
-   })
-   path.setAttribute('d',d);base.setAttribute('d',d)
-   pathLength=path.getTotalLength()
-   // Read SVG geometry only when layout changes, never during a scroll frame.
-   pathSamples=Array.from({length:513},(_,i)=>{
-    const point=path.getPointAtLength(pathLength*i/512)
-    return {x:point.x,y:point.y}
-   })
-   path.style.strokeDasharray=String(pathLength)
-   if(reduced)path.style.strokeDashoffset='0'
-  }
-  measure()
-  const context=gsap.context(()=>{
-   if(reduced){nodes.forEach(node=>node.dataset.reached='true');return}
-   // Inner text fragments are controlled by the same playhead as the path;
-   // the surrounding content stays in normal flow and remains accessible.
-   const groups=[
-    Array.from(element.querySelectorAll<HTMLElement>('.founder-origin-title>*,.founder-origin-copy>p')),
-    ...Array.from(element.querySelectorAll<HTMLElement>('.founder-contribution__copy')).map(copy=>Array.from(copy.children) as HTMLElement[]),
-    Array.from(element.querySelectorAll<HTMLElement>('.founder-route-resolution>p,.founder-route-final>p'))
-   ]
-   const reveals=groups.map(group=>{
-    const words:HTMLElement[]=[]
-    const strokes=group.flatMap(block=>Array.from(block.querySelectorAll<SVGPathElement>('[data-ink-stroke]')))
-    group.forEach(block=>{
-     if(block.querySelector('[data-handwriting]'))return
-     words.push(...Array.from(block.querySelectorAll<HTMLElement>('.founder-word')))
-    })
-    const reveal=gsap.timeline({paused:true})
-    // One pen at a time, at a consistent travel speed through each curve.
-    // The complete heading keeps its existing .8-unit scroll window.
-    const inkLength=strokes.reduce((sum,stroke)=>sum+Number(stroke.dataset.inkLength),0)
-    let penTime=0
-    strokes.forEach(stroke=>{
-     const duration=Number(stroke.dataset.inkLength)/inkLength*.8
-     reveal.fromTo(stroke,{strokeDashoffset:1,visibility:'hidden'},
-      {strokeDashoffset:0,visibility:'visible',autoRound:false,duration,ease:'none'},penTime)
-     penTime+=duration
-    })
-    if(words.length)reveal.fromTo(words,{yPercent:110},{yPercent:0,duration:.22,stagger:{amount:.78},ease:'power2.out'},strokes.length?.15:0)
-    return {timeline:reveal,progress:-1}
-   })
-   measure()
-   gsap.fromTo(path,{strokeDashoffset:()=>pathLength},{strokeDashoffset:0,autoRound:false,ease:'none',
-    onUpdate:()=>{
-     const length=pathLength
-     const progress=1-parseFloat(path.style.strokeDashoffset||String(length))/length
-     const sample=Math.max(0,Math.min(1,progress))*512
-     const index=Math.min(511,Math.floor(sample)),fraction=sample-index
-     const a=pathSamples[index],b=pathSamples[index+1]
-     const point={x:a.x+(b.x-a.x)*fraction,y:a.y+(b.y-a.y)*fraction}
-     head.setAttribute('cx',String(point.x));head.setAttribute('cy',String(point.y))
-     nodes.forEach((node,i)=>{const reached=String(point.y>=points[i].y-2);if(node.dataset.reached!==reached)node.dataset.reached=reached})
-     reveals.forEach((reveal,i)=>{
-      const to=points[i].y
-      const previous=i===0?leadY:points[i-1].y
-      const from=previous+(to-previous)*.05
-      const progress=Math.max(0,Math.min(1,(point.y-from)/Math.max(1,to-from)))
-      if(reveal.progress!==progress){reveal.progress=progress;reveal.timeline.progress(progress)}
-     })
-    },scrollTrigger:{
-    trigger:element,start:()=>`top+=${leadY} center`,end:()=>`top+=${points.at(-1)?.y||element.offsetHeight} center`,scrub:true,invalidateOnRefresh:true,onRefreshInit:measure
-   }})
-   gsap.utils.toArray<HTMLElement>('.founder-contribution__monogram',element).forEach(mark=>{
-    gsap.fromTo(mark,{y:28},{y:-28,ease:'none',scrollTrigger:{trigger:mark.parentElement,start:'top bottom',end:'bottom top',scrub:.5}})
-   })
-  },element)
-  let frame=0,alive=true
-  const observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{measure();ScrollTrigger.refresh()})})
-  observer.observe(element)
-  document.fonts.ready.then(()=>{if(alive){measure();ScrollTrigger.refresh()}})
-  return()=>{
-   alive=false;cancelAnimationFrame(frame);observer.disconnect();context.revert()
-  }
- },[reduced])
- return <div ref={root} className="founder-origin-route">
-  <svg className="founder-thread" aria-hidden="true"><path className="founder-thread__base"/><path className="founder-thread__fill"/><circle className="founder-thread__head" r="4"/></svg>
-  <WordRevealScope>{children}</WordRevealScope>
- </div>
+export function FounderJourney() {
+  const chapter = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const section = chapter.current
+    if (!section) return
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      // The stationery passes more slowly than the printed page around it.
+      gsap.fromTo('.origin-photo > img', { yPercent: -6 }, {
+        yPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: '.origin-photo', start: 'top bottom', end: 'bottom top', scrub: true },
+      })
+      const signature = section.querySelector('.origin-signature')
+      const strokes = section.querySelectorAll<SVGPathElement>('[data-ink-stroke]')
+      if (!signature || !strokes.length) return
+      const writing = gsap.timeline({
+        scrollTrigger: { trigger: signature, start: 'bottom 127%', end: 'bottom 98%', scrub: true },
+      })
+      for (const stroke of strokes) {
+        writing.fromTo(stroke, { strokeDashoffset: 1, visibility: 'hidden' }, {
+          strokeDashoffset: 0, visibility: 'visible', ease: 'none', duration: Number(stroke.dataset.inkLength),
+        })
+      }
+    }, section)
+    return () => media.revert()
+  }, [])
+
+  return (
+    <section ref={chapter} id="founder-introduction" className="founder-story founder-story--flow" aria-labelledby="story-origin-title">
+      <div className="origin-text">
+        <h2 id="story-origin-title">
+          <SiteText id="b4d91f827ac3" value="How the studio began" source={source} />
+        </h2>
+      </div>
+      <div className="origin-photo">
+        <SiteElement component={Image} cmsId="story-origin-photo" cmsSource={source}
+          src="/images/story/figma/hero-source-1.png" fill sizes="(max-width: 700px) 100vw, 56vw"
+          alt="Neuvo stationery beside a pen and a page of sketches" />
+      </div>
+      <div className="origin-notes">
+        <div className="origin-copy">
+          <p><SiteText id="9e478394dec8" source={source} value="We started with a question. How can a brand feel like itself in both a tiny mark and the way a website moves?" /></p>
+          <p><SiteText id="a847c15bde39" source={source} value="That question brought us together at Neuvo Haus. Our designers and developers share the first sketch. A line drawn for a logo might become the gesture that opens a page." /></p>
+        </div>
+        <p className="origin-signature"><FounderHandwriting kind="closing" /></p>
+      </div>
+    </section>
+  )
 }
