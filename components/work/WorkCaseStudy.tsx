@@ -41,7 +41,7 @@ export function WorkCaseStudy({
   const track = useRef<HTMLDivElement>(null)
   const progress = useRef<HTMLSpanElement>(null)
   const count = useRef<HTMLSpanElement>(null)
-  const openingVideo = project.coverVideoFirstInGallery ? project.coverVideo : undefined
+  const openingVideo = project.coverVideo
   const photos = project.frames.map((src, imageIndex) => ({ kind: 'photo' as const, src, imageIndex }))
   const videos = (project.galleryVideos ?? [])
     .filter(src => src !== openingVideo)
@@ -156,7 +156,6 @@ export function WorkCaseStudy({
         </div>
         <div className="case-study__cover case-study__image" data-project-landing="true">
           <Image src={project.image} alt={project.title + ' project cover'} fill sizes="(max-width: 900px) 100vw, 61vw" priority unoptimized={project.image.startsWith('/api/studio/media/')} />
-          {project.coverVideo && <ProjectHoverVideo src={project.coverVideo} />}
         </div>
       </section>
 

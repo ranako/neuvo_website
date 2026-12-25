@@ -1,6 +1,6 @@
 export const projectLinkFields = [
- { key: 'github', label: 'GitHub repository', button: 'View on GitHub', domain: 'github.com' },
- { key: 'behance', label: 'Behance project', button: 'View on Behance', domain: 'behance.net' },
+ { key: 'github', label: 'GitHub repository', button: 'View code on GitHub', domain: 'github.com' },
+ { key: 'behance', label: 'Behance project', button: 'Read on Behance', domain: 'behance.net' },
  { key: 'website', label: 'Live project website', button: 'Visit website', domain: undefined },
 ] as const
 

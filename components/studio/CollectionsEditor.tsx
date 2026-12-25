@@ -134,10 +134,9 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
        <option value="photo">Photo</option><option value="video">Video with poster</option>
       </select></label>
       {videoCover&&<div className="studio-cover-video">
-       <p className="studio-help">MP4 or WebM, up to 30 MB. Add a poster image below. The clip plays silently on hover.</p>
+       <p className="studio-help">MP4 or WebM, up to 30 MB. Add a poster image below. The clip plays silently on hover in work listings and on the first gallery slide.</p>
        <button type="button" onClick={()=>onPick('video',url=>patch({coverVideo:url}))}>{cover.coverVideo?'Replace cover video':'Choose or upload cover video'}</button>
        {cover.coverVideo&&<button type="button" onClick={()=>patch({coverVideo:''})}>Remove cover video</button>}
-       <label className="studio-toggle"><input type="checkbox" checked={cover.coverVideoFirstInGallery??false} onChange={event=>patch({coverVideoFirstInGallery:event.target.checked})} />Show this video first in the project gallery</label>
       </div>}
       {cover.image&&<figure className="studio-cover-preview">
        <div><img src={cover.image} alt={videoCover?'Current poster':'Current cover'} />

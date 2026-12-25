@@ -89,49 +89,72 @@ export function PageTransitions(){
    }catch{cleanup()}})()
   }
   function beginProject(url:URL,anchor:HTMLAnchorElement){
-   if(flight.current||disposed)return
    const source=anchor.querySelector('img')
-   if(!source)return
-   const art=source.closest<HTMLElement>('.exhibit-art,.category-art,.featured-project,.work-tile,.case-study__next')||source
+   if(!source?.naturalWidth)return false
+   const art=source.closest<HTMLElement>('.exhibit-art,.category-art,.featured-project,.work-art,.case-study__next-art')??source
    const rect=art.getBoundingClientRect()
-   if(!rect.width||!rect.height)return
+   const windowRect=art.closest('.exhibit-window,.selected-work__window')?.getBoundingClientRect()
+   const left=Math.max(0,rect.left,windowRect?.left??0),top=Math.max(0,rect.top,windowRect?.top??0)
+   const width=Math.min(innerWidth,rect.right,windowRect?.right??innerWidth)-left
+   const height=Math.min(innerHeight,rect.bottom,windowRect?.bottom??innerHeight)-top
+   if(width<1||height<1)return false
+
+   const pixels=(x:number,y:number,w:number,h:number)=>({left:`${x}px`,top:`${y}px`,width:`${w}px`,height:`${h}px`})
+   const artStyle=getComputedStyle(art),sourceStyle=getComputedStyle(source)
+   const start={...pixels(left,top,width,height),borderRadius:artStyle.borderRadius}
+   const fullscreen={...pixels(0,0,innerWidth,innerHeight),borderRadius:'0px'}
+   const fullCrop={...pixels(0,0,innerWidth,innerHeight),objectPosition:sourceStyle.objectPosition}
+   const imageRect=source.getBoundingClientRect()
+   const crop={...pixels(imageRect.left-left,imageRect.top-top,imageRect.width,imageRect.height),objectPosition:sourceStyle.objectPosition}
+   const panel=document.createElement('div');panel.className='project-flight__art'
+   Object.assign(panel.style,start,{backgroundColor:artStyle.backgroundColor})
+   const image=document.createElement('img');image.alt='';image.src=source.currentSrc||source.src
+   Object.assign(image.style,crop)
+   panel.append(image)
    let resolveRoute=()=>{},ended=false
    const ready=new Promise<void>(resolve=>{resolveRoute=resolve})
    const root=document.createElement('div');root.className='project-flight';root.setAttribute('aria-hidden','true')
-   const veil=document.createElement('div');veil.className='project-flight__veil'
-   const panel=document.createElement('div');panel.className='project-flight__art'
-   const image=document.createElement('img');image.src=source.currentSrc||source.src;image.alt='';panel.append(image)
-   const surface=getComputedStyle(art).backgroundColor
-   panel.style.backgroundColor=surface==='#250B0E00'?'var(--neuvo-paper)':surface
-   Object.assign(panel.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',borderRadius:getComputedStyle(art).borderRadius})
-   root.append(veil,panel);document.body.append(root)
+   root.append(panel);document.body.append(root)
    const animations=new Set<Animation>()
    const lock=(value:boolean)=>window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:value}))
+   const stopScroll=(event:Event)=>event.preventDefault()
+   root.addEventListener('wheel',stopScroll,{passive:false});root.addEventListener('touchmove',stopScroll,{passive:false})
    const cleanup=()=>{if(ended)return;ended=true;clearTimeout(watchdog);animations.forEach(animation=>animation.cancel());resolveRoute();root.remove();lock(false);if(flight.current===current)flight.current=null}
    const current:Flight={from:route.current,resolve:resolveRoute,cancel:cleanup};flight.current=current;lock(true)
-   const animate=(element:Element,frames:Keyframe[],duration:number)=>{const animation=element.animate(frames,{duration,easing:inOut,fill:'forwards'});animations.add(animation);return animation.finished}
-   const frame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
+   const animate=(element:Element,frames:Keyframe[],duration:number,easing=out)=>{const animation=element.animate(frames,{duration,easing,fill:'forwards'});animations.add(animation);return animation.finished}
    const watchdog=setTimeout(()=>{cleanup();if(!disposed&&location.pathname!==url.pathname)location.assign(url.href)},12000)
-   router.prefetch(url.pathname)
    void(async()=>{try{
-    void animate(veil,[{opacity:0},{opacity:1}],180).catch(()=>{})
-    const expanded={left:innerWidth*.04,top:innerHeight*.08,width:innerWidth*.92,height:innerHeight*.84}
-    await animate(panel,[{transform:'translate3d(0,0,0) scale(1,1)'},{transform:`translate3d(${expanded.left-rect.left}px,${expanded.top-rect.top}px,0) scale(${expanded.width/rect.width},${expanded.height/rect.height})`}],360)
+    router.prefetch(url.pathname+url.search)
+    root.dataset.phase='expanding'
+    await Promise.all([
+     animate(panel,[start,fullscreen],460,inOut),
+     animate(image,[crop,fullCrop],460,inOut),
+    ])
     if(ended)return
+    // Commit the route behind the fully expanded artwork.
+    root.dataset.phase='covered'
     router.push(url.pathname+url.search+url.hash,{scroll:false});await ready;if(ended)return
     window.dispatchEvent(new CustomEvent('neuvo:scroll-to-target',{detail:0}));window.scrollTo({top:0,behavior:'instant'})
-    await frame();await frame();if(ended)return
     const landing=document.querySelector<HTMLElement>('[data-project-landing="true"]')
-    const destination=landing?.getBoundingClientRect()
-    root.dataset.phase='landing'
-    if(destination&&destination.width&&destination.height){
-     await animate(panel,[{transform:`translate3d(${expanded.left-rect.left}px,${expanded.top-rect.top}px,0) scale(${expanded.width/rect.width},${expanded.height/rect.height})`},{transform:`translate3d(${destination.left-rect.left}px,${destination.top-rect.top}px,0) scale(${destination.width/rect.width},${destination.height/rect.height})`}],420)
+    const target=landing?.getBoundingClientRect()
+    if(landing&&target&&target.width>0&&target.top<innerHeight){
+     const targetImage=landing.querySelector('img')
+     root.dataset.phase='landing'
+     // Match the real cover crop and reveal it beneath the travelling image.
+     const decoded=targetImage?.decode().catch(()=>{})
+     await Promise.all([
+      animate(panel,[fullscreen,{...pixels(target.left,target.top,target.width,target.height),borderRadius:getComputedStyle(landing).borderRadius}],520,inOut),
+      animate(image,[fullCrop,{...pixels(0,0,target.width,target.height),objectPosition:targetImage?getComputedStyle(targetImage).objectPosition:'center'}],520,inOut),
+      animate(landing,[{opacity:0,offset:0},{opacity:0,offset:.8},{opacity:1,offset:1}],520,'linear'),
+      decoded&&Promise.race([decoded,new Promise(resolve=>setTimeout(resolve,640))]),
+     ])
     }
     if(ended)return
-    await Promise.all([animate(veil,[{opacity:1},{opacity:0}],160),animate(panel,[{opacity:1},{opacity:0}],160)])
+    await animate(panel,[{opacity:1},{opacity:0}],110)
     cleanup()
     const heading=document.querySelector<HTMLElement>('.case-study h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.addEventListener('blur',()=>heading.removeAttribute('tabindex'),{once:true})}
    }catch{cleanup()}})()
+   return true
   }
   const onClick=(event:MouseEvent)=>{
    if(event.defaultPrevented||event.button!==0||event.detail===0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduced.matches)return
@@ -139,8 +162,10 @@ export function PageTransitions(){
    if(!anchor||anchor.hasAttribute('download')||anchor.hasAttribute('data-no-transition')||(anchor.target&&anchor.target!=='_self'))return
    const url=new URL(anchor.href)
    if(url.origin!==location.origin||url.pathname===location.pathname||url.pathname.startsWith('/admin')||url.pathname.startsWith('/api/')||/\.(pdf|mp4|webm|png|jpe?g|svg|glb|zip)$/i.test(url.pathname))return
-   const project=/^\/work\/(?!category(?:\/|$))[^/]+\/?$/.test(url.pathname)&&anchor.hasAttribute('data-project-expand')&&anchor.querySelector('img')
-   event.preventDefault();if(!flight.current){if(project)beginProject(url,anchor);else begin(url)}
+   if(flight.current){event.preventDefault();return}
+   const project=/^\/work\/(?!category(?:\/|$))[^/]+\/?$/.test(url.pathname)&&anchor.hasAttribute('data-project-expand')
+   if(project&&!beginProject(url,anchor))return
+   event.preventDefault();if(!project)begin(url)
   }
   const history=()=>{if(location.pathname!==route.current&&!flight.current&&!reduced.matches)begin(new URL(location.href),true)}
   const interrupt=(event:KeyboardEvent)=>{if(!flight.current)return;if(event.key==='Escape')flight.current.cancel();else if(['Tab','PageDown','PageUp','ArrowDown','ArrowUp',' '].includes(event.key))event.preventDefault()}

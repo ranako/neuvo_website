@@ -113,9 +113,6 @@
 
 /* Works atlas:a quiet introduction beside a moving image field. */
 .work-gallery--programmes { position:relative; z-index:1; }
-body.neuvo-studio:has(.work-gallery--programmes,.case-study) .footer-reveal:has(#footer.footer-night-host) { margin-top:0; padding-bottom:0; background:var(--neuvo-paper); }
-body.neuvo-studio:has(.work-gallery--programmes,.case-study) .footer-reveal:has(#footer.footer-night-host) > .footer-reveal-track { display:none; height:0; }
-body.neuvo-studio:has(.work-gallery--programmes,.case-study) #footer { position:relative; bottom:auto; }
 .work-hero__copy { margin-top:clamp(64px,10vh,128px); width:34%; }
 .work-hero__copy h1 { font-size:clamp(64px,7.2vw,136px); line-height:.95; }
 .work-hero__copy .work-hero__edition { margin-top:28px; max-width:25ch; font-size:13px; line-height:1.5; letter-spacing:0; }

@@ -25,11 +25,10 @@
 
 .route-curtain__written-glyph{color:var(--neuvo-text);}
 
-/* Project links retain the artwork rather than invoking the page-name curtain. */
+/* Only the clicked artwork sits above the two pages during the handoff. */
 .project-flight{position:fixed;inset:0;z-index:100002;pointer-events:auto;touch-action:none;overflow:hidden}
-.project-flight__veil{position:absolute;inset:0;background:var(--neuvo-paper,var(--neuvo-paper-muted));opacity:0}
-.project-flight__art{position:fixed;transform-origin:0 0;overflow:hidden;will-change:transform;border-radius:12px}
-.project-flight__art img{display:block;width:100%;height:100%;object-fit:contain}
+.project-flight__art{position:absolute;overflow:hidden;contain:paint}
+.project-flight__art img{position:absolute;display:block;max-width:none;object-fit:cover}
 @media(prefers-reduced-motion:reduce){.project-flight{display:none}}
 .route-curtain[data-destination=work] .route-curtain__content{top:38dvh;height:24dvh;}
 .route-curtain[data-destination=work] .route-curtain__mark-slot{top:25dvh;height:min(17dvh,155px);}

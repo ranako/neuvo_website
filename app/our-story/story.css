@@ -80,12 +80,6 @@
   .story-hero-background { width:100% !important; height:100% !important; left:0 !important; object-position:62% center; }
 }
 @media (prefers-reduced-motion:reduce) { .story-hello { transition:none; } }
-/* This page has a single hero, so the shared footer follows in normal flow. */
-body:has(.story-hero) .footer-reveal { margin-top:0; }
-body:has(.story-hero) .footer-reveal-track { display:none; }
-body:has(.story-hero) #footer { position:relative; bottom:auto; }
-
-
 /* Founder introduction:editorial composition, shared Neuvo brand tokens. */
 .founder-story { position:relative; z-index:1; background:var(--neuvo-ink); color:var(--studio-on-dark); padding:120px 0 112px; }
 .founder-story-inner { width:calc(100% - 128px); max-width:1280px; margin-inline:auto; }
@@ -362,10 +356,6 @@ body:has(.story-hero) #footer { position:relative; bottom:auto; }
 .story-faq-contact a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 28px;white-space:nowrap;border-radius:999px;background:var(--neuvo-ink);color:var(--studio-on-dark);font-size:16px;font-weight:600;transition:background .2s var(--ease-out),transform .2s var(--ease-out);}
 .story-faq-contact a:hover {background:var(--neuvo-brand);}.story-faq-contact a:active {transform:scale(.98);}.story-faq-contact a:focus-visible {outline:2px solid var(--neuvo-text);outline-offset:6px;}
 
-/* The footer holds underneath; the rounded FAQ bottom uncovers it. */
-body:has(.story-faq-shell) .footer-reveal {position:relative;z-index:3;margin-top:calc(var(--story-footer-overlap,0px) * -1);background:var(--neuvo-ground);}
-body:has(.story-faq-shell) .footer-reveal-track {display:block;height:calc(var(--story-footer-overlap,0px) + var(--footer-gap));}
-body:has(.story-faq-shell) #footer {position:sticky;bottom:min(var(--footer-gap),calc(100svh - var(--footer-h,0px)));}
 @media(max-width:1024px){
  .story-expertise-heading,.story-expertise-grid,.story-faq-inner{width:calc(100% - 80px);}
  .story-expertise-card{padding:24px;}
@@ -399,9 +389,6 @@ body:has(.story-faq-shell) #footer {position:sticky;bottom:min(var(--footer-gap)
  .story-hold-content{position:relative;top:auto;}
  .story-hold-travel{display:none;}
  .story-black-hold,.story-expertise-hold,.story-faq-shell{margin-top:0;}
- body:has(.story-faq-shell) .footer-reveal{margin-top:0;}
- body:has(.story-faq-shell) .footer-reveal-track{height:var(--footer-gap);}
- body:has(.story-faq-shell) #footer{position:relative;bottom:auto;}
  .story-faq-contact a{transition:none;}
 }
 

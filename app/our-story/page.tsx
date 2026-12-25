@@ -8,7 +8,6 @@ import { StoryLineup } from '@/components/story/StoryLineup'
 import { StoryHero } from '@/components/story/StoryHero'
 import { StoryFaq } from '@/components/story/StoryFaq'
 import { StoryCursor } from '@/components/story/StoryCursor'
-import { StoryFooterBoundary } from '@/components/story/StoryFooterBoundary'
 import './story.css'
 import './story-redesign.css'
 import './founder-flow.css'
@@ -26,7 +25,6 @@ export default function OurStoryPage() {
     <>
       <PageStructuredData path="/our-story" {...pageSearch['/our-story']} type="AboutPage" />
       <StoryCursor />
-      <StoryFooterBoundary />
       <div className={`story-page ${body.variable} ${display.variable} ${serif.variable}`}>
         <StoryHero />
         <StoryLineup />
