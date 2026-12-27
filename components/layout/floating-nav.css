@@ -159,15 +159,46 @@ body.neuvo-studio .v2-nav .v2-nav__directory a[href],
 body.neuvo-studio .v2-nav .v2-nav__directory a[href]:is([aria-current=page],:hover,:focus-visible),
 body.neuvo-studio .v2-nav .v2-nav__directory a[href][aria-current=page]:hover{background:none;color:var(--studio-nav-text,var(--studio-on-dark));box-shadow:none}
 body.neuvo-studio .v2-nav .v2-nav__directory a::before{display:none}
-body.neuvo-studio .v2-nav .v2-nav__directory a[aria-current=page]{border:2px solid var(--nav-gold);padding:15px;font-weight:600}
+body.neuvo-studio .v2-nav .v2-nav__directory a[aria-current=page]{font-weight:600}
 body.neuvo-studio .v2-nav .v2-nav__directory a:focus-visible{outline:2px solid var(--nav-gold);outline-offset:-4px;border-color:var(--nav-gold)}
 body.neuvo-studio .v2-nav .v2-nav__directory a:hover{border-color:var(--nav-gold)}
 body.neuvo-studio .v2-nav .v2-nav__directory a :is(.v2-nav__service-mark,.v2-nav__service-arrow){color:inherit}
-@media(max-width:420px){body.neuvo-studio .v2-nav .v2-nav__directory a[aria-current=page]{padding:11px}}
 
 body.neuvo-studio .v2-nav{--nav-ink:var(--studio-nav-text);color:var(--studio-nav-text)}
 body.neuvo-studio .v2-nav :is(.v2-nav__toggle,.v2-nav__programmes-toggle,.v2-nav__directory-heading,.v2-nav__service-mark,.v2-nav__service-arrow){color:var(--studio-nav-text)}
-body.neuvo-studio .v2-nav .v2-nav__directory a[href]{color:var(--studio-nav-text);border-color:var(--studio-nav-border)}
-body.neuvo-studio .v2-nav .v2-nav__directory a[href]:is(:hover,:focus-visible,[aria-current=page]){border-color:var(--studio-nav-text)}
+body.neuvo-studio .v2-nav .v2-nav__directory a[href]{color:var(--studio-nav-text);border-color:var(--nav-soft-edge)}
+body.neuvo-studio .v2-nav .v2-nav__directory a[href][aria-current=page]{border-color:var(--studio-nav-border);background-color:var(--nav-soft-hover)}
 body.neuvo-studio .v2-nav .v2-nav__directory-heading>span{color:var(--neuvo-text-readable);opacity:1}
 body.neuvo-studio .v2-nav .v2-nav__directory a[href]:hover{color:var(--studio-nav-text)}
+
+.v2-nav {
+ --nav-soft-edge:color-mix(in srgb,var(--studio-nav-border) 55%,transparent);
+ --nav-soft-hover:color-mix(in srgb,var(--studio-nav-active) 36%,transparent);
+}
+.v2-nav__primary > li > :is(a, .v2-nav__programmes-toggle) {
+ border:1px solid transparent;
+ transition:background-color 200ms var(--ease-out),border-color 200ms var(--ease-out),transform 160ms var(--ease-out);
+}
+.v2-nav__primary > li > :is(a:not([aria-current=page]), .v2-nav__programmes-toggle) { border-color:var(--nav-soft-edge); }
+.v2-nav__primary > li:where(:not(.v2-nav__cta)) > :is(a:not([aria-current=page]), .v2-nav__programmes-toggle) {
+ background-color:color-mix(in srgb,var(--neuvo-paper-raised) 31%,transparent);
+}
+body.neuvo-studio .v2-nav :is(.v2-nav__primary > li > :is(a,.v2-nav__programmes-toggle),.v2-nav__directory a):focus-visible {
+ outline:2px solid currentColor;
+ outline-offset:-3px;
+ box-shadow:none;
+}
+@media(hover:hover) and (pointer:fine) {
+ .v2-nav__primary > li > :is(a:not([aria-current=page]), .v2-nav__programmes-toggle):hover {
+  border-color:var(--studio-nav-border);
+  background-color:var(--nav-soft-hover);
+ }
+ .v2-nav__primary > li > a:hover:not(:active) { transform:none; }
+ body.neuvo-studio .v2-nav .v2-nav__directory a[href]:hover { border-color:var(--studio-nav-border);background-color:var(--nav-soft-hover); }
+}
+@media(forced-colors:active) {
+ .v2-nav__primary > li > :is(a:not([aria-current=page]), .v2-nav__programmes-toggle) { border-color:ButtonText; }
+}
+@media(max-width:560px) {
+ body:has(.v2-nav[data-open]) .site-talk-link { visibility:hidden; }
+}

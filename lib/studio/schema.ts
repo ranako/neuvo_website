@@ -1,7 +1,7 @@
 import { collectionDefaults, founderMembers, importPortfolio, serviceFaqPages, validateCollections, type Collections } from './collections'
 import brandPalette from './brand-palette.json'
 import type { StudioFont } from './fonts'
-import { studioBookingKey, studioEmailKey, studioSocials, calendarEventPath } from './site-links'
+import { studioBookingKey, studioDiscordKey, studioEmailKey, studioSocials, calendarEventPath } from './site-links'
 import { webLink } from './external-links'
 import { FOOTER_EMAIL } from '../footer'
 import { services as pricingServices } from '../../components/pricing/services'
@@ -90,6 +90,7 @@ export function validateDocument(input:unknown):StudioDocument {
   }
  }
  if(links[studioEmailKey]&&!/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+$/i.test(links[studioEmailKey]))throw new Error('Enter a valid public contact email.')
+ if(links[studioDiscordKey]&&!webLink(links[studioDiscordKey],'discord.gg','discord.com'))throw new Error('Enter a valid Discord invite URL.')
  if(links[studioBookingKey]&&(!/^https:\/\/(?:app\.)?cal\.com\//i.test(links[studioBookingKey])||!calendarEventPath(links[studioBookingKey])))throw new Error('Enter a valid Cal.com event URL.')
  const priceKeys=pricingServices.flatMap(service=>service.prices.map((_,index)=>`${service.id}-${index}`))
  if(d.prices!==undefined&&(!d.prices||typeof d.prices!=='object'||Array.isArray(d.prices)||Object.entries(d.prices).some(([key,price])=>!priceKeys.includes(key)||!Number.isSafeInteger(price)||price<0)))throw new Error('Enter a whole, non-negative INR amount for each plan.')

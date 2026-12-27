@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { ArrowUpRight, X } from 'lucide-react'
-import { FaBehance, FaGithub, FaLinkedinIn } from 'react-icons/fa6'
+import { FaBehance, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useSiteMembers, useSiteValue } from '@/components/studio/SiteContent'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
@@ -12,7 +12,7 @@ import { matchesMemberSocial, memberProfileFields, memberProfileUrl } from '@/li
 import { webLink } from '@/lib/studio/external-links'
 import './story-lineup.css'
 
-const socialIcons = { GitHub: FaGithub, Behance: FaBehance, LinkedIn: FaLinkedinIn }
+const socialIcons = { Instagram: FaInstagram, GitHub: FaGithub, Behance: FaBehance, LinkedIn: FaLinkedinIn }
 
 function PortraitName({ name }: { name: string }) {
   const shivamName = /^(Rana\s+)(Shivam)(\s+Raj)$/i.exec(name.trim())
@@ -53,6 +53,7 @@ function LineupProfile({ person }: { person: Member }) {
     const url = memberProfileUrl(person, platform)
     return matchesMemberSocial(url, platform) ? [{ label: platform, url }] : []
   })
+  const portraitLinks = profiles.filter(({ label }) => label !== 'LinkedIn')
   const otherLinks = [...(person.socials ?? []), { label: 'Profile', url: link }]
     .filter(item => item.label.trim() && webLink(item.url) && !memberProfileFields.some(platform => matchesMemberSocial(item.url, platform)))
   const links = [...profiles, ...otherLinks]
@@ -75,8 +76,8 @@ function LineupProfile({ person }: { person: Member }) {
         ) : portrait}
         <div className="lineup-profile__overlay">
           {role && <p className="lineup-profile__role" id={`lineup-role-${id}`}>{role}</p>}
-          {profiles.length > 0 && <ul className="lineup-profile__socials" aria-label={`${name}’s social profiles`}>
-            {profiles.map(({label, url}) => {
+          {portraitLinks.length > 0 && <ul className="lineup-profile__socials" aria-label={`${name}’s social profiles`}>
+            {portraitLinks.map(({label, url}) => {
               const Icon = socialIcons[label]
               return <li key={label}>
                 <a href={url} aria-label={`${name} on ${label}`} title={label} target="_blank" rel="noopener noreferrer">

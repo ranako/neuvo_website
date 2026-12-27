@@ -140,3 +140,7 @@
  .studio-home__projects ul {grid-template-columns:1fr}
  .studio-admin .studio-sidebar nav {max-width:100%}
 }
+
+.studio-project-hero-preview { position:relative; width:min(100%,28rem); aspect-ratio:4/5; overflow:hidden; border-radius:8px; background:var(--neuvo-paper-muted); }
+.studio-project-hero-preview :is(img,video) { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.studio-project-hero-preview[data-fit="contain"] :is(img,video) { object-fit:contain; }

@@ -67,3 +67,14 @@
  .selected-work__stage{padding-top:66px}.selected-work__header{display:block}.selected-work__header h2{max-width:12ch;font-size:40px}.selected-work__all{margin-top:14px;min-height:44px}.featured-project{aspect-ratio:4/5;border-radius:12px;margin-bottom:18px}.featured-project__art{inset:0}.featured-project__caption{padding:18px;gap:10px;align-items:flex-end}.featured-project__caption h3{font-size:32px}.featured-project__open{font-size:0;gap:0;width:44px;justify-content:center;padding:8px}.featured-project__category{max-width:24ch}
 }
 @media(prefers-reduced-motion:reduce){.selected-work *{transition:none!important}.featured-project__art{will-change:auto}}
+
+/* The caption remains readable on the artwork at every layout width. */
+.featured-project__caption > div { min-width:0; }
+.featured-project__category { font-size:clamp(13px,1.05vw,20px); }
+.featured-project__caption h3 { font-size:clamp(42px,5.6vw,92px); overflow-wrap:anywhere; }
+.featured-project__note { display:block; font-size:clamp(15px,1.25vw,21px); }
+@media(max-width:699px) {
+ .featured-project__caption h3 { font-size:clamp(36px,9vw,52px); }
+ .featured-project__note { font-size:clamp(14px,3.8vw,17px); }
+ .featured-project__category { font-size:13px; }
+}

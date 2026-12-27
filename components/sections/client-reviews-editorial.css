@@ -20,3 +20,8 @@
 @media(prefers-reduced-motion:reduce) { .reviews-editorial *,.reviews-editorial *::after { transition:none!important; }.reviews-editorial__watermark,.reviews-editorial__index,.reviews-editorial__mark { transform:none!important; } }
 .reviews-editorial__header em { color:var(--neuvo-olive-highlight); }
 .reviews-editorial__avatar img {width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+.reviews-editorial .reviews-editorial__body figcaption { gap:clamp(14px,1.8vw,26px); margin:0 0 clamp(20px,3vw,44px); }
+.reviews-editorial__avatar { width:clamp(52px,5vw,80px); height:clamp(52px,5vw,80px); font-size:23px; }
+.reviews-editorial figcaption strong { font-size:clamp(19px,2vw,29px); font-weight:650; }
+.reviews-editorial figcaption p { font-size:clamp(13px,1.15vw,17px); }

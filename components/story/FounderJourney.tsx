@@ -2,13 +2,15 @@
 
 import { useLayoutEffect, useRef } from 'react'
 import Image from 'next/image'
-import { SiteElement, SiteText } from '@/components/studio/SiteContent'
+import { SiteElement, SiteText, useSiteAsset } from '@/components/studio/SiteContent'
 import { gsap } from '@/lib/gsap'
+import { SilentMediaVideo } from '@/components/ui/SilentMediaVideo'
 import { FounderHandwriting } from './FounderHandwriting'
 
 const source = 'app/our-story/page.tsx'
 
 export function FounderJourney() {
+  const video = useSiteAsset('story-origin-video', source)
   const chapter = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -34,7 +36,7 @@ export function FounderJourney() {
       }
     }, section)
     return () => media.revert()
-  }, [])
+  }, [video])
 
   return (
     <section ref={chapter} id="founder-introduction" className="founder-story founder-story--flow" aria-labelledby="story-origin-title">
@@ -47,6 +49,7 @@ export function FounderJourney() {
         <SiteElement component={Image} cmsId="story-origin-photo" cmsSource={source}
           src="/images/story/figma/hero-source-1.png" fill sizes="(max-width: 700px) 100vw, 56vw"
           alt="Neuvo stationery beside a pen and a page of sketches" />
+        {video && <SilentMediaVideo src={video} className="origin-video" />}
       </div>
       <div className="origin-notes">
         <div className="origin-copy">

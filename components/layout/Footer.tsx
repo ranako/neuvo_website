@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SiteElement, SiteText, useStudioEmail, useStudioSocialLinks } from '@/components/studio/SiteContent'
+import { SiteElement, SiteText, useSiteLink, useStudioEmail, useStudioSocialLinks } from '@/components/studio/SiteContent'
 import { FOOTER_EMAIL, FOOTER_META } from '@/lib/footer'
-import { studioEmailKey } from '@/lib/studio/site-links'
+import { studioDiscordKey, studioDiscordInvite, studioEmailKey } from '@/lib/studio/site-links'
 import './footer-garden.css'
 
 const SOURCE = 'components/layout/Footer.tsx'
@@ -23,17 +23,12 @@ function Roll({ children }: { children: ReactNode }) {
 export function Footer() {
   const email = useStudioEmail()
   const socials = useStudioSocialLinks()
+  const discord = studioDiscordInvite(useSiteLink(studioDiscordKey, SOURCE, 'Discord invite URL'))
   const root = useRef<HTMLElement>(null)
   const scene = useRef<HTMLDivElement>(null)
   const ui = useRef<HTMLDivElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const emailText = useRef<HTMLSpanElement>(null)
-  const newsletterButton = useRef<HTMLButtonElement>(null)
-  const emailField = useRef<HTMLInputElement>(null)
-  const restoreFocus = useRef(false)
-  const [newsletter, setNewsletter] = useState(false)
-  const [feedback, setFeedback] = useState('')
-  const [invalid, setInvalid] = useState(false)
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const copyTimer = useRef<ReturnType<typeof setTimeout>>()
   const pathname = usePathname()
@@ -127,18 +122,9 @@ export function Footer() {
   }, [pathname])
 
   useEffect(() => {
-    setNewsletter(false)
-    setFeedback('')
-    setInvalid(false)
     setCopyState('idle')
     return () => clearTimeout(copyTimer.current)
   }, [pathname])
-
-  useEffect(() => {
-    if (newsletter) emailField.current?.focus({ preventScroll: true })
-    else if (restoreFocus.current) newsletterButton.current?.focus({ preventScroll: true })
-    restoreFocus.current = false
-  }, [newsletter])
 
   // Footer cursor: a dot that trails the pointer, a ring that opens over links,
   // a "Click to copy" disc over the email, a press squeeze and a click ripple.
@@ -240,27 +226,6 @@ export function Footer() {
     }
   }, [])
 
-  const openNewsletter = () => {
-    setNewsletter(true)
-    setFeedback('')
-    setInvalid(false)
-  }
-  const closeNewsletter = () => {
-    restoreFocus.current = true
-    setNewsletter(false)
-    setFeedback('')
-    setInvalid(false)
-    if (emailField.current) emailField.current.value = ''
-  }
-  const submitNewsletter = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const field = emailField.current
-    const valid = Boolean(field?.value.trim() && field.validity.valid)
-    setInvalid(!valid)
-    // No provider is configured: no request, fake delay or fake success.
-    setFeedback(valid ? 'Subscriptions aren’t open yet. Email us to stay in touch.' : 'Invalid email format')
-    if (!valid) field?.focus()
-  }
   const copyEmail = async () => {
     // Copy what is shown, so an address edited in Studio is the one copied.
     const address = emailText.current?.textContent?.trim() || email
@@ -276,56 +241,30 @@ export function Footer() {
     copyTimer.current = setTimeout(() => setCopyState('idle'), 2600)
   }
 
-  // Hidden states fade out, then become visibility:hidden in CSS, which also
-  // removes them from the accessibility tree and the tab order.
-  const hidden = (state: boolean) => ({ 'data-hidden': state ? 'true' : 'false' })
-
-  return <footer ref={root} id="footer" className="footer-garden" aria-label="Neuvo Haus footer"
-    data-newsletter={newsletter ? 'open' : 'closed'}
-    onKeyDown={event => { if (event.key === 'Escape' && newsletter) closeNewsletter() }}>
+  return <footer ref={root} id="footer" className="footer-garden" aria-label="Neuvo Haus footer">
     <div ref={scene} className="footer-garden__scene" aria-hidden="true" />
     <div className="footer-garden__reveal-light" aria-hidden="true" />
 
     <div ref={ui} className="footer-garden__ui">
       <div className="footer-garden__email-slot" data-step="0">
-        <div className="footer-garden__swap" {...hidden(newsletter)}>
-          <button type="button" className="footer-garden__email" onClick={copyEmail} tabIndex={newsletter ? -1 : undefined} data-studio-id={studioEmailKey} data-studio-kind="link">
+          <button type="button" className="footer-garden__email" onClick={copyEmail} data-studio-id={studioEmailKey} data-studio-kind="link">
             <span className="sr-only">Copy email address </span>
             <span ref={emailText}>{email === FOOTER_EMAIL ? <SiteText id="f922931878dd" value={email} source={SOURCE}/> : email}</span>
           </button>
           <p role="status" className="footer-garden__copy-status">
             {copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Couldn’t copy. Opening your mail app instead.' : ''}
           </p>
-        </div>
       </div>
-
-      <form id="footer-newsletter" className="footer-garden__newsletter footer-garden__swap" onSubmit={submitNewsletter} noValidate aria-label="Newsletter" {...hidden(!newsletter)}>
-        <label htmlFor="footer-news-email" className="sr-only">Email address</label>
-        <div className="footer-garden__field">
-          <SiteElement component="input" cmsId="footer-news-email" cmsSource={SOURCE} ref={emailField} id="footer-news-email"
-            name="email" type="email" required autoComplete="email" placeholder="Your email" tabIndex={newsletter ? undefined : -1}
-            aria-invalid={invalid} aria-describedby="footer-news-feedback" onChange={() => { setInvalid(false); setFeedback('') }}/>
-          <button type="submit" className="footer-garden__link footer-garden__ok" tabIndex={newsletter ? undefined : -1}>
-            <Roll><SiteText id="footer-news-submit" value="Ok" source={SOURCE}/></Roll>
-          </button>
-          <span className="footer-garden__underline" aria-hidden="true" />
-        </div>
-        <p id="footer-news-feedback" className="footer-garden__feedback" role="status">{feedback}</p>
-      </form>
 
       <div className="footer-garden__address">
         <span className="footer-garden__address-line" data-step="1"><SiteText id="footer-studio-name" value="Neuvo Haus" source={SOURCE}/></span>
         <span className="footer-garden__address-line" data-step="2"><SiteText id="9dd1f95a9477" value={FOOTER_META.location} source={SOURCE}/></span>
       </div>
 
-      {/* One corner toggle: the reference's top-centre Close would sit under
-          the site's navigation pill. */}
-      <div className="footer-garden__news-slot" data-step="4">
-        <button ref={newsletterButton} type="button" className="footer-garden__link footer-garden__toggle" aria-expanded={newsletter}
-          aria-controls="footer-newsletter" onClick={newsletter ? closeNewsletter : openNewsletter}>
-          <span className="footer-garden__swap" {...hidden(newsletter)}><Roll><SiteText id="footer-news-trigger" value="Newsletter" source={SOURCE}/></Roll></span>
-          <span className="footer-garden__swap" {...hidden(!newsletter)}><Roll><SiteText id="footer-news-close" value="Close" source={SOURCE}/></Roll></span>
-        </button>
+      <div className="footer-garden__community" data-step="4">
+        <a className="footer-garden__link" href={discord} target="_blank" rel="noopener noreferrer" data-studio-id={studioDiscordKey} data-studio-kind="link">
+          <Roll><SiteText id="footer-discord-label" value="Join us on Discord" source={SOURCE}/></Roll>
+        </a>
       </div>
 
       <ul className="footer-garden__socials" data-step="4" aria-label="Social media">

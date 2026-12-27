@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight } from 'lucide-react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { projectLinkFields, webLink } from '@/lib/studio/external-links'
 import type { WorkCase } from '@/lib/work-cases'
+import { SilentMediaVideo } from '@/components/ui/SilentMediaVideo'
 import { ProjectHoverVideo } from './ProjectHoverVideo'
 import './work-gallery.css'
 import './work-case-study.css'
@@ -41,6 +42,8 @@ export function WorkCaseStudy({
   const track = useRef<HTMLDivElement>(null)
   const progress = useRef<HTMLSpanElement>(null)
   const count = useRef<HTMLSpanElement>(null)
+  const hero = project.heroMedia
+  const heroPoster = hero?.kind === 'image' ? hero.src : project.image
   const openingVideo = project.coverVideo
   const photos = project.frames.map((src, imageIndex) => ({ kind: 'photo' as const, src, imageIndex }))
   const videos = (project.galleryVideos ?? [])
@@ -148,14 +151,15 @@ export function WorkCaseStudy({
               <SiteText id="494a0aa79a79" value="View project " source={source} /><ArrowDown size={18} aria-hidden="true" />
             </a>
             {externalLinks.map(({key, button, href}) => (
-              <a key={key} className="case-study__back" href={href} target="_blank" rel="noopener noreferrer">
+              <a key={key} className="case-study__external" href={href} target="_blank" rel="noopener noreferrer">
                 <SiteText id={`case-study-${key}-label`} value={button} source={source} /><ArrowUpRight size={16} aria-hidden="true" />
               </a>
             ))}
           </div>
         </div>
-        <div className="case-study__cover case-study__image" data-project-landing="true">
-          <Image src={project.image} alt={project.title + ' project cover'} fill sizes="(max-width: 900px) 100vw, 61vw" priority unoptimized={project.image.startsWith('/api/studio/media/')} />
+        <div className="case-study__cover case-study__image" data-fit={hero?.fit ?? 'cover'} data-project-landing="true">
+          <Image src={heroPoster} alt={project.title + ' project cover'} fill sizes="(max-width: 900px) 100vw, 61vw" priority unoptimized={heroPoster.startsWith('/api/studio/media/')} />
+          {hero?.kind === 'video' && <SilentMediaVideo src={hero.src} />}
         </div>
       </section>
 

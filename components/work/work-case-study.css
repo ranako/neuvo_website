@@ -79,6 +79,19 @@
   object-position: center;
 }
 .case-study__cover { min-height: clamp(370px, 65svh, 850px); border-radius: 16px; }
+.case-study__cover > video { position:absolute; inset:0; }
+.case-study__cover > video:not([data-playing]) { opacity:0; }
+.case-study__cover[data-fit="contain"] > :is(img, video) { object-fit:contain; }
+.case-study__external {
+  display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:9px 17px;
+  border:1px solid var(--case-rule); border-radius:999px; background:var(--studio-project-back-bg);
+  color:var(--studio-project-back-text); font-size:15px; text-decoration:none;
+}
+.case-study__external:hover { border-color:currentColor; }
+@media(prefers-reduced-motion:no-preference) {
+  .case-study__external svg { transition:transform 180ms var(--ease-out); }
+  .case-study__external:is(:hover,:focus-visible) svg { transform:translate(2px,-2px); }
+}
 
 .case-study__story {
   padding: clamp(48px, 7vw, 130px) var(--case-inset);

@@ -7,21 +7,23 @@ export function useSystemOrbit(rootRef:RefObject<HTMLDivElement>,settled:boolean
   const root=rootRef.current;if(!root||!settled)return
   const media=matchMedia('(min-width:1024px) and (prefers-reduced-motion:no-preference)')
   const nodes=Array.from(root.querySelectorAll<HTMLElement>('.system-node[data-tier="core"]'))
-  const order=['branding','web','ui-ux','app','logo','motion']
   let frame=0,last=0,phase=0,elapsed=0,visible=false,hover=false,focused=false,enabled=false,width=0,height=0
   const initial=nodes.map(node=>({x:parseFloat(node.style.getPropertyValue('--nx'))/100-.5,y:parseFloat(node.style.getPropertyValue('--ny'))/100-.5}))
+  const orbitX=.185,orbitY=.27,turn=Math.PI*2
+  const positions=initial.map(({x,y},index)=>({index,angle:Math.atan2(y/orbitY,x/orbitX),radius:Math.hypot(x/orbitX,y/orbitY)})).sort((a,b)=>a.angle-b.angle)
+  const firstAngle=positions.reduce((mean,item,index)=>mean+(item.angle-index*turn/positions.length)/positions.length,0)
   const stop=()=>{cancelAnimationFrame(frame);frame=0;last=0}
   const tick=(time:number)=>{
    frame=0
    if(!enabled||!visible||hover||focused||document.hidden){last=0;return}
-   const delta=last?Math.min(time-last,64):0;last=time;elapsed+=delta;phase+=delta/48000*Math.PI*2
-   const blend=1-Math.pow(1-Math.min(1,elapsed/900),3)
-   nodes.forEach((node,index)=>{
-    const slot=order.indexOf(node.dataset.service||'')
-    const angle=-Math.PI*2/3+slot*Math.PI/3+phase
-    const x=(initial[index].x*(1-blend)+Math.cos(angle)*.185*blend)*width
-    const y=(initial[index].y*(1-blend)+Math.sin(angle)*.27*blend)*height
-    node.style.transform=`translate3d(${x}px,${y}px,0)`
+   const delta=last?Math.min(time-last,64):0;last=time;elapsed+=delta;phase+=delta/48000*turn
+   const t=Math.min(1,elapsed/2400);const blend=t*t*(3-2*t)
+   positions.forEach(({index,angle,radius},slot)=>{
+    const orbitAngle=angle+(firstAngle+slot*turn/positions.length-angle)*blend+phase
+    const orbitRadius=radius+(1-radius)*blend
+    const x=Math.cos(orbitAngle)*orbitX*orbitRadius*width
+    const y=Math.sin(orbitAngle)*orbitY*orbitRadius*height
+    nodes[index].style.transform=`translate3d(${x}px,${y}px,0)`
    })
    frame=requestAnimationFrame(tick)
   }

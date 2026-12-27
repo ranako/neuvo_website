@@ -4,6 +4,7 @@ export type WorkCase = {
  slug:string; title:string; description:string; image:string; coverVideo?:string; coverVideoFirstInGallery?:boolean; frames:string[]; galleryVideos?:string[]; services:string[]
  challenge?:string; approach?:string; outcome?:string
  externalLinks?: ProjectLinks
+ heroMedia?: { kind: 'image' | 'video'; src: string; fit?: 'cover' | 'contain' }
 }
 const names = ['Move On','MedonTime','Paytm','Vapor & Verse','Encurn Studio','Beanstalk','Tarang','RNKD']
 const portfolio = {

@@ -36,6 +36,8 @@
   top: -8% !important;
   filter: grayscale(100%);
 }
+.origin-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.origin-video:not([data-playing]) { opacity:0; }
 
 .origin-notes {
   align-self: center;

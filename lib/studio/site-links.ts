@@ -12,6 +12,12 @@ export const studioSocials = [
 
 export const studioEmailKey = 'studio-contact-email'
 export const studioBookingKey = 'studio-booking-calendar'
+export const studioDiscordKey = 'studio-discord-invite'
+const defaultDiscordInvite = 'https://discord.gg/7CSVdaY9xW'
+
+export function studioDiscordInvite(value = '') {
+ return webLink(value, 'discord.gg', 'discord.com') ? value : defaultDiscordInvite
+}
 
 export function socialProfile(links: Record<string,string>, platform: (typeof studioSocials)[number]) {
  const url = links[platform.id]?.trim()

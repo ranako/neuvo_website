@@ -17,9 +17,9 @@
 .faq-studio__item[data-open=true] i { transform:rotate(45deg); }
 .faq-studio__answer { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows 420ms cubic-bezier(.22,1,.36,1),visibility 420ms; }
 .faq-studio__answer>div { overflow:hidden; }
-.faq-studio__answer p { margin:0; padding:0 52px 0 62px; color:var(--neuvo-text); font-size:16px; line-height:1.7; transform:translateY(8px); transition:transform 420ms cubic-bezier(.22,1,.36,1),padding-bottom 420ms cubic-bezier(.22,1,.36,1); }
+.faq-studio__answer p { margin:0; padding:0 52px 32px 62px; color:var(--neuvo-text); font-size:16px; line-height:1.7; transform:translateY(8px); transition:transform 420ms cubic-bezier(.22,1,.36,1); }
 .faq-studio__item[data-open=true] .faq-studio__answer { grid-template-rows:1fr; visibility:visible; }
-.faq-studio__item[data-open=true] .faq-studio__answer p { transform:none; padding-bottom:32px; }
+.faq-studio__item[data-open=true] .faq-studio__answer p { transform:none; }
 .faq-studio__note { border-top:1px solid var(--neuvo-olive); padding-top:24px; font-size:12px; color:var(--neuvo-text-readable); }
 .faq-studio button:focus-visible,.faq-studio a:focus-visible { outline:2px solid var(--neuvo-text); outline-offset:4px; }
 @media(max-width:767px) { .ys-page .faq.faq-studio { grid-template-columns:1fr; gap:36px; } .faq-studio__intro { position:static; } .faq-studio__intro>p:not(.faq-studio__eyebrow) { margin:20px 0 12px; } .faq-studio__item button { padding:22px 6px; gap:10px; grid-template-columns:22px 1fr 18px; } .faq-studio__answer p { padding-inline:38px 14px; font-size:15px; } }

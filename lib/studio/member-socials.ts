@@ -1,6 +1,7 @@
 import { webLink } from './external-links'
 
 export const memberSocialPlatforms = {
+ Instagram: 'instagram.com',
  GitHub: 'github.com',
  Behance: 'behance.net',
  LinkedIn: 'linkedin.com',
@@ -8,7 +9,7 @@ export const memberSocialPlatforms = {
 
 export type MemberSocialPlatform = keyof typeof memberSocialPlatforms
 export type MemberProfiles = Partial<Record<MemberSocialPlatform, string>>
-export const memberProfileFields = ['LinkedIn', 'Behance', 'GitHub'] as const
+export const memberProfileFields = ['Instagram', 'Behance', 'GitHub', 'LinkedIn'] as const
 
 export function matchesMemberSocial(url: string, platform: MemberSocialPlatform) {
  return webLink(url, memberSocialPlatforms[platform])

@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
+import { useStableFaqHeight } from '@/components/ui/useStableFaqHeight'
 import { ArrowUpRight } from 'lucide-react'
 import { SiteText, SiteElement, useSiteCollections } from '@/components/studio/SiteContent'
 import { collectionDefaults } from '@/lib/studio/collections'
@@ -11,6 +13,8 @@ const source = 'components/story/StoryFaq.tsx'
 export function StoryFaq() {
   const questions = (useSiteCollections()?.faqs ?? collectionDefaults.faqs)
     .filter(faq => !faq.archived && faq.pages.includes('/our-story'))
+  const [open, setOpen] = useState<number | null>(0)
+  const list = useStableFaqHeight(questions.length)
   return (
     <section id="story-faq" className="story-faq" aria-label="Questions and contact">
       <div className="story-faq-inner">
@@ -23,16 +27,16 @@ export function StoryFaq() {
               </h2>
               <p className="story-faq-intro"><SiteText id="ca4578b5cf6a" value="A few things worth knowing about the way we think and work." source={source} /></p>
             </StoryReveal>
-            <div className="story-faq-list">
+            <div className="story-faq-list" ref={list}>
               {questions.map((item, index) => (
-                <details key={item.id} open={index === 0} name="story-faq">
-                  <summary>
+                <div className="story-faq-item" key={item.id} data-open={open === index}>
+                  <button type="button" className="story-faq-question" data-faq-header id={`story-question-${index}`} aria-controls={`story-answer-${index}`} aria-expanded={open === index} onClick={() => setOpen(open === index ? null : index)}>
                     <span className="story-faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <span><SiteText id="992ce6e2a92a" value={item.question} source={source} /></span>
                     <span className="story-faq-plus" aria-hidden="true" />
-                  </summary>
-                  <div className="story-faq-answer"><p><SiteText id="e38a65e7b4e6" value={item.answer} source={source} /></p></div>
-                </details>
+                  </button>
+                  <div className="story-faq-answer" id={`story-answer-${index}`} role="region" aria-labelledby={`story-question-${index}`} aria-hidden={open !== index}><div><p data-faq-measure><SiteText id="e38a65e7b4e6" value={item.answer} source={source} /></p></div></div>
+                </div>
               ))}
             </div>
           </div>

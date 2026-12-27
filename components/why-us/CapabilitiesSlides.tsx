@@ -149,8 +149,8 @@ export function CapabilitiesSlides() {
       <div className="cap-slides__panels">
         {slides.map((slide, index) => <article className="cap-slides__panel" key={slide.image} aria-hidden={!reduced && active !== index}>
           <div className="cap-slides__outer"><div className="cap-slides__inner"><div className="cap-slides__composition">
-            <div className="cap-slides__word-anchor"><h3><SiteText id="7ab29e0b0a54" value={slide.label.replace(".", "").toUpperCase()} source="components/why-us/CapabilitiesSlides.tsx"/></h3></div>
             <figure><SiteElement cmsInstance={slide.image} component={Image} cmsId="a7dbd7714682" cmsSource="components/why-us/CapabilitiesSlides.tsx" className="cap-slides__back-image" src={`/why-us/assets/capability-${slides[(index + 1) % slides.length].image}.webp`} alt={`${slide.title}: studio artwork`} width={1536} height={1024} sizes="66vw" /></figure>
+            <div className="cap-slides__word-anchor"><h3><SiteText id="7ab29e0b0a54" value={slide.label.replace(".", "").toUpperCase()} source="components/why-us/CapabilitiesSlides.tsx"/></h3></div>
             <div className="cap-slides__copy"><span><SiteText id="b8dcbe845401" value={"0"} source="components/why-us/CapabilitiesSlides.tsx"/>{index + 1} <SiteText id="14922b38cc5c" value={" / "} source="components/why-us/CapabilitiesSlides.tsx"/><SiteText id="3a8a0bb9fc90" value={slide.title} source="components/why-us/CapabilitiesSlides.tsx"/></span><p><SiteText id="aeea88684e62" value={slide.text} source="components/why-us/CapabilitiesSlides.tsx"/></p><p className="cap-slides__detail"><SiteText id="30fc8f4f4f4a" value={notes[index]} source="components/why-us/CapabilitiesSlides.tsx"/></p></div>
           </div></div></div>
         </article>)}

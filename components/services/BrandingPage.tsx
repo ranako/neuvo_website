@@ -33,7 +33,6 @@ export function ServicePage({ service }: { service: ServiceData }) {
         gsap.utils.toArray<HTMLElement>('[data-brand-reveal]').forEach(el => {
           gsap.from(el, { autoAlpha: 0, y: 26, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 91%', once: true } })
         })
-        gsap.to('.brand-hero__art', { yPercent: 18, rotation: -4, ease: 'none', scrollTrigger: { trigger: '.brand-hero', start: 'top top', end: 'bottom top', scrub: .7 } })
         gsap.utils.toArray<HTMLElement>('.brand-study__image').forEach(el => {
           gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: .8 } })
         })

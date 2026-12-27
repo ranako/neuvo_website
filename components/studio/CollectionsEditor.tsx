@@ -45,7 +45,7 @@ type Props={
  document:StudioDocument
  onUpdate:(key:CollectionKey,rows:Row[])=>void
  onPreview:(path:string)=>void
- onPick:(kind:'image'|'video',apply:(url:string)=>void)=>void
+ onPick:(kind:'image'|'video',apply:(url:string)=>void, target?:'project-hero')=>void
 }
 export function CollectionsEditor({initialSelected,collection:key,document,busy,onHeading,onUpload,onUpdate,onPreview,onPick}:Props){
  const [crop,setCrop]=useState<{files:File[];done:File[];width:number;height:number;round:boolean;fillOnly:boolean;apply:(urls:string[])=>void}>()
@@ -96,7 +96,7 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
   {row&&<fieldset disabled={busy} className="studio-group studio-collection-entry">
    <h2>{title(row)||'Untitled entry'}</h2>
    {key==='projects'&&<nav className="studio-entry-jumps" aria-label="Project fields">
-    {[['title','Details'],['links','Links'],['challenge','Case study'],['image','Media'],['placement','Placement']].map(([id,label])=><button type="button" key={id} onClick={()=>{const target=window.document.getElementById('studio-project-'+id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'})}}>{label}</button>)}
+    {[['title','Details'],['links','Links'],['challenge','Case study'],['hero','Page hero'],['image','Listing media'],['placement','Placement']].map(([id,label])=><button type="button" key={id} onClick={()=>{const target=window.document.getElementById('studio-project-'+id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'})}}>{label}</button>)}
    </nav>}
    <div className="studio-toolbar__actions">
     <button disabled={visibleRows[0]?.id===selected} onClick={()=>move(-1)}>Move up</button>
@@ -106,6 +106,21 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
     {!row.archived&&<button onClick={()=>onPreview('slug' in row?(row.slug?'/work/studio-preview?previewProject='+encodeURIComponent(row.slug):'/work'):'pages' in row?((key==='faqs'?faqPage:row.pages[0])||'/'):'/our-story?previewMember='+encodeURIComponent(row.id))}>Preview entry</button>}
    </div>
    {deleting&&<div role="group" aria-label="Confirm deletion"><p>Delete {title(row)||'this entry'} from the draft? It will be removed from the site when you publish.</p><button type="button" onClick={()=>setDeleting(false)}>Cancel</button> <button type="button" onClick={()=>{onUpdate(key,rows.filter(item=>item.id!==row.id));setSelected('');setDeleting(false)}}>Confirm delete</button></div>}
+   {'slug' in row && <fieldset id="studio-project-hero" tabIndex={-1}>
+    <legend>Project page hero</legend>
+    <p className="studio-help">Choose a separate image or video for the project detail page. Start with a vertical 4:5 crop on desktop and check the wider mobile frame in Preview entry.</p>
+    <div className="studio-project-hero-preview" data-fit={row.heroMedia?.fit ?? 'cover'}>
+     {row.heroMedia?.kind==='video'
+      ? <video key={row.heroMedia.src} src={row.heroMedia.src} poster={row.image||undefined} muted autoPlay loop playsInline aria-label="Project page video preview" />
+      : (row.heroMedia?.src||row.image) && <img src={row.heroMedia?.src||row.image} alt="Project page hero preview" />}
+    </div>
+    <div className="studio-toolbar__actions">
+     <button type="button" onClick={()=>onPick('image',src=>patch({heroMedia:{kind:'image',src,fit:row.heroMedia?.fit??'cover'}}),'project-hero')}>Choose hero image</button>
+     <button type="button" onClick={()=>onPick('video',src=>patch({heroMedia:{kind:'video',src,fit:row.heroMedia?.fit??'cover'}}))}>Choose hero video</button>
+     {row.heroMedia&&<button type="button" onClick={()=>patch({heroMedia:undefined})}>Use listing image</button>}
+    </div>
+    {row.heroMedia&&<label>Fit in frame<select value={row.heroMedia.fit??'cover'} onChange={event=>patch({heroMedia:{...row.heroMedia,fit:event.target.value}})}><option value="cover">Fill frame (crop edges)</option><option value="contain">Show entire media</option></select></label>}
+   </fieldset>}
    {'slug' in row && <fieldset id="studio-project-links" tabIndex={-1}>
     <legend>Project links</legend>
     <p className="studio-help">Add GitHub for development work, Behance for design work, or both. Filled links appear on the project page.</p>

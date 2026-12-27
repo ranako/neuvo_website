@@ -100,7 +100,7 @@
 .ys-page .cap-slides__eyebrow span { opacity:.7; }
 .ys-page .cap-slides__composition { --back-image-top:29%; }
 .ys-page .cap-slides__word-anchor { position:absolute; left:7%; top:var(--back-image-top); transform:translateY(-50%); z-index:5; width:max-content; pointer-events:none; mix-blend-mode:difference; }
-.ys-page .cap-slides__word-anchor h3 { position:relative; left:auto; top:auto; translate:none; margin:0; font-size:clamp(56px,10.3vw,164px); line-height:.8; white-space:nowrap; mix-blend-mode:normal; letter-spacing:-.06em; }
+.ys-page .cap-slides__word-anchor h3 { color:white; position:relative; left:auto; top:auto; translate:none; margin:0; font-size:clamp(56px,10.3vw,164px); line-height:.8; white-space:nowrap; mix-blend-mode:normal; letter-spacing:-.06em; }
 @supports(text-box-trim:trim-both) { .ys-page .cap-slides__word-anchor h3 { text-box-trim:trim-both; text-box-edge:cap alphabetic; line-height:1; } }
 .ys-page .cap-slides__composition figure { left:7%; top:var(--back-image-top); width:49%; height:39%; }
 .ys-page .cap-slides__foreground { left:39%; top:40%; width:54%; height:34%; box-shadow:0 22px 40px -26px color-mix(in srgb,var(--neuvo-ink) 30.196%,transparent); }

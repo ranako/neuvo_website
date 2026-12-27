@@ -6,7 +6,6 @@ import { Cta } from "./Cta"
 import { Hero } from "./Hero"
 import { Process } from "./Process"
 import { Ribbon } from "./Ribbon"
-import { Works } from "./Works"
 import { ContactCursor } from "@/components/contact/ContactCursor"
 
 export default function App() {
@@ -17,7 +16,6 @@ export default function App() {
       <Ribbon />
       <Process />
       <CapabilitiesSlides />
-      <Works />
       <Faq />
       <Cta />
     </div>

@@ -134,7 +134,7 @@ export function validateCollections(input: unknown): Partial<Collections> {
  if(result.members?.some(m=>!required(m.name,160)||!string(m.role,160)||!string(m.bio)||!string(m.image,2048)||(m.image&&!isCollectionMedia(m.image))||!string(m.link,2048)||(m.link&&!webUrl(m.link))))throw new Error('Check member names, photos and profile links.')
  for(const member of result.members??[]){
   if(member.chapter!==undefined&&!memberChapters.includes(member.chapter))throw new Error('Choose a chapter for each member.')
-  if(member.profiles!==undefined&&(!member.profiles||typeof member.profiles!=='object'||Array.isArray(member.profiles)||Object.entries(member.profiles).some(([platform,url])=>!memberProfileFields.includes(platform as MemberSocialPlatform)||(url!==''&&!matchesMemberSocial(url,platform as MemberSocialPlatform)))))throw new Error('Use valid LinkedIn, Behance or GitHub profile URLs for members.')
+  if(member.profiles!==undefined&&(!member.profiles||typeof member.profiles!=='object'||Array.isArray(member.profiles)||Object.entries(member.profiles).some(([platform,url])=>!memberProfileFields.includes(platform as MemberSocialPlatform)||(url!==''&&!matchesMemberSocial(url,platform as MemberSocialPlatform)))))throw new Error('Use valid social profile URLs for members.')
   if(member.socials===undefined)continue
   if(!Array.isArray(member.socials)||member.socials.length>8||member.socials.some(s=>!s||!required(s.label,80)||!webUrl(s.url)))throw new Error('Each social link needs a label and a valid web address. Add up to eight per member.')
  }
@@ -146,6 +146,8 @@ export function validateCollections(input: unknown): Partial<Collections> {
    if(p.coverVideo!==undefined&&(!required(p.coverVideo,2048)||!isCollectionMedia(p.coverVideo)||!(/^\/api\/studio\/media\/[a-f0-9-]{36}$/i.test(p.coverVideo)||/\.(mp4|webm)$/i.test(p.coverVideo))))throw new Error('Choose an MP4 or WebM for the project cover video.')
    if(p.coverVideo&&!p.image)throw new Error('Add a poster image for the project cover video.')
    if(p.coverVideoFirstInGallery!==undefined&&typeof p.coverVideoFirstInGallery!=='boolean')throw new Error('Choose whether the cover video opens the project gallery.')
+   const hero=p.heroMedia
+   if(hero!==undefined&&(!hero||!['image','video'].includes(hero.kind)||!required(hero.src,2048)||!isCollectionMedia(hero.src)||(hero.fit!==undefined&&!['cover','contain'].includes(hero.fit))))throw new Error('Choose a valid project page image or video.')
    if([p.challenge,p.approach,p.outcome].some(value=>value!==undefined&&!string(value,5000)))throw new Error('Keep each case study section under 5,000 characters.')
    if(p.externalLinks!==undefined&&(!p.externalLinks||typeof p.externalLinks!=='object'||Array.isArray(p.externalLinks)||Object.entries(p.externalLinks).some(([key,url])=>{
     const field=projectLinkFields.find(item=>item.key===key)

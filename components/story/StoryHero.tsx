@@ -25,7 +25,7 @@ export function StoryHero() {
         </h1>
 
         <div className="story-intro__sculpture">
-          <HeroScene modelOnly spinLabel="Click to spin" />
+          <HeroScene modelOnly />
         </div>
 
         <div className="story-intro__footer">
