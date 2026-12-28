@@ -286,7 +286,7 @@
 .contact-message button:disabled { opacity:.65; cursor:wait; transform:none; }
 @media (max-width:767px) { .contact-message__feedback:has(p) { padding:0 20px 20px; } }
 
-/* Mobile message cards preserve the same form and EmailJS field names. */
+/* Mobile message cards preserve the same form and field names. */
 .contact-message__steps,.contact-message__step-nav,.contact-message__card-hint { display:none; }
 @media(max-width:767px) {
  .contact-message__steps { display:grid; grid-template-columns:auto 1fr; gap:12px; padding:24px 20px 0; }

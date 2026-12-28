@@ -22,7 +22,7 @@ When `STUDIO_DATA_DIR` is configured, the setup key is at `<STUDIO_DATA_DIR>/set
 
 The history screen lists the latest 50 previous releases. Older release rows remain in the database.
 
-The editor changes existing content, media and brand/scene settings. New page layouts, new animation mechanics, new programme routes and new project records remain code-defined. Cal.com/EmailJS credentials and account settings remain in their existing integrations; the studio does not expose secrets or create an inbox.
+The editor changes existing content, media and brand/scene settings. New page layouts, new animation mechanics, new programme routes and new project records remain code-defined. Cal.com account settings and the Resend sending key are managed outside Studio. The contact form sends to `hey@neuvohaus.com` independently of the public email links in Studio.
 
 ### Pages & content workflow
 

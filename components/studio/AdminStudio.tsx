@@ -189,7 +189,7 @@ export function AdminStudio({initial,setup,email,customStorage=false,hostedStora
     <label>Discord invite URL<input type="url" maxLength={2048} autoFocus={selected===studioDiscordKey} placeholder={studioDiscordInvite()} value={document.links[studioDiscordKey]??studioDiscordInvite()} onChange={event=>changeSiteLink(studioDiscordKey,event.target.value)} /></label>
     <fieldset><legend>Contact & booking</legend>
      <label>Public email address<input type="email" maxLength={254} autoFocus={selected===studioEmailKey} value={document.links[studioEmailKey]?.replace(/^mailto:/i,'')??studioEmail(document.links)} onChange={event=>changeSiteLink(studioEmailKey,event.target.value.trim()?'mailto:'+event.target.value.trim():'')} /></label>
-     <p className="studio-help">Updates the public email and mail links. Form delivery is managed in EmailJS.</p>
+     <p className="studio-help">Updates the public email and mail links. Resend delivers contact form enquiries to hey@neuvohaus.com.</p>
      <label>Cal.com event URL<input type="url" maxLength={2048} autoFocus={selected===studioBookingKey} placeholder="https://cal.com/your-studio/intro" value={document.links[studioBookingKey]??''} onChange={event=>changeSiteLink(studioBookingKey,event.target.value)} /></label>
      <p className="studio-help">Leave blank to use the current booking calendar.</p>
     </fieldset>

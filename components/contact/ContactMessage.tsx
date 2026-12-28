@@ -5,7 +5,6 @@ import { studioEmailKey } from '@/lib/studio/site-links'
 
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import emailjs from '@emailjs/browser'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -15,6 +14,7 @@ export function ContactMessage() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
   const sending = useRef(false)
+  const submission = useRef<{ payload: string; id: string } | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const [step, setStep] = useState(0)
   const [mobile, setMobile] = useState(false)
@@ -45,19 +45,29 @@ export function ContactMessage() {
     event.preventDefault()
     if (sending.current || !validate()) return
     const form = event.currentTarget
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-    if (!serviceId || !templateId || !publicKey) {
-      setError(`Online messaging is not connected yet. Please email ${email} directly.`)
-      setStatus('error')
-      return
-    }
+    const fields = Object.fromEntries(new FormData(form))
+    const payload = JSON.stringify(fields)
     sending.current = true
     setStatus('sending')
     setError('')
     try {
-      await emailjs.sendForm(serviceId, templateId, form, { publicKey })
+      if (submission.current?.payload !== payload) {
+        submission.current = { payload, id: crypto.randomUUID() }
+      }
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, submissionId: submission.current.id }),
+      })
+      if (!response.ok) {
+        if (response.status === 503) setError(`Online messaging is temporarily unavailable. Please email ${email} directly.`)
+        else if (response.status === 429) setError(`Too many messages were attempted. Try again in 15 minutes or email ${email}.`)
+        else if (response.status === 400) setError('Please check your details and enter a message of at least 10 characters.')
+        else throw new Error('Contact submission failed')
+        setStatus('error')
+        return
+      }
+      submission.current = null
       form.reset()
       setStep(0)
       setStatus('success')
@@ -75,7 +85,8 @@ export function ContactMessage() {
         <h2 id="message-heading"><SiteText id="53b44e507b43" value={"Tell us what"} source="components/contact/ContactMessage.tsx"/><br /><em><SiteText id="f34ac6ed3ee1" value={"you have in mind."} source="components/contact/ContactMessage.tsx"/></em></h2>
         <p><SiteText id="24af96751da1" value={"Put your idea into words. We’ll take it from there."} source="components/contact/ContactMessage.tsx"/></p>
       </header>
-      <form ref={formRef} noValidate className="contact-message__form" onSubmit={event => { if (mobile && step < 2) { event.preventDefault(); changeStep(step + 1) } else void sendMessage(event) }} aria-busy={status === 'sending'}>
+      <form ref={formRef} action="/api/contact" method="post" noValidate className="contact-message__form" onSubmit={event => { if (mobile && step < 2) { event.preventDefault(); changeStep(step + 1) } else void sendMessage(event) }} aria-busy={status === 'sending'}>
+        <input type="text" name="companyWebsite" hidden tabIndex={-1} autoComplete="off" />
         <div className="contact-message__recipient">
           <span className="contact-message__mailmark" aria-hidden="true"><Mail size={22} strokeWidth={1.5} /></span>
           <span><SiteText id="16d6e983834d" value={"To "} source="components/contact/ContactMessage.tsx"/><strong><SiteText id="371088499755" value={"Neuvo Haus"} source="components/contact/ContactMessage.tsx"/></strong></span>
