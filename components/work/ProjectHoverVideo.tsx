@@ -4,7 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import './project-hover-video.css'
 
-export function ProjectHoverVideo({ src, label }: { src: string; label?: string }) {
+export function ProjectHoverVideo({ src, label, triggerSelector }: {
+  src: string
+  label?: string
+  triggerSelector?: string
+}) {
   const ref = useRef<HTMLVideoElement>(null)
   const togglePreview = useRef<() => void>(() => {})
   const [playing, setPlaying] = useState(false)
@@ -12,7 +16,7 @@ export function ProjectHoverVideo({ src, label }: { src: string; label?: string 
   useEffect(() => {
     const video = ref.current
     const frame = video?.parentElement
-    const trigger = frame?.closest<HTMLElement>('[data-project-expand]') ?? frame
+    const trigger = frame?.closest<HTMLElement>(triggerSelector ?? '[data-project-expand]') ?? frame
     if (!video || !frame || !trigger) return
 
     const motion = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
@@ -75,6 +79,11 @@ export function ProjectHoverVideo({ src, label }: { src: string; label?: string 
     document.addEventListener('visibilitychange', visibility)
     window.addEventListener('blur', stop)
     motion.addEventListener('change', stop)
+    // A replacement in Studio can mount while the pointer is already here.
+    if (triggerSelector && trigger.matches(':hover') && motion.matches && !document.hidden && !trigger.closest('[inert]')) {
+      hovering = true
+      play()
+    }
     return () => {
       observer.disconnect()
       availability.disconnect()
@@ -92,7 +101,7 @@ export function ProjectHoverVideo({ src, label }: { src: string; label?: string 
         video.load()
       }
     }
-  }, [src, label])
+  }, [src, label, triggerSelector])
 
   return <>
     <video ref={ref} className="project-hover-video" preload="none" muted playsInline loop aria-hidden="true" />

@@ -1,9 +1,10 @@
 'use client'
-import { SiteElement } from '@/components/studio/SiteContent'
-
 
 import Image from 'next/image'
-import type { ServicePreview } from '@/lib/system'
+import { SiteElement, useSiteAsset } from '@/components/studio/SiteContent'
+import { ProjectHoverVideo } from '@/components/work/ProjectHoverVideo'
+import { SERVICE_PREVIEW_SOURCE, servicePreviewImageIds, servicePreviewVideoId } from '@/lib/studio/service-previews'
+import type { ServiceNode } from '@/lib/system'
 
 /**
  * Hover preview for one core service — the fanned pair of cards that rises out
@@ -25,17 +26,18 @@ import type { ServicePreview } from '@/lib/system'
  * A node with no `preview` renders nothing — no empty card, no broken image.
  */
 
-/** Anything carrying previews. */
-type Props = { node: { preview?: ServicePreview; secondaryPreview?: ServicePreview } }
+type Props = { node: ServiceNode }
 
 export function ServiceCards({ node }: Props) {
+  const videoId = servicePreviewVideoId(node.id)
+  const video = useSiteAsset(videoId, SERVICE_PREVIEW_SOURCE)
   if (!node.preview) return null
 
   return (
     <span className="system-cards" aria-hidden>
       {node.secondaryPreview ? (
         <span className="system-card system-card--back">
-          <SiteElement component={Image} cmsId="dbcce9179a58" cmsSource="components/system/ServiceCards.tsx"
+          <SiteElement component={Image} cmsId={servicePreviewImageIds.back} cmsSource={SERVICE_PREVIEW_SOURCE}
             src={node.secondaryPreview.src}
             alt={node.secondaryPreview.alt}
             fill
@@ -46,13 +48,14 @@ export function ServiceCards({ node }: Props) {
       ) : null}
 
       <span className="system-card system-card--front">
-        <SiteElement component={Image} cmsId="7e26c55a6721" cmsSource="components/system/ServiceCards.tsx"
+        <SiteElement component={Image} cmsId={servicePreviewImageIds.front} cmsSource={SERVICE_PREVIEW_SOURCE}
           src={node.preview.src}
           alt={node.preview.alt}
           fill
           sizes="220px"
           className="object-cover"
         />
+        {video && <ProjectHoverVideo src={video} triggerSelector=".system-node" />}
       </span>
     </span>
   )

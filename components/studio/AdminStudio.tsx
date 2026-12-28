@@ -17,6 +17,7 @@ import { ColorSystemEditor,type ColorSelection } from './ColorSystemEditor'
 import { pageLabel,type ContentField } from '@/lib/studio/content-navigation'
 import { studioBookingKey, studioDiscordInvite, studioDiscordKey, studioEmail, studioEmailKey, studioSocials } from '@/lib/studio/site-links'
 import { webLink } from '@/lib/studio/external-links'
+import { servicePreviewField } from '@/lib/studio/service-previews'
 import { services as pricingServices } from '@/components/pricing/services'
 type Release={id:number;note:string;created:string}
 type Initial={document:StudioDocument;revision:number;updated:string;history:Release[]}
@@ -79,6 +80,15 @@ export function AdminStudio({initial,setup,email,customStorage=false,hostedStora
  const perform=async(task:()=>Promise<void>)=>{setBusy(true);setError('');try{await task()}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
  const save=async()=>{if(!docRef.current)return revision;for(const profile of studioSocials){const url=docRef.current.links[profile.id];if(url&&!webLink(url,...profile.domains))throw new Error('Enter a valid '+profile.label+' profile URL in Site links.')}const result=await api('/api/studio/document',{document:docRef.current,revision});setRevision(result.revision);setDirty(false);setStatus('Draft saved. The live website has not changed.');return result.revision}
  const changeField=(field:Field,value:string)=>{
+  const preview=servicePreviewField(field.id)
+  if(preview&&value){
+   const item=media.find(asset=>value===`/api/studio/media/${asset.id}`)
+   const hasVideoExtension=/\.(mp4|webm)(?:[?#]|$)/i.test(value)
+   const hasImageExtension=/\.(avif|gif|jpe?g|png|svg|webp)(?:[?#]|$)/i.test(value)
+   if((item&&!item.mime.startsWith(preview.mediaType+'/'))||(preview.mediaType==='image'?hasVideoExtension:hasImageExtension)){
+    setError(preview.mediaType==='image'?'Choose an image for this card.':'Choose an MP4 or WebM video.');return
+   }
+  }
   if(field.kind==='asset'&&projectImageField.test(field.id)){
    const item=media.find(asset=>value===`/api/studio/media/${asset.id}`)
    if((item&&!item.mime.startsWith('image/'))||/\.(mp4|webm|glb)(?:[?#]|$)/i.test(value)){
@@ -106,13 +116,16 @@ export function AdminStudio({initial,setup,email,customStorage=false,hostedStora
   const square=picker==='favicon', portrait=picker==='collection-image'&&(section==='members'||section==='testimonials')
   const homeCover=route==='/'&&picker.startsWith('bc469839640d:')
   const hero=picker==='collection-project-hero'
+  if(servicePreviewField(picker)?.mediaType==='image'){
+   setUploadCrop({file,apply,width:880,height:660,round:false,fillOnly:true});return
+  }
   const width=hero?1600:square?512:portrait?(section==='members'?1200:800):2400
   const projectArtwork=section==='projects'&&picker==='collection-image'
   setUploadCrop({file,apply,width,height:hero?2000:homeCover?1650:square?512:portrait?(section==='members'?1500:800):1600,round:portrait&&section==='testimonials',fillOnly:projectArtwork||homeCover})
  }
  const openPicker=async(target:string)=>{setPicker(target);await perform(listMedia)}
- const pickerKind=picker==='story-origin-video'||picker==='collection-video'?'video':picker==='collection-project-hero'||picker==='collection-image'||projectImageField.test(picker)||['logo','favicon','background'].includes(picker)?'image':undefined
- const chooseAsset=(url:string)=>{if(picker.startsWith('collection-')){collectionPicker.current?.(url);collectionPicker.current=null}else if(picker==='story-origin-video')update(d=>({...d,assets:{...d.assets,[picker]:url}}));else if(picker==='logo'||picker==='favicon')update(d=>({...d,brand:{...d.brand,[picker]:url}}));else if(picker==='model'||picker==='background')update(d=>({...d,scene:{...d.scene,[picker]:url}}));else{const field=fields[picker]||(catalogue as Field[]).find(f=>f.id===picker);if(field)changeField(field,url)}setPicker('');setStatus('Asset selected in your draft.')}
+ const pickerKind=servicePreviewField(picker)?.mediaType??(picker==='story-origin-video'||picker==='collection-video'?'video':picker==='collection-project-hero'||picker==='collection-image'||projectImageField.test(picker)||['logo','favicon','background'].includes(picker)?'image':undefined)
+ const chooseAsset=(url:string)=>{if(picker.startsWith('collection-')){collectionPicker.current?.(url);collectionPicker.current=null}else if(picker==='story-origin-video')update(d=>({...d,assets:{...d.assets,[picker]:url}}));else if(picker==='logo'||picker==='favicon')update(d=>({...d,brand:{...d.brand,[picker]:url}}));else if(picker==='model'||picker==='background')update(d=>({...d,scene:{...d.scene,[picker]:url}}));else{const field=servicePreviewField(picker)||fields[picker]||(catalogue as Field[]).find(f=>f.id===picker);if(field)changeField(field,url)}setPicker('');setStatus('Asset selected in your draft.')}
  const chooseLibraryAsset=(url:string)=>void perform(async()=>{
   const asset=media.find(item=>url==='/api/studio/media/'+item.id)
   if(!asset?.mime.startsWith('image/')){chooseAsset(url);return}
@@ -142,6 +155,18 @@ export function AdminStudio({initial,setup,email,customStorage=false,hostedStora
   return true
  }
  const openEditor=(next:string)=>{setSection(next);setWorkspaceView('edit');setSelected('');setSelecting(false)}
+ const locatePageField=(id:string)=>{
+  const preview=servicePreviewField(id)
+  if(!preview&&openProjectFromField(id))return
+  revealPreview()
+  if(preview){
+   setMobile(false)
+   setStatus('Hover over the programme in the desktop preview to see its cards.')
+  }
+  requestAnimationFrame(()=>frame.current?.contentWindow?.postMessage(preview
+   ?{type:'studio-paint-focus',selector:`.system-node[data-service="${preview.serviceId}"] .system-pill`}
+   :{type:'studio-focus',id},location.origin))
+ }
  const changeSiteLink=(id:string,value:string)=>update(d=>({...d,links:{...d.links,[id]:value.trim()}}))
  const editValue=(field:Field)=>field.kind==='text'?(document.text[field.id]?.value??field.original):(field.kind==='asset'?document.assets[field.id]:document.links[field.id])??field.original
  return <div className="studio-app studio-admin" data-workspace-view={workspaceView} data-studio-section={section}>
@@ -172,7 +197,7 @@ export function AdminStudio({initial,setup,email,customStorage=false,hostedStora
      </button></li>)}</ul>
     </section>}
    </div>}
-   {section==='pages'&&<>{route==='/our-story'&&<fieldset className="studio-group"><legend>How the studio began</legend><p className="studio-help">Optional MP4 or WebM. Plays silently without controls. The current photo is used as the poster.</p><button type="button" onClick={()=>void openPicker('story-origin-video')}>{document.assets['story-origin-video']?'Replace section video':'Choose or upload section video'}</button>{document.assets['story-origin-video']&&<button type="button" onClick={()=>update(d=>({...d,assets:{...d.assets,'story-origin-video':''}}))}>Use photo only</button>}</fieldset>}<PagesContentEditor onProjects={()=>{setSection('projects');setSelecting(false)}} document={document} fields={fields} media={media} route={route} selected={selected} ready={previewReady} selecting={selecting} onRoute={chooseRoute} onSelect={setSelected} onSelecting={value=>{setSelecting(value);if(value)revealPreview()}} onChange={changeField} onReset={resetField} onReplace={target=>void openPicker(target)} onLocate={id=>{if(openProjectFromField(id))return;revealPreview();requestAnimationFrame(()=>frame.current?.contentWindow?.postMessage({type:'studio-focus',id},location.origin))}}/>
+   {section==='pages'&&<>{route==='/our-story'&&<fieldset className="studio-group"><legend>How the studio began</legend><p className="studio-help">Optional MP4 or WebM. Plays silently without controls. The current photo is used as the poster.</p><button type="button" onClick={()=>void openPicker('story-origin-video')}>{document.assets['story-origin-video']?'Replace section video':'Choose or upload section video'}</button>{document.assets['story-origin-video']&&<button type="button" onClick={()=>update(d=>({...d,assets:{...d.assets,'story-origin-video':''}}))}>Use photo only</button>}</fieldset>}<PagesContentEditor onProjects={()=>{setSection('projects');setSelecting(false)}} document={document} fields={fields} media={media} route={route} selected={selected} ready={previewReady} selecting={selecting} onRoute={chooseRoute} onSelect={setSelected} onSelecting={value=>{setSelecting(value);if(value)revealPreview()}} onChange={changeField} onReset={resetField} onReplace={target=>void openPicker(target)} onLocate={locatePageField}/>
     {route==='/pricing'&&<details className="studio-group"><summary>Plan prices</summary><p className="studio-help">Set base prices in INR. The website converts them to USD and GBP.</p>
      {pricingServices.map(service=><fieldset key={service.id}><legend>{service.label}</legend>
       {['Basic','Professional','Enterprise'].map((plan,index)=>{const id=`${service.id}-${index}`;return <label key={id}>{plan} price in INR<input type="number" min={0} step={1} placeholder={String(service.prices[index])} value={document.prices?.[id]??''} onChange={event=>{const value=event.target.value;update(d=>{const prices={...d.prices};if(value==='')delete prices[id];else prices[id]=Number(value);return {...d,prices}})}} /></label>})}

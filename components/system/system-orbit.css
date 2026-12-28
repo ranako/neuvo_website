@@ -14,9 +14,23 @@ body.neuvo-studio .system-graph .system-node[data-tier=core] .system-pill{backgr
 body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=brand] .system-pill{background-color:var(--studio-service-brand,var(--neuvo-olive-ink,var(--neuvo-brand)))}
 body.neuvo-studio .system-graph .system-node[data-tier=core][data-side=product] .system-pill{background-color:var(--studio-service-product,var(--neuvo-olive-ink,var(--neuvo-brand)))}
 
-@media(min-width:1024px){
- .system-graph .system-node[data-tier=context]{transition:transform 420ms cubic-bezier(.23,1,.32,1)}
- .system-graph .system-node[data-tier=context] .system-pill{filter:blur(.5px);transition:filter 160ms ease}
- .system-graph .system-node[data-tier=context]:hover .system-pill{filter:none}
+.system-graph .system-node[data-tier='context'] .system-pill {
+  color: color-mix(in srgb, var(--neuvo-text) 66%, transparent);
+  font-size: clamp(0.875rem, 3.4vw, 1rem);
+}
+
+@media (min-width: 1024px) {
+  .system-graph .system-node[data-tier='context'] {
+    inline-size: max-content;
+    transition: transform 420ms cubic-bezier(.23, 1, .32, 1);
+  }
+
+  .system-graph .system-node[data-tier='context'] .system-pill {
+    font-size: clamp(0.9375rem, 1.39cqw, 1.25rem);
+  }
+
+  .system-graph .system-mastery {
+    font-size: clamp(0.875rem, 1.1cqw, 1rem);
+  }
 }
 @media(prefers-reduced-motion:reduce){.system-graph .system-node[data-tier=context]{transition:none}}
