@@ -27,12 +27,11 @@
     "animejs": "^3.2.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "gltfjsx": "^6.5.3",
     "gsap": "^3.12.5",
     "lenis": "^1.1.14",
     "lucide-react": "^0.468.0",
     "motion": "^11.15.0",
-    "next": "^15.5.25",
+    "next": "^15.5.31",
     "ogl": "^1.0.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -49,14 +48,18 @@
     "@types/three": "^0.170.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.5.25",
+    "eslint-config-next": "^15.5.31",
     "postcss": "^8.5.28",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.7.2"
   },
   "overrides": {
-    "postcss": "^8.5.28"
+    "cross-spawn": "^7.1.2",
+    "postcss": "^8.5.28",
+    "semver@7": "^7.8.6",
+    "source-map-js": "^1.2.4"
   },
   "engines": {
     "node": ">=22.13.0"
