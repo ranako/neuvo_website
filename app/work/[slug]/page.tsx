@@ -22,7 +22,8 @@ function projectDescription(project:WorkCase) {
  if(summary.length<=160)return summary
  const snippet=summary.slice(0,157)
  const sentenceEnd=snippet.lastIndexOf('. ')
- return sentenceEnd>=75?snippet.slice(0,sentenceEnd+1):snippet.slice(0,snippet.lastIndexOf(' '))+'…'
+ const wordEnd=snippet.lastIndexOf(' ')
+ return sentenceEnd>=75?snippet.slice(0,sentenceEnd+1):snippet.slice(0,wordEnd>0?wordEnd:snippet.length)+'…'
 }
 export async function generateMetadata({params}:Props):Promise<Metadata> {
  const {slug}=await params,project=projectLists((await readPublicDocument()).document.collections).projects.find(p=>p.slug===slug)

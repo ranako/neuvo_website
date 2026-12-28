@@ -1,4 +1,4 @@
-import { WORK_CASES, HOME_WORK_CASES, findWorkCase, legacyWorkCases, portfolioCases, type WorkCase } from '../work-cases'
+import { WORK_CASES, HOME_WORK_CASES, findWorkCase, legacyWorkCases, portfolioCases, projectEditorialDefaults, type WorkCase } from '../work-cases'
 import { PROJECTS } from '../works'
 import { WORK_PROGRAMMES } from '../work-programmes'
 import { REVIEWS } from '../reviews'
@@ -60,10 +60,12 @@ export const collectionDefaults: Collections = {
 export function projectWithCaseStudy(project: ProjectEntry): ProjectEntry {
  const original = collectionDefaults.projects.find(item=>item.id===project.id)
  if (!original) return project
+ const editorial = projectEditorialDefaults[project.id]
  return {
   ...project,
+  description: editorial && project.description===original.description ? editorial.description : project.description,
   challenge: project.challenge ?? original.challenge,
-  approach: project.approach ?? original.approach,
+  approach: project.approach ?? original.approach ?? editorial?.approach,
   outcome: project.outcome ?? original.outcome,
  }
 }

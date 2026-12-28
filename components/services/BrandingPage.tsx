@@ -13,12 +13,20 @@ import { BrandingShowcase } from './BrandingShowcase'
 import type { ServiceData } from './service-data'
 import { ServiceHeroArt } from './ServiceHeroArt'
 import { ServiceCursor } from './ServiceCursor'
+import { projectLists } from '@/lib/studio/collections'
 type Tab = 'Capabilities' | 'Process' | 'Industries'
 
 export function ServicePage({ service }: { service: ServiceData }) {
   const { content, benefits } = service
-  const publishedFaqs = useSiteCollections()?.faqs
+  const collections = useSiteCollections()
+  const publishedFaqs = collections?.faqs
   const faqs = publishedFaqs ? publishedFaqs.filter(faq=>!faq.archived&&faq.pages.includes('/services/'+service.slug)).map(faq=>[faq.question,faq.answer]) : service.faqs
+  const { projects, programmes } = projectLists(collections)
+  const programme = programmes.find(item => item.id === service.slug)
+  const relatedSlugs = programme?.projects ?? ['olan-25-motion']
+  const relatedProject = projects.find(project => project.featured && relatedSlugs.includes(project.slug))
+    ?? projects.find(project => relatedSlugs.includes(project.slug))
+  const source = 'components/services/BrandingPage.tsx'
   const root = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState<Tab>('Capabilities')
@@ -74,7 +82,34 @@ export function ServicePage({ service }: { service: ServiceData }) {
     <section data-service-cursor-section="why" className="brand-shell brand-section brand-why"><p className="brand-eyebrow" data-brand-reveal><SiteText id="f869f74262b2" value={"05 / Why Neuvo Haus"} source="components/services/BrandingPage.tsx"/></p><h2 data-brand-reveal><SiteText id="f79e2e63f662" value={"Small enough to care."} source="components/services/BrandingPage.tsx"/><br /><em><SiteText id="964c01439dc2" value={"Curious enough to go further."} source="components/services/BrandingPage.tsx"/></em></h2><div className="brand-why__bottom"><SiteElement component={Link} cmsId="1a7451e9d043" cmsSource="components/services/BrandingPage.tsx" className="brand-link" href="/why-us"><SiteText id="d6bed993080e" value={"Meet your creative partners "} source="components/services/BrandingPage.tsx"/><ArrowUpRight size={20} /></SiteElement><p><SiteText id="d58f57398ca2" value={"You work with the people making the work. We bring strategy, design and technology into the same conversation, with clear feedback and care from the first question to the final file."} source="components/services/BrandingPage.tsx"/></p></div></section>
 
     <section data-service-cursor-section="resources" className="brand-shell brand-section brand-resources"><div className="brand-tabs" role="group" aria-label={`${service.title} resources`}>{['Services','Insights','FAQ'].map(t => <button key={t} aria-pressed={bottomTab === t} onClick={() => setBottomTab(t)}><span><SiteText id="4340b77fe2ed" value={t} source="components/services/BrandingPage.tsx"/></span>{bottomTab === t && <motion.i layoutId="brand-resource-indicator" transition={{ duration: reduce ? 0 : .22 }} />}</button>)}</div>
-    <div className="brand-resources__body">{bottomTab === 'FAQ' ? <div className="brand-faq">{faqs.map(([q,a]) => <details key={q}><summary><SiteText id="c9bb4037f142" value={q} source="components/services/BrandingPage.tsx"/><Plus size={20} /></summary><p><SiteText id="90515e0c39ab" value={a} source="components/services/BrandingPage.tsx"/></p></details>)}</div> : <div className="brand-resource-grid">{(bottomTab === 'Services' ? service.services : service.insights).map(([title,text]) => <article key={title}><h3><SiteText id="18534b3355cb" value={title} source="components/services/BrandingPage.tsx"/></h3><p><SiteText id="d9243d4b4529" value={text} source="components/services/BrandingPage.tsx"/></p>{bottomTab === 'Services' && <SiteElement cmsInstance={title} component={Link} cmsId="2d1b8db405b0" cmsSource="components/services/BrandingPage.tsx" href="/contact#schedule"><SiteText id="a650252b06e4" value={"Let’s discuss it "} source="components/services/BrandingPage.tsx"/><ArrowUpRight size={17} /></SiteElement>}</article>)}</div>}</div></section>
-    <section data-service-cursor-section="closing" className="brand-closing brand-shell"><p data-brand-reveal><SiteText id="5e99d927319d" value={"Your next chapter starts with a conversation."} source="components/services/BrandingPage.tsx"/></p><SiteElement component={Link} cmsId="231b5ee1b9e6" cmsSource="components/services/BrandingPage.tsx" href="/contact#schedule" data-brand-reveal><SiteText id="29c9215788f0" value={"Let’s build"} source="components/services/BrandingPage.tsx"/><br /><em><SiteText id="f668a0830274" value={service.closing} source="components/services/BrandingPage.tsx"/></em><ArrowUpRight aria-hidden="true" /></SiteElement><span><SiteText id="ed92f08f802b" value={"No perfect brief needed. Just a little ambition."} source="components/services/BrandingPage.tsx"/></span></section>
+    <div className="brand-resources__body">
+      <div hidden={bottomTab !== 'FAQ'}>
+        <div className="brand-faq">{faqs.map(([q,a]) => <details key={q}>
+          <summary><SiteText id="c9bb4037f142" value={q} source={source}/><Plus size={20} aria-hidden="true"/></summary>
+          <p><SiteText id="90515e0c39ab" value={a} source={source}/></p>
+        </details>)}</div>
+      </div>
+      {bottomTab !== 'FAQ' && <div className="brand-resource-grid">{(bottomTab === 'Services' ? service.services : service.insights).map(([title,text]) => <article key={title}><h3><SiteText id="18534b3355cb" value={title} source={source}/></h3><p><SiteText id="d9243d4b4529" value={text} source={source}/></p>{bottomTab === 'Services' && <SiteElement cmsInstance={title} component={Link} cmsId="2d1b8db405b0" cmsSource={source} href="/contact#schedule"><SiteText id="a650252b06e4" value="Let’s discuss it " source={source}/><ArrowUpRight size={17} /></SiteElement>}</article>)}</div>}
+    </div></section>
+    <section data-service-cursor-section="closing" className="brand-closing brand-shell">
+      <p data-brand-reveal><SiteText id="5e99d927319d" value="Your next chapter starts with a conversation." source={source}/></p>
+      <SiteElement component={Link} cmsId="231b5ee1b9e6" cmsSource={source} href="/contact#schedule" data-brand-reveal>
+        <SiteText id="29c9215788f0" value="Let’s build" source={source}/><br />
+        <em><SiteText id="f668a0830274" value={service.closing} source={source}/></em>
+        <ArrowUpRight aria-hidden="true" />
+      </SiteElement>
+      <span><SiteText id="ed92f08f802b" value="No perfect brief needed. Just a little ambition." source={source}/></span>
+      <nav className="brand-closing__links" aria-label="Pricing and project examples">
+        <SiteElement component={Link} cmsId="service-pricing-link" cmsSource={source} className="brand-link" href="/pricing">
+          <SiteText id="service-pricing-label" value="View service pricing" source={source}/> <ArrowRight size={17} aria-hidden="true"/>
+        </SiteElement>
+        {relatedProject && <Link className="brand-link" href={`/work/${relatedProject.slug}`}>
+          <SiteText id="service-case-study-label" value="Explore the project" source={source}/>{' · '}{relatedProject.title} <ArrowRight size={17} aria-hidden="true"/>
+        </Link>}
+        {programme && <Link className="brand-link" href={`/work/category/${programme.id}`}>
+          <SiteText id="service-portfolio-label" value="See more project examples" source={source}/> <ArrowRight size={17} aria-hidden="true"/>
+        </Link>}
+      </nav>
+    </section>
   </div>
 }

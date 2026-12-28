@@ -18,6 +18,9 @@
 .brand-hero__intro { margin-top:24px!important; max-width:34ch; font-size:clamp(16px,1.4vw,20px); line-height:1.6; color:var(--neuvo-text-readable); }
 .brand-link { display:inline-flex; align-items:center; gap:30px; margin-top:30px; font-size:16px; font-weight:500; padding-bottom:9px; border-bottom:1px solid currentColor; }
 .brand-link svg,.brand-top svg { transition:transform 200ms var(--ease-out); }
+.brand-closing__links { display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px 28px; margin-top:28px; }
+.brand-closing__links .brand-link { margin-top:0; gap:10px; font-size:14px; }
+.brand-closing__links .brand-link:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
 .brand-hero__visual { position:relative; min-height:500px; height:min(65svh,670px); background:var(--neuvo-paper); overflow:hidden; border-radius:4px; }
 @media (min-width:901px) {
   .brand-hero > .service-art--web-design-development {
