@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
   // Headers for security and performance
   async redirects(){
     return [
+      {
+        source:'/:path*',
+        has:[{type:'host',value:'neuvo-website-three.vercel.app'}],
+        destination:'https://neuvohaus.com/:path*',
+        permanent:true,
+      },
       {source:'/privacypolicy',destination:'/privacy',permanent:true},
       {source:'/privacy-policy',destination:'/privacy',permanent:true},
       {source:'/termsandconditions',destination:'/terms',permanent:true},

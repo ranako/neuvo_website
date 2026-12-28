@@ -10,7 +10,7 @@ import { FloatingNav } from '@/components/layout/FloatingNav'
 import { PageTransitions } from '@/components/layout/PageTransitions'
 export function WebsiteShell({children}:{children:ReactNode}){
  const pathname=usePathname()
- if(pathname.startsWith('/admin'))return <>{children}</>
+ if(pathname.startsWith('/admin'))return <div role="main">{children}</div>
  const isProjectPage=/^\/work\/(?!category(?:\/|$))[^/]+\/?$/.test(pathname)
  return <><LoadingScreen/><SmoothScrollProvider><PageTransitions/><main>{children}</main>{!isProjectPage&&<div className="footer-reveal"><div aria-hidden className="footer-reveal-track"/><Footer/></div>}<FooterAwareHeader><HeaderContact/><FloatingNav/></FooterAwareHeader></SmoothScrollProvider></>
 }

@@ -35,5 +35,5 @@ export function FooterAwareHeader({children}:{children:ReactNode}) {
   }
  },[pathname])
 
- return hidden?null:<>{children}</>
+ return hidden?null:<header>{children}</header>
 }
