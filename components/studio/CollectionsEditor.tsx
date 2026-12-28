@@ -23,7 +23,7 @@ const fields: Record<CollectionKey, Field[]> = {
  members:[['name','Name'],['role','Role'],['image','Portrait','image'],['bio','Bio','long'],['link','Profile URL']],
  testimonials:[['name','Client name'],['role','Job title'],['company','Company'],['quote','Quote','long'],['image','Portrait','image']],
  faqs:[['question','Question'],['answer','Answer','long']],
- projects:[['title','Project title'],['slug','URL slug'],['description','Project overview','long'],['challenge','Challenge','long'],['approach','Approach','long'],['outcome','Outcome','long'],['image','Works cover image','image'],['frames','Gallery images','list'],['galleryVideos','Gallery videos','list'],['services','Services, one per line','list']],
+ projects:[['title','Project title'],['slug','URL slug'],['description','Project overview','long'],['cardNote','Card summary'],['challenge','Challenge','long'],['approach','Approach','long'],['outcome','Outcome','long'],['image','Works cover image','image'],['frames','Gallery images','list'],['galleryVideos','Gallery videos','list'],['services','Services, one per line','list']],
 }
 
 function newRow(key:CollectionKey):Row {
@@ -125,6 +125,19 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
     <legend>Project links</legend>
     <p className="studio-help">Add GitHub for development work, Behance for design work, or both. Filled links appear on the project page.</p>
     {projectLinkFields.map(field => <label key={field.key}>{field.label}<input type="url" maxLength={2048} placeholder={field.domain ? `https://${field.domain}/…` : 'https://…'} value={row.externalLinks?.[field.key] ?? ''} onChange={event=>patch({externalLinks:{...row.externalLinks,[field.key]:event.target.value.trim()}})} /></label>)}
+   </fieldset>}
+   {'slug' in row && row.portfolio && <fieldset>
+    <legend>Imported case study</legend>
+    <label>Original headline<input value={row.portfolio.headline} maxLength={300} onChange={event=>patch({portfolio:{...row.portfolio,headline:event.target.value}})}/></label>
+    <label>Project year<input type="number" min={1900} max={2100} value={row.portfolio.year} onChange={event=>patch({portfolio:{...row.portfolio,year:Number(event.target.value)}})}/></label>
+    <label>Source case study URL<input type="url" value={row.portfolio.sourceUrl} onChange={event=>patch({portfolio:{...row.portfolio,sourceUrl:event.target.value}})}/></label>
+    {row.portfolio.notes.map((note,index)=><label key={index}>Source text {index+1}<textarea value={note.text} onChange={event=>patch({portfolio:{...row.portfolio,notes:row.portfolio!.notes.map((item,i)=>i===index?{...item,text:event.target.value}:item)}})}/></label>)}
+    {row.portfolio.links.map((link,index)=><div key={index}>
+      <label>Link label<input maxLength={120} value={link.label} onChange={event=>patch({portfolio:{...row.portfolio,links:row.portfolio!.links.map((item,i)=>i===index?{...item,label:event.target.value}:item)}})}/></label>
+      <label>Link URL<input type="url" value={link.url} onChange={event=>patch({portfolio:{...row.portfolio,links:row.portfolio!.links.map((item,i)=>i===index?{...item,url:event.target.value}:item)}})}/></label>
+      <button type="button" onClick={()=>patch({portfolio:{...row.portfolio,links:row.portfolio!.links.filter((_,i)=>i!==index)}})}>Remove link</button>
+    </div>)}
+    <button type="button" disabled={row.portfolio.links.length>=20} onClick={()=>patch({portfolio:{...row.portfolio,links:[...row.portfolio!.links,{label:'',url:''}]}})}>Add project link</button>
    </fieldset>}
    {fields[key].map(([field,fieldLabel,type])=>{
     const cover=field==='image'&&'slug' in row?row:undefined

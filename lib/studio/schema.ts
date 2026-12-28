@@ -1,4 +1,4 @@
-import { collectionDefaults, founderMembers, importPortfolio, serviceFaqPages, validateCollections, type Collections } from './collections'
+import { collectionDefaults, founderMembers, importAdobePortfolio, importPortfolio, serviceFaqPages, validateCollections, type Collections } from './collections'
 import brandPalette from './brand-palette.json'
 import type { StudioFont } from './fonts'
 import { studioBookingKey, studioDiscordKey, studioEmailKey, studioSocials, calendarEventPath } from './site-links'
@@ -9,6 +9,7 @@ export type TextEntry = { value: string; original: string; source: string; route
 export type StudioDocument = {
   collections?: Partial<Collections>
   portfolioImported?: true
+  adobePortfolioImported?: true
   foundersImported?: true
   programmeFaqsImported?: true
   version: 1
@@ -58,7 +59,7 @@ export const colorRoles = [
 export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/pricing','/terms','/privacy',
  '/services/branding','/services/ui-ux-design','/services/web-design-development','/services/app-design-development','/services/logo-design','/services/graphic-motion-design',
  '/work/category/branding','/work/category/ui-ux-design','/work/category/web-design-development','/work/category/app-design-development','/work/category/logo-design',
- '/work/move-on','/work/medontime','/work/paytm','/work/vapor-verse','/work/encurn-studio','/work/beanstalk','/work/tarang','/work/rnkd']
+ '/work/move-on','/work/medontime','/work/paytm','/work/vapor-verse','/work/encurn-studio','/work/beanstalk','/work/tarang','/work/rnkd','/work/s8ul-esports','/work/aureon-marine','/work/canadian-policy-mart']
 export function contentKey(id:string,value:string){let h=2166136261;for(let i=0;i<value.length;i++)h=Math.imul(h^value.charCodeAt(i),16777619);return `${id}:${(h>>>0).toString(36)}`}
 export function safeUrl(value:string){return value==='' || /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i.test(value)}
 export function validateDocument(input:unknown):StudioDocument {
@@ -100,6 +101,11 @@ export function validateDocument(input:unknown):StudioDocument {
  if(JSON.stringify(d).length>4_000_000)throw new Error('The website document is too large.')
  const collections=d.collections===undefined?undefined:validateCollections(d.collections)
  if(collections?.projects && d.portfolioImported!==true)collections.projects=importPortfolio(collections.projects)
+ const adobePortfolioImported=d.adobePortfolioImported===true||!!collections?.projects
+ if(collections?.projects && d.adobePortfolioImported!==true){
+  collections.projects=importAdobePortfolio(collections.projects)
+  validateCollections(collections)
+ }
  if(collections?.members && d.foundersImported!==true){
   const existing=collections.members
   collections.members=[
@@ -113,5 +119,5 @@ export function validateDocument(input:unknown):StudioDocument {
    ...faq,question:d.text[contentKey('c9bb4037f142',faq.question)]?.value??faq.question,answer:d.text[contentKey('90515e0c39ab',faq.answer)]?.value??faq.answer,
   }))]
  }
- return {version:1,collections,portfolioImported:true,foundersImported:true,programmeFaqsImported:true,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links,prices:d.prices}
+ return {version:1,collections,portfolioImported:true,adobePortfolioImported:adobePortfolioImported?true:undefined,foundersImported:true,programmeFaqsImported:true,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links,prices:d.prices}
 }

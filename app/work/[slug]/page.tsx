@@ -52,8 +52,9 @@ export default async function ProjectPage({params,searchParams}:Props) {
  const sequence=fromHome&&home.some(p=>p.slug===slug)?home:projects
  const index=sequence.findIndex(item=>item.slug===slug)
  const featuredCategory=category?.projects.slice(0,2).includes(slug)?category:programmes.find(item=>item.projects.slice(0,2).includes(slug))
- const collectionCategory=category&&(collection==='1'||!category.projects.slice(0,2).includes(slug))?category:!featuredCategory?programmes.find(item=>item.projects.includes(slug)):undefined
- const backHref=fromHome?'/#works':collectionCategory?`/work/category/${collectionCategory.id}#${slug}`:featuredCategory?`/work#${category?featuredCategory.id+'-':''}${slug}`:'/work'
+ const fromWorkArchive=from==='work'&&project.portfolio&&!featuredCategory
+ const collectionCategory=!fromWorkArchive&&(category&&(collection==='1'||!category.projects.slice(0,2).includes(slug))?category:!featuredCategory?programmes.find(item=>item.projects.includes(slug)):undefined)
+ const backHref=fromHome?'/#works':fromWorkArchive?`/work#case-study-${slug}`:collectionCategory?`/work/category/${collectionCategory.id}#${slug}`:featuredCategory?`/work#${category?featuredCategory.id+'-':''}${slug}`:'/work'
  const backLabel=fromHome?'Back to home':collectionCategory?`Back to ${collectionCategory.short}`:'Back to work'
  const next=category&&collection==='1'?projects.find(p=>p.slug===category.projects[(category.projects.indexOf(slug)+1)%category.projects.length])!:sequence[(index+1)%sequence.length]
  const nextHref=fromHome?`/work/${next.slug}?from=home`:category&&collection==='1'?`/work/${next.slug}?from=${category.id}&collection=1`:undefined

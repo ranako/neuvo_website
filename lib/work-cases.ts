@@ -3,6 +3,13 @@ import type { ProjectLinks } from './studio/external-links'
 export type WorkCase = {
  slug:string; title:string; description:string; image:string; coverVideo?:string; coverVideoFirstInGallery?:boolean; frames:string[]; galleryVideos?:string[]; services:string[]
  challenge?:string; approach?:string; outcome?:string
+ portfolio?: {
+  headline:string; year:number; sourceUrl:string
+  notes:{text:string; after?:string}[]
+  media:Record<string,{width:number;height:number;alt:string}>
+  links:{label:string;url:string}[]
+ }
+ cardNote?:string
  externalLinks?: ProjectLinks
  heroMedia?: { kind: 'image' | 'video'; src: string; fit?: 'cover' | 'contain' }
 }

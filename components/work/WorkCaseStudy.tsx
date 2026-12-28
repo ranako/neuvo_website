@@ -34,6 +34,7 @@ function CaseParagraphs({ text }: { text: string }) {
   ))}</>
 }
 
+
 export function WorkCaseStudy({
   project, next, backHref = '/work', backLabel = 'Back to work', nextHref,
 }: { project: WorkCase; next: WorkCase; backHref?: string; backLabel?: string; nextHref?: string }) {
@@ -43,14 +44,15 @@ export function WorkCaseStudy({
   const progress = useRef<HTMLSpanElement>(null)
   const count = useRef<HTMLSpanElement>(null)
   const hero = project.heroMedia
+  const portfolio = project.portfolio
   const heroPoster = hero?.kind === 'image' ? hero.src : project.image
   const openingVideo = project.coverVideo
-  const photos = project.frames.map((src, imageIndex) => ({ kind: 'photo' as const, src, imageIndex }))
+  const photos = project.frames.map((src, imageIndex) => ({ kind: 'photo' as const, src, imageIndex, details:portfolio?.media[src] }))
   const videos = (project.galleryVideos ?? [])
     .filter(src => src !== openingVideo)
     .map(src => ({ kind: 'video' as const, src, poster: undefined }))
   const mediaItems = [
-    ...(openingVideo ? [{ kind: 'video' as const, src: openingVideo, poster: project.image }] : []),
+    ...(openingVideo && (!portfolio || project.coverVideoFirstInGallery !== false) ? [{ kind: 'video' as const, src: openingVideo, poster: project.image }] : []),
     ...(openingVideo && photos[0]?.src === project.image ? photos.slice(1) : photos),
     ...videos,
   ]
@@ -65,6 +67,13 @@ export function WorkCaseStudy({
     const href = project.externalLinks?.[field.key]
     return href && webLink(href, ...(field.domain ? [field.domain] : [])) ? [{ ...field, href }] : []
   })
+  const readingImages = photos.filter(photo=>photo.details && photo.details.height>photo.details.width*2)
+  const galleryItems = mediaItems.filter(item=>item.kind!=='photo'||!readingImages.some(image=>image.src===item.src))
+  const galleryNotes = portfolio?.notes.flatMap((note,index)=>{
+    const figure=galleryItems.findIndex(item=>item.src===note.after)
+    return figure<0?[]:[{...note,index,figure}]
+  }) ?? []
+  const galleryCount = galleryItems.length
 
   useLayoutEffect(() => {
     // The browser can restore an inner section on a direct link.
@@ -79,7 +88,7 @@ export function WorkCaseStudy({
     media.add(galleryQuery, () => {
       const element = gallery.current
       const rail = track.current
-      if (!element || !rail || mediaCount < 2) return
+      if (!element || !rail || galleryCount < 2) return
       const distance = () => Math.max(0, rail.scrollWidth - element.clientWidth)
       const slides = Array.from(rail.querySelectorAll<HTMLElement>('.case-study__figure'))
       const updateIndicator = (position: number) => {
@@ -118,7 +127,7 @@ export function WorkCaseStudy({
     let active = true
     document.fonts.ready.then(() => { if (active) ScrollTrigger.refresh() })
     return () => { active = false; media.revert() }
-  }, [project.slug, mediaCount])
+  }, [project.slug, galleryCount])
 
   useLayoutEffect(() => {
     const content = root.current
@@ -144,8 +153,9 @@ export function WorkCaseStudy({
 
       <section className="case-study__hero">
         <div className="case-study__intro">
-          <h1 id="project-title"><SiteText id="c2d96aa321c4" value={project.title} source={source} /></h1>
-          <p><SiteText id="01345bc68514" value={project.description} source={source} /></p>
+          <h1 id="project-title">{project.title}</h1>
+          {portfolio && <span className="case-study__folio">{portfolio.headline} · {portfolio.year}</span>}
+          <p>{portfolio && project.cardNote ? project.cardNote : <SiteText id="01345bc68514" value={project.description} source={source} />}</p>
           <div className="case-study__actions">
             <a className="case-study__view" href="#project-story" onClick={event => jumpTo(event, 'project-story')}>
               <SiteText id="494a0aa79a79" value="View project " source={source} /><ArrowDown size={18} aria-hidden="true" />
@@ -179,25 +189,36 @@ export function WorkCaseStudy({
                 <div><CaseParagraphs text={text!} /></div>
               </section>
             ))}
+            {portfolio && portfolio.notes.some(note=>!note.after||!photos.some(photo=>photo.src===note.after)) && <section className="case-study__chapter">
+              <h3>Case study notes</h3>
+              {portfolio.notes.filter(note=>!note.after||!photos.some(photo=>photo.src===note.after)).map((note,index)=><CaseParagraphs key={index} text={note.text}/>)}
+            </section>}
           </div>
-          {project.services.length > 0 && <aside className="case-study__services">
-            <h3><SiteText id="d06b22c95960" value="Services" source={source} /></h3>
+          {(project.services.length > 0 || portfolio) && <aside className="case-study__services">
+            {project.services.length > 0 && <><h3><SiteText id="d06b22c95960" value="Services" source={source} /></h3>
             <ul>{project.services.map((service, index) => (
               <li key={index}><SiteText id="d32d443018ce" value={service} source={source} /></li>
-            ))}</ul>
+            ))}</ul></>}
+            {portfolio && <div className="case-study__source-links">
+              <h3>Project links</h3>
+              <ul>{portfolio.links.map(link=><li key={link.url}><a href={link.url} target={link.url.startsWith('mailto:')?undefined:'_blank'} rel="noopener noreferrer">{link.label} <ArrowUpRight size={14} aria-hidden="true"/></a></li>)}
+              {!portfolio.links.some(link=>link.url===portfolio.sourceUrl) && <li><a href={portfolio.sourceUrl} target="_blank" rel="noopener noreferrer">Original case study <ArrowUpRight size={14} aria-hidden="true"/></a></li>}</ul>
+            </div>}
           </aside>}
         </div>
       </section>
 
       {mediaCount > 0 && <>
-        <section ref={gallery} className="case-study__gallery" data-static={mediaCount < 2 || undefined} aria-labelledby="project-gallery-heading">
+        <section ref={gallery} className="case-study__gallery" data-static={galleryCount < 2 || undefined} data-portfolio={!!portfolio || undefined} aria-labelledby="project-gallery-heading">
           <header id="project-gallery" className="case-study__gallery-header" tabIndex={-1}>
             <h2 id="project-gallery-heading">Project gallery</h2>
-            {mediaCount > 1 && <span className="case-study__guide">Scroll to explore <ArrowRight size={17} aria-hidden="true" /></span>}
+            {galleryCount > 1 && <span className="case-study__guide">Scroll to explore <ArrowRight size={17} aria-hidden="true" /></span>}
           </header>
           <div className="case-study__gallery-window">
             <div className="case-study__track" ref={track}>
-              {mediaItems.map((item, index) => (
+              {galleryItems.map((item, index) => {
+                const imageNote = galleryNotes.find(note=>note.figure===index)
+                return (
                 <figure className="case-study__figure" key={project.slug + '-' + index}>
                   <div className="case-study__image">
                     {item.kind === 'video' ? item.poster ? <>
@@ -205,28 +226,43 @@ export function WorkCaseStudy({
                       <ProjectHoverVideo src={item.src} label={project.title + ' gallery video'} />
                     </> : <video src={item.src} controls playsInline preload="metadata" aria-label={project.title + ' project video'} /> : (
                       <SiteElement cmsInstance={project.slug + '-' + item.imageIndex} component={Image} cmsId="0229e7c57cf2" cmsSource={source}
-                        src={item.src} alt={project.title + ' project view ' + (index + 1)} fill sizes="(max-width: 767px) 90vw, 80vw" />
+                        src={item.src} alt={item.details?.alt || project.title + ' project view ' + (index + 1)} fill sizes="(max-width: 767px) 90vw, 80vw" />
                     )}
                   </div>
                   <figcaption>
                     <span><SiteText id="f4199bd018e6" value="FIG. " source={source} /><SiteText id="3570034d60bc" value={String(index + 1).padStart(2, '0')} source={source} /></span>
-                    <span>{project.title}</span>
+                    {portfolio && item.kind==='photo' ? <span className="case-study__figure-links">
+                      {imageNote && <a href={`#project-note-${imageNote.index+1}`}>Image notes</a>}
+                      <a href={item.src} target="_blank" rel="noopener noreferrer">Full size <span className="sr-only">image {index+1}</span></a>
+                    </span> : <span>{project.title}</span>}
                   </figcaption>
                 </figure>
-              ))}
+              )})}
             </div>
           </div>
-          {mediaCount > 1 && <div className="case-study__progress" aria-hidden="true">
-            <span><span ref={count}>01</span> / {String(mediaCount).padStart(2, '0')}</span>
+          {galleryCount > 1 && <div className="case-study__progress" aria-hidden="true">
+            <span><span ref={count}>01</span> / {String(galleryCount).padStart(2, '0')}</span>
             <i><span ref={progress} /></i>
           </div>}
         </section>
+        {readingImages.map(({src,details})=> <figure className="case-study__artboard" key={src}>
+          <Image src={src} alt={details?.alt || project.title + ' full presentation'} width={details!.width} height={details!.height} sizes="90vw"/>
+          <figcaption>
+            <a className="case-study__text-link" href={src} target="_blank" rel="noopener noreferrer">Open full-resolution artwork <ArrowUpRight size={16} aria-hidden="true"/></a>
+            {portfolio?.notes.filter(note=>note.after===src).map((note,index)=><CaseParagraphs key={index} text={note.text}/>)}
+          </figcaption>
+        </figure>)}
+        {galleryNotes.length>0 && <section className="case-study__folio-notes" aria-label="Gallery notes">
+          {galleryNotes.map((note)=><section id={`project-note-${note.index+1}`} key={note.index}>
+            <h3>Figure {String(note.figure+1).padStart(2,'0')}</h3><CaseParagraphs text={note.text}/>
+          </section>)}
+        </section>}
       </>}
 
       <SiteElement component={Link} cmsId="cd787aab12e5" cmsSource={source} href={nextHref || '/work/' + next.slug} className="case-study__next" data-project-expand="true">
         <div className="case-study__next-copy">
           <span><SiteText id="95d69647d58c" value="Next project" source={source} /></span>
-          <h2><SiteText id="7b07f989884d" value={next.title} source={source} /></h2>
+          <h2>{next.title}</h2>
           <ArrowUpRight size={32} aria-hidden="true" />
         </div>
         <div className="case-study__image case-study__next-art">

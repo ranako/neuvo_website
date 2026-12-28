@@ -1,5 +1,5 @@
 import { contentKey, type StudioDocument } from './schema'
-import { collectionDefaults, projectWithCaseStudy, type Collections, type CollectionKey, type Member } from './collections'
+import { collectionDefaults, importAdobePortfolio, projectWithCaseStudy, type Collections, type CollectionKey, type Member } from './collections'
 
 // Page-editor keys include a hash of the original value, even after defaults change.
 const legacyTeam:Record<string,{photoId:string;image?:string}>={
@@ -77,7 +77,7 @@ export function editableCollection(document: StudioDocument, key: CollectionKey)
   case 'testimonials':return collectionDefaults.testimonials.map(t=>t.pages.includes('/why-us')?{
    ...t,name:text('4ac401a27c57',t.name),role:text('a00c9b7b76e7',t.role),quote:text('005717499f4c',t.quote),image:asset('7bece22c12cf:'+t.id.replace('why-review-',''),t.image),
   }:t)
-  case 'projects':return collectionDefaults.projects.map(p=>({
+  case 'projects':return importAdobePortfolio(collectionDefaults.projects).map(p=>({
    ...p,title:text('c2d96aa321c4',p.title),description:text('01345bc68514',p.description),
    frames:p.frames.map((frame,i)=>asset('0229e7c57cf2:'+p.slug+'-'+i,frame)),
   }))

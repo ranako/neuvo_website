@@ -22,13 +22,15 @@ function ExhibitProjectCard({project,href,onFocus}:{project:ReturnType<typeof pr
     {project.coverVideo && <ProjectHoverVideo src={project.coverVideo} />}
    </div>
   </div>
-  <div className="exhibit-caption"><h3><SiteText id="276466fe4ce6" value={project.title} source="components/work/WorkExhibition.tsx"/></h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div>
+  <div className="exhibit-caption"><h3>{project.title}</h3><span><SiteText id="c4aa491fb7d9" value={"View project "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={20}/></span></div>
  </SiteElement>
 }
 
 export function WorkExhibition(){
  const collections=useSiteCollections()
  const {projects:WORK_CASES,programmes:WORK_PROGRAMMES}=projectLists(collections)
+ const chapterProjects=new Set(WORK_PROGRAMMES.flatMap(category=>category.projects.slice(0,2)))
+ const additionalProjects=WORK_CASES.filter(project=>project.portfolio&&!chapterProjects.has(project.slug))
  const root=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
   const host=root.current!
@@ -105,9 +107,15 @@ export function WorkExhibition(){
     <div className="exhibit-window"><div className="exhibit-plates">{category.projects.slice(0,2).map((slug,index)=>{const project=WORK_CASES.find(item=>item.slug===slug)!;return <article key={slug} className="exhibit-plate exhibit-primary" data-project={slug}>
      <ExhibitProjectCard project={project} href={"/work/"+slug+"?from="+category.id} onFocus={event=>selectProject(event,index)} />
     </article>})}</div></div>
-    <div className="exhibit-summary"><p><SiteText id="9239c6de5409" value={category.description} source="components/work/WorkExhibition.tsx"/></p><div className="exhibit-project-controls" aria-label={`${category.title} featured projects`}>{category.projects.slice(0,2).map((slug,index)=><button type="button" key={slug} className="exhibit-project-tab" aria-pressed={index===0} onClick={event=>selectProject(event,index)}><span>{index===0?<ArrowLeft size={16}/>:<ArrowRight size={16}/>}</span><SiteText id="276466fe4ce6" value={WORK_CASES.find(project=>project.slug===slug)!.title} source="components/work/WorkExhibition.tsx"/></button>)}</div><span>{category.projects.length} <SiteText id="681cea62171e" value={" projects in this collection"} source="components/work/WorkExhibition.tsx"/></span></div>
+    <div className="exhibit-summary"><p><SiteText id="9239c6de5409" value={category.description} source="components/work/WorkExhibition.tsx"/></p><div className="exhibit-project-controls" aria-label={`${category.title} featured projects`}>{category.projects.slice(0,2).map((slug,index)=><button type="button" key={slug} className="exhibit-project-tab" aria-pressed={index===0} onClick={event=>selectProject(event,index)}><span>{index===0?<ArrowLeft size={16}/>:<ArrowRight size={16}/>}</span>{WORK_CASES.find(project=>project.slug===slug)!.title}</button>)}</div><span>{category.projects.length} <SiteText id="681cea62171e" value={" projects in this collection"} source="components/work/WorkExhibition.tsx"/></span></div>
    </div>
   </section>)}
+  {additionalProjects.length>0 && <section className="exhibit-archive" aria-labelledby="work-case-studies">
+   <h2 id="work-case-studies" className="exhibit-title">More case studies</h2>
+   <div className="exhibit-archive__grid">{additionalProjects.map(project=><article className="exhibit-plate" id={`case-study-${project.slug}`} key={project.id}>
+    <ExhibitProjectCard project={project} href={`/work/${project.slug}?from=work`} />
+   </article>)}</div>
+  </section>}
   <section className="exhibit-close cta" aria-labelledby="work-next-heading"><div className="exhibit-close__layout"><h2 id="work-next-heading"><SiteText id="e528d94a0986" value={"What could"} source="components/work/WorkExhibition.tsx"/><br/>{' '}<SiteText id="988f7cf2bf62" value={"we make together?"} source="components/work/WorkExhibition.tsx"/></h2><SiteElement component={Link} cmsId="47bcd06c74b8" cmsSource="components/work/WorkExhibition.tsx" href="/contact"><SiteText id="4a3b674fe133" value={"Let’s talk "} source="components/work/WorkExhibition.tsx"/><ArrowUpRight size={32} aria-hidden="true"/></SiteElement></div><svg className="exhibit-close__line" viewBox="0 0 720 160" preserveAspectRatio="none" aria-hidden="true"><path d="M1 130C140 130 183 22 328 22S552 144 719 44"/><circle cx="1" cy="130" r="3"/><circle cx="719" cy="44" r="3"/></svg></section>
  </div>
 }

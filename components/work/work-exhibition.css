@@ -11,6 +11,12 @@
 .exhibit-window{min-width:0}.exhibit-plates{display:grid;gap:32px}.exhibit-plate{min-width:0;position:relative}.exhibit-plate>a{display:block;position:relative;color:var(--studio-on-dark);text-decoration:none;border-radius:12px;overflow:hidden;isolation:isolate}
 .exhibit-art.work-gallery__art{width:100%;aspect-ratio:1.65;position:relative;border-radius:12px;overflow:hidden}.work-exhibition .exhibit-art img{object-fit:cover;filter:none;transition:transform 450ms cubic-bezier(.22,1,.36,1)}
 .exhibit-art__drift { position:absolute; inset:0; }
+.exhibit-archive{padding:clamp(32px,6vw,88px) 4vw}
+.exhibit-archive__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,42px);margin-top:24px}
+.exhibit-archive .exhibit-plate{height:auto;scroll-margin-top:144px}
+.exhibit-archive .exhibit-art.work-gallery__art{height:auto;aspect-ratio:1.65}
+.exhibit-archive .exhibit-art__drift{inset:0}
+@media(max-width:700px){.exhibit-archive{padding-inline:20px}.exhibit-archive__grid{grid-template-columns:1fr}}
 .exhibit-caption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:end;gap:24px;padding:70px 32px 28px;background:linear-gradient(transparent,color-mix(in srgb,var(--neuvo-ink) 82.000%,transparent));color:var(--studio-on-dark);pointer-events:none}.exhibit-caption h3{margin:0;font-size:clamp(30px,3vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.1}.exhibit-caption>span{display:inline-flex;gap:20px;align-items:center;font-size:14px;min-height:36px}.exhibit-caption svg{transition:transform 180ms ease-out}
 .exhibit-summary{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:24px 0 0}.exhibit-summary p{margin:0;max-width:54ch;font-size:14px;line-height:1.6}.exhibit-summary>span{flex:none;font-size:12px}.exhibit-project-controls{display:none;gap:8px}.exhibit-project-tab{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:44px;border:1px solid var(--chapter-rule);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:13px;white-space:nowrap;transition:background-color 180ms ease,transform 140ms ease-out}.exhibit-project-tab>span{display:flex}.exhibit-project-tab[aria-pressed=true]{background:var(--studio-work-active-bg);color:var(--studio-work-active-text)}
 .work-exhibition :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:5px}.exhibit-plate>a:focus-visible{outline-color:var(--chapter-ink);outline-offset:5px}.exhibit-nav a:active,.exhibit-project-tab:active{transform:scale(.97)}

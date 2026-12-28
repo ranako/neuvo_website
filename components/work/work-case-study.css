@@ -54,6 +54,20 @@
   gap: clamp(20px, 4svh, 46px);
 }
 .case-study__actions { display:flex; flex-wrap:wrap; gap:10px; }
+.case-study__folio { color:var(--neuvo-text-readable); font-size:14px; line-height:1.5; }
+.case-study__source-links { margin-top:28px; }
+.case-study__source-links a { display:inline-flex; gap:7px; align-items:center; text-decoration:underline; text-underline-offset:3px; }
+.case-study__gallery[data-portfolio] .case-study__figure .case-study__image img { object-fit:contain; }
+.case-study__artboard { margin:0; padding:0 var(--case-inset) clamp(36px,6vw,96px); }
+.case-study__artboard img { display:block; width:100%; height:auto; }
+.case-study__folio-notes { display:grid; gap:32px; padding:clamp(36px,6vw,96px) var(--case-inset); background:var(--neuvo-paper-raised); }
+.case-study__folio-notes > section { max-width:70ch; min-width:0; overflow-wrap:anywhere; scroll-margin-top:90px; }
+.case-study__folio-notes h3 { margin-bottom:1em; font-weight:600; }
+.case-study__figure figcaption a { text-decoration:underline; text-underline-offset:3px; }
+.case-study__figure-links { display:flex; flex-wrap:wrap; gap:8px 16px; }
+.case-study__folio-notes p + p { margin-top:1em; }
+.case-study__folio-notes p { white-space:pre-line; }
+.case-study__artboard figcaption p { max-width:75ch; margin-top:1em; white-space:pre-line; }
 .case-study h1, .case-study h2, .case-study h3 { overflow-wrap: anywhere; }
 .case-study__intro h1 {
   font-size: clamp(52px, 6.15vw, 124px);

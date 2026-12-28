@@ -7,6 +7,7 @@ import { storyQuestions, contactQuestions, whyQuestions } from './faq-defaults'
 import { projectLinkFields, webLink } from './external-links'
 import { matchesMemberSocial, memberProfileFields, type MemberProfiles, type MemberSocialPlatform } from './member-socials'
 import { services } from '../../components/services/service-data'
+import adobePortfolio from './adobe-portfolio.json'
 
 type Entry = { id: string; archived: boolean }
 export const memberChapters = ['founders','team'] as const
@@ -92,8 +93,39 @@ export function importPortfolio(projects:ProjectEntry[]):ProjectEntry[] {
  return updated
 }
 
+export function importAdobePortfolio(projects:ProjectEntry[]):ProjectEntry[] {
+ const imports = adobePortfolio.map((project):Omit<ProjectEntry,'featured'|'archived'>=>({
+  ...project,
+  heroMedia:{kind:'image',src:project.heroMedia.src,fit:'contain'},
+  portfolio:{...project.portfolio,media:Object.fromEntries(Object.entries(project.portfolio.media).flatMap(([src,item])=>item?[[src,item]]:[]))},
+ }))
+ const byId = new Map(imports.map(project=>[project.id,project]))
+ const updated = projects.map(project=>{
+  const imported = byId.get(project.id)
+  if(!imported)return project
+  byId.delete(project.id)
+  const original = collectionDefaults.projects.find(item=>item.id===project.id)
+  const useSourceDescription = !project.description || project.description===original?.description ||
+   project.description===legacyWorkCases.find(item=>item.slug===project.id)?.description
+  return {
+   ...project,
+   featured:project.archived?project.featured:true,
+   title:project.title===original?.title ? imported.title : project.title,
+   description:useSourceDescription ? imported.description : project.description,
+   image:imported.image,
+   heroMedia:project.heroMedia??imported.heroMedia,
+   frames:imported.frames,
+   cardNote:project.cardNote??imported.cardNote,
+   services:!project.services.length||project.services.join('\n')===original?.services.join('\n') ? imported.services : project.services,
+   categories:[...new Set([...project.categories,...imported.categories])],
+   portfolio:imported.portfolio,
+  }
+ })
+ return [...updated,...Array.from(byId.values()).filter(project=>!collectionDefaults.projects.some(item=>item.id===project.id)&&!projects.some(item=>item.slug===project.slug)).map(project=>({...project,featured:true,archived:false}))]
+}
+
 export function projectLists(collections?: Partial<Collections>) {
- const projects = (collections?.projects ?? collectionDefaults.projects)
+ const projects = (collections?.projects ?? importAdobePortfolio(collectionDefaults.projects))
   .filter(p=>!p.archived && p.slug && p.title && p.image)
   .map(projectWithCaseStudy)
   .map(p=>p.frames.length || p.galleryVideos?.length ? p : {...p,frames:[p.image]})
@@ -145,6 +177,14 @@ export function validateCollections(input: unknown): Partial<Collections> {
  if(result.projects){
   const slugs=new Set<string>()
   for(const p of result.projects){
+   if(p.cardNote!==undefined&&!string(p.cardNote,240))throw new Error('Keep the project card summary under 240 characters.')
+   const portfolio=p.portfolio
+   if(portfolio!==undefined){
+    if(!portfolio||!required(portfolio.headline,300)||!Number.isInteger(portfolio.year)||portfolio.year<1900||portfolio.year>2100||!webLink(portfolio.sourceUrl,'myportfolio.com'))throw new Error('Check the source case study title, year and URL.')
+    if(!Array.isArray(portfolio.notes)||portfolio.notes.length>40||portfolio.notes.some(note=>!note||!required(note.text,10000)||(note.after!==undefined&&(!required(note.after,2048)||!isCollectionMedia(note.after)))))throw new Error('Check the case study notes.')
+    if(!portfolio.media||typeof portfolio.media!=='object'||Array.isArray(portfolio.media)||Object.entries(portfolio.media).length>80||Object.entries(portfolio.media).some(([src,item])=>!isCollectionMedia(src)||!item||!Number.isSafeInteger(item.width)||!Number.isSafeInteger(item.height)||item.width<1||item.height<1||item.width>20000||item.height>20000||!string(item.alt,500)))throw new Error('Check the case study image details.')
+    if(!Array.isArray(portfolio.links)||portfolio.links.length>20||portfolio.links.some(link=>!link||!required(link.label,120)||!(webLink(link.url)||typeof link.url==='string'&&/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+$/i.test(link.url))))throw new Error('Check the case study links.')
+   }
    if(p.coverVideo!==undefined&&(!required(p.coverVideo,2048)||!isCollectionMedia(p.coverVideo)||!(/^\/api\/studio\/media\/[a-f0-9-]{36}$/i.test(p.coverVideo)||/\.(mp4|webm)$/i.test(p.coverVideo))))throw new Error('Choose an MP4 or WebM for the project cover video.')
    if(p.coverVideo&&!p.image)throw new Error('Add a poster image for the project cover video.')
    if(p.coverVideoFirstInGallery!==undefined&&typeof p.coverVideoFirstInGallery!=='boolean')throw new Error('Choose whether the cover video opens the project gallery.')
