@@ -5,13 +5,21 @@ import { SiteText, SiteElement } from '@/components/studio/SiteContent'
 import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Manrope } from 'next/font/google'
+import localFont from 'next/font/local'
 import { ArrowUpRight } from 'lucide-react'
 import { HeroScene } from '@/components/hero/HeroScene'
 import { useAppStore } from '@/lib/store'
 import './hero-v2.css'
 
-const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-hero-editorial' })
+const manrope = localFont({
+  src: [
+    { path: '../../app/fonts/manrope.woff2', weight: '400' },
+    { path: '../../app/fonts/manrope.woff2', weight: '500' },
+    { path: '../../app/fonts/manrope.woff2', weight: '600' },
+  ],
+  display: 'swap',
+  variable: '--font-hero-editorial',
+})
 
 export function Hero() {
  const section = useRef<HTMLElement>(null)

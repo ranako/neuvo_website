@@ -1,4 +1,5 @@
-import { Anton, Instrument_Serif, Manrope } from 'next/font/google'
+import { Anton, Instrument_Serif } from 'next/font/google'
+import localFont from 'next/font/local'
 import { knownPageMetadata } from '@/lib/seo'
 import { pageSearch } from '@/lib/seo-config'
 import { PageStructuredData } from '@/components/seo/StructuredData'
@@ -14,7 +15,15 @@ import './founder-flow.css'
 import './story-lineup-edition.css'
 import './story-hero.css'
 
-const body = Manrope({ subsets: ['latin'], weight: ['400','500','600'], display: 'swap', variable: '--font-story' })
+const body = localFont({
+  src: [
+    { path: '../fonts/manrope.woff2', weight: '400' },
+    { path: '../fonts/manrope.woff2', weight: '500' },
+    { path: '../fonts/manrope.woff2', weight: '600' },
+  ],
+  display: 'swap',
+  variable: '--font-story',
+})
 const display = Anton({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-lineup' })
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal','italic'], display: 'swap', variable: '--font-story-serif' })
 
