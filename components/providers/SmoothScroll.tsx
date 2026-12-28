@@ -16,7 +16,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   // Run once on document reload, before the scrolling engine starts.
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (navigation?.type !== 'reload') return
+    if (navigation?.type !== 'reload' || location.hash) return
     const reset = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     reset()
     const frame = requestAnimationFrame(reset)

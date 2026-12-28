@@ -35,8 +35,8 @@ function CaseParagraphs({ text }: { text: string }) {
 }
 
 export function WorkCaseStudy({
-  project, next, backAnchor = project.slug, backHref, backLabel = 'Back to work', nextHref,
-}: { project: WorkCase; next: WorkCase; backAnchor?: string; backHref?: string; backLabel?: string; nextHref?: string }) {
+  project, next, backHref = '/work', backLabel = 'Back to work', nextHref,
+}: { project: WorkCase; next: WorkCase; backHref?: string; backLabel?: string; nextHref?: string }) {
   const root = useRef<HTMLElement>(null)
   const gallery = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -60,7 +60,7 @@ export function WorkCaseStudy({
     { label: 'Outcome', text: project.outcome },
   ].filter(chapter => chapter.text?.trim())
   const mediaCount = mediaItems.length
-  const escapeHref = backHref || '/work#' + backAnchor
+  const escapeHref = backHref
   const externalLinks = projectLinkFields.flatMap(field => {
     const href = project.externalLinks?.[field.key]
     return href && webLink(href, ...(field.domain ? [field.domain] : [])) ? [{ ...field, href }] : []

@@ -55,7 +55,8 @@ export function PageTransitions(){
    const moveToDestination=()=>{
     if(history)return
     let target:HTMLElement|null=null;try{target=url.hash?document.getElementById(decodeURIComponent(url.hash.slice(1))):null}catch{}
-    const top=target?target.getBoundingClientRect().top+window.scrollY:0
+    const margin=target?parseFloat(getComputedStyle(target).scrollMarginTop)||0:0
+    const top=target?Math.max(0,target.getBoundingClientRect().top+window.scrollY-margin):0
     window.dispatchEvent(new CustomEvent('neuvo:scroll-to-target',{detail:top}));window.scrollTo({top,left:0,behavior:'instant'})
    }
    router.prefetch(url.pathname)

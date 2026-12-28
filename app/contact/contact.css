@@ -150,7 +150,7 @@
 .contact-schedule a:focus-visible { outline:2px solid var(--neuvo-text); outline-offset:4px; }
 .contact-schedule__loading { display:grid; place-items:center; min-height:640px; color:var(--neuvo-text-readable); font-size:16px; }
 .contact-schedule__fallback { padding:12px; margin:0; text-align:center; font-size:14px; color:var(--neuvo-text-readable); line-height:1.5; }
-.contact-schedule__fallback a { color:var(--neuvo-text); text-underline-offset:3px; }
+.contact-schedule__fallback a { color:var(--neuvo-text); text-decoration:underline; text-underline-offset:3px; }
 @media (max-width:767px) {
   .contact-schedule { padding:64px 20px 80px; }
   .contact-schedule__heading { margin-bottom:32px; }

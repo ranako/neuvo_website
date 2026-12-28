@@ -21,7 +21,7 @@ export function WorkCategory({categoryId}:{categoryId:string}){
  const category=WORK_PROGRAMMES.find(item=>item.id===categoryId)!
  const root=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
-  window.dispatchEvent(new Event('neuvo:scroll-to-top'))
+  if (!location.hash) window.dispatchEvent(new Event('neuvo:scroll-to-top'))
   const media=gsap.matchMedia()
   media.add('(min-width:1024px) and (prefers-reduced-motion:no-preference)',()=>{
    const cards=gsap.utils.toArray<HTMLElement>('.category-project',root.current!)

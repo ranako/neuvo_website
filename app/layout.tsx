@@ -58,6 +58,6 @@ export async function generateMetadata():Promise<Metadata>{
 export default async function RootLayout({children}:{children:React.ReactNode}){
  const {document}=await readPublicDocument()
  return <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
- <head><SiteStructuredData document={document}/><OptionalAnalytics/><script dangerouslySetInnerHTML={{__html:"if(performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);}"}}/></head>
+ <head><SiteStructuredData document={document}/><OptionalAnalytics/><script dangerouslySetInnerHTML={{__html:"if(!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';window.scrollTo(0,0);}"}}/></head>
  <body className="antialiased neuvo-studio" suppressHydrationWarning><TabPresence customIcon={!!document.brand.favicon}/><SiteContentProvider initial={document}><WebsiteShell>{children}</WebsiteShell></SiteContentProvider></body></html>
 }
