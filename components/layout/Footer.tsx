@@ -8,6 +8,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SiteElement, SiteText, useSiteLink, useStudioEmail, useStudioSocialLinks } from '@/components/studio/SiteContent'
 import { FOOTER_EMAIL, FOOTER_META } from '@/lib/footer'
 import { studioDiscordKey, studioDiscordInvite, studioEmailKey } from '@/lib/studio/site-links'
+import { whenCalm } from '@/lib/idle'
+import { useAppStore } from '@/lib/store'
 import './footer-garden.css'
 
 const SOURCE = 'components/layout/Footer.tsx'
@@ -33,25 +35,46 @@ export function Footer() {
   const copyTimer = useRef<ReturnType<typeof setTimeout>>()
   const pathname = usePathname()
 
+  // The model's one-off setup used to run as the footer came into view, which
+  // froze the scroll just before it. It is now prepared ahead, in idle moments
+  // between scroll gestures, and kept across page changes (the footer itself
+  // stays mounted). Near the footer it finishes without waiting, as before.
   useEffect(() => {
     const host = scene.current
     if (!host) return
     const controller = new AbortController()
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      import('./footerModel')
-        .then(({ mountFooterModel }) => mountFooterModel(host, model, controller.signal))
+    let urgent = false
+    let started = false
+    const pace = () => whenCalm(controller.signal, () => urgent)
+    const start = () => {
+      if (started || controller.signal.aborted) return
+      started = true
+      pace()
+        .then(() => import('./footerModel'))
+        .then(({ mountFooterModel }) => mountFooterModel(host, model, controller.signal, pace))
         .catch(error => {
           if (!controller.signal.aborted) console.warn('Footer model unavailable', error)
         })
+    }
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      near.disconnect()
+      urgent = true
+      start()
     }, { rootMargin: '400px' })
-    observer.observe(host)
+    near.observe(host)
+    const early = () => {
+      if (useAppStore.getState().isLoading || document.readyState !== 'complete') return
+      window.removeEventListener('scroll', early)
+      start()
+    }
+    window.addEventListener('scroll', early, { passive: true })
     return () => {
-      observer.disconnect()
+      near.disconnect()
+      window.removeEventListener('scroll', early)
       controller.abort()
     }
-  }, [pathname])
+  }, [])
 
   useEffect(() => {
     const footer = root.current

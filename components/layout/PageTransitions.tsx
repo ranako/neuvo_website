@@ -6,8 +6,12 @@ import { WORK_CASES } from '@/lib/work-cases'
 import { WORK_PROGRAMMES } from '@/lib/work-programmes'
 import { EASE_OUT } from '@/lib/motion'
 import { TransitionMark } from './TransitionMark'
-import { createWrittenTitle } from '@/lib/transition-writing'
+import { whenCalm } from '@/lib/idle'
+import { useAppStore } from '@/lib/store'
 import './page-transitions.css'
+// Loaded on demand: the glyph data is too large to ship with every page.
+let writing:Promise<typeof import('@/lib/transition-writing')>|null=null
+const loadWriting=()=>writing??=import('@/lib/transition-writing').catch(error=>{writing=null;throw error})
 type Flight={from:string;resolve:()=>void;cancel:()=>void}
 const out=`cubic-bezier(${EASE_OUT.join(',')})`,inOut='cubic-bezier(0.45,0,0.2,1)'
 const pageNames:Record<string,string>={'/':'Home','/our-story':'Our Story','/about':'Our Story','/why-us':'Why Us','/work':'Our Works','/contact':'Let’s Connect','/services/graphic-motion-design':'Graphic & Motion Design'}
@@ -24,7 +28,17 @@ export function PageTransitions(){
  useEffect(()=>{
   if(window.parent!==window&&new URLSearchParams(location.search).has('studio-preview'))return
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  // The emblem's scene boots in one ~0.6 s task that cannot be split, so it stays at load, where it cannot interrupt a scroll.
   let disposed=false,warmMark:TransitionMark|null=reduced.matches?null:new TransitionMark()
+  // The 348 KB handwriting data is only needed on the first click: load it after the intro, in a pause
+  // between scroll gestures, or as soon as a link is pointed at or focused.
+  const warm=()=>{if(!disposed)void loadWriting().catch(()=>{})}
+  const warmup=new AbortController()
+  const whenLoaded=()=>{if(document.readyState==='complete')void whenCalm(warmup.signal).then(()=>{if(!warmup.signal.aborted)warm()});else window.addEventListener('load',whenLoaded,{once:true,signal:warmup.signal})}
+  if(!useAppStore.getState().isLoading)whenLoaded()
+  else{const stop=useAppStore.subscribe(state=>{if(state.isLoading)return;stop();whenLoaded()});warmup.signal.addEventListener('abort',stop)}
+  const intent=(event:Event)=>{const anchor=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a[href]'):null;if(anchor&&anchor.origin===location.origin)warm()}
+  document.addEventListener('pointerover',intent,{passive:true,signal:warmup.signal});document.addEventListener('focusin',intent,{signal:warmup.signal})
   function begin(url:URL,history=false){
    if(flight.current||disposed||reduced.matches)return
    const mark=warmMark??(warmMark=new TransitionMark()),animations=new Set<Animation>()
@@ -35,14 +49,16 @@ export function PageTransitions(){
    const sheet=document.createElement('div');sheet.className='route-curtain__sheet'
    const center=document.createElement('div');center.className='route-curtain__content'
    const markSlot=document.createElement('div');markSlot.className='route-curtain__mark-slot'
-   const label=destinationName(url.pathname),{title:name,strokes}=createWrittenTitle(label)
+   const label=destinationName(url.pathname)
+   // The title stays invisible until its strokes animate, so it can join the curtain once the data is in.
+   const written=loadWriting().then(({createWrittenTitle})=>{const result=createWrittenTitle(label);center.append(result.title);return result}).catch(()=>({strokes:[] as {element:SVGElement;at:number;duration:number}[]}))
    const header=document.createElement('div');header.className='route-curtain__masthead'
    const studio=document.createElement('span');studio.textContent='NEUVO HAUS / IN TRANSITION'
    const next=document.createElement('span');next.textContent='A new perspective.';header.append(studio,next)
    const footer=document.createElement('div');footer.className='route-curtain__folio'
    const folio=document.createElement('span');folio.textContent='Strategy. Design. Feeling.'
    const destination=document.createElement('span');destination.textContent=`→ ${label}`;footer.append(folio,destination)
-   center.append(name);sheet.append(header,markSlot,center,footer);root.append(underlay,sheet);document.body.append(root)
+   sheet.append(header,markSlot,center,footer);root.append(underlay,sheet);document.body.append(root)
    const announcement=document.createElement('span');announcement.className='sr-only';announcement.setAttribute('role','status');announcement.textContent=`Opening ${label}`;document.body.append(announcement)
    const scrollLock=(locked:boolean)=>window.dispatchEvent(new CustomEvent('neuvo:scroll-lock',{detail:locked}))
    const stopScroll=(event:Event)=>event.preventDefault()
@@ -71,6 +87,7 @@ export function PageTransitions(){
     const hero=Array.from(document.querySelectorAll<HTMLIFrameElement>('main iframe[src*="/hero-scene/"]')).find(element=>{const rect=element.getBoundingClientRect();return rect.width>0&&rect.height>0&&rect.top<innerHeight*.8&&rect.bottom>innerHeight*.2})||null
     const hasMark=await mark.prepare(settings.current,hero,markSlot);alive()
     if(hasMark)await animate(mark.element,[{opacity:0,transform:'translate3d(0,-8px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],180);alive()
+    const {strokes}=await written;alive()
     root.dataset.phase='name'
     await Promise.all(strokes.map(stroke=>animate(stroke.element,[{visibility:'visible',strokeDashoffset:'1'},{visibility:'visible',strokeDashoffset:'0'}],stroke.duration,stroke.at,'linear')));alive()
     await animate(center,[{opacity:1},{opacity:1}],60);alive()
@@ -173,7 +190,7 @@ export function PageTransitions(){
   const resized=()=>flight.current?.cancel()
   const motionChange=()=>{if(reduced.matches){flight.current?.cancel();warmMark?.dispose();warmMark=null}}
   document.addEventListener('click',onClick,true);document.addEventListener('keydown',interrupt,true);window.addEventListener('popstate',history);window.addEventListener('resize',resized);reduced.addEventListener('change',motionChange)
-  return()=>{disposed=true;flight.current?.cancel();warmMark?.dispose();document.removeEventListener('click',onClick,true);document.removeEventListener('keydown',interrupt,true);window.removeEventListener('popstate',history);window.removeEventListener('resize',resized);reduced.removeEventListener('change',motionChange)}
+  return()=>{disposed=true;warmup.abort();flight.current?.cancel();warmMark?.dispose();document.removeEventListener('click',onClick,true);document.removeEventListener('keydown',interrupt,true);window.removeEventListener('popstate',history);window.removeEventListener('resize',resized);reduced.removeEventListener('change',motionChange)}
  },[router])
  return null
 }

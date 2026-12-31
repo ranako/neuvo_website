@@ -13,7 +13,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Add any external image sources here
     ],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // 2560 and 3072 fill the gap above 2048: without them a large 2x screen
+    // jumps straight to the 3840 file for every wide image.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3072, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 

@@ -22,7 +22,9 @@ export class TransitionMark{
   this.frame=document.createElement('iframe');this.frame.src='/hero-scene/index.html?model-only=1&handoff=1';this.frame.title='Neuvo 3D transition emblem';this.frame.tabIndex=-1;this.frame.setAttribute('aria-hidden','true')
   this.viewport.append(this.frame);this.element.append(this.viewport);document.body.append(this.element);this.bridge=new SceneBridge(this.frame)
   // This compiles the original renderer once, rather than creating a context per click.
-  void this.bridge.request('ping',{},6500).then(()=>{if(!this.inUse)this.bridge.send('idle')}).catch(()=>{})
+  // On a slow first visit the scene can take longer than 6.5 s to answer; keep asking, or it draws the hidden emblem every frame until the first click.
+  const park=()=>{if(!this.inUse)this.bridge.send('idle')}
+  void this.bridge.request('ping',{},6500).then(park).catch(()=>this.bridge.request('ping',{},30000).then(park)).catch(()=>{})
  }
  async prepare(scene:StudioDocument['scene'],destination:HTMLIFrameElement|null,slot:HTMLElement){
   const generation=++this.generation;this.inUse=true;this.element.dataset.handoff='preparing'

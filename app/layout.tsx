@@ -65,7 +65,11 @@ export async function generateMetadata():Promise<Metadata>{
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
  const {document}=await readPublicDocument()
- return <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`}>
- <head><SiteStructuredData document={document}/><OptionalAnalytics/><script dangerouslySetInnerHTML={{__html:"if(!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';window.scrollTo(0,0);}"}}/></head>
+ // suppressHydrationWarning: the intro script below marks <html> before React hydrates.
+ return <html lang="en" className={`${kodchasan.variable} ${archivo.variable} ${interTight.variable}`} suppressHydrationWarning>
+ <head><SiteStructuredData document={document}/><OptionalAnalytics/>
+ {/* First visit in a session: paint the loader's ink ground before anything else, so the page never flashes before the intro. LoadingScreen removes it once the loader is on screen. Mirrors LoadingScreen's own skip rules. */}
+ <script dangerouslySetInnerHTML={{__html:"(function(){var seen=false;try{seen=sessionStorage.getItem('neuvo:intro-seen')==='true'}catch(e){}var preview=window.parent!==window&&/[?&]studio-preview/.test(location.search);var reduced=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(!seen&&!preview&&!reduced&&location.pathname.indexOf('/admin')!==0)document.documentElement.setAttribute('data-intro','pending')})()"}}/>
+ <script dangerouslySetInnerHTML={{__html:"if(!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='reload'){history.scrollRestoration='manual';window.scrollTo(0,0);}"}}/></head>
  <body className="antialiased neuvo-studio" suppressHydrationWarning><TabPresence customIcon={!!document.brand.favicon}/><SiteContentProvider initial={document}><WebsiteShell>{children}</WebsiteShell></SiteContentProvider></body></html>
 }

@@ -53,12 +53,19 @@ const fragmentShader = `
   }
 `
 
-export async function mountFooterModel(host: HTMLElement, url: string, signal: AbortSignal) {
+/**
+ * `pace` is awaited between the expensive steps (parse, material setup, the
+ * WebGL context, each texture upload). The caller makes it wait for an idle
+ * moment between scroll gestures, so the one-off setup never lands inside a
+ * scroll. With the default it runs straight through, as before.
+ */
+export async function mountFooterModel(host: HTMLElement, url: string, signal: AbortSignal, pace: () => Promise<void> = async () => {}) {
   if (signal.aborted) return
   const [bytes, table] = await Promise.all([
     read(url, signal).then(r => r.arrayBuffer()),
     read('/models/footer/lut.3dl', signal).then(r => r.text()),
   ])
+  await pace()
   if (signal.aborted) return
   const decoder = new DRACOLoader().setDecoderPath('/draco/')
   const loader = new GLTFLoader().setDRACOLoader(decoder)
@@ -169,6 +176,8 @@ export async function mountFooterModel(host: HTMLElement, url: string, signal: A
     camera.scale.setScalar(1)
     const grade: Data3DTexture = parseGrade(table)
     textures.add(grade)
+    // Only the maps the shader samples are uploaded ahead of time.
+    const uploads = new Set<Texture>([grade])
     for (const [index, mesh] of flowers.entries()) {
       const source = mesh.material
       if (!(source instanceof MeshStandardMaterial) || !source.map || !source.emissiveMap) throw new Error('Missing baked flower maps')
@@ -183,8 +192,12 @@ export async function mountFooterModel(host: HTMLElement, url: string, signal: A
           maskMap: { value: source.metalnessMap }, maskChannel: { value: alphamap_channel ?? -1 },
         },
       })
+      uploads.add(source.map).add(source.emissiveMap)
+      if (source.metalnessMap) uploads.add(source.metalnessMap)
       source.dispose()
     }
+    await pace()
+    if (lifetime.signal.aborted) return
     renderer = new WebGLRenderer({ alpha: true, antialias: true })
     renderer.domElement.addEventListener('webglcontextlost', dispose, options)
     host.append(renderer.domElement)
@@ -206,6 +219,14 @@ export async function mountFooterModel(host: HTMLElement, url: string, signal: A
     motion.addEventListener('change', () => { reset(); refresh() }, options)
     document.addEventListener('visibilitychange', refresh, options)
     layout()
+    // Compile the shader and upload each texture before the first visible
+    // frame, one piece per idle moment, instead of all inside that frame.
+    await renderer.compileAsync(scene, camera)
+    for (const texture of uploads) {
+      await pace()
+      if (lifetime.signal.aborted) return
+      renderer.initTexture(texture)
+    }
     resize.observe(host)
     visibility.observe(host)
   } catch (error) {
