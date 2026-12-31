@@ -99,17 +99,14 @@ export function ServicePage({ service }: { service: ServiceData }) {
         <ArrowUpRight aria-hidden="true" />
       </SiteElement>
       <span><SiteText id="ed92f08f802b" value="No perfect brief needed. Just a little ambition." source={source}/></span>
-      <nav className="brand-closing__links" aria-label="Pricing and project examples">
-        <SiteElement component={Link} cmsId="service-pricing-link" cmsSource={source} className="brand-link" href="/pricing">
-          <SiteText id="service-pricing-label" value="View service pricing" source={source}/> <ArrowRight size={17} aria-hidden="true"/>
-        </SiteElement>
+      {(relatedProject || programme) && <nav className="brand-closing__links" aria-label="Project examples">
         {relatedProject && <Link className="brand-link" href={`/work/${relatedProject.slug}`}>
           <SiteText id="service-case-study-label" value="Explore the project" source={source}/>{' · '}{relatedProject.title} <ArrowRight size={17} aria-hidden="true"/>
         </Link>}
         {programme && <Link className="brand-link" href={`/work/category/${programme.id}`}>
           <SiteText id="service-portfolio-label" value="See more project examples" source={source}/> <ArrowRight size={17} aria-hidden="true"/>
         </Link>}
-      </nav>
+      </nav>}
     </section>
   </div>
 }

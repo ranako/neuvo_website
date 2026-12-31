@@ -4,7 +4,6 @@ import type { StudioFont } from './fonts'
 import { studioBookingKey, studioDiscordKey, studioEmailKey, studioSocials, calendarEventPath } from './site-links'
 import { webLink } from './external-links'
 import { FOOTER_EMAIL } from '../footer'
-import { services as pricingServices } from '../../components/pricing/services'
 export type TextEntry = { value: string; original: string; source: string; route?: string }
 export type StudioDocument = {
   collections?: Partial<Collections>
@@ -19,6 +18,7 @@ export type StudioDocument = {
   assets: Record<string,string>
   links: Record<string,string>
   prices?: Record<string,number>
+  /** Saved plan amounts from older Studio documents. */
 }
 export const defaultDocument: StudioDocument = {
  version:1,
@@ -56,7 +56,7 @@ export const colorRoles = [
  ['--studio-service-brand','Brand service pills',brandPalette['--studio-service-brand']],['--studio-service-product','Product service pills',brandPalette['--studio-service-product']],
  ['--studio-on-dark','Text on dark sections',brandPalette['--studio-on-dark']],['--studio-nav','Navigation background',brandPalette['--studio-nav']]
 ] as const
-export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/pricing','/terms','/privacy',
+export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/terms','/privacy',
  '/services/branding','/services/ui-ux-design','/services/web-design-development','/services/app-design-development','/services/logo-design','/services/graphic-motion-design',
  '/work/category/branding','/work/category/ui-ux-design','/work/category/web-design-development','/work/category/app-design-development','/work/category/logo-design',
  '/work/move-on','/work/medontime','/work/paytm','/work/vapor-verse','/work/encurn-studio','/work/beanstalk','/work/tarang','/work/rnkd','/work/s8ul-esports','/work/aureon-marine','/work/canadian-policy-mart']
@@ -93,8 +93,7 @@ export function validateDocument(input:unknown):StudioDocument {
  if(links[studioEmailKey]&&!/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+$/i.test(links[studioEmailKey]))throw new Error('Enter a valid public contact email.')
  if(links[studioDiscordKey]&&!webLink(links[studioDiscordKey],'discord.gg','discord.com'))throw new Error('Enter a valid Discord invite URL.')
  if(links[studioBookingKey]&&(!/^https:\/\/(?:app\.)?cal\.com\//i.test(links[studioBookingKey])||!calendarEventPath(links[studioBookingKey])))throw new Error('Enter a valid Cal.com event URL.')
- const priceKeys=pricingServices.flatMap(service=>service.prices.map((_,index)=>`${service.id}-${index}`))
- if(d.prices!==undefined&&(!d.prices||typeof d.prices!=='object'||Array.isArray(d.prices)||Object.entries(d.prices).some(([key,price])=>!priceKeys.includes(key)||!Number.isSafeInteger(price)||price<0)))throw new Error('Enter a whole, non-negative INR amount for each plan.')
+ if(d.prices!==undefined&&(!d.prices||typeof d.prices!=='object'||Array.isArray(d.prices)||Object.entries(d.prices).some(([key,price])=>!/^(video|web|uiux|brand|graphic)-[0-2]$/.test(key)||!Number.isSafeInteger(price)||price<0)))throw new Error('Invalid saved plan amounts.')
  for(const font of [d.brand.headingFont,d.brand.bodyFont])if(typeof font!=='string'||!/^[\w\s,\-]*$/.test(font)||font.length>150)throw new Error('Invalid font family.')
  if(Object.keys(d.text).length>15000)throw new Error('Too many text entries.')
  for(const entry of Object.values(d.text))if(!entry||typeof entry.value!=='string'||typeof entry.original!=='string'||typeof entry.source!=='string'||entry.value.length>15000||entry.original.length>15000||entry.source.length>300)throw new Error('Invalid text entry.')

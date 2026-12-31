@@ -20,7 +20,7 @@ export function fieldLabel(field:ContentField){
  return name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/^./,s=>s.toUpperCase())||'Image or media'
 }
 export function pageLabel(route:string){
- const known:Record<string,string>={'/':'Home','/our-story':'Our Story','/why-us':'Why Us','/work':'Work','/contact':'Contact','/pricing':'Pricing','/terms':'Terms & Conditions','/privacy':'Privacy Policy'}
+ const known:Record<string,string>={'/':'Home','/our-story':'Our Story','/why-us':'Why Us','/work':'Work','/contact':'Contact','/terms':'Terms & Conditions','/privacy':'Privacy Policy'}
  if(known[route])return known[route]
  const name=(route.split('/').pop()||'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()).replace('Ui Ux','UI/UX')
  return route.startsWith('/work/category/')?name+' collection':name

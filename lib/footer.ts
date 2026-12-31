@@ -6,7 +6,7 @@
  *
  * DESTINATIONS ARE NAVOVERLAY'S. Every route here is the one the nav already
  * uses, so the two can never drift apart. Most of them are not built yet
- * (`/about`, `/events`, `/contact`, `/pricing`, `/blog`); that debt is the
+ * (`/about`, `/events`, `/contact`, `/blog`); that debt is the
  * nav's already and the footer deliberately does not invent a different answer
  * to it.
  */
@@ -65,7 +65,6 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
       { label: 'Home', href: '/' },
       { label: 'Our Story', href: '/our-story' },
       { label: 'Work’s', href: '/work' },
-      { label: 'Pricing', href: '/pricing' },
     ],
   },
   {

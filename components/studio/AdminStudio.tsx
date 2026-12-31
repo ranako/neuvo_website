@@ -18,7 +18,6 @@ import { pageLabel,type ContentField } from '@/lib/studio/content-navigation'
 import { studioBookingKey, studioDiscordInvite, studioDiscordKey, studioEmail, studioEmailKey, studioSocials } from '@/lib/studio/site-links'
 import { webLink } from '@/lib/studio/external-links'
 import { servicePreviewField } from '@/lib/studio/service-previews'
-import { services as pricingServices } from '@/components/pricing/services'
 type Release={id:number;note:string;created:string}
 type Initial={document:StudioDocument;revision:number;updated:string;history:Release[]}
 type Field=ContentField
@@ -198,11 +197,6 @@ export function AdminStudio({initial,setup,email,customStorage=false,hostedStora
     </section>}
    </div>}
    {section==='pages'&&<>{route==='/our-story'&&<fieldset className="studio-group"><legend>How the studio began</legend><p className="studio-help">Optional MP4 or WebM. Plays silently without controls. The current photo is used as the poster.</p><button type="button" onClick={()=>void openPicker('story-origin-video')}>{document.assets['story-origin-video']?'Replace section video':'Choose or upload section video'}</button>{document.assets['story-origin-video']&&<button type="button" onClick={()=>update(d=>({...d,assets:{...d.assets,'story-origin-video':''}}))}>Use photo only</button>}</fieldset>}<PagesContentEditor onProjects={()=>{setSection('projects');setSelecting(false)}} document={document} fields={fields} media={media} route={route} selected={selected} ready={previewReady} selecting={selecting} onRoute={chooseRoute} onSelect={setSelected} onSelecting={value=>{setSelecting(value);if(value)revealPreview()}} onChange={changeField} onReset={resetField} onReplace={target=>void openPicker(target)} onLocate={locatePageField}/>
-    {route==='/pricing'&&<details className="studio-group"><summary>Plan prices</summary><p className="studio-help">Set base prices in INR. The website converts them to USD and GBP.</p>
-     {pricingServices.map(service=><fieldset key={service.id}><legend>{service.label}</legend>
-      {['Basic','Professional','Enterprise'].map((plan,index)=>{const id=`${service.id}-${index}`;return <label key={id}>{plan} price in INR<input type="number" min={0} step={1} placeholder={String(service.prices[index])} value={document.prices?.[id]??''} onChange={event=>{const value=event.target.value;update(d=>{const prices={...d.prices};if(value==='')delete prices[id];else prices[id]=Number(value);return {...d,prices}})}} /></label>})}
-     </fieldset>)}
-    </details>}
    </>}
    {section==='site-links'&&<div className="studio-group">
     <h1>Site links</h1>

@@ -111,13 +111,10 @@ export function CapabilitiesSlides() {
         window.scrollTo({ top: self.start + 1, behavior: "instant" })
         observer.enable()
       }
-      // Hold the artwork underneath Works independently of gesture capture.
-      ScrollTrigger.create({
-        trigger: stage.current, pin: stage.current, start: "top top", end: () => `+=${window.innerHeight}`,
-        pinSpacing: false, invalidateOnRefresh: true,
-      })
+      // Release the artwork and page scrolling together so the FAQ can follow in flow.
       trigger.current = ScrollTrigger.create({
-        trigger: stage.current, start: "top top", end: "+=64",
+        trigger: stage.current, pin: stage.current, start: "top top", end: "+=64",
+        pinSpacing: true, invalidateOnRefresh: true,
         onEnter: enter, onEnterBack: enter,
         onLeave: () => { observer.disable(); lock(false) },
         onLeaveBack: () => { observer.disable(); lock(false) },

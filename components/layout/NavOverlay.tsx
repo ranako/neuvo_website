@@ -52,7 +52,6 @@ const MENU = [
   { label: 'Why Us', href: '/why-us' },
   { label: 'Work’s', href: '/work' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Pricing', href: '/pricing' },
 ] as const
 
 function SocialLinks({ className }: { className?: string }) {

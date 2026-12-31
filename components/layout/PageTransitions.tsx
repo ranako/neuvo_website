@@ -10,7 +10,7 @@ import { createWrittenTitle } from '@/lib/transition-writing'
 import './page-transitions.css'
 type Flight={from:string;resolve:()=>void;cancel:()=>void}
 const out=`cubic-bezier(${EASE_OUT.join(',')})`,inOut='cubic-bezier(0.45,0,0.2,1)'
-const pageNames:Record<string,string>={'/':'Home','/our-story':'Our Story','/about':'Our Story','/why-us':'Why Us','/work':'Our Works','/contact':'Let’s Connect','/pricing':'Pricing','/services/graphic-motion-design':'Graphic & Motion Design'}
+const pageNames:Record<string,string>={'/':'Home','/our-story':'Our Story','/about':'Our Story','/why-us':'Why Us','/work':'Our Works','/contact':'Let’s Connect','/services/graphic-motion-design':'Graphic & Motion Design'}
 function destinationName(path:string){
  if(pageNames[path])return pageNames[path]
  const programme=WORK_PROGRAMMES.find(item=>path===`/services/${item.id}`||path===`/work/category/${item.id}`)

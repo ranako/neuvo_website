@@ -31,7 +31,6 @@ export function useSiteMembers(){
 }
 export function useSiteIdentity(){return useContext(SiteContext).document.brand}
 export function useSiteScene(){return useContext(SiteContext).document.scene}
-export function useStudioPrices(){return useContext(SiteContext).document.prices}
 export function useStudioEmail(){return studioEmail(useContext(SiteContext).document.links)}
 export function useStudioSocialLinks(){
  const {document}=useContext(SiteContext)
