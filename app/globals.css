@@ -315,6 +315,26 @@
   }
 
   /*
+   * Before the loader mounts. The server-rendered page used to show for a
+   * moment until the loader's script ran; an inline script in <head> marks a
+   * first visit and this paints the curtain's own ink over everything from the
+   * first frame. It sits one layer under the loader, which removes the mark the
+   * moment it is on screen. If scripts never run, it lifts itself after 15s.
+   */
+  html[data-intro='pending']::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:9998;
+    background:var(--neuvo-ink);
+    animation:intro-cover-release 0s linear 15s forwards;
+  }
+
+  @keyframes intro-cover-release {
+    to { visibility:hidden; }
+  }
+
+  /*
    * Shown only when the browser refused an unmuted autoplay.
    *
    * The button is the WHOLE overlay, so any instinctive click lands on it —

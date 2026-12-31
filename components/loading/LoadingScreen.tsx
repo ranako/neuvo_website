@@ -82,6 +82,12 @@ export function LoadingScreen() {
     try { if (sessionStorage.getItem('neuvo:intro-seen') === 'true') setLoading(false) } catch { /* Storage can be unavailable in private contexts. */ }
     setCheckedIntro(true)
   }, [setLoading])
+  // The <head> script painted the ink ground before hydration. Lift it in the
+  // same commit that decides the intro: under the loader's own black columns
+  // when it plays, or straight away when it is skipped.
+  useLayoutEffect(() => {
+    if (checkedIntro || !isLoading) document.documentElement.removeAttribute('data-intro')
+  }, [checkedIntro, isLoading])
   const finish = useCallback(() => {
     try { sessionStorage.setItem('neuvo:intro-seen', 'true') } catch { /* The in-memory store still preserves client navigation. */ }
     setLoading(false)
