@@ -1,4 +1,3 @@
-import { Anton, Instrument_Serif } from 'next/font/google'
 import localFont from 'next/font/local'
 import { knownPageMetadata } from '@/lib/seo'
 import { pageSearch } from '@/lib/seo-config'
@@ -24,8 +23,15 @@ const body = localFont({
   display: 'swap',
   variable: '--font-story',
 })
-const display = Anton({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-lineup' })
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal','italic'], display: 'swap', variable: '--font-story-serif' })
+const display = localFont({ src: '../fonts/anton.woff2', weight: '400', display: 'swap', variable: '--font-lineup' })
+const serif = localFont({
+  src: [
+    { path: '../fonts/instrument-serif.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/instrument-serif-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  display: 'swap',
+  variable: '--font-story-serif',
+})
 
 export const generateMetadata = () => knownPageMetadata('/our-story')
 

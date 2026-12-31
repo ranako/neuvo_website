@@ -1,28 +1,36 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Kodchasan, Inter_Tight } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import './studio-revision.css'
 import './brand-palette.css'
 
-const interTight = Inter_Tight({ subsets:['latin'], weight:['400','500','600','700','800'], style:['normal','italic'], display:'swap', variable:'--font-hero-v2' })
+const interTight = localFont({
+  src: [
+    { path: './fonts/inter-tight-normal.woff2', weight: '400 800', style: 'normal' },
+    { path: './fonts/inter-tight-italic.woff2', weight: '400 800', style: 'italic' },
+  ],
+  display: 'swap',
+  variable: '--font-hero-v2',
+})
 
 // Figma type family for the Neuvo wordmark / loading page (node 0:410).
-const kodchasan = Kodchasan({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
+const kodchasan = localFont({
+  src: [
+    { path: './fonts/kodchasan-regular.woff2', weight: '400' },
+    { path: './fonts/kodchasan-semibold.woff2', weight: '600' },
+    { path: './fonts/kodchasan-bold.woff2', weight: '700' },
+  ],
   display: 'swap',
   variable: '--font-display',
 })
 
 // Stand-in for Forma DJR Banner / Forma DJR Text (commercial, not yet licensed).
 // Swap the loader here and everything using `font-grotesk` follows.
-const archivo = Archivo({
-  subsets: ['latin'],
-  // Italic is loaded for one thing: the Client Reviews heading sets
-  // "Straight Up" in bold italic (Figma `0:135`), and a synthesised oblique
-  // looks wrong at 78px.
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const archivo = localFont({
+  src: [
+    { path: './fonts/archivo-normal.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/archivo-italic.woff2', weight: '400 700', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-grotesk',
 })
