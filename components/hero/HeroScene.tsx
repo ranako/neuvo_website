@@ -13,7 +13,13 @@ export function HeroScene({ modelOnly = false, spinLabel }: { modelOnly?: boolea
    const bounds=element.getBoundingClientRect()
    element.contentWindow?.postMessage({type:'neuvo-scene-pointer',x:event.clientX-bounds.left,y:event.clientY-bounds.top},location.origin)
   }
-  const observer=new IntersectionObserver(([entry])=>element.contentWindow?.postMessage({type:'neuvo-scene-visible',visible:entry.isIntersecting},location.origin))
+  // The first visibility report can arrive before the scene is listening (landing on /#works, for
+  // example), which left it drawing off screen. Remember the last report and repeat it once the scene is ready.
+  let visible:boolean|null=null
+  const sendVisible=()=>{if(visible!==null)element.contentWindow?.postMessage({type:'neuvo-scene-visible',visible},location.origin)}
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sendVisible()})
+  const ready=(event:MessageEvent)=>{if(event.origin===location.origin&&event.source===element.contentWindow&&event.data?.type==='neuvo-scene-ready')sendVisible()}
+  window.addEventListener('message',ready)
   const copy=hero.querySelector<HTMLElement>('.hero-v2__editorial-copy')
   const note=hero.querySelector<HTMLElement>('.hero-v2__studio-note')
   const sendGap=()=>{
@@ -37,7 +43,7 @@ export function HeroScene({ modelOnly = false, spinLabel }: { modelOnly?: boolea
   observer.observe(modelOnly ? element : hero);hero.addEventListener('pointermove',move,{passive:true})
   hero.addEventListener('pointerleave',leave)
   hero.addEventListener('click',click)
-  return()=>{layout.disconnect();element.removeEventListener('load',sendGap);observer.disconnect();hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);hero.removeEventListener('click',click)}
+  return()=>{layout.disconnect();element.removeEventListener('load',sendGap);observer.disconnect();window.removeEventListener('message',ready);hero.removeEventListener('pointermove',move);hero.removeEventListener('pointerleave',leave);hero.removeEventListener('click',click)}
  },[modelOnly])
  const sceneUrl = modelOnly ? '/hero-scene/index.html?model-only=1&story-emblem=1' : '/hero-scene/index.html'
  return <>
