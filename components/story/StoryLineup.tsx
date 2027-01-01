@@ -10,6 +10,7 @@ import { type Member } from '@/lib/studio/collections'
 import { contentKey } from '@/lib/studio/schema'
 import { matchesMemberSocial, memberProfileFields, memberProfileUrl } from '@/lib/studio/member-socials'
 import { webLink } from '@/lib/studio/external-links'
+import { lockedMemberId, lockedMemberPosition } from '@/lib/studio/locked-member-portrait'
 import './story-lineup.css'
 
 const socialIcons = { Instagram: FaInstagram, GitHub: FaGithub, Behance: FaBehance, LinkedIn: FaLinkedinIn }
@@ -62,7 +63,7 @@ function LineupProfile({ person }: { person: Member }) {
     {image && <Image key={image} src={image} alt="" fill sizes="(max-width: 700px) 73vw, (max-aspect-ratio: 4/5) 73vw, 37vw"
       crossOrigin={image.startsWith('/api/studio/media/') ? 'anonymous' : undefined}
       onLoad={image.startsWith('/api/studio/media/') ? event => fitLegacyPortrait(event.currentTarget) : undefined}
-      unoptimized={image.startsWith('/api/studio/media/') || !image.startsWith('/')} />}
+      unoptimized={id === lockedMemberId || image.startsWith('/api/studio/media/') || !image.startsWith('/')} />}
     <span className="lineup-profile__name"><PortraitName name={name} /></span>
   </>
 
@@ -110,7 +111,14 @@ function LineupProfile({ person }: { person: Member }) {
 export function StoryLineup() {
   const root = useRef<HTMLElement>(null)
   const { members, previewDraftReady } = useSiteMembers()
-  const people = members.filter(person => !person.archived && person.name.trim())
+  const people: (Member | null)[] = members.filter(person => person.id !== lockedMemberId && !person.archived && person.name.trim())
+  const protectedMember = members.find(person => person.id === lockedMemberId)
+  if (protectedMember) {
+    const slot = lockedMemberPosition - 1
+    // Reserve unfilled desktop slots without adding any placeholder profiles.
+    while (people.length < slot) people.push(null)
+    people.splice(slot, 0, protectedMember)
+  }
   const title = useSiteValue('story-lineup-title', 'Our Lineup', 'components/story/StoryLineup.tsx')
   const didLocate = useRef(false)
 
@@ -122,7 +130,9 @@ export function StoryLineup() {
       // Measure the static 4:5 slots. Scaling their children never changes scroll distance.
       for (const slot of section.querySelectorAll<HTMLElement>('.lineup-profile')) {
         const compact = () => slot.offsetWidth > window.innerWidth * .45
-        gsap.fromTo(slot.querySelector('.lineup-profile__portrait'),
+        const portrait = slot.querySelector('.lineup-profile__portrait')
+        if (!portrait) continue
+        gsap.fromTo(portrait,
           { scale: () => compact() ? .9 : .75 },
           { scale: 1, ease: 'none', scrollTrigger: {
             trigger: slot, start: 'top bottom', scrub: true, invalidateOnRefresh: true,
@@ -161,7 +171,9 @@ export function StoryLineup() {
           style={title.length > 10 ? {fontSize: `min(16vw, ${160 / title.length}vw)`, width: '85%'} : undefined}>{title}</h2>
       </div>
       <ol className="story-lineup__portraits">
-        {people.map(person => <LineupProfile key={person.id} person={person} />)}
+        {people.map((person, index) => person
+          ? <LineupProfile key={person.id} person={person} />
+          : <li key={`empty-slot-${index}`} className="lineup-profile lineup-profile--empty" aria-hidden="true" />)}
       </ol>
     </section>
   )

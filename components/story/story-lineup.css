@@ -234,6 +234,7 @@ body:has(.lineup-detail[open]) .story-pointer { display: none; }
   .lineup-profile__name { padding: 5vw 4vw 18%; font-size: clamp(20px, 4vw, 30px); }
 }
 
+  .lineup-profile--empty { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .story-lineup__backdrop { position: relative; height: auto; padding-block: max(14vw, 84px) 10vw; }
   .story-lineup__backdrop h2 { translate: 0 .1em; }

@@ -3,6 +3,7 @@ import { useEffect,useMemo,useRef,useState } from 'react'
 import { ArrowLeft,ArrowUpRight,ChevronRight,FileText,ImageIcon,Link2,MousePointer2,Search,Undo2,Video,Layers,X } from 'lucide-react'
 import catalogue from '@/lib/studio/catalogue.json'
 import { siteRoutes,type StudioDocument } from '@/lib/studio/schema'
+import { isLockedMemberPhotoField } from '@/lib/studio/locked-member-portrait'
 import { fieldLabel,fieldSection,pageFamily,pageLabel,type ContentField } from '@/lib/studio/content-navigation'
 import { SERVICE_PREVIEW_SECTION, servicePreviewField, servicePreviewFields, servicePreviewProgrammes } from '@/lib/studio/service-previews'
 import './pages-content.css'
@@ -48,7 +49,7 @@ export function PagesContentEditor(props:Props){
   Object.assign(items,fields)
   for(const field of servicePreviewFields)items[field.id]=field
   for(const [id,entry]of Object.entries(content.text))if(!items[id])items[id]={id,kind:'text',value:entry.value,original:entry.original,source:entry.source,route:entry.route||''}
-  return Object.values(items).filter(field=>!field.id.startsWith('work-selected-heading:')&&!field.id.startsWith('8b96462e7444:')&&!movedToSiteLinks.test(field.id)).filter(field=>props.owner?fieldOwner(field)===props.owner&&(field.route===route.split('?')[0]||(route.startsWith('/work/studio-preview?')&&field.route===('/work/'+new URLSearchParams(route.split('?')[1]).get('previewProject')))||!field.route||route==='/work'):fieldOwner(field)==='pages'&&(field.route===route||!field.route))
+  return Object.values(items).filter(field=>!isLockedMemberPhotoField(field.id)&&!field.id.startsWith('work-selected-heading:')&&!field.id.startsWith('8b96462e7444:')&&!movedToSiteLinks.test(field.id)).filter(field=>props.owner?fieldOwner(field)===props.owner&&(field.route===route.split('?')[0]||(route.startsWith('/work/studio-preview?')&&field.route===('/work/'+new URLSearchParams(route.split('?')[1]).get('previewProject')))||!field.route||route==='/work'):fieldOwner(field)==='pages'&&(field.route===route||!field.route))
  },[fields,route,content.text,props.owner])
  const groups=useMemo(()=>{
   const result=new Map<string,{name:string;fields:ContentField[];order:number}>()

@@ -7,6 +7,7 @@ import { editableCollection } from '@/lib/studio/collection-import'
 import { contentKey, type TextEntry, type StudioDocument } from '@/lib/studio/schema'
 import { pageLabel } from '@/lib/studio/content-navigation'
 import { memberProfileFields, memberProfileUrl } from '@/lib/studio/member-socials'
+import { lockedMemberId, lockedMemberPortrait, lockedMemberPosition } from '@/lib/studio/locked-member-portrait'
 import { projectLinkFields } from '@/lib/studio/external-links'
 import { ProjectHoverVideo } from '@/components/work/ProjectHoverVideo'
 
@@ -56,6 +57,7 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
  const rows:Row[]=editableCollection(document,key)
  const visibleRows=key==='faqs'?rows.filter(item=>'pages' in item&&item.pages.includes(faqPage)):rows
  const row=rows.find(item=>item.id===selected)
+ const lockedPortrait=key==='members' && row?.id===lockedMemberId
  const index=rows.findIndex(item=>item.id===selected)
  const title=(item:Row)=>'name' in item?item.name:'question' in item?item.question:item.title
  const patch=(values:Record<string,unknown>)=>onUpdate(key,rows.map(item=>item.id===selected?{...item,...values}:item))
@@ -99,10 +101,12 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
     {[['title','Details'],['links','Links'],['challenge','Case study'],['hero','Page hero'],['image','Listing media'],['placement','Placement']].map(([id,label])=><button type="button" key={id} onClick={()=>{const target=window.document.getElementById('studio-project-'+id);target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'})}}>{label}</button>)}
    </nav>}
    <div className="studio-toolbar__actions">
-    <button disabled={visibleRows[0]?.id===selected} onClick={()=>move(-1)}>Move up</button>
-    <button disabled={visibleRows.at(-1)?.id===selected} onClick={()=>move(1)}>Move down</button>
-    <button onClick={()=>patch({archived:!row.archived})}>{row.archived?'Restore entry':'Archive entry'}</button>
-    <button type="button" onClick={()=>setDeleting(true)}>Delete entry</button>
+    {!lockedPortrait&&<>
+     <button disabled={visibleRows[0]?.id===selected} onClick={()=>move(-1)}>Move up</button>
+     <button disabled={visibleRows.at(-1)?.id===selected} onClick={()=>move(1)}>Move down</button>
+     <button onClick={()=>patch({archived:!row.archived})}>{row.archived?'Restore entry':'Archive entry'}</button>
+     <button type="button" onClick={()=>setDeleting(true)}>Delete entry</button>
+    </>}
     {!row.archived&&<button onClick={()=>onPreview('slug' in row?(row.slug?'/work/studio-preview?previewProject='+encodeURIComponent(row.slug):'/work'):'pages' in row?((key==='faqs'?faqPage:row.pages[0])||'/'):'/our-story?previewMember='+encodeURIComponent(row.id))}>Preview entry</button>}
    </div>
    {deleting&&<div role="group" aria-label="Confirm deletion"><p>Delete {title(row)||'this entry'} from the draft? It will be removed from the site when you publish.</p><button type="button" onClick={()=>setDeleting(false)}>Cancel</button> <button type="button" onClick={()=>{onUpdate(key,rows.filter(item=>item.id!==row.id));setSelected('');setDeleting(false)}}>Confirm delete</button></div>}
@@ -140,6 +144,11 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
     <button type="button" disabled={row.portfolio.links.length>=20} onClick={()=>patch({portfolio:{...row.portfolio,links:[...row.portfolio!.links,{label:'',url:''}]}})}>Add project link</button>
    </fieldset>}
    {fields[key].map(([field,fieldLabel,type])=>{
+    if(field==='image'&&lockedPortrait)return <div key={field} className="studio-collection-photos">
+     <h3>Official portrait</h3>
+     <p className="studio-help">Locked to lineup position {lockedMemberPosition}. This portrait is managed with the website and cannot be edited in Studio.</p>
+     <ul className="studio-photo-list"><li><img src={lockedMemberPortrait} alt="Rana Shivam Raj’s official portrait" /></li></ul>
+    </div>
     const cover=field==='image'&&'slug' in row?row:undefined
     const videoCover=cover?.coverVideo!==undefined
     const label=videoCover?'Poster image':fieldLabel

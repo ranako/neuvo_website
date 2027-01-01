@@ -1,11 +1,11 @@
 import { contentKey, type StudioDocument } from './schema'
 import { collectionDefaults, importAdobePortfolio, projectWithCaseStudy, type Collections, type CollectionKey, type Member } from './collections'
+import { lockedMemberId, lockedMemberPortrait } from './locked-member-portrait'
 
 // Page-editor keys include a hash of the original value, even after defaults change.
 const legacyTeam:Record<string,{photoId:string;image?:string}>={
  'founder-niloy':{photoId:'959e52b73360:Niloy Das:src'},
  'founder-kenil':{photoId:'959e52b73360:Kenil Patel:src'},
- 'founder-shivam':{photoId:'959e52b73360:Rana Shivam Raj:src'},
  f7b304:{photoId:'f7b304photo:src',image:'/images/story/team-vraj-placeholder.svg'},
  f7b305:{photoId:'f7b305photo:src',image:'/images/story/team-paras-placeholder.svg'},
 }
@@ -13,7 +13,7 @@ const legacyTeam:Record<string,{photoId:string;image?:string}>={
 const previousLineup: Record<string, { names: string[]; roles: string[]; bio?: string }> = {
  'founder-niloy': { names: [], roles: ['Creative direction'] },
  'founder-kenil': { names: ['Kenil'], roles: ['Operations', 'CTO'] },
- 'founder-shivam': {
+ [lockedMemberId]: {
   names: ['Shivam', 'Rana Suyamraj'], roles: ['Studio team'],
   bio: 'Suyam is part of the team bringing Neuvo Haus to life, where creative ideas and digital experiences come together.',
  },
@@ -43,7 +43,9 @@ export function editableMembers(document:StudioDocument):Collections['members'] 
   const defaults=collectionDefaults.members.find(row=>row.id===id)??member
   const current=defaults.image
   const updated=refreshLineupIdentity(member, defaults)
-  // Only migrate untouched default portraits. Keep custom uploads and deliberate removals.
+  // Apply the lock to draft previews as well as documents loaded from the server.
+  if(id===lockedMemberId)return {...updated,image:lockedMemberPortrait,archived:false}
+  // Keep custom uploads and deliberate removals for the other members.
   const original=legacy?.image??current
   if(saved&&(!legacy||member.image!==original))return updated
   const override=document.assets[contentKey(id+'photo:src',current)]??

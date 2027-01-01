@@ -7,6 +7,7 @@ import { storyQuestions, contactQuestions, whyQuestions } from './faq-defaults'
 import { projectLinkFields, webLink } from './external-links'
 import { matchesMemberSocial, memberProfileFields, type MemberProfiles, type MemberSocialPlatform } from './member-socials'
 import { services } from '../../components/services/service-data'
+import { lockedMemberId, lockedMemberPortrait } from './locked-member-portrait'
 import adobePortfolio from './adobe-portfolio.json'
 
 type Entry = { id: string; archived: boolean }
@@ -32,7 +33,7 @@ const entry = (id: string) => ({ id, archived: false })
 export const founderMembers:Member[] = [
  { ...entry('founder-niloy'), chapter:'founders', name:'Niloy Das', role:'CEO', image:'/images/story/figma/story-portrait-left.png', bio:'A designer at heart, Niloy shapes the studio’s creative direction and follows the idea through to the smallest visual detail.', link:'' },
  { ...entry('founder-kenil'), chapter:'founders', name:'Kenil Patel', role:'COO', image:'/images/story/figma/story-portrait-right.png', bio:'Kenil brings structure to the creative process, turning ideas into plans and keeping the team moving.', link:'' },
- { ...entry('founder-shivam'), chapter:'founders', name:'Rana Shivam Raj', role:'CTO', image:'/images/story/figma/story-portrait-center.png', bio:'Shivam is part of the team bringing Neuvo Haus to life, where creative ideas and digital experiences come together.', link:'' },
+ { ...entry(lockedMemberId), chapter:'founders', name:'Rana Shivam Raj', role:'CTO', image:lockedMemberPortrait, bio:'Shivam is part of the team bringing Neuvo Haus to life, where creative ideas and digital experiences come together.', link:'' },
 ]
 
 export const collectionDefaults: Collections = {
