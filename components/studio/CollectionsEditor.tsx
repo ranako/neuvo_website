@@ -7,7 +7,7 @@ import { editableCollection } from '@/lib/studio/collection-import'
 import { contentKey, type TextEntry, type StudioDocument } from '@/lib/studio/schema'
 import { pageLabel } from '@/lib/studio/content-navigation'
 import { memberProfileFields, memberProfileUrl } from '@/lib/studio/member-socials'
-import { lockedMemberId, lockedMemberPortrait, lockedMemberPosition } from '@/lib/studio/locked-member-portrait'
+import { lockedMemberId, lockedMemberPortrait } from '@/lib/studio/locked-member-portrait'
 import { projectLinkFields } from '@/lib/studio/external-links'
 import { ProjectHoverVideo } from '@/components/work/ProjectHoverVideo'
 
@@ -146,7 +146,7 @@ export function CollectionsEditor({initialSelected,collection:key,document,busy,
    {fields[key].map(([field,fieldLabel,type])=>{
     if(field==='image'&&lockedPortrait)return <div key={field} className="studio-collection-photos">
      <h3>Official portrait</h3>
-     <p className="studio-help">Locked to lineup position {lockedMemberPosition}. This portrait is managed with the website and cannot be edited in Studio.</p>
+     <p className="studio-help">Shown immediately after Kenil Patel in Our Lineup. This portrait is managed with the website and cannot be edited in Studio.</p>
      <ul className="studio-photo-list"><li><img src={lockedMemberPortrait} alt="Rana Shivam Raj’s official portrait" /></li></ul>
     </div>
     const cover=field==='image'&&'slug' in row?row:undefined
@@ -200,7 +200,7 @@ setCrop({files,done:[],width,height,round:key==='testimonials',fillOnly:key==='p
    })}
    {'bio' in row&&<fieldset>
     <legend>Social profiles</legend>
-    <p className="studio-help">Add any of these profiles to show their icons on the member’s portrait.</p>
+    <p className="studio-help">Behance, LinkedIn and GitHub appear on the portrait when their URL is filled in. Instagram appears in the profile details.</p>
     {memberProfileFields.map(platform => <label key={platform}>{platform} profile URL<input type="url" maxLength={2048} placeholder="https://…" value={memberProfileUrl(row,platform)} onChange={event=>patch({profiles:{...row.profiles,[platform]:event.target.value.trim()}})} /></label>)}
     <details className="studio-media-path"><summary>Other profile links</summary>
     {(row.socials??[]).map((social,i)=><div key={i} className="studio-collection-photos">
