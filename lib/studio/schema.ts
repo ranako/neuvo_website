@@ -4,6 +4,7 @@ import type { StudioFont } from './fonts'
 import { studioBookingKey, studioDiscordKey, studioEmailKey, studioSocials, calendarEventPath } from './site-links'
 import { webLink } from './external-links'
 import { FOOTER_EMAIL } from '../footer'
+import { isLockedMemberPhotoField, lockedMemberId, lockedMemberPhotoError, lockedMemberPortrait } from './locked-member-portrait'
 export type TextEntry = { value: string; original: string; source: string; route?: string }
 export type StudioDocument = {
   collections?: Partial<Collections>
@@ -62,7 +63,7 @@ export const siteRoutes = ['/', '/our-story','/why-us','/work','/contact','/term
  '/work/move-on','/work/medontime','/work/paytm','/work/vapor-verse','/work/encurn-studio','/work/beanstalk','/work/tarang','/work/rnkd','/work/s8ul-esports','/work/aureon-marine','/work/canadian-policy-mart']
 export function contentKey(id:string,value:string){let h=2166136261;for(let i=0;i<value.length;i++)h=Math.imul(h^value.charCodeAt(i),16777619);return `${id}:${(h>>>0).toString(36)}`}
 export function safeUrl(value:string){return value==='' || /^(\/(?!\/)|#|https?:\/\/|mailto:|tel:)/i.test(value)}
-export function validateDocument(input:unknown):StudioDocument {
+export function validateDocument(input:unknown, options?: { enforcePortraitLock?: boolean }):StudioDocument {
  const d=input as StudioDocument
  if(!d || d.version!==1 || !d.brand || !d.scene || !d.text || !d.assets || !d.links)throw new Error('Invalid website document.')
  if(typeof d.brand.name!=='string'||d.brand.name.length>120)throw new Error('Brand name is too long.')
@@ -98,7 +99,7 @@ export function validateDocument(input:unknown):StudioDocument {
  if(Object.keys(d.text).length>15000)throw new Error('Too many text entries.')
  for(const entry of Object.values(d.text))if(!entry||typeof entry.value!=='string'||typeof entry.original!=='string'||typeof entry.source!=='string'||entry.value.length>15000||entry.original.length>15000||entry.source.length>300)throw new Error('Invalid text entry.')
  if(JSON.stringify(d).length>4_000_000)throw new Error('The website document is too large.')
- const collections=d.collections===undefined?undefined:validateCollections(d.collections)
+ const collections=d.collections===undefined?undefined:{...validateCollections(d.collections)}
  if(collections?.projects && d.portfolioImported!==true)collections.projects=importPortfolio(collections.projects)
  const adobePortfolioImported=d.adobePortfolioImported===true||!!collections?.projects
  if(collections?.projects && d.adobePortfolioImported!==true){
@@ -118,5 +119,20 @@ export function validateDocument(input:unknown):StudioDocument {
    ...faq,question:d.text[contentKey('c9bb4037f142',faq.question)]?.value??faq.question,answer:d.text[contentKey('90515e0c39ab',faq.answer)]?.value??faq.answer,
   }))]
  }
- return {version:1,collections,portfolioImported:true,adobePortfolioImported:adobePortfolioImported?true:undefined,foundersImported:true,programmeFaqsImported:true,brand:d.brand,scene:d.scene,text:d.text,assets:d.assets,links,prices:d.prices}
+ // Stored drafts and release history may predate the lock. Normalize them on read,
+ // but reject conflicting values in a new admin submission.
+ const assets={...d.assets}
+ for(const id of Object.keys(assets)){
+  if(!isLockedMemberPhotoField(id))continue
+  if(options?.enforcePortraitLock && assets[id]!==lockedMemberPortrait)throw new Error(lockedMemberPhotoError)
+  delete assets[id]
+ }
+ if(collections?.members){
+  const submitted=d.collections?.members?.find(member=>member.id===lockedMemberId)
+  if(options?.enforcePortraitLock && (!submitted || submitted.archived || submitted.image!==lockedMemberPortrait))throw new Error(lockedMemberPhotoError)
+  const protectedMember=collections.members.find(member=>member.id===lockedMemberId)
+  if(!protectedMember)collections.members=[...collections.members,founderMembers.find(member=>member.id===lockedMemberId)!]
+  else collections.members=collections.members.map(member=>member.id===lockedMemberId?{...member,archived:false,image:lockedMemberPortrait}:member)
+ }
+ return {version:1,collections,portfolioImported:true,adobePortfolioImported:adobePortfolioImported?true:undefined,foundersImported:true,programmeFaqsImported:true,brand:d.brand,scene:d.scene,text:d.text,assets,links,prices:d.prices}
 }
